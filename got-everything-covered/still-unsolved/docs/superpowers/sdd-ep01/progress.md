@@ -20,3 +20,4 @@ Task 4: review ✅ / approved (0C/0I/5M). Fix round 1 sent: CASE OPEN cue → ~9
 Task 4: fix round 1 verified by controller (CASE OPEN cue 1680 = local 99, drop within ~x905, f93 viewed). Task 4: complete. Ruling: Task 5 renders via npx directly; render:ep01 package script added by next package.json owner (Ep03 T3) — Ep02 T3 owns package now — cost if wrong: missing convenience script only.
 Task 5: dispatched (sonnet) — render via npx, no package.json edit.
 Task 5: render agent's session ended after delivering. Controller verified: 1080x1920 h264/aac 30fps, 60.8 s, −14.0 LUFS, −1.3 dBTP; post copy hedged and on the record; 6 final frames viewed; preview 3.2 MB sent. EPISODE DELIVERED.
+EPISODE DELIVERED (dashboard) — -13.6 LUFS, -1.1 dBTP

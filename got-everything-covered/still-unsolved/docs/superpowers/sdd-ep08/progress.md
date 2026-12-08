@@ -23,3 +23,4 @@ Task 4 reviewer a34cda8bb86a290c9.
 Task 4 review: spec ✅, 0 C/I, 4 M (optional). Task 4: complete (review clean). Task 5: sonnet dispatched.
 Task 5 agent affbace710616ec77.
 Task 5: DONE. Controller verified: 66.700 s h264 1080x1920 + AAC, -13.6 LUFS, -1.6 dBTP, post copy OK (no lewd/catchphrase/suspects), CASE OPEN frame viewed, preview 3.4 MB sent. Folder name 'Ep08 - The Max Headroom Broadcast Intrusion' (controller's dispatch over brief's 'Hijacking'). EPISODE DELIVERED.
+EPISODE DELIVERED (dashboard) — -13.5 LUFS, -1.3 dBTP

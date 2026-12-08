@@ -21,3 +21,4 @@ Task 4 fix1: DONE (beat10 +0.4s; stamps 1397/1529, folder 1668, CASE OPEN 1719, 
 Task 5: render dispatched (sonnet); owns package.json (render:ep04).
 Task 5 render agent a50b02006555b8b3e.
 Task 5: complete — controller verified deliverable (1080x1920 30fps, 61.733 s, -13.7 LUFS, -1.2 dBTP, post copy hedged). Preview sent. EPISODE DELIVERED.
+EPISODE DELIVERED (dashboard) — -13.6 LUFS, -1.0 dBTP

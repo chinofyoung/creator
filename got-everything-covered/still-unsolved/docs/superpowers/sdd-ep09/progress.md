@@ -24,3 +24,4 @@ Task 4 reviewer a5001bc3d4bf9e4cd.
 Task 4 review: spec ✅, 0 C/I, 3 M. Task 4: complete (review clean). Ruling: Task 5 applies M1 (ClueBoard MarkerNote y 1284→1304, one constant) before render and deletes stale stills (M2) — trivial — cost: none. M3 drawer cue → user's final listen. Task 5: sonnet dispatched.
 Task 5 agent ada48073d08c8fe3a.
 Task 5: DONE. Controller verified: 68.767 s h264+AAC, -13.9 LUFS, -1.8 dBTP, post copy hedged ($963k per sources), preview 4.1 MB sent. EPISODE DELIVERED. Open for user: listen to drawer SFX on 'sealed' (~57 s) and Kryptos/C.I.A. pronunciation.
+EPISODE DELIVERED (dashboard) — -13.8 LUFS, -1.7 dBTP

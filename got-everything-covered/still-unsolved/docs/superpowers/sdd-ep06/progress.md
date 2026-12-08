@@ -21,3 +21,4 @@ Task 4: implementer DONE_WITH_CONCERNS (total 1980 = cap; gaps tightened, Wow! b
 Task 4 review: spec ✅, I=2 (pacing holds; beat 11 string through printout). Fix round 1 sent to ab709c0c9c1b890bd.
 Task 4 fix1: DONE (total 1972; gaps 0.25 restored; Wow! breath ~0.5 s; string clear — controller viewed f120). Task 4: complete. Ruling: T5 renders directly, no package.json edits (Ep07 T1 owns it); render:ep05/ep06 scripts added by Ep07 T3.
 Task 5: complete — controller verified (65.733 s, -13.5 LUFS, -1.6 dBTP; post hedged, no aliens). Preview sent. EPISODE DELIVERED. render:ep06 deferred to Ep07 T3.
+EPISODE DELIVERED (dashboard) — -13.5 LUFS, -1.2 dBTP

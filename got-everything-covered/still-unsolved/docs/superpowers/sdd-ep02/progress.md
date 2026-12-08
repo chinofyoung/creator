@@ -15,3 +15,4 @@ Task 4: base4 snapshot; dispatched (opus); src/episodes/ep02 + ep02 timeline onl
 Task 4: implementer DONE_WITH_CONCERNS (resumed after restart). Controller viewed beats 7–11: CROATOAN carries into beat 7, theories UNPROVEN, CASE OPEN cue 1841 (after 'colony'). Reviewer dispatched.
 Task 4: review ✅ / approved (0C/0I/6M), minors accepted (cosmetic). Task 4: complete. Task 5: dispatched (sonnet).
 Task 5: DONE. Controller verified: 65.8 s, −13.8 LUFS, −1.1 dBTP (I retargeted to −13.3: linear wasn't possible and dynamic mode gave −14.7). Post copy is hedged and sticks to the record. 5 final frames viewed. Preview 3.6 MB sent. EPISODE DELIVERED.
+EPISODE DELIVERED (dashboard) — -13.6 LUFS, -1.5 dBTP

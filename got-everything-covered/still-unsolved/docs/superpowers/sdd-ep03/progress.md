@@ -16,3 +16,4 @@ Task 4: implementer DONE_WITH_CONCERNS. Controller viewed beats 7–11: good. CA
 Task 4: review ✅ (0C/0I/7M). Fix round 1 sent: FAILED stamp cue moved onto 'failed'; beat 8 string end pinned to the glyph print. Other minors accepted.
 Task 4: fix round 1 done (FAILED cue 981 = local 183, SFX ends in-beat; beat 8 string on glyphs; beat 11 string finishes pre-swing). Task 4: complete. Task 5: dispatched (sonnet).
 Task 5: DONE. Controller verified: 58.17 s, −13.8 LUFS, −1.2 dBTP (retargeted I to −13.0). Post copy hedged, endorses no decipherment. Final frames viewed. Preview 3.5 MB sent. EPISODE DELIVERED.
+EPISODE DELIVERED (dashboard) — -13.6 LUFS, -1.0 dBTP

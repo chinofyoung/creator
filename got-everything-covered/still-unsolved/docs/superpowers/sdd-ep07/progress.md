@@ -21,3 +21,4 @@ Task 4 review: spec ✅, 0 C/I, 5 M. Polish round (M1 pen-tap cue v(4,3.57)+loop
 Polish round: DONE; controller viewed beat 11 f100 — stamp clear of pill. Task 4: complete (review clean + polish). Task 5: sonnet dispatched.
 Task 5 agent a29a5f4659a2d9102.
 Task 5: DONE. Controller verified: 63.533 s h264 1080x1920 30fps + AAC, -13.6 LUFS, -1.2 dBTP, post copy OK, preview 3.5 MB sent. EPISODE DELIVERED.
+EPISODE DELIVERED (dashboard) — -13.5 LUFS, -1.6 dBTP

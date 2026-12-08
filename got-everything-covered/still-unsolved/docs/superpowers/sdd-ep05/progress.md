@@ -19,3 +19,4 @@ Task 4 review: spec ❌ (NO TRACE + UNPROVEN#2 mid-phrase), I=2, M=4. Fix round 
 Task 4 fix1: DONE (NO TRACE 1071, UNPROVEN 1452/1555, folder 1755, CASE OPEN 1803, total 1936; tests OK). Task 4: complete. Ruling: Ep05 T5 renders via direct npx remotion command and does NOT edit package.json (Ep06 T3 owns it); render:ep05 script gets added by Ep06 T5 — cost: script lands later.
 Task 5 render agent aeed0e4ba2fb8cd76 (no package.json edits).
 Task 5: complete — controller verified (1080x1920 30fps, 64.533 s, -13.6 LUFS, -1.3 dBTP; post copy hedged, no suspects). Preview sent. EPISODE DELIVERED. render:ep05 script still pending (Ep06 T5 adds it).
+EPISODE DELIVERED (dashboard) — -13.5 LUFS, -1.6 dBTP
