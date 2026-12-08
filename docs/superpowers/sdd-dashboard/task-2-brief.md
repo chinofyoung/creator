@@ -76,7 +76,7 @@ test('episode folders', () => {
 });
 test('ids round-trip', () => {
   expect(episodeId('still-unsolved', 1, 7)).toBe('still-unsolved/s1/07');
-  expect(episodeId('weird-history', 'longform', 2)).toBe('weird-history/longform/02');
+  expect(episodeId('weird-history', 'longform', 2)).toBe('got-everything-covered/weird-history/longform/02');
   expect(parseEpisodeId('still-unsolved/s1/07')).toEqual({ niche:'still-unsolved', season:1, number:7 });
   for (const bad of ['../x/s1/01', 'a/s1', 'a/s1/1/2', 'A/s1/01']) expect(parseEpisodeId(bad)).toBeNull();
 });

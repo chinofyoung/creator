@@ -82,12 +82,12 @@ They also want to manage episodes from it:
 Paths below are relative to the repo root after the move.
 
 **Delivered episodes**, one folder per episode:
-- `Got Everything Covered/<Series>/Season N/EpNN - <Title>/`. Series currently present:
+- `output/<Series>/Season N/EpNN - <Title>/`. Series currently present:
   - `Still Unsolved`: S1, Ep01–10.
   - `Weird History`: S1, Ep01–10.
-- `Got Everything Covered/Weird History/Longform/NN - <Title>/`.
-- `Why Does That Happen/Season 1/EpNN - <Title>/`. This is an older series with its own top-level folder, Ep01–05.
-- `Got Everything Covered/Channel Art/` is not a series. Ignore it.
+- `output/Got Everything Covered/Weird History/Longform/NN - <Title>/`.
+- `output/Got Everything Covered/Fern/Season 1/EpNN - <Title>/`. This is an older series with its own top-level folder, Ep01–05.
+- `output/Got Everything Covered/Channel Art/` is not a series. Ignore it.
 
 **Inside a Shorts episode folder:**
 - `EpNN - <Title>.mp4` (some folders may name the MP4 differently, so take any `.mp4`);
@@ -126,9 +126,9 @@ Post text:
 **Production ledgers**, which are the in-production source:
 - Location: `<project>/docs/superpowers/sdd-epNN/progress.md` and `sdd-lfNN/progress.md`.
 - Projects and the series they belong to:
-  - `case-files` is Still Unsolved;
-  - `weird-history` is Weird History;
-  - `why-does-that-happen` is Why Does That Happen.
+  - `got-everything-covered/still-unsolved` is Still Unsolved;
+  - `got-everything-covered/weird-history` is Weird History;
+  - `got-everything-covered/fern` is Fern.
 - Ledgers are free-text, append-only logs. A delivered episode contains "EPISODE DELIVERED".
 - Weird History's Ep01 ledger is `sdd/`, not `sdd-ep01/`.
 
@@ -148,8 +148,8 @@ Post text:
   - Bound to localhost only.
 - **Config:** `dashboard/creator.config.ts` lists niches. Each entry has:
   - a display name;
-  - its content folder, such as `Got Everything Covered/Still Unsolved`;
-  - an optional production project folder, such as `case-files`.
+  - its content folder, such as `output/Got Everything Covered/Still Unsolved`;
+  - an optional production project folder, such as `got-everything-covered/still-unsolved`.
 
   A new niche is one config entry.
 - **Episode identity:** a stable id of `<niche>/<season or "longform">/<episode number>`.
@@ -200,12 +200,12 @@ These are Claude's calls. The user can override any of them.
    - **The manifest is the source of truth for production and render.** An episode is "ready to render" when it has a manifest entry and its composition exists.
    - **Delivered-folder scanning still finds episodes that have no manifest entry.** Those episodes show as delivered, without a Render button.
    - **The pipeline script takes the manifest id.** For example: `npm run deliver -- still-unsolved/s1/07`. The id is also the `.render-status` file name, so niches never collide.
-   - **The first build backfills manifests** for every existing episode across the three projects (Still Unsolved S1, plus LF01 in `case-files` if it maps to a niche; Weird History S1, LF01 and LF02; Why Does That Happen S1). The builder works out each entry from `Root.tsx`, the render scripts and the delivered folders.
+   - **The first build backfills manifests** for every existing episode across the three projects (Still Unsolved S1, plus LF01 in `got-everything-covered/still-unsolved` if it maps to a niche; Weird History S1, LF01 and LF02; Fern S1). The builder works out each entry from `Root.tsx`, the render scripts and the delivered folders.
    - **Ledger naming from now on:** `sdd-sN-epNN` for season 2 and later. The old `sdd-epNN` means season 1. The manifest's `ledger` field makes this explicit anyway.
 2. **Niches.**
-   - The config lists exactly three: Still Unsolved, Weird History and Why Does That Happen.
+   - The config lists exactly three: Still Unsolved, Weird History and Fern.
    - Each content folder is the series root. Inside it, seasons (`Season N`) and `Longform` are found by scanning, and every other folder (`Channel Art`, `Cast and Voices`) is ignored.
-   - Why Does That Happen's post copy is parsed using the same rules, falling back to raw text.
+   - Fern's post copy is parsed using the same rules, falling back to raw text.
 3. **Longform.**
    - Post copy comes from `YouTube copy.txt`, shown raw if parsing fails.
    - Both the YouTube and the Facebook toggles are shown for longform too.
@@ -214,7 +214,7 @@ These are Claude's calls. The user can override any of them.
 6. **Mastering recipe.**
    - The spec's rules apply to every Shorts series: two-pass loudnorm at I=−14, a retarget to I=−13.0 if pass 2 goes dynamic, then alimiter starting at 0.8 and stepping down until true peak is ≤ −1.0 dBTP, accepting −14.6 to −13.5 LUFS.
    - The `-t` trim equals the composition duration (frames ÷ fps).
-   - For longform, the builder reads how LF01 and LF02 were mastered (`weird-history/docs/superpowers/sdd-lf01` and `sdd-lf02`) and records it as a manifest override if it differs.
+   - For longform, the builder reads how LF01 and LF02 were mastered (`got-everything-covered/weird-history/docs/superpowers/sdd-lf01` and `sdd-lf02`) and records it as a manifest override if it differs.
    - If an episode misses acceptance after the limiter steps run out, the pipeline stops before delivery and reports failure. It never delivers an out-of-spec file.
 7. **Who writes what.**
    - When preparing an episode, Claude creates the delivered folder `EpNN - <Title>` with `Script.md` and `Post copy.txt`.

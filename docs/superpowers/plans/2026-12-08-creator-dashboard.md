@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - The repo root is `dashboard/..`, resolved at runtime and overridable with the `CREATOR_ROOT` env var. Code and config contain **no absolute paths**.
-- The dashboard has its own `dashboard/package.json` and `dashboard/node_modules`. **Never** install into, modify, or delete anything in `case-files/`, `weird-history/` or `why-does-that-happen/` `node_modules`. `case-files/node_modules` is a symlink, and another session is rendering from these right now.
+- The dashboard has its own `dashboard/package.json` and `dashboard/node_modules`. **Never** install into, modify, or delete anything in `got-everything-covered/still-unsolved/`, `got-everything-covered/weird-history/` or `got-everything-covered/fern/` `node_modules`. `got-everything-covered/still-unsolved/node_modules` is a symlink, and another session is rendering from these right now.
 - Node is at `~/.nvm/versions/node/v22.22.0/bin`. Start every shell with `export PATH="$HOME/.nvm/versions/node/v22.22.0/bin:$PATH"`.
 - Dev server: `npm run dev` in `dashboard/` serves on port **3333**, bound to **127.0.0.1**.
 - No database. The only state files are:
@@ -40,11 +40,11 @@
 1. **Location and packaging.** The app lives in `/Users/chinoyoung/Code/creator/dashboard/` with its own package.json, because the repo move and the shared workspace come later. All paths resolve from `resolveRoot()`, so the move needs no code change.
 2. **Pipeline placement.** The pipeline and worker live in `dashboard/lib/render/` and `dashboard/scripts/`, not `tools/`, so that their dependencies (`tsx`, `trash`) resolve. The terminal entry is `npm run deliver -- <id>` run in `dashboard/`.
 3. **Rendering: spawn each project's own Remotion CLI. Do not use `@remotion/renderer`.** Reasons:
-   - (a) Both `case-files` and `weird-history` set `Config.setBrowserExecutable(...)` in `remotion.config.ts`, because the bundled chrome-headless-shell crashes on this Mac. Only the CLI reads that file; `renderMedia` would need the workaround duplicated.
-   - (b) `why-does-that-happen` has no `@remotion/renderer` or `@remotion/bundler` installed, and we may not touch the projects' `node_modules`.
+   - (a) Both `got-everything-covered/still-unsolved` and `got-everything-covered/weird-history` set `Config.setBrowserExecutable(...)` in `remotion.config.ts`, because the bundled chrome-headless-shell crashes on this Mac. Only the CLI reads that file; `renderMedia` would need the workaround duplicated.
+   - (b) `got-everything-covered/fern` has no `@remotion/renderer` or `@remotion/bundler` installed, and we may not touch the projects' `node_modules`.
    - (c) The CLI run with `cwd = project` behaves exactly like today's `render:*` scripts, using the project's own React and Remotion copy.
 
-   Progress comes from the CLI's non-TTY output. When stdout is not a TTY, Remotion 4.0.548 prints each progress update as new lines, for example `Rendering frames ━━━ 1262/2004 1m 48s remaining` and `Encoding video ━━━ 500/2004`. The CLI is resolved with `createRequire(<project>/package.json).resolve('@remotion/cli/package.json')`, which also follows the `case-files` symlink.
+   Progress comes from the CLI's non-TTY output. When stdout is not a TTY, Remotion 4.0.548 prints each progress update as new lines, for example `Rendering frames ━━━ 1262/2004 1m 48s remaining` and `Encoding video ━━━ 500/2004`. The CLI is resolved with `createRequire(<project>/package.json).resolve('@remotion/cli/package.json')`, which also follows the `got-everything-covered/still-unsolved` symlink.
 4. **Manifest fields beyond spec call 1.**
    - New fields: `entry` (Remotion entry file; longform uses `src/longform/index.ts`), `deliveredFile`, `previewOutput`, `timeline` and `renderOptions`.
    - **Path bases:** `deliveredFolder` is relative to the repo root. `entry`, `rawOutput`, `previewOutput`, `timeline` and `ledger` are relative to the project folder.
@@ -53,9 +53,9 @@
    - A pass-2 dry run at I=−14 decides the target. If its `normalization_type` is `dynamic`, the final pass retargets to I=−13.0.
    - The final pass is non-linear loudnorm, then `aresample=48000`, then `alimiter=limit=L:level=disabled:attack=2:release=50`, with AAC 192k at 48 kHz, `-c:v copy` and `-t frames/fps`.
    - L starts at 0.8 (or `mastering.limiterStart`) and steps through **0.8, 0.76, 0.72, 0.68, 0.64, 0.60**. It steps down while TP > −1.0 dBTP or I > −13.5. If I < −14.6, or the steps run out, the pipeline fails before delivery.
-   - This is exactly the case-files Ep04–Ep10 recipe.
-   - Weird History S1 used linear retargets, and Why Does That Happen S1 was never loudnorm-mastered (delivered at about −16.8 LUFS). Re-renders of those now get the unified recipe.
-6. **Longform mastering**, from the reports in `weird-history/docs/superpowers/sdd-lf01/task-9-report.md` and `sdd-lf02/task-8-report.md`, recorded as manifest overrides:
+   - This is exactly the got-everything-covered/still-unsolved Ep04–Ep10 recipe.
+   - Weird History S1 used linear retargets, and Fern S1 was never loudnorm-mastered (delivered at about −16.8 LUFS). Re-renders of those now get the unified recipe.
+6. **Longform mastering**, from the reports in `got-everything-covered/weird-history/docs/superpowers/sdd-lf01/task-9-report.md` and `sdd-lf02/task-8-report.md`, recorded as manifest overrides:
    - `mode: "linear"`, meaning loudnorm with `linear=true` at the manifest's `targetI`/`tp` and no limiter;
    - acceptance −14.5 to −13.5 LUFS, TP ≤ −1.0;
    - `-movflags +faststart`;
@@ -157,9 +157,9 @@ dashboard/
 
 | slug | name | tagline | glyph | contentFolder | project |
 |---|---|---|---|---|---|
-| `still-unsolved` | Still Unsolved | Got Everything Covered · noir case-file Shorts | 🗂 | `Got Everything Covered/Still Unsolved` | `case-files` |
-| `weird-history` | Weird History | Got Everything Covered · vintage poster Shorts | 📜 | `Got Everything Covered/Weird History` | `weird-history` |
-| `why-does-that-happen` | Why Does That Happen | Everyday science explainers | 🧪 | `Why Does That Happen` | `why-does-that-happen` |
+| `still-unsolved` | Still Unsolved | Got Everything Covered · noir case-file Shorts | 🗂 | `output/Got Everything Covered/Still Unsolved` | `got-everything-covered/still-unsolved` |
+| `got-everything-covered/weird-history` | Weird History | Got Everything Covered · vintage poster Shorts | 📜 | `output/Got Everything Covered/Weird History` | `got-everything-covered/weird-history` |
+| `got-everything-covered/fern` | Fern | Everyday science explainers | 🧪 | `Fern` | `got-everything-covered/fern` |
 
 - [ ] **Step 1: Install.** Run `cd dashboard && npm install` (needs network). Expected: `dashboard/node_modules` exists, and `ls -la ../case-files/node_modules` still shows the same symlink.
 - [ ] **Step 2: Write the failing tests**
@@ -273,7 +273,7 @@ test('episode folders', () => {
 });
 test('ids round-trip', () => {
   expect(episodeId('still-unsolved', 1, 7)).toBe('still-unsolved/s1/07');
-  expect(episodeId('weird-history', 'longform', 2)).toBe('weird-history/longform/02');
+  expect(episodeId('weird-history', 'longform', 2)).toBe('got-everything-covered/weird-history/longform/02');
   expect(parseEpisodeId('still-unsolved/s1/07')).toEqual({ niche:'still-unsolved', season:1, number:7 });
   for (const bad of ['../x/s1/01', 'a/s1', 'a/s1/1/2', 'A/s1/01']) expect(parseEpisodeId(bad)).toBeNull();
 });
@@ -295,22 +295,22 @@ test('ledger delivered marker', () => { expect(isLedgerDelivered('x\nTask 5: DON
 **Files:**
 - Create: `dashboard/lib/manifest.ts`, `lib/scan.ts`, `lib/probe.ts`, `lib/statusStore.ts`, `lib/library.ts`. Add to `lib/types.ts`.
 - Create fixture tree `dashboard/fixtures/repo/`. MP4s are small dummy byte files.
-  - `Got Everything Covered/Still Unsolved/Season 1/Ep01 - The Mary Celeste/`: `Ep01 - The Mary Celeste.mp4`, `._Ep01 - The Mary Celeste.mp4`, `.DS_Store`, `Script.md`, `Post copy.txt` (a copy of `fixtures/copy/shorts-standard.txt`).
-  - `Got Everything Covered/Still Unsolved/Season 1/Ep02 - The Lost Colony of Roanoke/`: `old.mp4`, `Ep02 - The Lost Colony of Roanoke.mp4`, `Post copy.txt`.
-  - `Got Everything Covered/Still Unsolved/Season 1/Ep03 - Folder Only/`: `Script.md`.
-  - `Got Everything Covered/Still Unsolved/Season 2/` (empty).
-  - `Got Everything Covered/Weird History/Longform/01 - Poyais/`: `The Prince.mp4`, `Thumbnail.png`, `YouTube copy.txt` (the longform fixture).
-  - `Got Everything Covered/Channel Art/x.png`.
-  - `Why Does That Happen/Season 1/Ep01 - Why Do Onions Make You Cry/`: mp4 and a headerless copy.
-  - `Why Does That Happen/Cast and Voices/a.mp3`.
-  - `case-files/src/index.ts`; `case-files/src/Root.tsx` containing `id="Ep01"`, `id="Ep02"`, `id="Ep04"`.
-  - `case-files/episodes/ep04/timeline.json`.
-  - `case-files/docs/superpowers/sdd-ep05/progress.md` (no DELIVERED).
-  - `case-files/episodes.manifest.json`, with entries:
+  - `output/Got Everything Covered/Still Unsolved/Season 1/Ep01 - The Mary Celeste/`: `Ep01 - The Mary Celeste.mp4`, `._Ep01 - The Mary Celeste.mp4`, `.DS_Store`, `Script.md`, `Post copy.txt` (a copy of `fixtures/copy/shorts-standard.txt`).
+  - `output/Got Everything Covered/Still Unsolved/Season 1/Ep02 - The Lost Colony of Roanoke/`: `old.mp4`, `Ep02 - The Lost Colony of Roanoke.mp4`, `Post copy.txt`.
+  - `output/Got Everything Covered/Still Unsolved/Season 1/Ep03 - Folder Only/`: `Script.md`.
+  - `output/Got Everything Covered/Still Unsolved/Season 2/` (empty).
+  - `output/Got Everything Covered/Weird History/Longform/01 - Poyais/`: `The Prince.mp4`, `Thumbnail.png`, `YouTube copy.txt` (the longform fixture).
+  - `output/Got Everything Covered/Channel Art/x.png`.
+  - `output/Got Everything Covered/Fern/Season 1/Ep01 - Why Do Onions Make You Cry/`: mp4 and a headerless copy.
+  - `output/Got Everything Covered/Fern/Cast and Voices/a.mp3`.
+  - `got-everything-covered/still-unsolved/src/index.ts`; `got-everything-covered/still-unsolved/src/Root.tsx` containing `id="Ep01"`, `id="Ep02"`, `id="Ep04"`.
+  - `got-everything-covered/still-unsolved/episodes/ep04/timeline.json`.
+  - `got-everything-covered/still-unsolved/docs/superpowers/sdd-ep05/progress.md` (no DELIVERED).
+  - `got-everything-covered/still-unsolved/episodes.manifest.json`, with entries:
     - s1/01, s1/02 and s1/04, which are renderable;
     - s1/05 with composition `Ep05` (not in Root) and ledger `docs/superpowers/sdd-ep05/progress.md`;
     - one invalid entry (missing `composition`).
-  - `fixtures/repo/creator.config.json` lists `still-unsolved`, `weird-history` (no project) and `why-does-that-happen` (no project), pointing at the folders above.
+  - `fixtures/repo/creator.config.json` lists `still-unsolved`, `got-everything-covered/weird-history` (no project) and `got-everything-covered/fern` (no project), pointing at the folders above.
 - Test: `dashboard/test/library.test.ts`, `test/statusStore.test.ts`
 
 **Interfaces:**
@@ -373,7 +373,7 @@ test('lists niches in config order, ignores Channel Art and Cast and Voices', as
   expect(JSON.stringify(lib)).not.toMatch(/Channel Art|Cast and Voices/);
 });
 test('defaultSeason is the highest season with episodes; empty Season 2 listed', ...); // still-unsolved: seasons ['s1','s2'], defaultSeason 's1'
-test('longform id and copy', ...); // 'weird-history/longform/01', copy.ok, thumbnail 'Thumbnail.png'
+test('longform id and copy', ...); // 'got-everything-covered/weird-history/longform/01', copy.ok, thumbnail 'Thumbnail.png'
 test('ignores AppleDouble and junk files', ...); // Ep01 video.name === 'Ep01 - The Mary Celeste.mp4'; files excludes '._…' and '.DS_Store'
 test('several MP4s: newest wins, others listed', ...); // utimes old.mp4 older → video 'Ep02 - …mp4', otherVideos ['old.mp4']
 test('statuses', async () => {
@@ -415,7 +415,7 @@ test('removeStatus on a missing status.json does not create it', async () => { a
 ### Task 4: Backfill `episodes.manifest.json` for the three projects
 
 **Files:**
-- Create: `case-files/episodes.manifest.json`, `weird-history/episodes.manifest.json`, `why-does-that-happen/episodes.manifest.json`. These are new files at each project root. Touch nothing else in the projects.
+- Create: `got-everything-covered/still-unsolved/episodes.manifest.json`, `got-everything-covered/weird-history/episodes.manifest.json`, `got-everything-covered/fern/episodes.manifest.json`. These are new files at each project root. Touch nothing else in the projects.
 - Create: `dashboard/scripts/check-manifests.ts`. It is read-only: it validates the real manifests and prints a table.
 
 **Interfaces:**
@@ -430,27 +430,27 @@ test('removeStatus on a missing status.json does not create it', async () => { a
   - `timeline: "episodes/<episode dir>/timeline.json"`.
   - `previewOutput: "out/epNN-preview-small.mp4"`.
   - No `mastering` field, so the defaults apply.
-- **Still Unsolved** (`case-files`), s1/01–10:
+- **Still Unsolved** (`got-everything-covered/still-unsolved`), s1/01–10:
   - `composition` is `Ep01`…`Ep10`.
-  - `rawOutput` is taken from each `render:epNN` script in `case-files/package.json` (for example `out/ep07-amelia-earhart.mp4`).
-  - `deliveredFolder` is `Got Everything Covered/Still Unsolved/Season 1/EpNN - <exact folder title>`.
+  - `rawOutput` is taken from each `render:epNN` script in `got-everything-covered/still-unsolved/package.json` (for example `out/ep07-amelia-earhart.mp4`).
+  - `deliveredFolder` is `output/Got Everything Covered/Still Unsolved/Season 1/EpNN - <exact folder title>`.
   - `ledger` is `docs/superpowers/sdd-epNN/progress.md`.
   - The episode dirs are `episodes/ep01-mary-celeste` … `episodes/ep10-oak-island`.
 - **Still Unsolved LF01** (`still-unsolved/longform/01`):
   - `title: "D.B. Cooper - The Man Who Jumped"`, `composition: "DBC"`, `entry: "src/longform/index.ts"`.
   - `rawOutput: "out/lf01-db-cooper.mp4"`.
-  - `deliveredFolder: "Got Everything Covered/Still Unsolved/Longform/01 - D.B. Cooper"`, `deliveredFile: "D.B. Cooper - The Man Who Jumped.mp4"`.
+  - `deliveredFolder: "output/Got Everything Covered/Still Unsolved/Longform/01 - D.B. Cooper"`, `deliveredFile: "D.B. Cooper - The Man Who Jumped.mp4"`.
   - `previewOutput: "out/lf01-preview-phone.mp4"`, `timeline: "episodes/lf01-db-cooper/timeline.json"`, `ledger: "docs/superpowers/sdd-lf01/progress.md"`.
   - `mastering: { "accept": [-14.5, -13.5], "preview": "phone480", "faststart": true }`. Its own brief says auto mode, with the limiter 0.8 "if AAC overshoots".
   - `renderOptions: { "concurrency": 4, "timeoutMs": 120000 }`.
-- **Weird History** (`weird-history`), s1/01–10:
+- **Weird History** (`got-everything-covered/weird-history`), s1/01–10:
   - `rawOutput` is taken from the `render:epNN` scripts.
   - `ledger`: Ep01 is `docs/superpowers/sdd/progress.md`; the others are `docs/superpowers/sdd-epNN/progress.md`.
   - The episode dirs are `episodes/ep01-emu-war` … `episodes/ep10-great-stink`.
 - **Weird History LF01:**
   - `title: "The Prince of a Country That Didn't Exist"`, `composition: "LF01"`, `entry: "src/longform/index.ts"`.
   - `rawOutput: "out/lf01-poyais.mp4"`.
-  - `deliveredFolder: "Got Everything Covered/Weird History/Longform/01 - Poyais"`, `deliveredFile: "The Prince of a Country That Didn't Exist.mp4"`.
+  - `deliveredFolder: "output/Got Everything Covered/Weird History/Longform/01 - Poyais"`, `deliveredFile: "The Prince of a Country That Didn't Exist.mp4"`.
   - `previewOutput: "out/lf01-preview-phone.mp4"`, `timeline: "episodes/lf01-poyais/timeline.json"`, `ledger: "docs/superpowers/sdd-lf01/progress.md"`.
   - `mastering: { "mode": "linear", "targetI": -13.0, "tp": -2.3, "limiterStart": null, "accept": [-14.5, -13.5], "preview": "phone480", "faststart": true }`.
   - `renderOptions` as for Still Unsolved LF01.
@@ -460,10 +460,10 @@ test('removeStatus on a missing status.json does not create it', async () => { a
   - folder `.../Longform/02 - Moon Hoax`, file `The Newspaper That Found Life on the Moon.mp4`;
   - `previewOutput: "out/lf02-preview-phone.mp4"`, `timeline: "episodes/lf02-moon-hoax/timeline.json"`, `ledger: "docs/superpowers/sdd-lf02/progress.md"`;
   - `targetI: -13.5`, `tp: -2.0`.
-- **Why Does That Happen** (`why-does-that-happen`), s1/01–05:
+- **Fern** (`got-everything-covered/fern`), s1/01–05:
   - `composition` is `Ep01Onions`, `Ep02RecordedVoice`, `Ep03BrainFreeze`, `Ep04WrinklyFingers`, `Ep05Cats`.
   - `rawOutput` is `out/ep01-onions.mp4`, `out/ep02-recorded-voice.mp4`, `out/ep03-brain-freeze.mp4`, `out/ep04-wrinkly-fingers.mp4`, `out/ep05-cats.mp4`.
-  - `deliveredFolder` is `Why Does That Happen/Season 1/EpNN - <exact folder title>`.
+  - `deliveredFolder` is `output/Got Everything Covered/Fern/Season 1/EpNN - <exact folder title>`.
   - No `ledger`.
   - The episode dirs are `episodes/ep01-onions` … `episodes/ep05-cats`.
 
@@ -914,7 +914,7 @@ test('formatDuration / formatEta', () => { expect(formatDuration(59.4)).toBe('0:
 **Files:**
 - Create `dashboard/fixtures/e2e/fixture-project/`:
   - `package.json`: `{"name":"fixture-project","private":true}`, with no deps. It resolves `remotion` and `@remotion/cli` from `dashboard/node_modules`.
-  - `remotion.config.ts`: a verbatim copy of `weird-history/remotion.config.ts`, which carries the browser-executable workaround.
+  - `remotion.config.ts`: a verbatim copy of `got-everything-covered/weird-history/remotion.config.ts`, which carries the browser-executable workaround.
   - `src/index.ts` and `src/Root.tsx`, registering `<Composition id="TestTone" durationInFrames={90} fps={30} width={1080} height={1920}>`. It shows a dark card with the text "FIXTURE" and `<Audio src={staticFile('noise.wav')} />`.
   - `public/noise.wav`, generated once with `ffmpeg -f lavfi -i anoisesrc=color=pink:amplitude=0.08:duration=3 -ar 48000 -ac 2 public/noise.wav`.
   - `episodes/ep01/timeline.json`: `{"fps":30,"width":1080,"height":1920,"totalFrames":90}`.
@@ -935,13 +935,13 @@ test('formatDuration / formatEta', () => { expect(formatDuration(59.4)).toBe('0:
 - [ ] **Step 1:** Run `npm run e2e:reset && npm test`. Expected: the fixture content exists and the suite is green.
 - [ ] **Step 2: Start the server** with the sandbox disabled, because the render loads network fonts: `CREATOR_CONFIG=dashboard/fixtures/e2e/e2e.config.json npm run dev`. Open `http://127.0.0.1:3333` in the browser pane.
 - [ ] **Step 3: Real data.**
-  - Confirm that Still Unsolved (S1 · 10, plus LF 1 ready), Weird History (S1 · 10 · LF 2) and Why Does That Happen (S1 · 5) all show their episodes with the correct titles.
+  - Confirm that Still Unsolved (S1 · 10, plus LF 1 ready), Weird History (S1 · 10 · LF 2) and Fern (S1 · 5) all show their episodes with the correct titles.
   - For every niche, spot-check that a card's YT title, description and FB text match its `Post copy.txt` or `YouTube copy.txt`.
   - Confirm that durations show, and that a preview plays and seeks.
   - Save `docs/screenshots/e2e-overview.png`.
 - [ ] **Step 4: Upload toggle round trip.**
   - Record `cat ../status.json` (or note that it's absent).
-  - Toggle YouTube on `weird-history/s1/01` in the UI. Confirm `status.json` now has `"weird-history/s1/01": { "facebook": false, "updatedAt": …, "youtube": true }`.
+  - Toggle YouTube on `got-everything-covered/weird-history/s1/01` in the UI. Confirm `status.json` now has `"got-everything-covered/weird-history/s1/01": { "facebook": false, "updatedAt": …, "youtube": true }`.
   - Toggle it off again. Restore `status.json` to its recorded state: delete it if it was absent, and confirm with `cat`.
 - [ ] **Step 5: Render the fixture**, in the Fixture Niche tab.
   - Ep01 shows Ready to render. Click Render.

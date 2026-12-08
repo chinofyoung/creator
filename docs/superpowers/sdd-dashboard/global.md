@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - The repo root is `dashboard/..`, resolved at runtime and overridable with the `CREATOR_ROOT` env var. Code and config contain **no absolute paths**.
-- The dashboard has its own `dashboard/package.json` and `dashboard/node_modules`. **Never** install into, modify, or delete anything in `case-files/`, `weird-history/` or `why-does-that-happen/` `node_modules`. `case-files/node_modules` is a symlink, and another session is rendering from these right now.
+- The dashboard has its own `dashboard/package.json` and `dashboard/node_modules`. **Never** install into, modify, or delete anything in `got-everything-covered/still-unsolved/`, `got-everything-covered/weird-history/` or `got-everything-covered/fern/` `node_modules`. `got-everything-covered/still-unsolved/node_modules` is a symlink, and another session is rendering from these right now.
 - Node is at `~/.nvm/versions/node/v22.22.0/bin`. Start every shell with `export PATH="$HOME/.nvm/versions/node/v22.22.0/bin:$PATH"`.
 - Dev server: `npm run dev` in `dashboard/` serves on port **3333**, bound to **127.0.0.1**.
 - No database. The only state files are:
@@ -40,11 +40,11 @@
 1. **Location and packaging.** The app lives in `/Users/chinoyoung/Code/creator/dashboard/` with its own package.json, because the repo move and the shared workspace come later. All paths resolve from `resolveRoot()`, so the move needs no code change.
 2. **Pipeline placement.** The pipeline and worker live in `dashboard/lib/render/` and `dashboard/scripts/`, not `tools/`, so that their dependencies (`tsx`, `trash`) resolve. The terminal entry is `npm run deliver -- <id>` run in `dashboard/`.
 3. **Rendering: spawn each project's own Remotion CLI. Do not use `@remotion/renderer`.** Reasons:
-   - (a) Both `case-files` and `weird-history` set `Config.setBrowserExecutable(...)` in `remotion.config.ts`, because the bundled chrome-headless-shell crashes on this Mac. Only the CLI reads that file; `renderMedia` would need the workaround duplicated.
-   - (b) `why-does-that-happen` has no `@remotion/renderer` or `@remotion/bundler` installed, and we may not touch the projects' `node_modules`.
+   - (a) Both `got-everything-covered/still-unsolved` and `got-everything-covered/weird-history` set `Config.setBrowserExecutable(...)` in `remotion.config.ts`, because the bundled chrome-headless-shell crashes on this Mac. Only the CLI reads that file; `renderMedia` would need the workaround duplicated.
+   - (b) `got-everything-covered/fern` has no `@remotion/renderer` or `@remotion/bundler` installed, and we may not touch the projects' `node_modules`.
    - (c) The CLI run with `cwd = project` behaves exactly like today's `render:*` scripts, using the project's own React and Remotion copy.
 
-   Progress comes from the CLI's non-TTY output. When stdout is not a TTY, Remotion 4.0.548 prints each progress update as new lines, for example `Rendering frames ━━━ 1262/2004 1m 48s remaining` and `Encoding video ━━━ 500/2004`. The CLI is resolved with `createRequire(<project>/package.json).resolve('@remotion/cli/package.json')`, which also follows the `case-files` symlink.
+   Progress comes from the CLI's non-TTY output. When stdout is not a TTY, Remotion 4.0.548 prints each progress update as new lines, for example `Rendering frames ━━━ 1262/2004 1m 48s remaining` and `Encoding video ━━━ 500/2004`. The CLI is resolved with `createRequire(<project>/package.json).resolve('@remotion/cli/package.json')`, which also follows the `got-everything-covered/still-unsolved` symlink.
 4. **Manifest fields beyond spec call 1.**
    - New fields: `entry` (Remotion entry file; longform uses `src/longform/index.ts`), `deliveredFile`, `previewOutput`, `timeline` and `renderOptions`.
    - **Path bases:** `deliveredFolder` is relative to the repo root. `entry`, `rawOutput`, `previewOutput`, `timeline` and `ledger` are relative to the project folder.
@@ -53,9 +53,9 @@
    - A pass-2 dry run at I=−14 decides the target. If its `normalization_type` is `dynamic`, the final pass retargets to I=−13.0.
    - The final pass is non-linear loudnorm, then `aresample=48000`, then `alimiter=limit=L:level=disabled:attack=2:release=50`, with AAC 192k at 48 kHz, `-c:v copy` and `-t frames/fps`.
    - L starts at 0.8 (or `mastering.limiterStart`) and steps through **0.8, 0.76, 0.72, 0.68, 0.64, 0.60**. It steps down while TP > −1.0 dBTP or I > −13.5. If I < −14.6, or the steps run out, the pipeline fails before delivery.
-   - This is exactly the case-files Ep04–Ep10 recipe.
-   - Weird History S1 used linear retargets, and Why Does That Happen S1 was never loudnorm-mastered (delivered at about −16.8 LUFS). Re-renders of those now get the unified recipe.
-6. **Longform mastering**, from the reports in `weird-history/docs/superpowers/sdd-lf01/task-9-report.md` and `sdd-lf02/task-8-report.md`, recorded as manifest overrides:
+   - This is exactly the got-everything-covered/still-unsolved Ep04–Ep10 recipe.
+   - Weird History S1 used linear retargets, and Fern S1 was never loudnorm-mastered (delivered at about −16.8 LUFS). Re-renders of those now get the unified recipe.
+6. **Longform mastering**, from the reports in `got-everything-covered/weird-history/docs/superpowers/sdd-lf01/task-9-report.md` and `sdd-lf02/task-8-report.md`, recorded as manifest overrides:
    - `mode: "linear"`, meaning loudnorm with `linear=true` at the manifest's `targetI`/`tp` and no limiter;
    - acceptance −14.5 to −13.5 LUFS, TP ≤ −1.0;
    - `-movflags +faststart`;

@@ -3,22 +3,22 @@
 **Files:**
 - Create: `dashboard/lib/manifest.ts`, `lib/scan.ts`, `lib/probe.ts`, `lib/statusStore.ts`, `lib/library.ts`. Add to `lib/types.ts`.
 - Create fixture tree `dashboard/fixtures/repo/`. MP4s are small dummy byte files.
-  - `Got Everything Covered/Still Unsolved/Season 1/Ep01 - The Mary Celeste/`: `Ep01 - The Mary Celeste.mp4`, `._Ep01 - The Mary Celeste.mp4`, `.DS_Store`, `Script.md`, `Post copy.txt` (a copy of `fixtures/copy/shorts-standard.txt`).
-  - `Got Everything Covered/Still Unsolved/Season 1/Ep02 - The Lost Colony of Roanoke/`: `old.mp4`, `Ep02 - The Lost Colony of Roanoke.mp4`, `Post copy.txt`.
-  - `Got Everything Covered/Still Unsolved/Season 1/Ep03 - Folder Only/`: `Script.md`.
-  - `Got Everything Covered/Still Unsolved/Season 2/` (empty).
-  - `Got Everything Covered/Weird History/Longform/01 - Poyais/`: `The Prince.mp4`, `Thumbnail.png`, `YouTube copy.txt` (the longform fixture).
-  - `Got Everything Covered/Channel Art/x.png`.
-  - `Why Does That Happen/Season 1/Ep01 - Why Do Onions Make You Cry/`: mp4 and a headerless copy.
-  - `Why Does That Happen/Cast and Voices/a.mp3`.
-  - `case-files/src/index.ts`; `case-files/src/Root.tsx` containing `id="Ep01"`, `id="Ep02"`, `id="Ep04"`.
-  - `case-files/episodes/ep04/timeline.json`.
-  - `case-files/docs/superpowers/sdd-ep05/progress.md` (no DELIVERED).
-  - `case-files/episodes.manifest.json`, with entries:
+  - `output/Got Everything Covered/Still Unsolved/Season 1/Ep01 - The Mary Celeste/`: `Ep01 - The Mary Celeste.mp4`, `._Ep01 - The Mary Celeste.mp4`, `.DS_Store`, `Script.md`, `Post copy.txt` (a copy of `fixtures/copy/shorts-standard.txt`).
+  - `output/Got Everything Covered/Still Unsolved/Season 1/Ep02 - The Lost Colony of Roanoke/`: `old.mp4`, `Ep02 - The Lost Colony of Roanoke.mp4`, `Post copy.txt`.
+  - `output/Got Everything Covered/Still Unsolved/Season 1/Ep03 - Folder Only/`: `Script.md`.
+  - `output/Got Everything Covered/Still Unsolved/Season 2/` (empty).
+  - `output/Got Everything Covered/Weird History/Longform/01 - Poyais/`: `The Prince.mp4`, `Thumbnail.png`, `YouTube copy.txt` (the longform fixture).
+  - `output/Got Everything Covered/Channel Art/x.png`.
+  - `output/Got Everything Covered/Fern/Season 1/Ep01 - Why Do Onions Make You Cry/`: mp4 and a headerless copy.
+  - `output/Got Everything Covered/Fern/Cast and Voices/a.mp3`.
+  - `got-everything-covered/still-unsolved/src/index.ts`; `got-everything-covered/still-unsolved/src/Root.tsx` containing `id="Ep01"`, `id="Ep02"`, `id="Ep04"`.
+  - `got-everything-covered/still-unsolved/episodes/ep04/timeline.json`.
+  - `got-everything-covered/still-unsolved/docs/superpowers/sdd-ep05/progress.md` (no DELIVERED).
+  - `got-everything-covered/still-unsolved/episodes.manifest.json`, with entries:
     - s1/01, s1/02 and s1/04, which are renderable;
     - s1/05 with composition `Ep05` (not in Root) and ledger `docs/superpowers/sdd-ep05/progress.md`;
     - one invalid entry (missing `composition`).
-  - `fixtures/repo/creator.config.json` lists `still-unsolved`, `weird-history` (no project) and `why-does-that-happen` (no project), pointing at the folders above.
+  - `fixtures/repo/creator.config.json` lists `still-unsolved`, `got-everything-covered/weird-history` (no project) and `got-everything-covered/fern` (no project), pointing at the folders above.
 - Test: `dashboard/test/library.test.ts`, `test/statusStore.test.ts`
 
 **Interfaces:**
@@ -81,7 +81,7 @@ test('lists niches in config order, ignores Channel Art and Cast and Voices', as
   expect(JSON.stringify(lib)).not.toMatch(/Channel Art|Cast and Voices/);
 });
 test('defaultSeason is the highest season with episodes; empty Season 2 listed', ...); // still-unsolved: seasons ['s1','s2'], defaultSeason 's1'
-test('longform id and copy', ...); // 'weird-history/longform/01', copy.ok, thumbnail 'Thumbnail.png'
+test('longform id and copy', ...); // 'got-everything-covered/weird-history/longform/01', copy.ok, thumbnail 'Thumbnail.png'
 test('ignores AppleDouble and junk files', ...); // Ep01 video.name === 'Ep01 - The Mary Celeste.mp4'; files excludes '._…' and '.DS_Store'
 test('several MP4s: newest wins, others listed', ...); // utimes old.mp4 older → video 'Ep02 - …mp4', otherVideos ['old.mp4']
 test('statuses', async () => {

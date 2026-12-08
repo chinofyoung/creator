@@ -39,9 +39,9 @@
 
 | slug | name | tagline | glyph | contentFolder | project |
 |---|---|---|---|---|---|
-| `still-unsolved` | Still Unsolved | Got Everything Covered · noir case-file Shorts | 🗂 | `Got Everything Covered/Still Unsolved` | `case-files` |
-| `weird-history` | Weird History | Got Everything Covered · vintage poster Shorts | 📜 | `Got Everything Covered/Weird History` | `weird-history` |
-| `why-does-that-happen` | Why Does That Happen | Everyday science explainers | 🧪 | `Why Does That Happen` | `why-does-that-happen` |
+| `still-unsolved` | Still Unsolved | Got Everything Covered · noir case-file Shorts | 🗂 | `output/Got Everything Covered/Still Unsolved` | `got-everything-covered/still-unsolved` |
+| `got-everything-covered/weird-history` | Weird History | Got Everything Covered · vintage poster Shorts | 📜 | `output/Got Everything Covered/Weird History` | `got-everything-covered/weird-history` |
+| `got-everything-covered/fern` | Fern | Everyday science explainers | 🧪 | `Fern` | `got-everything-covered/fern` |
 
 - [ ] **Step 1: Install.** Run `cd dashboard && npm install` (needs network). Expected: `dashboard/node_modules` exists, and `ls -la ../case-files/node_modules` still shows the same symlink.
 - [ ] **Step 2: Write the failing tests**

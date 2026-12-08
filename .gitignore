@@ -26,8 +26,7 @@ pnpm-debug.log*
 # NOTE: /status.json is intentionally tracked (dashboard upload flags sync via git)
 
 # Finished-video folders (multi-GB, synced another way)
-/Got Everything Covered/
-/Why Does That Happen/
+/output/
 
 # Review artifacts under project docs (regenerable; specs/plans/ledgers/reports stay)
 **/docs/screenshots/

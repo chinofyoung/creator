@@ -3,7 +3,7 @@
 **Files:**
 - Create `dashboard/fixtures/e2e/fixture-project/`:
   - `package.json`: `{"name":"fixture-project","private":true}`, with no deps. It resolves `remotion` and `@remotion/cli` from `dashboard/node_modules`.
-  - `remotion.config.ts`: a verbatim copy of `weird-history/remotion.config.ts`, which carries the browser-executable workaround.
+  - `remotion.config.ts`: a verbatim copy of `got-everything-covered/weird-history/remotion.config.ts`, which carries the browser-executable workaround.
   - `src/index.ts` and `src/Root.tsx`, registering `<Composition id="TestTone" durationInFrames={90} fps={30} width={1080} height={1920}>`. It shows a dark card with the text "FIXTURE" and `<Audio src={staticFile('noise.wav')} />`.
   - `public/noise.wav`, generated once with `ffmpeg -f lavfi -i anoisesrc=color=pink:amplitude=0.08:duration=3 -ar 48000 -ac 2 public/noise.wav`.
   - `episodes/ep01/timeline.json`: `{"fps":30,"width":1080,"height":1920,"totalFrames":90}`.
@@ -24,13 +24,13 @@
 - [ ] **Step 1:** Run `npm run e2e:reset && npm test`. Expected: the fixture content exists and the suite is green.
 - [ ] **Step 2: Start the server** with the sandbox disabled, because the render loads network fonts: `CREATOR_CONFIG=dashboard/fixtures/e2e/e2e.config.json npm run dev`. Open `http://127.0.0.1:3333` in the browser pane.
 - [ ] **Step 3: Real data.**
-  - Confirm that Still Unsolved (S1 · 10, plus LF 1 ready), Weird History (S1 · 10 · LF 2) and Why Does That Happen (S1 · 5) all show their episodes with the correct titles.
+  - Confirm that Still Unsolved (S1 · 10, plus LF 1 ready), Weird History (S1 · 10 · LF 2) and Fern (S1 · 5) all show their episodes with the correct titles.
   - For every niche, spot-check that a card's YT title, description and FB text match its `Post copy.txt` or `YouTube copy.txt`.
   - Confirm that durations show, and that a preview plays and seeks.
   - Save `docs/screenshots/e2e-overview.png`.
 - [ ] **Step 4: Upload toggle round trip.**
   - Record `cat ../status.json` (or note that it's absent).
-  - Toggle YouTube on `weird-history/s1/01` in the UI. Confirm `status.json` now has `"weird-history/s1/01": { "facebook": false, "updatedAt": …, "youtube": true }`.
+  - Toggle YouTube on `got-everything-covered/weird-history/s1/01` in the UI. Confirm `status.json` now has `"got-everything-covered/weird-history/s1/01": { "facebook": false, "updatedAt": …, "youtube": true }`.
   - Toggle it off again. Restore `status.json` to its recorded state: delete it if it was absent, and confirm with `cat`.
 - [ ] **Step 5: Render the fixture**, in the Fixture Niche tab.
   - Ep01 shows Ready to render. Click Render.
