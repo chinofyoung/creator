@@ -1,0 +1,5071 @@
+# Review package Task 1 (diff vs pre-task snapshot; no git)
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/KitSheet.tsx src/KitSheet.tsx
+--- docs/superpowers/sdd/snap/base1/src/KitSheet.tsx	1970-01-01 08:00:00
++++ src/KitSheet.tsx	2026-12-07 10:19:26
+@@ -0,0 +1,66 @@
++import React from "react";
++import { Paper } from "./kit/Paper";
++import { HalftoneDefs } from "./kit/Halftone";
++import { Sunburst } from "./kit/Sunburst";
++import { TitleCard } from "./kit/TitleCard";
++import { Stamp } from "./kit/Stamp";
++import { SafeAreaGuide } from "./kit/SafeAreaGuide";
++import { bodyFont, titleFont } from "./kit/fonts";
++import { ink, OUTLINE_W } from "./kit/palette";
++
++const swatches = Object.entries(ink) as [keyof typeof ink, string][];
++const fills = ["ht-navy", "ht-brick", "ht-mustard", "ht-khaki"];
++
++export const KitSheet: React.FC = () => (
++  <Paper>
++    <TitleCard ribbon="THE ARMY LOST A WAR..." big="TO BIRDS" enterFrame={-60} />
++    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0 }}>
++      <HalftoneDefs />
++      {/* ink swatches */}
++      {swatches.map(([name, hex], i) => {
++        const x = 70 + i * 143;
++        return (
++          <g key={name}>
++            <rect x={x + 5} y={785} width={126} height={110} fill={ink.outline} />
++            <rect x={x} y={780} width={126} height={110} fill={hex} stroke={ink.outline} strokeWidth={OUTLINE_W} />
++            <text x={x + 63} y={925} textAnchor="middle" fontFamily={bodyFont} fontWeight={700} fontSize={26} fill={ink.outline}>
++              {name.toUpperCase()}
++            </text>
++            <text x={x + 63} y={954} textAnchor="middle" fontFamily={bodyFont} fontWeight={500} fontSize={24} fill={ink.outline}>
++              {hex}
++            </text>
++          </g>
++        );
++      })}
++      {/* halftone fills */}
++      {fills.map((id, i) => {
++        const x = 70 + i * 215;
++        return (
++          <g key={id}>
++            <rect x={x} y={1000} width={190} height={120} fill={ink.paper} stroke={ink.outline} strokeWidth={OUTLINE_W} />
++            <rect x={x} y={1000} width={190} height={120} fill={`url(#${id})`} />
++            <text x={x + 95} y={1152} textAnchor="middle" fontFamily={bodyFont} fontWeight={500} fontSize={24} fill={ink.outline}>
++              {id}
++            </text>
++          </g>
++        );
++      })}
++      {/* sunburst */}
++      <clipPath id="sb-clip">
++        <rect x={70} y={1190} width={430} height={140} />
++      </clipPath>
++      <g clipPath="url(#sb-clip)">
++        <Sunburst cx={285} cy={1260} rays={24} color={ink.navy} altColor={ink.paper} rotateDeg={0} />
++      </g>
++      <rect x={70} y={1190} width={430} height={140} fill="none" stroke={ink.outline} strokeWidth={OUTLINE_W} />
++    </svg>
++    <Stamp text="DENIED" color={ink.brick} x={730} y={1262} rotateDeg={-8} enterFrame={-60} />
++    {/* fonts */}
++    <div style={{ position: "absolute", left: 70, top: 1352, color: ink.outline }}>
++      <div style={{ fontFamily: titleFont, fontSize: 52, lineHeight: 1 }}>ANTON TITLE 1932</div>
++      <div style={{ fontFamily: bodyFont, fontWeight: 500, fontSize: 30, marginTop: 6 }}>Oswald 500 caption text</div>
++      <div style={{ fontFamily: bodyFont, fontWeight: 700, fontSize: 30 }}>OSWALD 700 TAG · WESTERN AUSTRALIA</div>
++    </div>
++    <SafeAreaGuide />
++  </Paper>
++);
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/Root.tsx src/Root.tsx
+--- docs/superpowers/sdd/snap/base1/src/Root.tsx	2026-12-07 10:18:06
++++ src/Root.tsx	2026-12-07 10:18:52
+@@ -1,15 +1,13 @@
+ import React from "react";
+ import { Still } from "remotion";
+-import StyleCartoon from "./styles/StyleCartoon";
+-import StyleCutout from "./styles/StyleCutout";
+ import StylePoster from "./styles/StylePoster";
++import { KitSheet } from "./KitSheet";
+ 
+ export const RemotionRoot: React.FC = () => {
+   return (
+     <>
+-      <Still id="StyleCartoon" component={StyleCartoon} width={1080} height={1920} />
+-      <Still id="StyleCutout" component={StyleCutout} width={1080} height={1920} />
+       <Still id="StylePoster" component={StylePoster} width={1080} height={1920} />
++      <Still id="KitSheet" component={KitSheet} width={1080} height={1920} />
+     </>
+   );
+ };
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/characters-s1/Biscuit.tsx src/characters-s1/Biscuit.tsx
+--- docs/superpowers/sdd/snap/base1/src/characters-s1/Biscuit.tsx	2026-12-07 10:18:06
++++ src/characters-s1/Biscuit.tsx	1970-01-01 08:00:00
+@@ -1,422 +0,0 @@
+-import React, { useId } from "react";
+-import { useCurrentFrame } from "remotion";
+-import { BLUSH, OUTLINE } from "./cast";
+-
+-// ---------------------------------------------------------------------------
+-// Biscuit: Jess's orange tabby cat. Round, chunky, half-lidded scheming eyes,
+-// an expressive tail and one front paw that reaches out to tap / push things.
+-// Non-speaking (meows are SFX; `meow` opens the mouth).
+-//
+-// Local px at scale 1, Biscuit faces +x:
+-//   sit / loaf / pounce: origin = bottom centre (on the surface he sits on).
+-//     sit ≈ 260 wide x 300 tall.
+-//   held: origin = centre of his body (for carrying, e.g. Character chestProp).
+-// <Biscuit/> is absolutely positioned (world px); <BiscuitGlyph/> is a <g> for
+-// drawing inside another SVG (rig px).
+-// ---------------------------------------------------------------------------
+-
+-export type BiscuitPose = "sit" | "loaf" | "pounce" | "held";
+-export type BiscuitExpression = "scheme" | "innocent" | "narrow" | "huge" | "smug" | "content" | "alert";
+-
+-export type BiscuitProps = {
+-  pose?: BiscuitPose;
+-  expression?: BiscuitExpression;
+-  /** Gaze offset (-1..1 each axis); +x = the way he faces, +y = down. */
+-  look?: { x: number; y: number };
+-  /** Near front paw (sit / pounce): reach 0..1 forward, lift 0..1 up. */
+-  paw?: { reach?: number; lift?: number };
+-  /** 0..1 fast tail swish on top of the slow idle sway. */
+-  tailSwish?: number;
+-  /** 0..1 mouth open (meow). */
+-  meow?: number;
+-  /** Purr: content little vibration. */
+-  purr?: boolean;
+-  /** 0..1 butt wiggle (pounce). */
+-  wiggle?: number;
+-  /** Head tilt (deg, + = chin toward facing side / down). */
+-  headTilt?: number;
+-  /** Auto blink (default true). */
+-  blink?: boolean;
+-  /** Manual eyelid override 0..1 (1 = shut), e.g. a slow blink. */
+-  lidOverride?: number;
+-  animOffset?: number;
+-  shadow?: boolean;
+-};
+-
+-export const BISCUIT_COLORS = {
+-  fur: "#f7a144",
+-  furLight: "#ffc27a",
+-  stripe: "#d86f1c",
+-  cream: "#fff1d6",
+-  creamShade: "#f4dab0",
+-  iris: "#b9d94e",
+-  irisDeep: "#86ad2a",
+-  nose: "#ff8f86",
+-  innerEar: "#ffb3a6",
+-};
+-
+-const C = BISCUIT_COLORS;
+-const INK = OUTLINE;
+-const OW = 6;
+-const FW = 5;
+-const rad = (d: number) => (d * Math.PI) / 180;
+-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+-
+-// ---------------------------------------------------------------------------
+-// Expression table
+-// ---------------------------------------------------------------------------
+-type Face = {
+-  lid: number; // upper lid 0 open .. 1 shut
+-  tilt: number; // + lowers the inner (front) corner: grumpy / scheming
+-  pupil: number; // 0 slit .. 1 huge round
+-  eyeScale: number;
+-  sparkle: boolean;
+-  closed?: boolean; // content ^ ^ eyes
+-  mouth: "smirk" | "w" | "flat" | "o";
+-  blush: number;
+-  chin: number; // head tilt (deg)
+-};
+-const FACES: Record<BiscuitExpression, Face> = {
+-  scheme: { lid: 0.5, tilt: 9, pupil: 0.28, eyeScale: 1, sparkle: false, mouth: "smirk", blush: 0, chin: 3 },
+-  innocent: { lid: 0, pupil: 0.82, tilt: -4, eyeScale: 1.1, sparkle: true, mouth: "w", blush: 0.45, chin: -6 },
+-  narrow: { lid: 0.7, tilt: 16, pupil: 0.12, eyeScale: 1, sparkle: false, mouth: "flat", blush: 0, chin: 6 },
+-  huge: { lid: 0, tilt: 0, pupil: 1, eyeScale: 1.2, sparkle: true, mouth: "o", blush: 0.2, chin: 0 },
+-  smug: { lid: 0.56, tilt: -5, pupil: 0.35, eyeScale: 1, sparkle: false, mouth: "smirk", blush: 0.35, chin: -9 },
+-  content: { lid: 1, tilt: 0, pupil: 0.4, eyeScale: 1, sparkle: false, closed: true, mouth: "w", blush: 0.5, chin: -6 },
+-  alert: { lid: 0.04, tilt: 0, pupil: 0.55, eyeScale: 1.05, sparkle: true, mouth: "w", blush: 0, chin: 0 },
+-};
+-
+-// ---------------------------------------------------------------------------
+-// Eye
+-// ---------------------------------------------------------------------------
+-const Eye: React.FC<{ cx: number; cy: number; rx: number; ry: number; face: Face; lid: number; look: { x: number; y: number }; front: boolean; clip: string }> = ({
+-  cx, cy, rx, ry, face, lid, look, front, clip,
+-}) => {
+-  if (face.closed || lid >= 0.97) {
+-    // closed: content "^" arcs (or a calm closed line when blinking)
+-    const d = face.closed
+-      ? `M ${cx - rx} ${cy + 3} Q ${cx} ${cy - ry * 0.9} ${cx + rx} ${cy + 3}`
+-      : `M ${cx - rx} ${cy} Q ${cx} ${cy + ry * 0.45} ${cx + rx} ${cy}`;
+-    return <path d={d} fill="none" stroke={INK} strokeWidth={FW + 1} strokeLinecap="round" />;
+-  }
+-  const prx = lerp(2.4, rx * 0.74, face.pupil);
+-  const pry = lerp(ry * 0.78, ry * 0.8, face.pupil);
+-  const px = cx + look.x * rx * 0.32;
+-  const py = cy + look.y * ry * 0.25;
+-  // lid line: a straight edge across the top `lid` of the eye, tilted (inner/front corner lower when tilt > 0)
+-  const lidY = cy - ry + 2 * ry * lid;
+-  const t = Math.tan(rad(face.tilt)) * rx * (front ? -1 : 1);
+-  const yL = lidY - t; // left end
+-  const yR = lidY + t; // right end
+-  return (
+-    <g>
+-      <defs>
+-        <clipPath id={clip}>
+-          <ellipse cx={cx} cy={cy} rx={rx} ry={ry} />
+-        </clipPath>
+-      </defs>
+-      <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={C.iris} />
+-      <g clipPath={`url(#${clip})`}>
+-        <ellipse cx={cx} cy={cy + ry * 0.55} rx={rx} ry={ry * 0.6} fill={C.irisDeep} opacity={0.35} />
+-        <ellipse cx={px} cy={py} rx={prx} ry={pry} fill={INK} />
+-        {face.sparkle && <circle cx={px + prx * 0.35} cy={py - pry * 0.42} r={Math.max(3, rx * 0.24)} fill="#fff" />}
+-        {face.sparkle && <circle cx={px - prx * 0.35} cy={py + pry * 0.35} r={Math.max(1.6, rx * 0.1)} fill="#fff" />}
+-        {!face.sparkle && <circle cx={px + prx * 0.4 + 2} cy={py - pry * 0.45} r={3.2} fill="#fff" />}
+-        {lid > 0.01 && (
+-          <path d={`M ${cx - rx - 4} ${cy - ry - 30} L ${cx + rx + 4} ${cy - ry - 30} L ${cx + rx + 4} ${yR} L ${cx - rx - 4} ${yL} Z`} fill={C.fur} />
+-        )}
+-      </g>
+-      <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={FW} />
+-      {lid > 0.01 && (
+-        <path d={`M ${cx - rx - 2} ${yL + (yL - yR) * 0.04} L ${cx + rx + 2} ${yR}`} stroke={INK} strokeWidth={FW + 1} strokeLinecap="round" />
+-      )}
+-    </g>
+-  );
+-};
+-
+-// ---------------------------------------------------------------------------
+-// Head (local: centre 0,0; faces +x)
+-// ---------------------------------------------------------------------------
+-const Head: React.FC<{ face: Face; lid: number; look: { x: number; y: number }; meow: number; uid: string; earTwitch: number }> = ({ face, lid, look, meow, uid, earTwitch }) => {
+-  const es = face.eyeScale;
+-  return (
+-    <g>
+-      {/* ears */}
+-      <g transform={`rotate(${-earTwitch * 6} -40 -50)`}>
+-        <path d="M -70 -24 L -66 -112 L -10 -64 Z" fill={C.fur} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-        <path d="M -60 -40 L -60 -92 L -26 -62 Z" fill={C.innerEar} />
+-      </g>
+-      <g transform={`rotate(${earTwitch * 8} 40 -60)`}>
+-        <path d="M 6 -70 L 56 -116 L 72 -34 Z" fill={C.fur} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-        <path d="M 20 -68 L 52 -98 L 60 -50 Z" fill={C.innerEar} />
+-        <path d="M 54 -104 L 60 -120 M 60 -100 L 70 -112" stroke={INK} strokeWidth={4} strokeLinecap="round" />
+-      </g>
+-      {/* head shape with cheek fluff */}
+-      <path
+-        d="M -86 4 C -92 -50 -50 -78 4 -78 C 62 -78 96 -48 92 2 C 104 12 100 26 88 30 C 96 40 84 54 70 52 C 40 72 -30 74 -64 54 C -82 56 -96 42 -86 32 C -100 26 -98 10 -86 4 Z"
+-        fill={C.fur} stroke={INK} strokeWidth={OW} strokeLinejoin="round"
+-      />
+-      {/* forehead "M" stripes + cheek stripes */}
+-      <g stroke={C.stripe} strokeWidth={9} strokeLinecap="round" fill="none">
+-        <path d="M -14 -76 L -10 -50" />
+-        <path d="M 10 -78 L 10 -48" />
+-        <path d="M 32 -76 L 28 -52" />
+-        <path d="M -88 -6 Q -74 -4 -62 2" />
+-        <path d="M -90 14 Q -76 14 -64 18" />
+-        <path d="M 94 6 Q 84 8 76 12" />
+-      </g>
+-      {/* muzzle */}
+-      <ellipse cx={34} cy={30} rx={40} ry={26} fill={C.cream} />
+-      <ellipse cx={-30} cy={40} rx={20} ry={12} fill={C.cream} opacity={0.8} />
+-      {/* blush */}
+-      {face.blush > 0 && (
+-        <>
+-          <ellipse cx={-50} cy={22} rx={16} ry={9} fill={BLUSH} opacity={face.blush} />
+-          <ellipse cx={76} cy={20} rx={13} ry={8} fill={BLUSH} opacity={face.blush} />
+-        </>
+-      )}
+-      {/* eyes: far (screen-left) smaller for the 3/4 read */}
+-      <Eye cx={-18} cy={-12} rx={17 * es} ry={21 * es} face={face} lid={lid} look={look} front={false} clip={`${uid}-el`} />
+-      <Eye cx={44} cy={-12} rx={20 * es} ry={23 * es} face={face} lid={lid} look={look} front clip={`${uid}-er`} />
+-      {/* nose + mouth */}
+-      <path d="M 30 14 L 46 14 L 38 24 Z" fill={C.nose} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+-      {meow > 0.05 ? (
+-        <g>
+-          <path d={`M 22 32 Q 38 ${30 + 28 * meow} 54 32 Q 38 ${26} 22 32 Z`} fill="#7a2b2b" stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
+-          <path d={`M 30 ${32 + 14 * meow} Q 38 ${30 + 10 * meow} 46 ${32 + 14 * meow}`} fill="none" stroke="#ff8f86" strokeWidth={6} strokeLinecap="round" />
+-        </g>
+-      ) : face.mouth === "w" ? (
+-        <path d="M 38 24 L 38 30 M 24 30 Q 31 38 38 30 Q 45 38 52 30" fill="none" stroke={INK} strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
+-      ) : face.mouth === "smirk" ? (
+-        <path d="M 38 24 L 38 30 M 26 33 Q 32 36 38 30 Q 48 34 58 24" fill="none" stroke={INK} strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
+-      ) : face.mouth === "o" ? (
+-        <g>
+-          <path d="M 38 24 L 38 28" stroke={INK} strokeWidth={4.5} strokeLinecap="round" />
+-          <ellipse cx={38} cy={36} rx={7} ry={8} fill="#7a2b2b" stroke={INK} strokeWidth={4} />
+-        </g>
+-      ) : (
+-        <path d="M 38 24 L 38 30 M 26 33 L 52 31" fill="none" stroke={INK} strokeWidth={4.5} strokeLinecap="round" />
+-      )}
+-      {/* whiskers */}
+-      <g stroke={INK} strokeWidth={3} strokeLinecap="round" opacity={0.85}>
+-        <path d="M 74 26 L 124 16" />
+-        <path d="M 74 34 L 126 36" />
+-        <path d="M -6 30 L -50 24" />
+-      </g>
+-    </g>
+-  );
+-};
+-
+-// ---------------------------------------------------------------------------
+-// Tail: a chain of segments (heading in deg, 0 = +x, 90 = down) drawn as a thick stroke.
+-// ---------------------------------------------------------------------------
+-const tailPath = (x0: number, y0: number, heading0: number, curl: number, segLen: number, n: number, wave: (i: number) => number) => {
+-  const pts = [{ x: x0, y: y0 }];
+-  let h = heading0;
+-  for (let i = 0; i < n; i++) {
+-    h += curl + wave(i);
+-    const p = pts[pts.length - 1];
+-    pts.push({ x: p.x + Math.cos(rad(h)) * segLen, y: p.y + Math.sin(rad(h)) * segLen });
+-  }
+-  // smooth path through the points (quadratic midpoints)
+-  let d = `M ${pts[0].x} ${pts[0].y}`;
+-  for (let i = 1; i < pts.length - 1; i++) {
+-    const mx = (pts[i].x + pts[i + 1].x) / 2;
+-    const my = (pts[i].y + pts[i + 1].y) / 2;
+-    d += ` Q ${pts[i].x} ${pts[i].y} ${mx} ${my}`;
+-  }
+-  const last = pts[pts.length - 1];
+-  d += ` L ${last.x} ${last.y}`;
+-  return { d, tip: last };
+-};
+-
+-const Tail: React.FC<{ d: string; tip: { x: number; y: number }; w?: number }> = ({ d, tip, w = 30 }) => (
+-  <g>
+-    <path d={d} fill="none" stroke={INK} strokeWidth={w + OW * 2} strokeLinecap="round" strokeLinejoin="round" />
+-    <path d={d} fill="none" stroke={C.fur} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
+-    <path d={d} fill="none" stroke={C.stripe} strokeWidth={w} strokeDasharray="12 22" strokeDashoffset={-8} />
+-    <circle cx={tip.x} cy={tip.y} r={w / 2} fill={C.stripe} />
+-  </g>
+-);
+-
+-// ---------------------------------------------------------------------------
+-// Legs
+-// ---------------------------------------------------------------------------
+-/** A straight stubby leg from (x, y) pivot, length L, rotated `a` deg (0 = down, - = forward/+x). */
+-const Leg: React.FC<{ x: number; y: number; L: number; a: number; w?: number; shade?: boolean }> = ({ x, y, L, a, w = 36, shade }) => (
+-  <g transform={`translate(${x} ${y}) rotate(${a})`}>
+-    <rect x={-w / 2} y={-10} width={w} height={L + 10} rx={w / 2} fill={shade ? C.stripe : C.fur} stroke={INK} strokeWidth={OW} />
+-    <ellipse cx={4} cy={L - 2} rx={w / 2 + 6} ry={14} fill={C.cream} stroke={INK} strokeWidth={OW} />
+-    <path d={`M ${-2} ${L - 10} L ${-2} ${L + 4} M ${10} ${L - 10} L ${10} ${L + 4}`} stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
+-  </g>
+-);
+-
+-/** Near front paw geometry for sit / pounce (local px at scale 1), so props can be placed at the paw. */
+-export const biscuitPaw = (pose: BiscuitPose, reach = 0, lift = 0) => {
+-  if (pose === "pounce") {
+-    const sh = { x: 70, y: -70 };
+-    const a = -38 - reach * 50 - lift * 22;
+-    const L = 76 * (1 + 0.25 * reach);
+-    return { sh, a, L, tip: { x: sh.x - Math.sin(rad(a)) * L, y: sh.y + Math.cos(rad(a)) * L } };
+-  }
+-  const sh = { x: 64, y: -112 };
+-  const a = -reach * 78 - lift * 26;
+-  const L = 108 * (1 + 0.3 * reach);
+-  return { sh, a, L, tip: { x: sh.x - Math.sin(rad(a)) * L, y: sh.y + Math.cos(rad(a)) * L } };
+-};
+-
+-// ---------------------------------------------------------------------------
+-// The cat
+-// ---------------------------------------------------------------------------
+-export const BiscuitGlyph: React.FC<BiscuitProps & { scale?: number; facing?: "left" | "right" }> = ({
+-  pose = "sit",
+-  expression = "scheme",
+-  look = { x: 0, y: 0 },
+-  paw,
+-  tailSwish = 0,
+-  meow = 0,
+-  purr = false,
+-  wiggle = 0,
+-  headTilt = 0,
+-  blink = true,
+-  lidOverride,
+-  animOffset = 0,
+-  shadow = true,
+-  scale = 1,
+-  facing = "right",
+-}) => {
+-  const frame = useCurrentFrame();
+-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+-  const f = frame + animOffset;
+-  const face = FACES[expression];
+-  // blink every ~4 s
+-  const bt = ((f % 121) + 121) % 121;
+-  const bl = blink && !face.closed ? (bt < 6 ? [0.5, 1, 1, 1, 0.6, 0.2][bt] : 0) : 0;
+-  const lid = lidOverride !== undefined ? Math.max(face.lid, lidOverride) : Math.max(face.lid, bl);
+-  const breath = Math.sin((f / 30) * ((2 * Math.PI) / 3.2));
+-  const vib = purr ? Math.sin(f * 2.7) * 1.4 : 0;
+-  const earTwitch = ((f + 37) % 150) < 6 ? Math.sin(((f + 37) % 150) * 1.0) : 0;
+-  const reach = clamp01(paw?.reach ?? 0);
+-  const lift = clamp01(paw?.lift ?? 0);
+-  // tail motion: slow idle sway + swish wave
+-  const tailWave = (k: number) => (i: number) => Math.sin(f * 0.07 + i * 0.4) * 2.2 * k + Math.sin(f * 0.42 - i * 0.7) * 9 * tailSwish;
+-
+-  const head = (hx: number, hy: number, rot: number) => (
+-    <g transform={`translate(${hx} ${hy + breath * 1.2}) rotate(${rot + face.chin + headTilt})`}>
+-      <Head face={face} lid={lid} look={look} meow={meow} uid={uid} earTwitch={earTwitch} />
+-    </g>
+-  );
+-
+-  let body: React.ReactNode = null;
+-  if (pose === "sit") {
+-    const p = biscuitPaw("sit", reach, lift);
+-    const tail = tailPath(-86, -30, 192, 15, 24, 8, tailWave(1));
+-    body = (
+-      <g>
+-        <Tail d={tail.d} tip={tail.tip} />
+-        {/* far front leg */}
+-        <Leg x={30} y={-96} L={92} a={0} w={32} shade />
+-        {/* body: round and chunky */}
+-        <g transform={`translate(0 ${breath * 1.5})`}>
+-          <path d="M -104 -4 C -130 -70 -92 -178 -6 -186 C 66 -192 98 -140 88 -82 C 84 -40 96 -16 86 -4 Z" fill={C.fur} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-          <path d="M 40 -150 C 74 -150 86 -110 80 -70 C 76 -40 60 -30 44 -40 C 30 -70 26 -120 40 -150 Z" fill={C.cream} />
+-          <g stroke={C.stripe} strokeWidth={10} strokeLinecap="round" fill="none">
+-            <path d="M -40 -178 Q -66 -160 -74 -128" />
+-            <path d="M -8 -184 Q -32 -164 -40 -138" />
+-            <path d="M -84 -142 Q -102 -120 -104 -92" />
+-          </g>
+-          {/* haunch */}
+-          <path d="M -108 -6 C -116 -60 -84 -100 -40 -96 C 4 -92 18 -40 6 -6 Z" fill={C.fur} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-          <g stroke={C.stripe} strokeWidth={9} strokeLinecap="round" fill="none">
+-            <path d="M -60 -90 Q -48 -70 -50 -50" />
+-            <path d="M -30 -92 Q -18 -74 -20 -56" />
+-          </g>
+-          <ellipse cx={-20} cy={-6} rx={40} ry={13} fill={C.cream} stroke={INK} strokeWidth={OW} />
+-        </g>
+-        {/* near front leg (the tapping paw) */}
+-        <Leg x={p.sh.x} y={p.sh.y} L={p.L} a={p.a} />
+-        {head(30, -206, 0)}
+-      </g>
+-    );
+-  } else if (pose === "loaf") {
+-    const tail = tailPath(-128, -60, 80, -18, 24, 7, tailWave(0.5));
+-    body = (
+-      <g>
+-        <g transform={`translate(0 ${breath * 1.5})`}>
+-          <path d="M -140 -4 C -150 -80 -80 -128 0 -126 C 90 -124 140 -80 132 -4 Z" fill={C.fur} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-          <g stroke={C.stripe} strokeWidth={10} strokeLinecap="round" fill="none">
+-            <path d="M -60 -118 Q -80 -96 -84 -70" />
+-            <path d="M -20 -124 Q -40 -100 -44 -74" />
+-            <path d="M -100 -96 Q -118 -74 -120 -50" />
+-          </g>
+-          <ellipse cx={92} cy={-6} rx={30} ry={11} fill={C.cream} stroke={INK} strokeWidth={OW} />
+-          <ellipse cx={50} cy={-4} rx={28} ry={10} fill={C.cream} stroke={INK} strokeWidth={OW} />
+-        </g>
+-        <Tail d={tail.d} tip={tail.tip} w={28} />
+-        {head(78, -130, 0)}
+-      </g>
+-    );
+-  } else if (pose === "pounce") {
+-    const p = biscuitPaw("pounce", reach, lift);
+-    const wig = Math.sin(f * 0.9) * wiggle;
+-    const tail = tailPath(-140, -84, 222, 7, 20, 7, (i) => Math.sin(f * 0.6 - i * 0.8) * (4 + 8 * tailSwish));
+-    body = (
+-      <g>
+-        <Tail d={tail.d} tip={tail.tip} />
+-        <Leg x={40} y={-54} L={66} a={-30} w={32} shade />
+-        <g transform={`translate(${wig * 8} 0) rotate(${7 + wig * 3} 80 -10)`}>
+-          <ellipse cx={-90} cy={-14} rx={36} ry={12} fill={C.cream} stroke={INK} strokeWidth={OW} />
+-          <path d="M -150 -30 C -170 -100 -90 -128 -10 -110 C 60 -96 104 -70 96 -30 C 90 -10 40 -6 -10 -8 C -70 -10 -130 -4 -150 -30 Z" fill={C.fur} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-          <g stroke={C.stripe} strokeWidth={10} strokeLinecap="round" fill="none">
+-            <path d="M -90 -118 Q -100 -94 -96 -70" />
+-            <path d="M -50 -116 Q -62 -92 -58 -70" />
+-            <path d="M -10 -110 Q -22 -88 -18 -66" />
+-          </g>
+-          <path d="M -156 -34 C -170 -80 -130 -110 -96 -96 C -66 -82 -70 -34 -90 -22 C -110 -14 -146 -16 -156 -34 Z" fill={C.fur} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-        </g>
+-        <Leg x={p.sh.x} y={p.sh.y} L={p.L} a={p.a} />
+-        {head(108, -104, 6)}
+-      </g>
+-    );
+-  } else {
+-    // held: origin = body centre, body horizontal, legs and tail dangling
+-    const tail = tailPath(-104, 16, 112, -6, 22, 7, tailWave(1.4));
+-    body = (
+-      <g>
+-        <Tail d={tail.d} tip={tail.tip} w={28} />
+-        {/* back legs dangling */}
+-        <Leg x={-58} y={26} L={54} a={6} w={32} shade />
+-        <g transform={`translate(0 ${breath * 1.2})`}>
+-          <path d="M -124 6 C -130 -46 -70 -64 0 -62 C 76 -60 124 -40 120 6 C 116 46 60 60 0 58 C -70 56 -120 46 -124 6 Z" fill={C.fur} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-          <path d="M -70 34 C -30 52 40 54 84 34 C 70 52 20 60 -10 58 C -40 56 -62 48 -70 34 Z" fill={C.cream} />
+-          <g stroke={C.stripe} strokeWidth={10} strokeLinecap="round" fill="none">
+-            <path d="M -60 -58 Q -70 -34 -66 -12" />
+-            <path d="M -20 -62 Q -30 -38 -26 -16" />
+-            <path d="M 20 -60 Q 10 -38 14 -18" />
+-            <path d="M -100 -40 Q -108 -20 -104 0" />
+-          </g>
+-        </g>
+-        <Leg x={-30} y={30} L={50} a={-4} w={32} />
+-        {/* front paws draped forward */}
+-        <Leg x={70} y={22} L={46} a={-10} w={32} shade />
+-        <Leg x={92} y={24} L={48} a={-14} w={32} />
+-        {head(112, -50, -4)}
+-      </g>
+-    );
+-  }
+-
+-  return (
+-    <g transform={`translate(${vib} 0) scale(${scale * (facing === "left" ? -1 : 1)} ${scale})`}>
+-      {shadow && pose !== "held" && <ellipse cx={-6} cy={2} rx={pose === "sit" ? 120 : 150} ry={14} fill="rgba(13, 42, 68, 0.16)" />}
+-      {body}
+-    </g>
+-  );
+-};
+-
+-/** Absolutely positioned Biscuit (world px). x, y = origin (see header). */
+-export const Biscuit: React.FC<BiscuitProps & { x: number; y: number; scale?: number; facing?: "left" | "right" }> = ({ x, y, ...rest }) => (
+-  <svg width={1} height={1} style={{ position: "absolute", left: x, top: y, overflow: "visible" }}>
+-    <BiscuitGlyph {...rest} />
+-  </svg>
+-);
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/characters-s1/Character.tsx src/characters-s1/Character.tsx
+--- docs/superpowers/sdd/snap/base1/src/characters-s1/Character.tsx	2026-12-07 10:18:06
++++ src/characters-s1/Character.tsx	1970-01-01 08:00:00
+@@ -1,1225 +0,0 @@
+-import React, { useId } from "react";
+-import { Easing, useCurrentFrame } from "remotion";
+-import {
+-  BLUSH,
+-  cast,
+-  CastMember,
+-  CharacterId,
+-  FEATURE_W,
+-  MOUTH_DARK,
+-  OUTLINE,
+-  OUTLINE_W,
+-  TONGUE,
+-} from "./cast";
+-import { ArmPose, Expression, HandShape, idlePose, Pose, poses } from "./poses";
+-import { SwimGogglesGlyph } from "../props/SwimGoggles";
+-import { TearStreams } from "../props/Tears";
+-import { BareFoot, RingFloat, TowelColors, TowelDrape, WetDrips } from "../props/Swimwear";
+-
+-// ---------------------------------------------------------------------------
+-// Rig geometry (local px at scale 1; feet on y = 0, character faces +x).
+-// Body ≈ 520px tall before the per-character height/headScale multipliers.
+-// ---------------------------------------------------------------------------
+-const HIP_Y = -170;
+-const HIP_X = 25;
+-const THIGH = 82;
+-const SHIN = 74; // ankle sits at y = -14 when standing
+-const LEG_W = 40;
+-
+-const SHOULDER_Y = -282;
+-const SHOULDER_X = 50;
+-const UPPER = 66;
+-const FORE = 62;
+-const ARM_W = 30;
+-const HAND_R = 17;
+-
+-const TORSO_TOP = -300;
+-const TORSO_BOT = -150;
+-
+-const HEAD_CY = -400;
+-const HEAD_RX = 90;
+-const HEAD_RY = 85;
+-const NECK_PIVOT_Y = -312;
+-const FACE_X = 10; // features shift toward the facing side (3/4 read)
+-const EYE_Y = -390;
+-const EYE_DX = 33;
+-const MOUTH_Y = -343;
+-
+-const OW = OUTLINE_W;
+-const FW = FEATURE_W;
+-
+-export type Facing = "left" | "right";
+-
+-export type CharacterProps = {
+-  id: CharacterId;
+-  pose: Pose;
+-  expression: Expression;
+-  facing: Facing;
+-  /** 0..1 talk amount (e.g. driven by audio volume). */
+-  mouthOpen?: number;
+-  scale?: number;
+-  /** Feet position in composition px. */
+-  x: number;
+-  y: number;
+-  /** 0..1 ease from idle into the target pose (arms, lean, walk amplitude). */
+-  poseProgress?: number;
+-  /** Fine-grained per-arm angle overrides, applied after the pose blend. */
+-  armOverrides?: { front?: Partial<ArmPose>; back?: Partial<ArmPose> };
+-  /** Extra frame offset to de-sync blink/breath between instances. */
+-  animOffset?: number;
+-  shadow?: boolean;
+-  /** Sunglasses (if the character has them): 0 = pushed up on the head, 1 = down over the eyes. */
+-  sunglasses?: number;
+-  /** Swim goggles over the eyes. */
+-  goggles?: boolean;
+-  /** 0..1 streaming cartoon tears. */
+-  tears?: number;
+-  /** Squirting tear droplets (only with tears > 0). */
+-  tearSquirt?: boolean;
+-  /** Optional gaze override (iris offset in face px), e.g. to glance at a speaker. */
+-  look?: { x: number; y: number };
+-  /** Props held in the front/back hand: drawn in rig px with the hand at (0, 0), behind the fist. */
+-  frontHandProp?: React.ReactNode;
+-  backHandProp?: React.ReactNode;
+-  /** 0..1 brain-freeze frost on the head (icy cap, icicles, orbiting crystals). */
+-  frost?: number;
+-  /** 0..1 the frost melts into drips and slides off. */
+-  frostMelt?: number;
+-  /** Wardrobe overrides merged over the cast look (e.g. SWIM_OUTFITS[id]). */
+-  outfit?: Partial<CastMember>;
+-  /** Towel over the shoulders: 0 none .. 1 draped (in-between = flopping down). */
+-  towel?: number;
+-  towelColors?: TowelColors;
+-  /** Inflatable ring float around the waist. */
+-  ringFloat?: boolean;
+-  /** 0..1 dripping wet (falling water drops from hair, chin, hands, hems). */
+-  wet?: number;
+-  /** Leg overrides: hip angle a (deg, + = toward facing) and knee bend k (e.g. sitting: a 90, k 90). */
+-  legOverrides?: { front?: { a?: number; k?: number }; back?: { a?: number; k?: number } };
+-  /** Something carried against the chest (e.g. a pet), rig px (feet at 0,0, facing +x): drawn over torso and head, under the arms. */
+-  chestProp?: React.ReactNode;
+-  /** Extra upper-body lean toward the facing direction (deg), added to the pose's lean. */
+-  leanOffset?: number;
+-};
+-
+-type Pt = { x: number; y: number };
+-
+-const rad = (d: number) => (d * Math.PI) / 180;
+-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+-
+-/** Two-pass stroke: outline underneath, fill on top -> clean joined outlines. */
+-const Limb: React.FC<{ pts: Pt[]; color: string; width: number; pass: "outline" | "fill" }> = ({
+-  pts,
+-  color,
+-  width,
+-  pass,
+-}) => (
+-  <polyline
+-    points={pts.map((p) => `${p.x},${p.y}`).join(" ")}
+-    fill="none"
+-    stroke={pass === "outline" ? OUTLINE : color}
+-    strokeWidth={pass === "outline" ? width + OW * 2 : width}
+-    strokeLinecap="round"
+-    strokeLinejoin="round"
+-  />
+-);
+-
+-// ---------------------------------------------------------------------------
+-// Arms
+-// ---------------------------------------------------------------------------
+-type ArmGeom = { s: Pt; e: Pt; h: Pt; foreAngle: number; side: 1 | -1; hand: HandShape };
+-
+-const armGeom = (side: 1 | -1, shoulderX: number, lift: number, a: ArmPose, L = 1): ArmGeom => {
+-  const s = { x: side * shoulderX, y: SHOULDER_Y - lift };
+-  const th = rad(a.shoulder);
+-  const e = {
+-    x: s.x + side * Math.sin(th) * UPPER * L * (a.upper ?? 1),
+-    y: s.y + Math.cos(th) * UPPER * L * (a.upper ?? 1),
+-  };
+-  const ph = rad(a.shoulder + a.elbow);
+-  const h = {
+-    x: e.x + side * Math.sin(ph) * FORE * L * (a.fore ?? 1),
+-    y: e.y + Math.cos(ph) * FORE * L * (a.fore ?? 1),
+-  };
+-  return { s, e, h, foreAngle: ph, side, hand: a.hand ?? "mitt" };
+-};
+-
+-const Hand: React.FC<{ g: ArmGeom; m: CastMember }> = ({ g, m }) => {
+-  const dx = g.side * Math.sin(g.foreAngle);
+-  const dy = Math.cos(g.foreAngle);
+-  const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+-  const stroke = { stroke: OUTLINE, strokeWidth: OW, strokeLinejoin: "round" as const };
+-  if (g.hand === "point") {
+-    return (
+-      <g transform={`translate(${g.h.x} ${g.h.y}) rotate(${deg})`}>
+-        <rect x={4} y={-7.5} width={32} height={15} rx={7.5} fill={m.skin} {...stroke} />
+-        <circle cx={0} cy={0} r={HAND_R} fill={m.skin} {...stroke} />
+-        <circle cx={6} cy={-11 * g.side} r={6.5} fill={m.skin} {...stroke} />
+-      </g>
+-    );
+-  }
+-  if (g.hand === "open") {
+-    return (
+-      <g transform={`translate(${g.h.x} ${g.h.y}) rotate(${deg})`}>
+-        <ellipse cx={6} cy={-12 * g.side} rx={10} ry={6.5} fill={m.skin} {...stroke}
+-          transform={`rotate(${-40 * g.side} 6 ${-12 * g.side})`} />
+-        <ellipse cx={5} cy={0} rx={HAND_R + 4} ry={HAND_R} fill={m.skin} {...stroke} />
+-        <path d={`M 14 ${-5} L 21 ${-5} M 14 ${3} L 22 ${3}`} stroke={m.skinShade} strokeWidth={3} strokeLinecap="round" />
+-      </g>
+-    );
+-  }
+-  return <circle cx={g.h.x} cy={g.h.y} r={HAND_R} fill={m.skin} {...stroke} />;
+-};
+-
+-const HandProp: React.FC<{ g: ArmGeom; prop?: React.ReactNode }> = ({ g, prop }) =>
+-  prop ? <g transform={`translate(${g.h.x} ${g.h.y})`}>{prop}</g> : null;
+-
+-const Arm: React.FC<{ g: ArmGeom; m: CastMember; prop?: React.ReactNode }> = ({ g, m, prop }) => {
+-  const pts = [g.s, g.e, g.h];
+-  if (m.shortSleeves) {
+-    // Bare arm, then a short sleeve over the top of the upper arm.
+-    const se = { x: lerp(g.s.x, g.e.x, 0.58), y: lerp(g.s.y, g.e.y, 0.58) };
+-    return (
+-      <g>
+-        <Limb pts={pts} color={m.skin} width={ARM_W - 4} pass="outline" />
+-        <Limb pts={pts} color={m.skin} width={ARM_W - 4} pass="fill" />
+-        <Limb pts={[g.s, se]} color={m.sleeve} width={ARM_W + 6} pass="outline" />
+-        <Limb pts={[g.s, se]} color={m.sleeve} width={ARM_W + 6} pass="fill" />
+-        <HandProp g={g} prop={prop} />
+-        <Hand g={g} m={m} />
+-      </g>
+-    );
+-  }
+-  const c1 = { x: lerp(g.e.x, g.h.x, 0.66), y: lerp(g.e.y, g.h.y, 0.66) };
+-  const c2 = { x: lerp(g.e.x, g.h.x, 0.8), y: lerp(g.e.y, g.h.y, 0.8) };
+-  return (
+-    <g>
+-      <Limb pts={pts} color={m.sleeve} width={ARM_W} pass="outline" />
+-      <Limb pts={pts} color={m.sleeve} width={ARM_W} pass="fill" />
+-      {/* rolled cuff */}
+-      <Limb pts={[c1, c2]} color={m.topStyle === "rashguard" ? m.stripe ?? m.topShade : m.overShade ?? m.accent} width={ARM_W + 4} pass="outline" />
+-      <Limb pts={[c1, c2]} color={m.topStyle === "rashguard" ? m.stripe ?? m.topShade : m.overShade ?? m.accent} width={ARM_W + 4} pass="fill" />
+-      <HandProp g={g} prop={prop} />
+-      <Hand g={g} m={m} />
+-    </g>
+-  );
+-};
+-
+-// ---------------------------------------------------------------------------
+-// Legs
+-// ---------------------------------------------------------------------------
+-const legGeom = (hipX: number, a: number, knee: number, L = 1) => {
+-  const hip = { x: hipX, y: HIP_Y };
+-  const k = { x: hip.x + Math.sin(rad(a)) * THIGH * L, y: hip.y + Math.cos(rad(a)) * THIGH * L };
+-  const b = rad(a - knee);
+-  const ankle = { x: k.x + Math.sin(b) * SHIN * L, y: k.y + Math.cos(b) * SHIN * L };
+-  return { hip, k, ankle };
+-};
+-
+-const Shoe: React.FC<{ x: number; y: number; m: CastMember }> = ({ x, y, m }) => {
+-  const stroke = { stroke: OUTLINE, strokeWidth: OW, strokeLinejoin: "round" as const };
+-  const top = m.highTops ? y - 40 : y - 25;
+-  return (
+-    <g>
+-      {m.highTops && (
+-        <rect x={x - 21} y={y - 46} width={40} height={30} rx={9} fill={m.shoes} {...stroke} />
+-      )}
+-      {/* upper */}
+-      <path
+-        d={`M ${x - 24} ${y} L ${x + 36} ${y} Q ${x + 40} ${y - 16} ${x + 20} ${y - 21}
+-            Q ${x + 6} ${top} ${x - 14} ${top + 1} Q ${x - 27} ${y - 16} ${x - 24} ${y} Z`}
+-        fill={m.shoes}
+-        {...stroke}
+-      />
+-      {/* toe cap */}
+-      <path d={`M ${x + 14} ${y - 3} Q ${x + 18} ${y - 16} ${x + 30} ${y - 14}`} fill="none"
+-        stroke={m.shoeTrim} strokeWidth={5} strokeLinecap="round" />
+-      {/* laces */}
+-      <path d={`M ${x - 2} ${y - 20} L ${x + 8} ${y - 23} M ${x - 6} ${y - 13} L ${x + 5} ${y - 16}`}
+-        stroke={OUTLINE} strokeWidth={3.5} strokeLinecap="round" />
+-      {/* sole */}
+-      <path d={`M ${x - 22} ${y - 6} L ${x + 36} ${y - 6}`} stroke={m.soles} strokeWidth={6} strokeLinecap="round" />
+-      <path d={`M ${x - 24} ${y} L ${x + 36} ${y}`} stroke={OUTLINE} strokeWidth={OW} strokeLinecap="round" />
+-      {m.highTops && (
+-        <circle cx={x - 6} cy={y - 32} r={6} fill={m.shoeTrim} stroke={OUTLINE} strokeWidth={3.5} />
+-      )}
+-    </g>
+-  );
+-};
+-
+-const Leg: React.FC<{ g: ReturnType<typeof legGeom>; m: CastMember }> = ({ g, m }) => {
+-  const pts = [g.hip, g.k, g.ankle];
+-  if (m.legStyle === "cargoShorts") {
+-    const sx = g.ankle.x;
+-    const sy = g.ankle.y + 14;
+-    const kd = { x: g.k.x - g.hip.x, y: g.k.y - g.hip.y };
+-    const past = { x: g.k.x + kd.x * 0.04, y: g.k.y + kd.y * 0.04 };
+-    const ad = { x: g.ankle.x - g.k.x, y: g.ankle.y - g.k.y };
+-    const al = Math.hypot(ad.x, ad.y) || 1;
+-    const sockTop = { x: g.ankle.x - (ad.x / al) * 16, y: g.ankle.y - (ad.y / al) * 16 };
+-    const pk = { x: lerp(g.hip.x, g.k.x, 0.5), y: lerp(g.hip.y, g.k.y, 0.5) };
+-    const ang = (Math.atan2(kd.y, kd.x) * 180) / Math.PI - 90;
+-    return (
+-      <g>
+-        <Limb pts={[g.hip, g.k, g.ankle]} color={m.skin} width={LEG_W - 14} pass="outline" />
+-        <Limb pts={[g.hip, g.k, g.ankle]} color={m.skin} width={LEG_W - 14} pass="fill" />
+-        {m.socks && (
+-          <>
+-            <Limb pts={[sockTop, g.ankle]} color={m.socks} width={LEG_W - 10} pass="outline" />
+-            <Limb pts={[sockTop, g.ankle]} color={m.socks} width={LEG_W - 10} pass="fill" />
+-          </>
+-        )}
+-        <Limb pts={[g.hip, past]} color={m.pants} width={LEG_W} pass="outline" />
+-        <Limb pts={[g.hip, past]} color={m.pants} width={LEG_W} pass="fill" />
+-        {/* hem line */}
+-        <path d={`M ${past.x - 16} ${past.y - 12} L ${past.x + 16} ${past.y - 12}`} stroke={m.pantsShade} strokeWidth={4} strokeLinecap="round" />
+-        {/* cargo pocket */}
+-        <g transform={`translate(${pk.x} ${pk.y}) rotate(${ang})`}>
+-          <rect x={0} y={-11} width={20} height={22} rx={4} fill={m.pantsShade} stroke={OUTLINE} strokeWidth={3.5} />
+-          <path d="M 0 -4 L 20 -4" stroke={OUTLINE} strokeWidth={3} />
+-        </g>
+-        {m.barefoot ? <BareFoot x={sx} y={sy} skin={m.skin} shade={m.skinShade} /> : <Shoe x={sx} y={sy} m={m} />}
+-      </g>
+-    );
+-  }
+-  if (m.legStyle === "swimShorts") {
+-    const kd = { x: g.k.x - g.hip.x, y: g.k.y - g.hip.y };
+-    const L = m.shortsLength ?? 1.04;
+-    const hem = { x: g.hip.x + kd.x * L, y: g.hip.y + kd.y * L };
+-    const ang = (Math.atan2(kd.y, kd.x) * 180) / Math.PI - 90;
+-    const sole = { x: g.ankle.x, y: g.ankle.y + 14 };
+-    return (
+-      <g>
+-        <Limb pts={[g.hip, g.k, g.ankle]} color={m.skin} width={LEG_W - 14} pass="outline" />
+-        <Limb pts={[g.hip, g.k, g.ankle]} color={m.skin} width={LEG_W - 14} pass="fill" />
+-        <Limb pts={[g.hip, hem]} color={m.pants} width={LEG_W + 2} pass="outline" />
+-        <Limb pts={[g.hip, hem]} color={m.pants} width={LEG_W + 2} pass="fill" />
+-        {/* side stripe + hem band */}
+-        <g transform={`translate(${hem.x} ${hem.y}) rotate(${ang})`}>
+-          <path d={`M 14 -8 L 14 ${-Math.hypot(kd.x, kd.y) * L + 10}`} stroke={m.accent} strokeWidth={6} strokeLinecap="round" />
+-          <path d="M -20 -9 L 20 -9" stroke={m.pantsShade} strokeWidth={5} strokeLinecap="round" />
+-        </g>
+-        {/* feet follow the shin (e.g. legs stretched out on a lounger: toes up) */}
+-        <g transform={`rotate(${-(Math.atan2(g.ankle.x - g.k.x, g.ankle.y - g.k.y) * 180) / Math.PI} ${g.ankle.x} ${g.ankle.y})`}>
+-          {m.barefoot ? <BareFoot x={sole.x} y={sole.y} skin={m.skin} shade={m.skinShade} /> : <Shoe x={sole.x} y={sole.y} m={m} />}
+-        </g>
+-      </g>
+-    );
+-  }
+-  const x = g.ankle.x;
+-  const y = g.ankle.y + 14; // sole line
+-  // Rolled cuff sits just above the shoe.
+-  const dir = { x: g.ankle.x - g.k.x, y: g.ankle.y - g.k.y };
+-  const len = Math.hypot(dir.x, dir.y) || 1;
+-  const cuffA = { x: g.ankle.x - (dir.x / len) * 26, y: g.ankle.y - (dir.y / len) * 26 };
+-  const cuffB = { x: g.ankle.x - (dir.x / len) * 10, y: g.ankle.y - (dir.y / len) * 10 };
+-  return (
+-    <g>
+-      <Limb pts={pts} color={m.pants} width={LEG_W} pass="outline" />
+-      <Limb pts={pts} color={m.pants} width={LEG_W} pass="fill" />
+-      {m.pantCuff && (
+-        <g>
+-          <Limb pts={[cuffA, cuffB]} color={m.pantCuff} width={LEG_W + 6} pass="outline" />
+-          <Limb pts={[cuffA, cuffB]} color={m.pantCuff} width={LEG_W + 6} pass="fill" />
+-        </g>
+-      )}
+-      {m.barefoot ? <BareFoot x={x} y={y} skin={m.skin} shade={m.skinShade} /> : <Shoe x={x} y={y} m={m} />}
+-    </g>
+-  );
+-};
+-
+-// ---------------------------------------------------------------------------
+-// Torso + clothing
+-// ---------------------------------------------------------------------------
+-const torsoPath = (w: number) => {
+-  const t = 50 * w;
+-  const b = 58 * w;
+-  return `M ${-t + 14} ${TORSO_TOP} Q ${-t - 8} ${TORSO_TOP} ${-t - 10} ${TORSO_TOP + 22}
+-    L ${-b} ${TORSO_BOT - 16} Q ${-b} ${TORSO_BOT} ${-b + 16} ${TORSO_BOT}
+-    L ${b - 16} ${TORSO_BOT} Q ${b} ${TORSO_BOT} ${b} ${TORSO_BOT - 16}
+-    L ${t + 10} ${TORSO_TOP + 22} Q ${t + 8} ${TORSO_TOP} ${t - 14} ${TORSO_TOP} Z`;
+-};
+-
+-const hemPath = (w: number, h: number) => {
+-  const b = 58 * w;
+-  const y0 = TORSO_BOT - h;
+-  return `M ${-b + 0.6} ${y0} L ${b - 0.6} ${y0} L ${b} ${TORSO_BOT - 16} Q ${b} ${TORSO_BOT} ${b - 16} ${TORSO_BOT}
+-    L ${-b + 16} ${TORSO_BOT} Q ${-b} ${TORSO_BOT} ${-b} ${TORSO_BOT - 16} Z`;
+-};
+-
+-const star = (cx: number, cy: number, r: number, inner = 0.45) => {
+-  const pts: string[] = [];
+-  for (let i = 0; i < 10; i++) {
+-    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+-    const rr = i % 2 === 0 ? r : r * inner;
+-    pts.push(`${cx + Math.cos(a) * rr},${cy + Math.sin(a) * rr}`);
+-  }
+-  return `M ${pts.join(" L ")} Z`;
+-};
+-
+-const Torso: React.FC<{ m: CastMember; id: string }> = ({ m, id }) => {
+-  const w = m.build;
+-  const d = torsoPath(w);
+-  const outline = <path d={d} fill="none" stroke={OUTLINE} strokeWidth={OW} strokeLinejoin="round" />;
+-
+-  if (m.topStyle === "tee") {
+-    return (
+-      <g>
+-        <path d={d} fill={m.top} />
+-        <path d={hemPath(w, 12)} fill={m.topShade} />
+-        {/* side fold */}
+-        <path d={`M ${-44 * w} -250 Q ${-40 * w} -215 ${-46 * w} -180`} fill="none" stroke={m.topShade} strokeWidth={5} strokeLinecap="round" />
+-        {/* chest star */}
+-        <path d={star(6, -226, 25)} fill={m.accent} stroke={OUTLINE} strokeWidth={4.5} strokeLinejoin="round" />
+-        {outline}
+-        {/* crew neck */}
+-        <path d={`M -24 ${TORSO_TOP + 1} Q 0 ${TORSO_TOP + 24} 24 ${TORSO_TOP + 1}`} fill={m.topShade}
+-          stroke={OUTLINE} strokeWidth={FW} strokeLinejoin="round" />
+-      </g>
+-    );
+-  }
+-
+-  if (m.topStyle === "rashguard") {
+-    // Fitted rash guard: contrast chest band, side panels, little zip mock-neck.
+-    const stripe = m.stripe ?? m.accent;
+-    const tw = 50 * w;
+-    return (
+-      <g>
+-        <path d={d} fill={m.top} />
+-        <path d={hemPath(w, 10)} fill={m.topShade} />
+-        {/* chest band */}
+-        <path d={`M ${-tw - 9} -246 L ${tw + 9} -246 L ${tw + 11} -228 L ${-tw - 11} -228 Z`} fill={stripe} />
+-        {/* side panels */}
+-        {[1, -1].map((sx) => (
+-          <path key={sx} d={`M ${sx * (tw - 6)} -226 L ${sx * (58 * w - 10)} ${TORSO_BOT - 12}`} stroke={m.topShade} strokeWidth={7} strokeLinecap="round" />
+-        ))}
+-        {outline}
+-        {/* mock neck with zip pull */}
+-        <path d={`M -22 ${TORSO_TOP + 2} Q 0 ${TORSO_TOP + 14} 22 ${TORSO_TOP + 2} L 20 ${TORSO_TOP - 6} Q 0 ${TORSO_TOP + 4} -20 ${TORSO_TOP - 6} Z`}
+-          fill={m.topShade} stroke={OUTLINE} strokeWidth={FW - 1} strokeLinejoin="round" />
+-        <path d={`M 2 ${TORSO_TOP + 8} L 2 ${TORSO_TOP + 30}`} stroke={OUTLINE} strokeWidth={3.5} strokeLinecap="round" />
+-        <circle cx={2} cy={TORSO_TOP + 32} r={4} fill={stripe} stroke={OUTLINE} strokeWidth={3} />
+-      </g>
+-    );
+-  }
+-
+-  // overshirt: cream tee with a sun graphic, open sky-blue shirt over it.
+-  const t = 50 * w;
+-  const b = 58 * w;
+-  const panel = (sx: number) =>
+-    `M ${sx * (t - 14)} ${TORSO_TOP} Q ${sx * (t + 8)} ${TORSO_TOP} ${sx * (t + 10)} ${TORSO_TOP + 22}
+-     L ${sx * b} ${TORSO_BOT - 16} Q ${sx * b} ${TORSO_BOT} ${sx * (b - 16)} ${TORSO_BOT}
+-     L ${sx * 30} ${TORSO_BOT} L ${sx * 24} ${TORSO_TOP + 50} L ${sx * 22} ${TORSO_TOP} Z`;
+-  return (
+-    <g data-id={id}>
+-      <path d={d} fill={m.top} />
+-      {/* tee neckline */}
+-      <path d={`M -20 ${TORSO_TOP + 1} Q 0 ${TORSO_TOP + 20} 20 ${TORSO_TOP + 1}`} fill="none" stroke={m.topShade} strokeWidth={5} strokeLinecap="round" />
+-      {/* sun graphic */}
+-      <circle cx={2} cy={-222} r={11} fill={m.accent} stroke={OUTLINE} strokeWidth={3.5} />
+-      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+-        <path key={a} d={`M ${2 + Math.cos(rad(a)) * 15} ${-222 + Math.sin(rad(a)) * 15} L ${2 + Math.cos(rad(a)) * 21} ${-222 + Math.sin(rad(a)) * 21}`}
+-          stroke={m.accentShade} strokeWidth={4} strokeLinecap="round" />
+-      ))}
+-      {[1, -1].map((sx) => (
+-        <path key={sx} d={panel(sx)} fill={m.over} stroke={OUTLINE} strokeWidth={OW - 1} strokeLinejoin="round" />
+-      ))}
+-      {/* chest pocket on the shirt */}
+-      <rect x={-t + 2} y={TORSO_TOP + 44} width={20} height={20} rx={4} fill={m.overShade} />
+-      {/* collar points */}
+-      {[1, -1].map((sx) => (
+-        <path key={`c${sx}`} d={`M ${sx * 20} ${TORSO_TOP - 2} L ${sx * 40} ${TORSO_TOP - 4} L ${sx * 32} ${TORSO_TOP + 28} Z`}
+-          fill={m.overShade} stroke={OUTLINE} strokeWidth={OW - 2} strokeLinejoin="round" />
+-      ))}
+-      {outline}
+-    </g>
+-  );
+-};
+-
+-// ---------------------------------------------------------------------------
+-// Hair, hats, accessories
+-// ---------------------------------------------------------------------------
+-const HairBack: React.FC<{ m: CastMember }> = ({ m }) => {
+-  if (m.hairStyle !== "puffs") return null;
+-  // Two high pigtail puffs, scalloped, with a darker inner swirl.
+-  const puff = (sx: number) => {
+-    const cx = sx * 92;
+-    const cy = -486;
+-    const n = 9;
+-    const r = 44;
+-    let d = "";
+-    for (let i = 0; i <= n; i++) {
+-      const a = (i / n) * Math.PI * 2;
+-      const px = cx + Math.cos(a) * r;
+-      const py = cy + Math.sin(a) * r;
+-      if (i === 0) d += `M ${px} ${py} `;
+-      else {
+-        const am = ((i - 0.5) / n) * Math.PI * 2;
+-        d += `Q ${cx + Math.cos(am) * (r + 13)} ${cy + Math.sin(am) * (r + 13)} ${px} ${py} `;
+-      }
+-    }
+-    return (
+-      <g key={sx}>
+-        <path d={d + "Z"} fill={m.hair} stroke={OUTLINE} strokeWidth={OW} strokeLinejoin="round" />
+-        <path d={`M ${cx - 18} ${cy + 4} Q ${cx - 4} ${cy - 22} ${cx + 16} ${cy - 8}`} fill="none" stroke={m.hairShade} strokeWidth={5} strokeLinecap="round" />
+-        <path d={`M ${cx - 6} ${cy + 18} Q ${cx + 12} ${cy + 10} ${cx + 20} ${cy + 18}`} fill="none" stroke={m.hairShade} strokeWidth={5} strokeLinecap="round" />
+-      </g>
+-    );
+-  };
+-  return <>{[-1, 1].map(puff)}</>;
+-};
+-
+-const Ears: React.FC<{ m: CastMember }> = ({ m }) => (
+-  <>
+-    {[-1, 1].map((sx) => (
+-      <g key={sx}>
+-        <circle cx={sx * (HEAD_RX - 3) - 4} cy={-388} r={17} fill={m.skin} stroke={OUTLINE} strokeWidth={OW} />
+-        <path d={`M ${sx * (HEAD_RX - 1) - 4} -396 Q ${sx * (HEAD_RX + 6) - 4} -388 ${sx * (HEAD_RX - 1) - 4} -380`}
+-          fill="none" stroke={m.skinShade} strokeWidth={4} strokeLinecap="round" />
+-      </g>
+-    ))}
+-  </>
+-);
+-
+-const HairFront: React.FC<{ m: CastMember }> = ({ m }) => {
+-  const stroke = { stroke: OUTLINE, strokeWidth: OW, strokeLinejoin: "round" as const };
+-  if (m.hairStyle === "puffs") {
+-    return (
+-      <g>
+-        {/* hair cap with side-swept bangs */}
+-        <path
+-          d={`M -96 -390 C -106 -462 -64 -506 0 -508 C 66 -508 104 -464 96 -392
+-              C 90 -414 82 -428 70 -436 C 58 -424 40 -418 22 -424
+-              C 8 -428 -4 -438 -12 -452 C -26 -432 -52 -420 -76 -416
+-              C -84 -408 -90 -400 -96 -390 Z`}
+-          fill={m.hair}
+-          {...stroke}
+-        />
+-        <path d="M -54 -480 Q -20 -500 24 -494" fill="none" stroke={m.hairShade} strokeWidth={5} strokeLinecap="round" />
+-        {/* hair ties at the base of each puff */}
+-        {[-1, 1].map((sx) => (
+-          <ellipse key={sx} cx={sx * 70} cy={-470} rx={12} ry={16} transform={`rotate(${sx * 40} ${sx * 70} -470)`}
+-            fill="#ffc531" stroke={OUTLINE} strokeWidth={4.5} />
+-        ))}
+-        {/* star clips on the bangs */}
+-        <path d={star(40, -446, 12, 0.5)} fill="#ff6b57" stroke={OUTLINE} strokeWidth={3.5} strokeLinejoin="round" />
+-        <path d={star(62, -456, 9, 0.5)} fill="#ffc531" stroke={OUTLINE} strokeWidth={3} strokeLinejoin="round" />
+-      </g>
+-    );
+-  }
+-  // swoosh: short sides, big swept-up wave curling toward the facing side
+-  return (
+-    <g>
+-      {/* one-piece swept-up quiff curling toward the facing side */}
+-      <path
+-        d={`M -95 -384 C -106 -458 -80 -500 -30 -510
+-            C 4 -534 50 -546 90 -536 C 116 -528 122 -504 106 -486
+-            C 98 -478 94 -466 94 -446 C 95 -424 94 -410 92 -398
+-            C 88 -416 82 -428 74 -438 Q 60 -426 44 -446 Q 26 -430 6 -450
+-            Q -16 -434 -40 -446 C -62 -430 -82 -414 -95 -384 Z`}
+-        fill={m.hair}
+-        {...stroke}
+-      />
+-      <path d="M -56 -490 C -26 -516 30 -534 86 -526" fill="none" stroke={m.hairShade} strokeWidth={6} strokeLinecap="round" />
+-      <path d="M -70 -462 C -40 -488 10 -500 56 -496" fill="none" stroke={m.hairShade} strokeWidth={5} strokeLinecap="round" />
+-      <path d="M 100 -518 Q 110 -506 102 -494" fill="none" stroke={m.hairShade} strokeWidth={5} strokeLinecap="round" />
+-      {/* sideburns */}
+-      <path d="M -90 -400 L -88 -372" stroke={m.hair} strokeWidth={10} strokeLinecap="round" />
+-    </g>
+-  );
+-};
+-
+-const Sunglasses: React.FC<{ down?: number }> = ({ down = 0 }) => (
+-  <g transform={`translate(${lerp(14, FACE_X, down)} ${lerp(-474, EYE_Y - 8, down)}) rotate(${lerp(-5, 0, down)}) scale(${lerp(1, 1.12, down)})`}>
+-    <path d="M -28 -2 Q 0 -8 28 -2" fill="none" stroke={OUTLINE} strokeWidth={6} strokeLinecap="round" />
+-    {[-1, 1].map((sx) => (
+-      <g key={sx}>
+-        <path d={`M ${sx * 6} -6 L ${sx * 52} -6 Q ${sx * 54} 14 ${sx * 40} 18 L ${sx * 18} 18 Q ${sx * 4} 14 ${sx * 6} -6 Z`}
+-          fill="#1d3a57" stroke={OUTLINE} strokeWidth={5} strokeLinejoin="round" />
+-        <path d={`M ${sx * 16} 10 L ${sx * 28} -2 M ${sx * 26} 12 L ${sx * 36} 2`} stroke="#a9dbfb" strokeWidth={4} strokeLinecap="round" />
+-      </g>
+-    ))}
+-  </g>
+-);
+-
+-// ---------------------------------------------------------------------------
+-// Face: eyes, brows, mouth
+-// ---------------------------------------------------------------------------
+-type Brow = [number, number, number]; // y of outer, mid, inner end (relative to eye top)
+-type MouthKind = "smile" | "grin" | "o" | "wow" | "squiggle" | "laugh" | "smirk" | "gasp" | "side" | "wobble" | "grimace" | "tongueUp" | "bleh";
+-
+-type FaceSpec = {
+-  brow: Brow; // back (screen-left) eye
+-  browF?: Brow; // front (screen-right) eye, defaults to brow
+-  lidTop: number; // 0 open .. 1 closed (upper lid)
+-  lidTilt?: number; // + lowers the inner corner (deg)
+-  lidBottom?: number; // happy squint from below
+-  look: Pt;
+-  eyeScale?: number;
+-  pupil?: number; // iris scale
+-  sparkle?: boolean;
+-  closedHappy?: boolean;
+-  /** Eyes squeezed shut in pain: "> <" chevrons. */
+-  squeeze?: boolean;
+-  /** Dizzy spiral eyes. */
+-  swirl?: boolean;
+-  mouth: MouthKind;
+-  blush?: number;
+-  sweat?: boolean;
+-};
+-
+-const faceSpec: Record<Expression, FaceSpec> = {
+-  neutral: { brow: [-9, -14, -11], lidTop: 0.05, look: { x: 0, y: 0 }, mouth: "smile" },
+-  happy: { brow: [-12, -18, -14], lidTop: 0, lidBottom: 0.22, look: { x: 0, y: 0 }, mouth: "grin", blush: 0.45 },
+-  curious: {
+-    brow: [-9, -12, -9],
+-    browF: [-20, -27, -19],
+-    lidTop: 0,
+-    look: { x: 4, y: -3 },
+-    eyeScale: 1.05,
+-    mouth: "o",
+-  },
+-  amazed: {
+-    brow: [-20, -28, -22],
+-    lidTop: 0,
+-    look: { x: 1, y: -1 },
+-    eyeScale: 1.12,
+-    pupil: 1.12,
+-    sparkle: true,
+-    mouth: "wow",
+-    blush: 0.5,
+-  },
+-  confused: {
+-    brow: [-12, -10, -3],
+-    browF: [-20, -27, -22],
+-    lidTop: 0.12,
+-    look: { x: -3, y: -3 },
+-    mouth: "squiggle",
+-  },
+-  laughing: { brow: [-14, -21, -16], lidTop: 0, closedHappy: true, look: { x: 0, y: 0 }, mouth: "laugh", blush: 0.55 },
+-  smug: {
+-    brow: [-5, -7, -5],
+-    browF: [-17, -24, -16],
+-    lidTop: 0.48,
+-    lidTilt: -6,
+-    look: { x: 4, y: 2 },
+-    mouth: "smirk",
+-    blush: 0.25,
+-  },
+-  shocked: {
+-    brow: [-22, -31, -27],
+-    lidTop: 0,
+-    look: { x: 0, y: 0 },
+-    eyeScale: 1.16,
+-    pupil: 0.55,
+-    mouth: "gasp",
+-    blush: 0.15,
+-    sweat: true,
+-  },
+-  teary: {
+-    brow: [-8, -15, -24],
+-    lidTop: 0.14,
+-    lidTilt: -10,
+-    lidBottom: 0.1,
+-    look: { x: 0, y: 3 },
+-    mouth: "wobble",
+-    blush: 0.6,
+-  },
+-  thinking: {
+-    brow: [-8, -10, -8],
+-    browF: [-18, -24, -17],
+-    lidTop: 0.2,
+-    look: { x: 5, y: -7 },
+-    mouth: "side",
+-  },
+-  // Brain-freeze agony: eyes squeezed "> <", pinched brows, clenched teeth.
+-  pain: { brow: [-4, -12, -24], lidTop: 0, squeeze: true, look: { x: 0, y: 0 }, mouth: "grimace", blush: 0.2, sweat: true },
+-  // Relief with the tongue pressed to the roof of the mouth: soft closed eyes, puffed "mmf" mouth.
+-  relieved: { brow: [-14, -20, -18], lidTop: 0.95, look: { x: 0, y: 0 }, mouth: "tongueUp", blush: 0.5 },
+-  // Grossed out: brows pinched down, eyes squinted, tongue out "bleh".
+-  grossed: { brow: [-16, -9, -1], browF: [-22, -14, -4], lidTop: 0.38, lidTilt: 8, lidBottom: 0.3, look: { x: 0, y: 2 }, mouth: "bleh", blush: 0.1 },
+-  // Bonked: spiral eyes, wobbly mouth (stars orbit the head).
+-  dizzy: { brow: [-16, -22, -18], lidTop: 0, swirl: true, look: { x: 0, y: 0 }, mouth: "wobble", blush: 0.4 },
+-};
+-
+-const Eye: React.FC<{
+-  cx: number;
+-  cy: number;
+-  m: CastMember;
+-  spec: FaceSpec;
+-  blink: number; // 0 open .. 1 closed
+-  side: -1 | 1; // -1 = screen-left eye, +1 = screen-right eye
+-  clipId: string;
+-}> = ({ cx, cy, m, spec, blink, side, clipId }) => {
+-  const es = spec.eyeScale ?? 1;
+-  const rx = m.eye.rx * es;
+-  const ry = m.eye.ry * es;
+-  if (spec.squeeze) {
+-    // ">" on the screen-left eye, "<" on the screen-right eye (points toward the nose).
+-    const d = -side;
+-    return (
+-      <path d={`M ${cx - d * rx * 0.8} ${cy - ry * 0.7} L ${cx + d * rx * 0.75} ${cy} L ${cx - d * rx * 0.8} ${cy + ry * 0.7}`}
+-        fill="none" stroke={OUTLINE} strokeWidth={FW + 1} strokeLinecap="round" strokeLinejoin="round" />
+-    );
+-  }
+-  if (spec.swirl) {
+-    const pts: string[] = [];
+-    for (let i = 0; i <= 40; i++) {
+-      const a = i * 0.47 * side;
+-      const r = (i / 40) * rx * 0.85;
+-      pts.push(`${cx + Math.cos(a) * r},${cy + Math.sin(a) * r * (ry / rx)}`);
+-    }
+-    return (
+-      <g>
+-        <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#ffffff" stroke={OUTLINE} strokeWidth={FW} />
+-        <polyline points={pts.join(" ")} fill="none" stroke={OUTLINE} strokeWidth={FW - 1} strokeLinecap="round" />
+-      </g>
+-    );
+-  }
+-  if (spec.closedHappy) {
+-    return (
+-      <path d={`M ${cx - rx * 0.85} ${cy + 5} Q ${cx} ${cy - ry * 0.95} ${cx + rx * 0.85} ${cy + 5}`}
+-        fill="none" stroke={OUTLINE} strokeWidth={FW + 1} strokeLinecap="round" />
+-    );
+-  }
+-  const lid = Math.max(spec.lidTop, blink);
+-  if (lid > 0.9) {
+-    return (
+-      <path d={`M ${cx - rx * 0.9} ${cy + 2} Q ${cx} ${cy + ry * 0.45} ${cx + rx * 0.9} ${cy + 2}`}
+-        fill="none" stroke={OUTLINE} strokeWidth={FW + 0.5} strokeLinecap="round" />
+-    );
+-  }
+-  const ir = m.eye.iris * (spec.pupil ?? 1) * (es > 1 ? 1 + (es - 1) * 0.5 : 1);
+-  const ix = cx + spec.look.x;
+-  const iy = cy + spec.look.y + 2;
+-  const top = cy - ry - 2;
+-  const lidY = cy - ry + 2 * ry * lid;
+-  // Inner corner = toward the face centre (the other eye).
+-  const tilt = Math.tan(rad(spec.lidTilt ?? 0)) * rx * lid;
+-  const yInner = lidY + tilt;
+-  const yOuter = lidY - tilt;
+-  const xIn = cx - side * (rx + 3);
+-  const xOut = cx + side * (rx + 3);
+-  const lb = spec.lidBottom ?? 0;
+-  const lbY = cy + ry - 2 * ry * lb;
+-  return (
+-    <g>
+-      <defs>
+-        <clipPath id={clipId}>
+-          <ellipse cx={cx} cy={cy} rx={rx} ry={ry} />
+-        </clipPath>
+-      </defs>
+-      <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#ffffff" />
+-      <g clipPath={`url(#${clipId})`}>
+-        <circle cx={ix} cy={iy} r={ir} fill={m.iris} />
+-        <circle cx={ix} cy={iy} r={ir * 0.55} fill={OUTLINE} />
+-        {spec.sparkle ? (
+-          <>
+-            <path d={star(ix + ir * 0.35, iy - ir * 0.4, ir * 0.55, 0.38)} fill="#ffffff" />
+-            <circle cx={ix - ir * 0.4} cy={iy + ir * 0.45} r={ir * 0.18} fill="#ffffff" />
+-          </>
+-        ) : (
+-          <>
+-            <circle cx={ix + ir * 0.32} cy={iy - ir * 0.36} r={ir * 0.3} fill="#ffffff" />
+-            <circle cx={ix - ir * 0.38} cy={iy + ir * 0.4} r={ir * 0.14} fill="#ffffff" />
+-          </>
+-        )}
+-        {lid > 0.02 && (
+-          <>
+-            <path d={`M ${xIn} ${top} L ${xOut} ${top} L ${xOut} ${yOuter} L ${xIn} ${yInner} Z`} fill={m.skin} />
+-            <path d={`M ${xIn} ${yInner} L ${xOut} ${yOuter}`} stroke={OUTLINE} strokeWidth={FW} />
+-          </>
+-        )}
+-        {lb > 0.02 && (
+-          <>
+-            <path d={`M ${cx - rx - 3} ${cy + ry + 3} L ${cx - rx - 3} ${lbY + 6} Q ${cx} ${lbY - 6} ${cx + rx + 3} ${lbY + 6} L ${cx + rx + 3} ${cy + ry + 3} Z`}
+-              fill={m.skin} />
+-            <path d={`M ${cx - rx - 3} ${lbY + 6} Q ${cx} ${lbY - 6} ${cx + rx + 3} ${lbY + 6}`} fill="none" stroke={OUTLINE} strokeWidth={FW - 1} />
+-          </>
+-        )}
+-      </g>
+-      <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke={OUTLINE} strokeWidth={FW} />
+-      {m.lashes && <Lashes cx={cx} cy={cy} rx={rx} ry={ry} side={side} lid={lid} />}
+-    </g>
+-  );
+-};
+-
+-/** Two short lashes flicking out from the outer upper corner (follow the lid). */
+-const Lashes: React.FC<{ cx: number; cy: number; rx: number; ry: number; side: -1 | 1; lid: number }> = ({ cx, cy, rx, ry, side, lid }) => {
+-  const a = -0.55 - lid * 0.9; // corner angle on the ellipse, drops as the lid closes
+-  const px = cx + side * Math.cos(a) * rx;
+-  const py = cy + Math.sin(a) * ry;
+-  return (
+-    <path d={`M ${px} ${py} l ${side * 9} ${-7} M ${px - side * 5} ${py - 5} l ${side * 6} ${-9}`}
+-      stroke={OUTLINE} strokeWidth={4} strokeLinecap="round" />
+-  );
+-};
+-
+-const Mouth: React.FC<{ kind: MouthKind; open: number; cx: number; cy: number }> = ({ kind, open, cx, cy }) => {
+-  const frame = useCurrentFrame();
+-  const frameForWobble = () => frame;
+-  const line = {
+-    fill: "none",
+-    stroke: OUTLINE,
+-    strokeWidth: FW,
+-    strokeLinecap: "round" as const,
+-    strokeLinejoin: "round" as const,
+-  };
+-  const filled = { stroke: OUTLINE, strokeWidth: FW - 0.5, strokeLinejoin: "round" as const };
+-  const openKinds: MouthKind[] = ["grin", "wow", "laugh", "gasp", "o"];
+-  if (kind === "grimace") {
+-    // Wide clenched-teeth grimace; parts a little while talking.
+-    const h = 14 + open * 14;
+-    return (
+-      <g>
+-        <rect x={cx - 24} y={cy - 4} width={48} height={h} rx={7} fill="#ffffff" {...filled} />
+-        <path d={`M ${cx - 22} ${cy - 4 + h / 2} L ${cx + 22} ${cy - 4 + h / 2}`} stroke={OUTLINE} strokeWidth={3.5} />
+-        {[-12, 0, 12].map((dx) => (
+-          <path key={dx} d={`M ${cx + dx} ${cy - 3} L ${cx + dx} ${cy - 5 + h}`} stroke={OUTLINE} strokeWidth={3} />
+-        ))}
+-      </g>
+-    );
+-  }
+-  if (kind === "tongueUp") {
+-    // Tongue pressed to the roof of the mouth: a small "mmf" mouth with the tongue filling the top.
+-    const h = 7 + open * 9;
+-    return (
+-      <g>
+-        <ellipse cx={cx} cy={cy + 4} rx={15} ry={h} fill={MOUTH_DARK} {...filled} />
+-        <path d={`M ${cx - 13} ${cy + 4 - h * 0.35} Q ${cx} ${cy + 4 - h - 3} ${cx + 13} ${cy + 4 - h * 0.35} Q ${cx} ${cy + 4 + h * 0.35} ${cx - 13} ${cy + 4 - h * 0.35} Z`} fill={TONGUE} />
+-        <ellipse cx={cx} cy={cy + 4} rx={15} ry={h} fill="none" {...filled} />
+-      </g>
+-    );
+-  }
+-  if (kind === "bleh") {
+-    // Lopsided open grimace with the tongue sticking out ("bleh!").
+-    const h = 10 + open * 12;
+-    return (
+-      <g>
+-        <path d={`M ${cx - 20} ${cy + 2} Q ${cx - 6} ${cy - 6} ${cx + 4} ${cy - 1} Q ${cx + 14} ${cy - 7} ${cx + 21} ${cy + 1} Q ${cx + 12} ${cy + h} ${cx} ${cy + h - 1} Q ${cx - 14} ${cy + h} ${cx - 20} ${cy + 2} Z`}
+-          fill={MOUTH_DARK} {...filled} />
+-        <path d={`M ${cx - 9} ${cy + h - 6} Q ${cx - 10} ${cy + h + 16} ${cx + 1} ${cy + h + 17} Q ${cx + 11} ${cy + h + 16} ${cx + 9} ${cy + h - 6} Z`}
+-          fill={TONGUE} {...filled} />
+-        <path d={`M ${cx} ${cy + h} L ${cx} ${cy + h + 10}`} stroke={MOUTH_DARK} strokeWidth={3} strokeLinecap="round" />
+-      </g>
+-    );
+-  }
+-  if (open > 0.04 && !openKinds.includes(kind)) {
+-    const w = kind === "smirk" ? 12 : 14;
+-    const h = 4 + open * 15;
+-    return (
+-      <g>
+-        <ellipse cx={cx} cy={cy + h * 0.4} rx={w} ry={h} fill={MOUTH_DARK} {...filled} />
+-        {h > 8 && <ellipse cx={cx} cy={cy + h * 0.9} rx={w * 0.55} ry={h * 0.35} fill={TONGUE} />}
+-      </g>
+-    );
+-  }
+-  const talk = 1 + open * 0.35; // open mouths stretch a bit while talking
+-  switch (kind) {
+-    case "grin":
+-      return (
+-        <g>
+-          <path d={`M ${cx - 20} ${cy - 3} Q ${cx} ${cy} ${cx + 20} ${cy - 3} Q ${cx + 17} ${cy + 22 * talk} ${cx} ${cy + 22 * talk} Q ${cx - 17} ${cy + 22 * talk} ${cx - 20} ${cy - 3} Z`}
+-            fill={MOUTH_DARK} {...filled} />
+-          <path d={`M ${cx - 9} ${cy + 17 * talk} Q ${cx} ${cy + 9 * talk} ${cx + 9} ${cy + 17 * talk} Q ${cx} ${cy + 21 * talk} ${cx - 9} ${cy + 17 * talk} Z`} fill={TONGUE} />
+-        </g>
+-      );
+-    case "o":
+-      return (
+-        <g>
+-          <ellipse cx={cx + 3} cy={cy + 5} rx={8} ry={9 * talk} fill={MOUTH_DARK} {...filled} />
+-        </g>
+-      );
+-    case "wow":
+-      return (
+-        <g>
+-          <path d={`M ${cx - 18} ${cy - 2} Q ${cx} ${cy - 6} ${cx + 18} ${cy - 2} Q ${cx + 16} ${cy + 30 * talk} ${cx} ${cy + 30 * talk} Q ${cx - 16} ${cy + 30 * talk} ${cx - 18} ${cy - 2} Z`}
+-            fill={MOUTH_DARK} {...filled} />
+-          <ellipse cx={cx} cy={cy + 22 * talk} rx={9} ry={5.5} fill={TONGUE} />
+-        </g>
+-      );
+-    case "laugh":
+-      return (
+-        <g>
+-          <path d={`M ${cx - 26} ${cy - 6} Q ${cx} ${cy - 2} ${cx + 26} ${cy - 6} Q ${cx + 22} ${cy + 32 * talk} ${cx} ${cy + 32 * talk} Q ${cx - 22} ${cy + 32 * talk} ${cx - 26} ${cy - 6} Z`}
+-            fill={MOUTH_DARK} {...filled} />
+-          <path d={`M ${cx - 21} ${cy - 3} Q ${cx} ${cy + 1} ${cx + 21} ${cy - 3} L ${cx + 19} ${cy + 5} Q ${cx} ${cy + 9} ${cx - 19} ${cy + 5} Z`} fill="#ffffff" />
+-          <path d={`M ${cx - 11} ${cy + 26 * talk} Q ${cx} ${cy + 15 * talk} ${cx + 11} ${cy + 26 * talk} Q ${cx} ${cy + 31 * talk} ${cx - 11} ${cy + 26 * talk} Z`} fill={TONGUE} />
+-          <path d={`M ${cx - 26} ${cy - 6} Q ${cx} ${cy - 2} ${cx + 26} ${cy - 6} Q ${cx + 22} ${cy + 32 * talk} ${cx} ${cy + 32 * talk} Q ${cx - 22} ${cy + 32 * talk} ${cx - 26} ${cy - 6} Z`}
+-            fill="none" {...filled} />
+-        </g>
+-      );
+-    case "gasp":
+-      return (
+-        <g>
+-          <ellipse cx={cx} cy={cy + 10} rx={13} ry={18 * talk} fill={MOUTH_DARK} {...filled} />
+-          <ellipse cx={cx} cy={cy + 20 * talk} rx={7} ry={5} fill={TONGUE} />
+-        </g>
+-      );
+-    case "squiggle":
+-      return <path d={`M ${cx - 15} ${cy + 5} Q ${cx - 8} ${cy - 3} ${cx} ${cy + 3} Q ${cx + 8} ${cy + 10} ${cx + 15} ${cy + 1}`} {...line} />;
+-    case "smirk":
+-      return (
+-        <g>
+-          <path d={`M ${cx - 14} ${cy + 5} Q ${cx + 4} ${cy + 9} ${cx + 19} ${cy - 6}`} {...line} />
+-          <path d={`M ${cx + 16} ${cy - 10} Q ${cx + 22} ${cy - 6} ${cx + 21} ${cy}`} {...line} strokeWidth={FW - 1.5} />
+-        </g>
+-      );
+-    case "wobble": {
+-      // Wobbly frown: control points jitter with the frame.
+-      const w = Math.sin(frameForWobble() * 1.7) * 3;
+-      return (
+-        <path d={`M ${cx - 16} ${cy + 6} Q ${cx - 9} ${cy - 4 + w} ${cx - 2} ${cy + 2} Q ${cx + 6} ${cy - 5 - w} ${cx + 16} ${cy + 7}`} {...line} />
+-      );
+-    }
+-    case "side":
+-      return <path d={`M ${cx - 4} ${cy + 5} Q ${cx + 6} ${cy + 4} ${cx + 16} ${cy - 2}`} {...line} />;
+-    default:
+-      return <path d={`M ${cx - 15} ${cy} Q ${cx} ${cy + 12} ${cx + 15} ${cy}`} {...line} />;
+-  }
+-};
+-
+-type HeadExtras = { look?: Pt; sunglasses?: number; goggles?: boolean; tears?: number; tearSquirt?: boolean; frame?: number; frost?: number; frostMelt?: number };
+-
+-const Face: React.FC<{ m: CastMember; expression: Expression; blink: number; mouthOpen: number; uid: string } & HeadExtras> = ({
+-  m,
+-  expression,
+-  blink,
+-  mouthOpen,
+-  uid,
+-  look,
+-}) => {
+-  const spec0 = faceSpec[expression];
+-  const spec = look ? { ...spec0, look } : spec0;
+-  const eyes: [number, -1 | 1][] = [
+-    [FACE_X - EYE_DX, -1],
+-    [FACE_X + EYE_DX, 1],
+-  ];
+-  return (
+-    <g>
+-      {/* cheeks */}
+-      {eyes.map(([ex, side]) => (
+-        <ellipse key={`ch${side}`} cx={ex + side * 16} cy={-354} rx={14} ry={8.5} fill={BLUSH} opacity={spec.blush ?? 0.3} />
+-      ))}
+-      {eyes.map(([ex, side]) => (
+-        <Eye key={`e${side}`} cx={ex} cy={EYE_Y} m={m} spec={spec} blink={blink} side={side} clipId={`eye-${uid}-${side}`} />
+-      ))}
+-      {/* nose */}
+-      <path d={`M ${FACE_X + 3} -370 Q ${FACE_X + 12} -363 ${FACE_X + 3} -357`} fill="none" stroke={m.skinShade} strokeWidth={5} strokeLinecap="round" />
+-      <Mouth kind={spec.mouth} open={mouthOpen} cx={FACE_X + 2} cy={MOUTH_Y} />
+-    </g>
+-  );
+-};
+-
+-const Brows: React.FC<{ m: CastMember; expression: Expression }> = ({ m, expression }) => {
+-  const spec = faceSpec[expression];
+-  const es = spec.eyeScale ?? 1;
+-  const eyeTop = EYE_Y - m.eye.ry * es;
+-  return (
+-    <g>
+-      {([-1, 1] as const).map((side) => {
+-        const ex = FACE_X + side * EYE_DX;
+-        const b = side === 1 && spec.browF ? spec.browF : spec.brow;
+-        return (
+-          <path key={side}
+-            d={`M ${ex + side * 15} ${eyeTop + b[0]} Q ${ex} ${eyeTop + b[1] - 5} ${ex - side * 14} ${eyeTop + b[2]}`}
+-            fill="none" stroke={m.hairShade === m.hair ? OUTLINE : m.hair === "#2a1a14" ? m.hair : m.hairShade}
+-            strokeWidth={8} strokeLinecap="round" />
+-        );
+-      })}
+-    </g>
+-  );
+-};
+-
+-const Head: React.FC<{ m: CastMember; expression: Expression; blink: number; mouthOpen: number; uid: string } & HeadExtras> = (p) => {
+-  const { m } = p;
+-  const spec = faceSpec[p.expression];
+-  const es = spec.eyeScale ?? 1;
+-  return (
+-    <g>
+-      <Ears m={m} />
+-      <ellipse cx={0} cy={HEAD_CY} rx={HEAD_RX} ry={HEAD_RY} fill={m.skin} stroke={OUTLINE} strokeWidth={OW} />
+-      <Face {...p} />
+-      <HairFront m={m} />
+-      <Brows m={m} expression={p.expression} />
+-      {(p.tears ?? 0) > 0 && (
+-        <TearStreams
+-          eyes={[-1, 1].map((sd) => ({ x: FACE_X + sd * EYE_DX, y: EYE_Y + m.eye.ry * es - 2 }))}
+-          amount={p.tears ?? 0}
+-          frame={p.frame ?? 0}
+-          length={62}
+-          squirt={p.tearSquirt}
+-        />
+-      )}
+-      {m.sunglassesOnHead && !p.goggles && <Sunglasses down={p.sunglasses ?? 0} />}
+-      {p.goggles && (
+-        <g transform={`translate(${FACE_X} ${EYE_Y})`}>
+-          <SwimGogglesGlyph eyeDx={EYE_DX} headRx={HEAD_RX - 4} />
+-        </g>
+-      )}
+-      {(p.frost ?? 0) > 0 && <HeadFrost amount={p.frost ?? 0} melt={p.frostMelt ?? 0} frame={p.frame ?? 0} />}
+-      {p.expression === "dizzy" && (
+-        <g>
+-          {[0, 1, 2].map((i) => {
+-            const a = (p.frame ?? 0) * 0.22 + (i * Math.PI * 2) / 3;
+-            const sx = Math.cos(a) * 110;
+-            const sy = HEAD_CY - 108 + Math.sin(a) * 26;
+-            return <path key={i} d={star(sx, sy, 17, 0.45)} fill="#ffc531" stroke={OUTLINE} strokeWidth={4.5} strokeLinejoin="round" />;
+-          })}
+-        </g>
+-      )}
+-      {spec.sweat && (
+-        <path d="M 108 -440 Q 120 -420 118 -412 A 10 10 0 1 1 98 -412 Q 96 -420 108 -440 Z"
+-          fill="#a9dbfb" stroke={OUTLINE} strokeWidth={4} strokeLinejoin="round" />
+-      )}
+-    </g>
+-  );
+-};
+-
+-/**
+- * Cartoon brain-freeze frost (head px): an icy cap over the hair, icicles along
+- * the brow line and ice crystals orbiting the head. `melt` 0..1 turns it into
+- * drips that slide off and fade.
+- */
+-const HeadFrost: React.FC<{ amount: number; melt: number; frame: number }> = ({ amount, melt, frame }) => {
+-  const a = Math.min(1, Math.max(0, amount));
+-  const k = 1 - melt;
+-  const ice = "#dff4ff";
+-  const iceDeep = "#a9dbfb";
+-  const crystal = (cx: number, cy: number, r: number, rot: number, key: string | number) => (
+-    <g key={key} transform={`translate(${cx} ${cy}) rotate(${rot}) scale(${r / 20})`}>
+-      {[0, 60, 120].map((d) => (
+-        <g key={d} transform={`rotate(${d})`}>
+-          <path d="M 0 -20 L 0 20 M -6 -14 L 0 -9 L 6 -14 M -6 14 L 0 9 L 6 14" fill="none" stroke={OUTLINE} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+-          <path d="M 0 -20 L 0 20 M -6 -14 L 0 -9 L 6 -14 M -6 14 L 0 9 L 6 14" fill="none" stroke="#ffffff" strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
+-        </g>
+-      ))}
+-    </g>
+-  );
+-  const n = 7;
+-  const crystals = Array.from({ length: n }, (_, i) => {
+-    const ang = (i / n) * Math.PI * 2 + frame * 0.05;
+-    const grow = Math.min(1, Math.max(0, a * 1.6 - i * 0.08));
+-    const rr = 128 + Math.sin(frame * 0.2 + i) * 6;
+-    const cx = Math.cos(ang) * rr;
+-    const cy = HEAD_CY - 20 + Math.sin(ang) * rr * 0.75 + melt * melt * 260;
+-    return grow > 0.02 ? crystal(cx, cy, (15 + (i % 3) * 5) * grow, frame * 3 + i * 40, i) : null;
+-  });
+-  const icicles = [-62, -38, -14, 10, 34, 58].map((x, i) => {
+-    const len = (16 + (i % 2) * 12) * a * k;
+-    const y0 = -462 + Math.abs(x) * 0.25;
+-    return len > 1 ? (
+-      <path key={x} d={`M ${x - 9} ${y0} L ${x + 9} ${y0} L ${x} ${y0 + len} Z`} fill={ice} stroke={OUTLINE} strokeWidth={4} strokeLinejoin="round" />
+-    ) : null;
+-  });
+-  const drips = melt > 0.02
+-    ? [-50, -5, 40, 75].map((x, i) => {
+-        const t = Math.min(1, melt * 1.4 - i * 0.08);
+-        if (t <= 0) return null;
+-        const y = -440 + t * 200;
+-        return (
+-          <path key={`d${i}`} d={`M ${x} ${y - 16} Q ${x + 9} ${y} ${x + 7} ${y + 5} A 8 8 0 1 1 ${x - 7} ${y + 5} Q ${x - 9} ${y} ${x} ${y - 16} Z`}
+-            fill={iceDeep} stroke={OUTLINE} strokeWidth={3.5} opacity={1 - Math.max(0, t - 0.7) / 0.3} />
+-        );
+-      })
+-    : null;
+-  return (
+-    <g>
+-      {/* snow patches on top of the hair + icicles along the brow line */}
+-      <g opacity={Math.min(1, a * 1.5)}>
+-        {[-0.95, -0.45, 0.05, 0.55, 1.0].map((ang, i) => {
+-          const r = (24 + (i % 2) * 6) * Math.min(1, a * 1.3) * k;
+-          if (r < 1) return null;
+-          const x = Math.sin(ang) * 98;
+-          const y = HEAD_CY - Math.cos(ang) * 116;
+-          return (
+-            <g key={i} transform={`translate(${x} ${y}) rotate(${ang * 50})`}>
+-              <path d={`M ${-r} 6 Q ${-r - 4} ${-r * 0.6} ${-r * 0.3} ${-r * 0.7} Q 0 ${-r * 1.2} ${r * 0.4} ${-r * 0.7} Q ${r + 4} ${-r * 0.6} ${r} 6 Q 0 ${r * 0.5} ${-r} 6 Z`}
+-                fill={ice} stroke={OUTLINE} strokeWidth={4.5} strokeLinejoin="round" />
+-              <path d={`M ${-r * 0.5} ${-r * 0.3} Q 0 ${-r * 0.75} ${r * 0.4} ${-r * 0.35}`} fill="none" stroke="#ffffff" strokeWidth={5} strokeLinecap="round" />
+-            </g>
+-          );
+-        })}
+-        {icicles}
+-      </g>
+-      <g opacity={k > 0 ? Math.min(1, k * 1.5) : 0}>{crystals}</g>
+-      {drips}
+-    </g>
+-  );
+-};
+-
+-// ---------------------------------------------------------------------------
+-// Character
+-// ---------------------------------------------------------------------------
+-const lerpArm = (a: ArmPose, b: ArmPose, t: number): ArmPose => ({
+-  shoulder: lerp(a.shoulder, b.shoulder, t),
+-  elbow: lerp(a.elbow, b.elbow, t),
+-  upper: lerp(a.upper ?? 1, b.upper ?? 1, t),
+-  fore: lerp(a.fore ?? 1, b.fore ?? 1, t),
+-  hand: t > 0.5 ? b.hand : a.hand,
+-});
+-
+-export const Character: React.FC<CharacterProps> = ({
+-  id,
+-  pose,
+-  expression,
+-  facing,
+-  mouthOpen = 0,
+-  scale = 1,
+-  x,
+-  y,
+-  poseProgress = 1,
+-  armOverrides,
+-  animOffset = 0,
+-  shadow = true,
+-  sunglasses,
+-  goggles,
+-  tears,
+-  tearSquirt,
+-  look,
+-  frontHandProp,
+-  backHandProp,
+-  frost,
+-  frostMelt,
+-  outfit,
+-  towel = 0,
+-  towelColors,
+-  ringFloat = false,
+-  wet = 0,
+-  legOverrides,
+-  chestProp,
+-  leanOffset = 0,
+-}) => {
+-  const frame = useCurrentFrame();
+-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+-  const m: CastMember = outfit ? { ...cast[id], ...outfit } : cast[id];
+-  const f = frame + m.animOffset + animOffset;
+-  const p = Easing.inOut(Easing.cubic)(Math.min(1, Math.max(0, poseProgress)));
+-  const target = poses[pose];
+-
+-  // Blink every ~3.5s (107 frames at 30fps): lid fraction 0 open .. 1 closed.
+-  const bt = ((f % 107) + 107) % 107;
+-  const blink = bt < 7 ? [0, 0.5, 1, 1, 1, 0.5, 0][bt] : 0;
+-
+-  // Breathing: subtle upper-body bob, ~3.4s cycle.
+-  const breath = Math.sin((f / 30) * ((2 * Math.PI) / 3.4));
+-
+-  // Arms: ease idle -> target pose, then dynamic layers.
+-  let front = lerpArm(idlePose.front, target.front, p);
+-  let back = lerpArm(idlePose.back, target.back, p);
+-  const idleSway = breath * 1.5;
+-  front = { ...front, shoulder: front.shoulder + idleSway * (1 - p) };
+-  back = { ...back, shoulder: back.shoulder + idleSway * (1 - p) };
+-
+-  let jump = 0;
+-  // Legs: hip angle (deg, + = toward facing) and knee bend.
+-  let legF = { a: 3, k: 0 };
+-  let legB = { a: -3, k: 0 };
+-
+-  if (pose === "wave") {
+-    front = { ...front, elbow: front.elbow + Math.sin(f * 0.42) * 16 * p };
+-  }
+-  if (pose === "shrug") {
+-    const s = Math.sin(f * 0.12) * 4 * p;
+-    front = { ...front, elbow: front.elbow + s };
+-    back = { ...back, elbow: back.elbow + s };
+-  }
+-  if (pose === "celebrate") {
+-    const hop = Math.abs(Math.sin((f * Math.PI) / 16));
+-    jump = hop * 24 * p;
+-    const flap = Math.sin((f * Math.PI) / 8) * 8 * p;
+-    front = { ...front, shoulder: front.shoulder + flap };
+-    back = { ...back, shoulder: back.shoulder + flap };
+-    legF = { a: 3 + hop * 6 * p, k: hop * 18 * p };
+-    legB = { a: -3 - hop * 6 * p, k: -hop * 18 * p };
+-  }
+-  let walkBob = 0;
+-  if (pose === "walk") {
+-    const ph = (f / 30) * 2 * Math.PI; // one full stride per second
+-    legF = { a: lerp(3, Math.sin(ph) * 18, p), k: Math.max(0, Math.cos(ph)) * 30 * p };
+-    legB = { a: lerp(-3, Math.sin(ph + Math.PI) * 18, p), k: Math.max(0, Math.cos(ph + Math.PI)) * 30 * p };
+-    const swing = Math.sin(ph) * 16 * p;
+-    front = { ...front, shoulder: front.shoulder + 4 * p - swing, elbow: front.elbow + p * (10 + Math.max(0, -swing) * 0.8) };
+-    back = { ...back, shoulder: back.shoulder + 4 * p + swing, elbow: back.elbow + p * 4 };
+-    walkBob = Math.abs(Math.cos(ph)) * 4 * p;
+-  }
+-
+-  if (armOverrides?.front) front = { ...front, ...armOverrides.front };
+-  if (armOverrides?.back) back = { ...back, ...armOverrides.back };
+-
+-  if (legOverrides?.front) legF = { ...legF, ...legOverrides.front };
+-  if (legOverrides?.back) legB = { ...legB, ...legOverrides.back };
+-  const gF = legGeom(HIP_X * m.build, legF.a, legF.k, m.legLength ?? 1);
+-  const gB = legGeom(-HIP_X * m.build, legB.a, legB.k, m.legLength ?? 1);
+-  // Keep the lowest foot planted on the ground.
+-  const ground = -14 - Math.max(gF.ankle.y, gB.ankle.y);
+-
+-  // Laughing: quick chuckle bounce of the upper body and head.
+-  const laugh = expression === "laughing" ? Math.abs(Math.sin(f * 0.55)) : 0;
+-
+-  const lean = lerp(0, target.lean, p) + (expression === "laughing" ? -3 : 0) + leanOffset;
+-  const tilt = lerp(0, target.headTilt, p) + breath * 0.6 + laugh * 3 - (expression === "curious" ? 6 : 0);
+-  const lift = lerp(0, target.shoulderLift, p) + laugh * 3;
+-  const shoulderX = SHOULDER_X * m.build;
+-  const armF = armGeom(1, shoulderX, lift, front, m.armLength ?? 1);
+-  const armB = armGeom(-1, shoulderX, lift, back, m.armLength ?? 1);
+-
+-  const upperY = breath * 2.2 - walkBob - laugh * 4;
+-  const headDy = breath * 1 + lift * 0.5;
+-  const hs = m.headScale;
+-  const headTransform = `translate(0 ${headDy}) rotate(${tilt} 0 ${NECK_PIVOT_Y}) translate(0 ${NECK_PIVOT_Y}) scale(${hs}) translate(0 ${-NECK_PIVOT_Y})`;
+-
+-  const S = scale * m.height;
+-  const VB_X = -300;
+-  const VB_Y = -700;
+-  const VB_W = 600;
+-  const VB_H = 740;
+-
+-  return (
+-    <svg
+-      width={VB_W * S}
+-      height={VB_H * S}
+-      viewBox={`${VB_X} ${VB_Y} ${VB_W} ${VB_H}`}
+-      style={{ position: "absolute", left: x + VB_X * S, top: y + VB_Y * S, overflow: "visible" }}
+-    >
+-      {shadow && (
+-        <ellipse cx={0} cy={2} rx={(84 - jump * 1.2) * m.build} ry={13 - jump * 0.15} fill="rgba(13, 42, 68, 0.16)" />
+-      )}
+-      <g transform={facing === "left" ? "scale(-1 1)" : undefined}>
+-        <g transform={`translate(0 ${ground - jump})`}>
+-          <Leg g={gB} m={m} />
+-          <Leg g={gF} m={m} />
+-          <g transform={`translate(0 ${upperY}) rotate(${lean} 0 ${HIP_Y})`}>
+-            <g transform={headTransform}>
+-              <HairBack m={m} />
+-            </g>
+-            {/* neck */}
+-            <rect x={-15} y={-336} width={30} height={44} rx={8} fill={m.skin} stroke={OUTLINE} strokeWidth={OW} />
+-            <path d="M -15 -318 Q 0 -308 15 -318" fill="none" stroke={m.skinShade} strokeWidth={6} />
+-            {ringFloat && <RingFloat half="back" uid={uid} build={m.build} y={-186} />}
+-            <Torso m={m} id={uid} />
+-            {towel > 0 && <TowelDrape layer="under" drop={towel} c={towelColors} build={m.build} />}
+-            <g transform={headTransform}>
+-              <Head m={m} expression={expression} blink={blink} mouthOpen={mouthOpen} uid={uid}
+-                look={look} sunglasses={sunglasses} goggles={goggles} tears={tears} tearSquirt={tearSquirt} frame={f}
+-                frost={frost} frostMelt={frostMelt} />
+-            </g>
+-            {ringFloat && <RingFloat half="front" uid={uid} build={m.build} y={-186} />}
+-            {chestProp}
+-            <Arm g={armB} m={m} prop={backHandProp} />
+-            <Arm g={armF} m={m} prop={frontHandProp} />
+-            {towel > 0 && <TowelDrape layer="over" drop={towel} c={towelColors} build={m.build} />}
+-            {wet > 0 && (
+-              <WetDrips frame={f} amount={wet} points={[
+-                { x: armF.h.x, y: armF.h.y + 14 }, { x: armB.h.x, y: armB.h.y + 14 },
+-                { x: FACE_X + 4, y: -318 }, { x: -86 * m.build, y: -440 }, { x: 88 * m.build, y: -446 },
+-                { x: 40 * m.build, y: TORSO_BOT + 4 }, { x: -46 * m.build, y: TORSO_BOT + 2 },
+-                { x: 0, y: -500 }, { x: 60 * m.build, y: -480 },
+-              ]} />
+-            )}
+-          </g>
+-        </g>
+-      </g>
+-    </svg>
+-  );
+-};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/characters-s1/Fern.tsx src/characters-s1/Fern.tsx
+--- docs/superpowers/sdd/snap/base1/src/characters-s1/Fern.tsx	2026-12-07 10:18:06
++++ src/characters-s1/Fern.tsx	1970-01-01 08:00:00
+@@ -1,468 +0,0 @@
+-import React, { useId } from "react";
+-import { Easing, useCurrentFrame } from "remotion";
+-import { BLUSH, FEATURE_W, MOUTH_DARK, OUTLINE, OUTLINE_W, TONGUE } from "./cast";
+-
+-// ---------------------------------------------------------------------------
+-// Fern: a sleepy potted fern who knows the real science.
+-// Local px at scale 1: pot bottom centre at (0, 0), Fern faces +x.
+-// Pot ≈ 216px wide; overall ≈ 440px tall with fronds.
+-// ---------------------------------------------------------------------------
+-
+-export type FernExpression = "sleepy" | "explaining" | "unimpressed" | "happy";
+-export type FernPose = "idle" | "explain" | "point" | "shrug" | "stretch";
+-
+-export type FernProps = {
+-  x: number;
+-  y: number;
+-  scale?: number;
+-  facing?: "left" | "right";
+-  expression: FernExpression;
+-  pose?: FernPose;
+-  /** 0..1 ease from idle into `pose`. */
+-  poseProgress?: number;
+-  /** 0..1 talk amount (e.g. from audio volume). */
+-  mouthOpen?: number;
+-  /** Manual yawn amount 0..1. Overrides the automatic yawn when set. */
+-  yawn?: number;
+-  /** Yawn automatically every `yawnEvery` frames (default true when idle). */
+-  autoYawn?: boolean;
+-  yawnEvery?: number;
+-  /** Extra frame offset to de-sync idle motion between instances. */
+-  animOffset?: number;
+-  shadow?: boolean;
+-  /** 0..1 eyes shut (asleep). */
+-  asleep?: number;
+-};
+-
+-export const FERN_COLORS = {
+-  leaf: "#3fa34d",
+-  leafLight: "#6cc477",
+-  leafDeep: "#2b7d37",
+-  leafDarker: "#21652b",
+-  pot: "#fff8ea",
+-  potShade: "#f2e2c4",
+-  rim: "#ff6b57",
+-  rimShade: "#d94a38",
+-  soil: "#5b3b2a",
+-  glasses: "#ffc531",
+-  flower: "#ff9c8c",
+-};
+-
+-const OW = OUTLINE_W;
+-const FW = FEATURE_W;
+-const C = FERN_COLORS;
+-
+-const rad = (d: number) => (d * Math.PI) / 180;
+-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+-
+-const POT_TOP = -196; // rim top
+-const RIM_H = 34;
+-const RIM_HW = 116; // rim half-width
+-const BODY_TOP_HW = 104;
+-const BODY_BOT_HW = 80;
+-const FACE_X = 6;
+-const EYE_Y = -112;
+-const EYE_DX = 38;
+-
+-// ---------------------------------------------------------------------------
+-// Frond: tapered, scalloped leaf blade along a curved rachis.
+-// angle: 0 = straight up, + = toward +x. bend: total heading change (deg)
+-// from base to tip, + = clockwise.
+-// ---------------------------------------------------------------------------
+-type FrondSpec = { angle: number; length: number; bend: number; width: number; lobes: number };
+-
+-const rachis = (s: FrondSpec, n = 24) => {
+-  const pts: { x: number; y: number; h: number }[] = [];
+-  let x = 0;
+-  let y = 0;
+-  const step = s.length / n;
+-  for (let i = 0; i <= n; i++) {
+-    const t = i / n;
+-    const h = rad(s.angle + s.bend * t);
+-    pts.push({ x, y, h });
+-    x += Math.sin(h) * step;
+-    y -= Math.cos(h) * step;
+-  }
+-  return pts;
+-};
+-
+-const sample = (pts: ReturnType<typeof rachis>, t: number) => {
+-  const f = t * (pts.length - 1);
+-  const i = Math.min(pts.length - 2, Math.floor(f));
+-  const u = f - i;
+-  const a = pts[i];
+-  const b = pts[i + 1];
+-  return { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), h: lerp(a.h, b.h, u) };
+-};
+-
+-const frondPaths = (s: FrondSpec) => {
+-  const pts = rachis(s);
+-  const width = (t: number) => s.width * Math.pow(Math.sin(Math.PI * (0.1 + 0.9 * t)), 0.7);
+-  // edge point: side +1 = left of travel direction (normal = heading - 90°)
+-  const edge = (t: number, side: 1 | -1, k: number, fwd = 0) => {
+-    const p = sample(pts, Math.min(1, t));
+-    const w = width(Math.min(1, t)) * k;
+-    const nx = -Math.cos(p.h) * side; // normal
+-    const ny = -Math.sin(p.h) * side;
+-    const tx = Math.sin(p.h);
+-    const ty = -Math.cos(p.h);
+-    return { x: p.x + nx * w + tx * fwd, y: p.y + ny * w + ty * fwd };
+-  };
+-  const N = s.lobes;
+-  const t0 = 0.06;
+-  const seg = (1 - t0) / N;
+-  const fmt = (p: { x: number; y: number }) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+-  let d = `M 0 0 `;
+-  // left side base -> tip
+-  for (let i = 0; i < N; i++) {
+-    const ta = t0 + seg * i;
+-    const peak = edge(ta + seg * 0.62, 1, 1.25, s.width * 0.18);
+-    const valley = edge(ta + seg, 1, 0.32);
+-    if (i === 0) d += `L ${fmt(edge(ta, 1, 0.35))} `;
+-    d += `Q ${fmt(peak)} ${fmt(valley)} `;
+-  }
+-  const tip = sample(pts, 1);
+-  d += `L ${fmt(tip)} `;
+-  // right side tip -> base (lobes offset by half a segment)
+-  for (let i = N - 1; i >= 0; i--) {
+-    const ta = t0 + seg * i + seg * 0.5;
+-    const peak = edge(Math.min(0.98, ta + seg * 0.12), -1, 1.25, s.width * 0.18);
+-    const valley = edge(Math.max(t0, ta - seg * 0.5), -1, 0.32);
+-    d += `Q ${fmt(peak)} ${fmt(valley)} `;
+-  }
+-  d += "Z";
+-  const rib = pts
+-    .filter((_, i) => i <= pts.length * 0.85)
+-    .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+-    .join(" ");
+-  return { d, rib };
+-};
+-
+-const Frond: React.FC<{ s: FrondSpec; fill: string; rib: string; x: number; y: number; mirror?: boolean }> = ({
+-  s,
+-  fill,
+-  rib,
+-  x,
+-  y,
+-  mirror,
+-}) => {
+-  const p = frondPaths(s);
+-  return (
+-    <g transform={`translate(${x} ${y})${mirror ? " scale(-1 1)" : ""}`}>
+-      <path d={p.d} fill={fill} stroke={OUTLINE} strokeWidth={OW} strokeLinejoin="round" />
+-      <polyline points={p.rib} fill="none" stroke={rib} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+-    </g>
+-  );
+-};
+-
+-// Back crown of fronds (static spec + sway phase).
+-const crown: { x: number; a: number; len: number; bend: number; w: number; ph: number; deep: boolean }[] = [
+-  { x: -30, a: -30, len: 186, bend: -20, w: 27, ph: 0.0, deep: true },
+-  { x: 30, a: 30, len: 190, bend: 20, w: 27, ph: 1.7, deep: true },
+-  { x: -14, a: -12, len: 222, bend: -14, w: 30, ph: 0.9, deep: false },
+-  { x: 16, a: 13, len: 218, bend: 14, w: 30, ph: 2.4, deep: false },
+-  { x: 1, a: 1, len: 236, bend: 8, w: 31, ph: 1.3, deep: true },
+-];
+-
+-// Arm-frond poses, in the arm's own mirrored frame (+angle = outward).
+-type ArmFrond = { angle: number; bend: number; length: number };
+-const armIdle: ArmFrond = { angle: 112, bend: 30, length: 150 };
+-const armPoses: Record<FernPose, { front: ArmFrond; back: ArmFrond }> = {
+-  idle: { front: armIdle, back: armIdle },
+-  // "Well, actually...": front frond raised up and out, tip curled in like a finger.
+-  explain: { front: { angle: 64, bend: -84, length: 160 }, back: armIdle },
+-  point: { front: { angle: 84, bend: -6, length: 176 }, back: armIdle },
+-  shrug: { front: { angle: 86, bend: -70, length: 150 }, back: { angle: 86, bend: -70, length: 150 } },
+-  stretch: { front: { angle: 34, bend: -8, length: 168 }, back: { angle: 34, bend: -8, length: 168 } },
+-};
+-
+-const lerpArm = (a: ArmFrond, b: ArmFrond, t: number): ArmFrond => ({
+-  angle: lerp(a.angle, b.angle, t),
+-  bend: lerp(a.bend, b.bend, t),
+-  length: lerp(a.length, b.length, t),
+-});
+-
+-// ---------------------------------------------------------------------------
+-// Face
+-// ---------------------------------------------------------------------------
+-type FernFace = {
+-  lid: number; // upper lid 0 open .. 1 closed
+-  lidTilt: number; // + lowers the inner corner
+-  lidBottom?: number;
+-  look: { x: number; y: number };
+-  brow: [number, number, number];
+-  browF?: [number, number, number];
+-  mouth: "content" | "flat" | "smile" | "talk";
+-  blush: number;
+-};
+-
+-const faces: Record<FernExpression, FernFace> = {
+-  sleepy: { lid: 0.56, lidTilt: 6, look: { x: 0, y: 3 }, brow: [-6, -9, -7], mouth: "content", blush: 0.3 },
+-  explaining: {
+-    lid: 0.36,
+-    lidTilt: 0,
+-    look: { x: 4, y: 0 },
+-    brow: [-8, -11, -8],
+-    browF: [-17, -23, -16],
+-    mouth: "talk",
+-    blush: 0.3,
+-  },
+-  unimpressed: { lid: 0.6, lidTilt: -4, look: { x: 6, y: 2 }, brow: [-4, -5, -4], mouth: "flat", blush: 0.12 },
+-  happy: { lid: 0.3, lidTilt: 0, lidBottom: 0.25, look: { x: 0, y: 0 }, brow: [-10, -15, -11], mouth: "smile", blush: 0.5 },
+-};
+-
+-const ERX = 21;
+-const ERY = 23;
+-const IRIS = 13.5;
+-
+-const FernEye: React.FC<{ cx: number; side: -1 | 1; face: FernFace; lidExtra: number; clipId: string }> = ({
+-  cx,
+-  side,
+-  face,
+-  lidExtra,
+-  clipId,
+-}) => {
+-  const cy = EYE_Y;
+-  const lid = Math.min(1, Math.max(face.lid, lidExtra));
+-  if (lid > 0.92) {
+-    const ox = cx + side * ERX * 0.9;
+-    return (
+-      <g>
+-        <path d={`M ${cx - ERX * 0.9} ${cy + 3} Q ${cx} ${cy + ERY * 0.5} ${cx + ERX * 0.9} ${cy + 3}`}
+-          fill="none" stroke={OUTLINE} strokeWidth={FW + 0.5} strokeLinecap="round" />
+-        <path d={`M ${ox} ${cy + 3} l ${side * 10} ${3} M ${ox - side * 6} ${cy + 7} l ${side * 7} ${7}`}
+-          stroke={OUTLINE} strokeWidth={4} strokeLinecap="round" />
+-      </g>
+-    );
+-  }
+-  const top = cy - ERY - 2;
+-  const lidY = cy - ERY + 2 * ERY * lid;
+-  const tilt = Math.tan(rad(face.lidTilt)) * ERX;
+-  const xIn = cx - side * (ERX + 3);
+-  const xOut = cx + side * (ERX + 3);
+-  const ix = cx + face.look.x;
+-  const iy = cy + face.look.y + 3;
+-  const lb = face.lidBottom ?? 0;
+-  const lbY = cy + ERY - 2 * ERY * lb;
+-  // Lashes start where the lid line meets the outer edge of the eye.
+-  const ly = lidY - tilt;
+-  const lx = cx + side * ERX * Math.sqrt(Math.max(0, 1 - ((ly - cy) / ERY) ** 2));
+-  return (
+-    <g>
+-      <defs>
+-        <clipPath id={clipId}>
+-          <ellipse cx={cx} cy={cy} rx={ERX} ry={ERY} />
+-        </clipPath>
+-      </defs>
+-      <ellipse cx={cx} cy={cy} rx={ERX} ry={ERY} fill="#ffffff" />
+-      <g clipPath={`url(#${clipId})`}>
+-        <circle cx={ix} cy={iy} r={IRIS} fill={C.leafDeep} />
+-        <circle cx={ix} cy={iy} r={IRIS * 0.55} fill={OUTLINE} />
+-        <circle cx={ix + 3.5} cy={iy - 4} r={3.3} fill="#ffffff" />
+-        <path d={`M ${xIn} ${top} L ${xOut} ${top} L ${xOut} ${lidY - tilt} L ${xIn} ${lidY + tilt} Z`} fill={C.pot} />
+-        <path d={`M ${xIn} ${lidY + tilt} L ${xOut} ${lidY - tilt}`} stroke={OUTLINE} strokeWidth={FW} />
+-        {lb > 0.02 && (
+-          <>
+-            <path d={`M ${cx - ERX - 3} ${cy + ERY + 3} L ${cx - ERX - 3} ${lbY + 5} Q ${cx} ${lbY - 5} ${cx + ERX + 3} ${lbY + 5} L ${cx + ERX + 3} ${cy + ERY + 3} Z`} fill={C.pot} />
+-            <path d={`M ${cx - ERX - 3} ${lbY + 5} Q ${cx} ${lbY - 5} ${cx + ERX + 3} ${lbY + 5}`} fill="none" stroke={OUTLINE} strokeWidth={FW - 1} />
+-          </>
+-        )}
+-      </g>
+-      <ellipse cx={cx} cy={cy} rx={ERX} ry={ERY} fill="none" stroke={OUTLINE} strokeWidth={FW} />
+-      {/* long lashes sweeping out from the lid line's outer end */}
+-      <path d={`M ${lx} ${ly} l ${side * 13} ${-4} M ${lx - side * 5} ${ly - 3} l ${side * 10} ${-10} M ${lx - side * 11} ${ly - 4} l ${side * 5} ${-12}`}
+-        stroke={OUTLINE} strokeWidth={4} strokeLinecap="round" />
+-    </g>
+-  );
+-};
+-
+-const FernFaceView: React.FC<{ expression: FernExpression; blink: number; yawn: number; mouthOpen: number; uid: string; asleep?: number }> = ({
+-  expression,
+-  blink,
+-  yawn,
+-  mouthOpen,
+-  uid,
+-  asleep = 0,
+-}) => {
+-  const face = faces[expression];
+-  const lidExtra = Math.max(blink, asleep, yawn > 0.25 ? lerp(face.lid, 1, Math.min(1, (yawn - 0.25) / 0.5)) : 0);
+-  const eyes: [number, -1 | 1][] = [
+-    [FACE_X - EYE_DX, -1],
+-    [FACE_X + EYE_DX, 1],
+-  ];
+-  const mx = FACE_X + 2;
+-  const my = -62;
+-  const line = { fill: "none", stroke: OUTLINE, strokeWidth: FW, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+-  let mouth: React.ReactNode;
+-  if (yawn > 0.05) {
+-    const h = 5 + yawn * 22;
+-    mouth = (
+-      <g>
+-        <ellipse cx={mx} cy={my + h * 0.35} rx={10 + yawn * 6} ry={h} fill={MOUTH_DARK} stroke={OUTLINE} strokeWidth={FW - 0.5} />
+-        {h > 12 && <ellipse cx={mx} cy={my + h * 0.35 + h * 0.55} rx={7 + yawn * 3} ry={h * 0.3} fill={TONGUE} />}
+-      </g>
+-    );
+-  } else if (mouthOpen > 0.04 || face.mouth === "talk") {
+-    const o = face.mouth === "talk" ? Math.max(mouthOpen, 0.25) : mouthOpen;
+-    const h = 3 + o * 13;
+-    mouth = (
+-      <g>
+-        <ellipse cx={mx} cy={my + h * 0.4} rx={11} ry={h} fill={MOUTH_DARK} stroke={OUTLINE} strokeWidth={FW - 0.5} />
+-        {h > 8 && <ellipse cx={mx} cy={my + h * 0.9} rx={6} ry={h * 0.35} fill={TONGUE} />}
+-      </g>
+-    );
+-  } else if (face.mouth === "flat") {
+-    mouth = <path d={`M ${mx - 12} ${my + 2} Q ${mx + 2} ${my + 3} ${mx + 13} ${my - 1}`} {...line} />;
+-  } else if (face.mouth === "smile") {
+-    mouth = <path d={`M ${mx - 15} ${my - 2} Q ${mx} ${my + 13} ${mx + 15} ${my - 2}`} {...line} />;
+-  } else {
+-    // content: small wry smile, one corner tucked up
+-    mouth = (
+-      <g>
+-        <path d={`M ${mx - 11} ${my + 1} Q ${mx + 2} ${my + 6} ${mx + 13} ${my - 4}`} {...line} />
+-        <path d={`M ${mx + 11} ${my - 7} Q ${mx + 16} ${my - 4} ${mx + 15} ${my + 1}`} {...line} strokeWidth={FW - 1.5} />
+-      </g>
+-    );
+-  }
+-  return (
+-    <g>
+-      {eyes.map(([ex, side]) => (
+-        <ellipse key={`c${side}`} cx={ex + side * 14} cy={-74} rx={15} ry={9} fill={BLUSH} opacity={face.blush} />
+-      ))}
+-      {eyes.map(([ex, side]) => (
+-        <FernEye key={side} cx={ex} side={side} face={face} lidExtra={lidExtra} clipId={`fern-${uid}-${side}`} />
+-      ))}
+-      {/* slim half-moon reading glasses, perched low */}
+-      <g stroke={OUTLINE} strokeWidth={3.5} strokeLinejoin="round" strokeLinecap="round">
+-        {eyes.map(([ex, side]) => (
+-          <path key={`g${side}`} d={`M ${ex - 25} ${EYE_Y + 14} L ${ex + 25} ${EYE_Y + 14} Q ${ex + 23} ${EYE_Y + 31} ${ex} ${EYE_Y + 31} Q ${ex - 23} ${EYE_Y + 31} ${ex - 25} ${EYE_Y + 14} Z`}
+-            fill="rgba(169, 219, 251, 0.35)" />
+-        ))}
+-        <path d={`M ${FACE_X - EYE_DX + 25} ${EYE_Y + 17} Q ${FACE_X} ${EYE_Y + 10} ${FACE_X + EYE_DX - 25} ${EYE_Y + 17}`} fill="none" />
+-      </g>
+-      {/* brows */}
+-      {eyes.map(([ex, side]) => {
+-        const b = side === 1 && face.browF ? face.browF : face.brow;
+-        const yawnLift = yawn * 6;
+-        const top = EYE_Y - ERY - yawnLift;
+-        return (
+-          <path key={`b${side}`} d={`M ${ex + side * 14} ${top + b[0]} Q ${ex} ${top + b[1] - 4} ${ex - side * 13} ${top + b[2]}`}
+-            fill="none" stroke={C.leafDeep} strokeWidth={7} strokeLinecap="round" />
+-        );
+-      })}
+-      {mouth}
+-    </g>
+-  );
+-};
+-
+-// ---------------------------------------------------------------------------
+-// Fern
+-// ---------------------------------------------------------------------------
+-export const Fern: React.FC<FernProps> = ({
+-  x,
+-  y,
+-  scale = 1,
+-  facing = "right",
+-  expression,
+-  pose = "idle",
+-  poseProgress = 1,
+-  mouthOpen = 0,
+-  yawn: yawnProp,
+-  autoYawn,
+-  yawnEvery = 150,
+-  animOffset = 0,
+-  shadow = true,
+-  asleep = 0,
+-}) => {
+-  const frame = useCurrentFrame();
+-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+-  const f = frame + animOffset;
+-  const p = Easing.inOut(Easing.cubic)(Math.min(1, Math.max(0, poseProgress)));
+-
+-  // Automatic yawn: 48-frame swell starting 30 frames into each cycle.
+-  let yawn = 0;
+-  if (yawnProp !== undefined) {
+-    yawn = yawnProp;
+-  } else if (autoYawn ?? pose === "idle") {
+-    const t = (((f - 30) % yawnEvery) + yawnEvery) % yawnEvery;
+-    if (t < 48) yawn = Math.pow(Math.sin((Math.PI * t) / 48), 1.4);
+-  }
+-
+-  // Slow blink (sleepy plants blink slowly): every 120 frames, 10 frames.
+-  const bt = (((f + 70) % 120) + 120) % 120;
+-  const blink = bt < 10 ? Math.sin((Math.PI * bt) / 10) : 0;
+-
+-  // Slow sway, ~4.5s.
+-  const sway = Math.sin((f / 30) * ((2 * Math.PI) / 4.5));
+-  const breathe = Math.sin((f / 30) * ((2 * Math.PI) / 3.6));
+-
+-  const target = armPoses[pose];
+-  let front = lerpArm(armIdle, target.front, p);
+-  let back = lerpArm(armIdle, target.back, p);
+-  // Yawn: both arm-fronds stretch up.
+-  front = lerpArm(front, armPoses.stretch.front, yawn * 0.85);
+-  back = lerpArm(back, armPoses.stretch.back, yawn * 0.85);
+-  // Idle droop sway; small "explaining" wiggle on a raised frond.
+-  front = { ...front, angle: front.angle + sway * 3, bend: front.bend + breathe * 3 };
+-  back = { ...back, angle: back.angle - sway * 3, bend: back.bend + breathe * 3 };
+-  if (pose === "explain") front = { ...front, bend: front.bend + Math.sin(f * 0.25) * 6 * p };
+-  if (pose === "point") front = { ...front, angle: front.angle + Math.sin(f * 0.3) * 2 * p };
+-
+-  const squash = 1 + yawn * 0.035 + breathe * 0.006;
+-  const potTilt = sway * 1.2;
+-
+-  const potPath = `M ${-BODY_TOP_HW} ${POT_TOP + RIM_H - 2} L ${BODY_TOP_HW} ${POT_TOP + RIM_H - 2}
+-    L ${BODY_BOT_HW + 2} -22 Q ${BODY_BOT_HW} 0 ${BODY_BOT_HW - 22} 0
+-    L ${-BODY_BOT_HW + 22} 0 Q ${-BODY_BOT_HW} 0 ${-BODY_BOT_HW - 2} -22 Z`;
+-
+-  const VB_X = -320;
+-  const VB_Y = -520;
+-  const VB_W = 640;
+-  const VB_H = 560;
+-
+-  return (
+-    <svg
+-      width={VB_W * scale}
+-      height={VB_H * scale}
+-      viewBox={`${VB_X} ${VB_Y} ${VB_W} ${VB_H}`}
+-      style={{ position: "absolute", left: x + VB_X * scale, top: y + VB_Y * scale, overflow: "visible" }}
+-    >
+-      {shadow && <ellipse cx={0} cy={2} rx={96} ry={12} fill="rgba(13, 42, 68, 0.18)" />}
+-      <g transform={facing === "left" ? "scale(-1 1)" : undefined}>
+-        <g transform={`rotate(${potTilt} 0 0) scale(1 ${squash})`}>
+-          {/* soil */}
+-          <ellipse cx={0} cy={POT_TOP + 2} rx={RIM_HW - 12} ry={16} fill={C.soil} stroke={OUTLINE} strokeWidth={OW} />
+-          {/* back crown */}
+-          {crown.map((c, i) => {
+-            const s = sway * (4 + i * 0.4) + Math.sin(f / 30 * 1.3 + c.ph) * 1.5;
+-            const lift = yawn * 6 * Math.sign(c.a || 1) * -1;
+-            return (
+-              <Frond key={i} x={c.x} y={POT_TOP + 4}
+-                s={{ angle: c.a + s + lift, length: c.len * (1 + yawn * 0.04), bend: c.bend + s * 0.6, width: c.w, lobes: 8 }}
+-                fill={c.deep ? C.leafDeep : C.leaf} rib={c.deep ? C.leafDarker : C.leafDeep} />
+-            );
+-          })}
+-          {/* a small flower tucked among the fronds */}
+-          <g transform={`translate(${-58 + sway * 3} ${POT_TOP - 88}) rotate(${sway * 6})`}>
+-            <path d="M 0 0 Q 4 40 2 92" fill="none" stroke={OUTLINE} strokeWidth={OW + 5} strokeLinecap="round" />
+-            <path d="M 0 0 Q 4 40 2 92" fill="none" stroke={C.leafDeep} strokeWidth={5} strokeLinecap="round" />
+-            {[0, 72, 144, 216, 288].map((a) => (
+-              <ellipse key={a} cx={0} cy={-15} rx={11} ry={16} transform={`rotate(${a})`} fill={C.flower} stroke={OUTLINE} strokeWidth={4.5} />
+-            ))}
+-            <circle cx={0} cy={0} r={9} fill={C.glasses} stroke={OUTLINE} strokeWidth={4} />
+-          </g>
+-          {/* pot body */}
+-          <path d={potPath} fill={C.pot} stroke={OUTLINE} strokeWidth={OW} strokeLinejoin="round" />
+-          <path d={`M ${-BODY_TOP_HW + 18} ${POT_TOP + RIM_H + 6} L ${-BODY_BOT_HW + 12} -16`} stroke={C.potShade} strokeWidth={14} strokeLinecap="round" />
+-          {/* rim */}
+-          <rect x={-RIM_HW} y={POT_TOP} width={RIM_HW * 2} height={RIM_H} rx={12} fill={C.rim} stroke={OUTLINE} strokeWidth={OW} />
+-          <path d={`M ${-RIM_HW + 16} ${POT_TOP + 10} L ${RIM_HW - 40} ${POT_TOP + 10}`} stroke={C.rimShade === C.rim ? "#fff" : "#ff9c8c"} strokeWidth={5} strokeLinecap="round" />
+-          <FernFaceView expression={expression} blink={blink} yawn={yawn} mouthOpen={mouthOpen} uid={uid} asleep={asleep} />
+-          {/* arm fronds drape over the rim */}
+-          <Frond x={-70} y={POT_TOP + 6} mirror s={{ ...back, width: 30, lobes: 7 }} fill={C.leafLight} rib={C.leafDeep} />
+-          <Frond x={70} y={POT_TOP + 6} s={{ ...front, width: 30, lobes: 7 }} fill={C.leafLight} rib={C.leafDeep} />
+-        </g>
+-      </g>
+-    </svg>
+-  );
+-};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/characters-s1/cast.ts src/characters-s1/cast.ts
+--- docs/superpowers/sdd/snap/base1/src/characters-s1/cast.ts	2026-12-07 10:18:06
++++ src/characters-s1/cast.ts	1970-01-01 08:00:00
+@@ -1,172 +0,0 @@
+-// Per-character look for the human cast of "Why Does That Happen?".
+-// Clothing/props use the channel palette (theme.ts) and tonal shades of it;
+-// skin, hair and iris colors are the only exceptions.
+-
+-export type CharacterId = "jess" | "max";
+-
+-export type HairStyle = "puffs" | "swoosh";
+-export type TopStyle = "tee" | "overshirt" | "rashguard";
+-export type LegStyle = "pants" | "cargoShorts" | "swimShorts";
+-
+-export type CastMember = {
+-  name: string;
+-  skin: string;
+-  skinShade: string;
+-  hair: string;
+-  hairShade: string;
+-  hairStyle: HairStyle;
+-  iris: string;
+-  topStyle: TopStyle;
+-  top: string; // main garment color
+-  topShade: string; // folds, hems
+-  accent: string; // trims, patches, cuffs
+-  accentShade: string;
+-  over?: string; // open overshirt color
+-  overShade?: string;
+-  sleeve: string; // arm/sleeve color
+-  shortSleeves: boolean;
+-  legStyle: LegStyle;
+-  pants: string;
+-  pantsShade: string;
+-  pantCuff?: string; // rolled-up cuff color
+-  socks?: string;
+-  shoes: string;
+-  shoeTrim: string;
+-  soles: string;
+-  highTops: boolean;
+-  /** Eye white radii (x, y) and iris radius at headScale 1. */
+-  eye: { rx: number; ry: number; iris: number };
+-  sunglassesOnHead?: boolean;
+-  /** Upper lashes at the outer eye corners. */
+-  lashes?: boolean;
+-  /** Body width multiplier: distinct silhouettes. */
+-  build: number;
+-  /** Arm length multiplier. */
+-  armLength?: number;
+-  /** Leg length multiplier (lankier silhouettes). */
+-  legLength?: number;
+-  /** Overall height multiplier. */
+-  height: number;
+-  /** Head size multiplier (about the neck) on top of `height`. */
+-  headScale: number;
+-  /** Frame offset so blinks/breathing don't sync across the cast. */
+-  animOffset: number;
+-  /** swimShorts: hem position as a fraction of the thigh (default 1.04 = just past the knee). */
+-  shortsLength?: number;
+-  /** Bare feet instead of shoes (swimwear). */
+-  barefoot?: boolean;
+-  /** rashguard: contrast stripe colour across the chest / down the sleeves. */
+-  stripe?: string;
+-};
+-
+-/** Shared outline: deep ink. */
+-export const OUTLINE = "#0d2a44";
+-export const OUTLINE_W = 6;
+-/** Face-feature line weight (eyes, mouth, brows use this). */
+-export const FEATURE_W = 5;
+-/** Mouth interior (deep coral shade) and tongue (coral). */
+-export const MOUTH_DARK = "#7c2a22";
+-export const TONGUE = "#ff7d6b";
+-export const BLUSH = "#ff6b57";
+-
+-export const cast: Record<CharacterId, CastMember> = {
+-  jess: {
+-    name: "Jess",
+-    skin: "#c98d63",
+-    skinShade: "#ad7149",
+-    hair: "#2a1a14",
+-    hairShade: "#4a3127",
+-    hairStyle: "puffs",
+-    iris: "#5b3620",
+-    topStyle: "tee",
+-    top: "#ff6b57", // coral
+-    topShade: "#d94a38",
+-    accent: "#ffc531", // sunshine yellow
+-    accentShade: "#e8a400",
+-    sleeve: "#ff6b57",
+-    shortSleeves: true,
+-    legStyle: "pants",
+-    pants: "#2f8fd6", // deep sky (denim)
+-    pantsShade: "#2577b5",
+-    pantCuff: "#a9dbfb",
+-    shoes: "#ffffff",
+-    shoeTrim: "#ff6b57",
+-    soles: "#e4f4fe",
+-    highTops: false,
+-    eye: { rx: 18.5, ry: 22, iris: 13 },
+-    lashes: true,
+-    build: 0.92,
+-    height: 0.84,
+-    headScale: 1.17,
+-    animOffset: 0,
+-  },
+-  max: {
+-    name: "Max",
+-    skin: "#f2c8a5",
+-    skinShade: "#dea67d",
+-    hair: "#8a4f2a",
+-    hairShade: "#6b3a1d",
+-    hairStyle: "swoosh",
+-    iris: "#2a6d9c",
+-    topStyle: "overshirt",
+-    top: "#fff8ea", // cream tee
+-    topShade: "#f0e2c8",
+-    accent: "#ffc531", // sun graphic
+-    accentShade: "#e8a400",
+-    over: "#5bb8f5", // open sky-blue overshirt
+-    overShade: "#2f8fd6",
+-    sleeve: "#5bb8f5",
+-    shortSleeves: false,
+-    legStyle: "cargoShorts",
+-    pants: "#e8a400", // deep sunshine cargo shorts
+-    pantsShade: "#c78c00",
+-    socks: "#ffffff",
+-    shoes: "#ff6b57",
+-    shoeTrim: "#ffffff",
+-    soles: "#ffffff",
+-    highTops: true,
+-    eye: { rx: 15.5, ry: 18, iris: 11 },
+-    sunglassesOnHead: true,
+-    build: 0.98,
+-    legLength: 1.14,
+-    armLength: 1.12,
+-    height: 1.1,
+-    headScale: 0.97,
+-    animOffset: 41,
+-  },
+-};
+-
+-/**
+- * Optional wardrobe overrides (pass as <Character outfit={...}/>). Modest
+- * swimwear for pool episodes: rash guards, swim/board shorts, bare feet.
+- */
+-export const SWIM_OUTFITS: Record<CharacterId, Partial<CastMember>> = {
+-  jess: {
+-    topStyle: "rashguard",
+-    top: "#ff6b57", // coral rash guard
+-    topShade: "#d94a38",
+-    stripe: "#ffc531",
+-    sleeve: "#ff6b57",
+-    shortSleeves: true,
+-    legStyle: "swimShorts",
+-    pants: "#2f8fd6", // deep-sky swim shorts
+-    pantsShade: "#2577b5",
+-    accent: "#ffc531",
+-    shortsLength: 0.72,
+-    barefoot: true,
+-  },
+-  max: {
+-    topStyle: "rashguard",
+-    top: "#5bb8f5", // sky rash guard, long sleeves
+-    topShade: "#2f8fd6",
+-    stripe: "#ffffff",
+-    sleeve: "#5bb8f5",
+-    shortSleeves: false,
+-    legStyle: "swimShorts",
+-    pants: "#ffc531", // sunshine board shorts
+-    pantsShade: "#e8a400",
+-    accent: "#ff6b57",
+-    shortsLength: 1.04,
+-    barefoot: true,
+-  },
+-};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/characters-s1/poses.ts src/characters-s1/poses.ts
+--- docs/superpowers/sdd/snap/base1/src/characters-s1/poses.ts	2026-12-07 10:18:06
++++ src/characters-s1/poses.ts	1970-01-01 08:00:00
+@@ -1,123 +0,0 @@
+-// Angle-driven pose table for the character rig.
+-//
+-// Arm angle convention (degrees), per arm in its own mirrored frame:
+-//   shoulder: 0 = hanging straight down, +90 = straight out sideways (away
+-//             from the body), 180 = straight up, negative = across the body.
+-//   elbow:    bend added to the shoulder angle for the forearm
+-//             (forearm world angle = shoulder + elbow).
+-//   upper/fore: optional length multipliers (foreshortening when a segment
+-//             points toward the camera).
+-// "front" is the arm on the side the character faces; "back" the other one.
+-
+-export type Pose =
+-  | "idle"
+-  | "wave"
+-  | "point"
+-  | "walk"
+-  | "think"
+-  | "worried"
+-  | "celebrate"
+-  | "hold"
+-  | "shrug";
+-
+-export type Expression =
+-  | "neutral"
+-  | "happy"
+-  | "curious"
+-  | "amazed"
+-  | "confused"
+-  | "laughing"
+-  | "smug"
+-  | "shocked"
+-  | "thinking"
+-  | "teary"
+-  | "pain"
+-  | "relieved"
+-  | "grossed"
+-  | "dizzy";
+-
+-export type HandShape = "mitt" | "open" | "point";
+-
+-export type ArmPose = {
+-  shoulder: number;
+-  elbow: number;
+-  upper?: number;
+-  fore?: number;
+-  hand?: HandShape;
+-};
+-
+-export type PoseDef = {
+-  front: ArmPose;
+-  back: ArmPose;
+-  /** Upper-body lean toward the facing direction (deg). */
+-  lean: number;
+-  /** Head tilt toward the facing direction (deg). */
+-  headTilt: number;
+-  /** Shoulders raised (px, hunched when worried). */
+-  shoulderLift: number;
+-};
+-
+-const idleArm: ArmPose = { shoulder: 9, elbow: -10, hand: "mitt" };
+-
+-export const poses: Record<Pose, PoseDef> = {
+-  idle: { front: idleArm, back: idleArm, lean: 0, headTilt: 0, shoulderLift: 0 },
+-  // Wave: elbow oscillation is added at render time.
+-  wave: {
+-    front: { shoulder: 126, elbow: 14, hand: "open" },
+-    back: idleArm,
+-    lean: -2,
+-    headTilt: 4,
+-    shoulderLift: 0,
+-  },
+-  point: {
+-    front: { shoulder: 94, elbow: -4, hand: "point" },
+-    back: { shoulder: 12, elbow: -14, hand: "mitt" },
+-    lean: 3,
+-    headTilt: 2,
+-    shoulderLift: 0,
+-  },
+-  // Walk arm/leg swing is generated at render time from the frame.
+-  walk: { front: idleArm, back: idleArm, lean: 3, headTilt: 0, shoulderLift: 0 },
+-  // Front hand on chin (upper arm foreshortened: elbow toward camera),
+-  // back arm folded across the chest supporting the elbow.
+-  think: {
+-    front: { shoulder: 9, elbow: -171, upper: 0.55, hand: "mitt" },
+-    back: { shoulder: -30, elbow: -72, hand: "mitt" },
+-    lean: 0,
+-    headTilt: 7,
+-    shoulderLift: 0,
+-  },
+-  // Both hands drawn up to the chest, shoulders hunched.
+-  worried: {
+-    front: { shoulder: -4, elbow: -150, hand: "mitt" },
+-    back: { shoulder: -4, elbow: -150, hand: "mitt" },
+-    lean: -2,
+-    headTilt: -4,
+-    shoulderLift: 7,
+-  },
+-  celebrate: {
+-    front: { shoulder: 136, elbow: 8, hand: "open" },
+-    back: { shoulder: 136, elbow: 8, hand: "open" },
+-    lean: 0,
+-    headTilt: 0,
+-    shoulderLift: 0,
+-  },
+-  // Elbows out, forearms up and outward, palms up, shoulders raised.
+-  shrug: {
+-    front: { shoulder: 34, elbow: 78, fore: 0.95, hand: "open" },
+-    back: { shoulder: 34, elbow: 78, fore: 0.95, hand: "open" },
+-    lean: 0,
+-    headTilt: -7,
+-    shoulderLift: 9,
+-  },
+-  // Hands in front of the chest at ~(±29, -206) local px: place props there.
+-  hold: {
+-    front: { shoulder: 10, elbow: -90, fore: 0.6, hand: "mitt" },
+-    back: { shoulder: 10, elbow: -90, fore: 0.6, hand: "mitt" },
+-    lean: 0,
+-    headTilt: 0,
+-    shoulderLift: 0,
+-  },
+-};
+-
+-export const idlePose = poses.idle;
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/characters-s1/useMouth.ts src/characters-s1/useMouth.ts
+--- docs/superpowers/sdd/snap/base1/src/characters-s1/useMouth.ts	2026-12-07 10:18:06
++++ src/characters-s1/useMouth.ts	1970-01-01 08:00:00
+@@ -1,51 +0,0 @@
+-import { useAudioData, visualizeAudio } from "@remotion/media-utils";
+-import { useCurrentFrame, useVideoConfig } from "remotion";
+-
+-// Defaults calibrated against the "Why Does That Happen?" ep01 voices
+-// (mean of the lowest 12 of 32 FFT bins): pauses sit at ~0.000-0.009, quiet
+-// speech ~0.015-0.04 (Jess, Max), Fern peaks ~0.095. See render-report.md.
+-const SAMPLES = 32;
+-const BINS = 12;
+-export const MOUTH_THRESHOLD = 0.012;
+-export const MOUTH_FULL_OPEN = 0.07;
+-
+-export type MouthOptions = {
+-  /** Level below which the mouth is closed. */
+-  threshold?: number;
+-  /** Level at which the mouth is fully open. */
+-  fullOpen?: number;
+-  /** Average with the previous frame's level (less flicker). Default true. */
+-  smooth?: boolean;
+-};
+-
+-const levelAt = (audioData: Parameters<typeof visualizeAudio>[0]["audioData"], f: number, fps: number) => {
+-  const bins = visualizeAudio({ audioData, frame: f, fps, numberOfSamples: SAMPLES });
+-  let sum = 0;
+-  for (let i = 0; i < BINS; i++) sum += bins[i] ?? 0;
+-  return sum / BINS;
+-};
+-
+-/**
+- * Mouth openness 0..1 for the current frame, from the volume of `audioSrc`.
+- * Returns 0 while the audio is still loading, before/after the audio, and
+- * whenever the volume is below the silence threshold.
+- *
+- * `frameOffset` is the frame (in the current Sequence) at which the audio starts.
+- */
+-export const useMouth = (audioSrc: string, frameOffset = 0, opts: MouthOptions = {}): number => {
+-  const frame = useCurrentFrame();
+-  const { fps } = useVideoConfig();
+-  const audioData = useAudioData(audioSrc);
+-  if (!audioData) return 0;
+-  const threshold = opts.threshold ?? MOUTH_THRESHOLD;
+-  const fullOpen = opts.fullOpen ?? MOUTH_FULL_OPEN;
+-
+-  const f = frame - frameOffset;
+-  // Stop one frame early so the last frame of speech never lingers.
+-  if (f < 0 || (f + 1) / fps >= audioData.durationInSeconds) return 0;
+-
+-  let level = levelAt(audioData, f, fps);
+-  if (opts.smooth !== false && f > 0) level = level * 0.65 + levelAt(audioData, f - 1, fps) * 0.35;
+-  if (level < threshold) return 0;
+-  return Math.min(1, (level - threshold) / (fullOpen - threshold));
+-};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/kit/Halftone.tsx src/kit/Halftone.tsx
+--- docs/superpowers/sdd/snap/base1/src/kit/Halftone.tsx	1970-01-01 08:00:00
++++ src/kit/Halftone.tsx	2026-12-07 10:18:52
+@@ -0,0 +1,18 @@
++import React from "react";
++import { ink } from "./palette";
++
++const dots = (id: string, color: string, sp: number, r: number) => (
++  <pattern id={id} width={sp} height={sp} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
++    <circle cx={sp / 2} cy={sp / 2} r={r} fill={color} />
++  </pattern>
++);
++
++/** SVG <defs> registering the halftone dot fills: ht-navy, ht-brick, ht-mustard, ht-khaki. */
++export const HalftoneDefs: React.FC = () => (
++  <defs>
++    {dots("ht-navy", ink.navy, 10, 3)}
++    {dots("ht-brick", ink.brick, 12, 3.4)}
++    {dots("ht-mustard", ink.mustard, 10, 3)}
++    {dots("ht-khaki", ink.khaki, 10, 3)}
++  </defs>
++);
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/kit/Paper.tsx src/kit/Paper.tsx
+--- docs/superpowers/sdd/snap/base1/src/kit/Paper.tsx	1970-01-01 08:00:00
++++ src/kit/Paper.tsx	2026-12-07 10:18:52
+@@ -0,0 +1,32 @@
++import React from "react";
++import { AbsoluteFill } from "remotion";
++import { ink } from "./palette";
++
++const W = 1080;
++const H = 1920;
++
++/** Full-frame cream sheet with grain and an inset off-black frame. */
++export const Paper: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
++  <AbsoluteFill style={{ backgroundColor: ink.paper }}>
++    {children}
++    <svg
++      width={W}
++      height={H}
++      viewBox={`0 0 ${W} ${H}`}
++      style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}
++    >
++      <defs>
++        <filter id="paper-grain" x="0" y="0" width="100%" height="100%">
++          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={4} result="n" />
++          <feColorMatrix
++            type="matrix"
++            values="0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 0 0.1  0 0 0 -1.6 1.0"
++          />
++        </filter>
++      </defs>
++      <rect width={W} height={H} filter="url(#paper-grain)" opacity={0.28} />
++      <rect x={14} y={14} width={W - 28} height={H - 28} fill="none" stroke={ink.paper} strokeWidth={28} />
++      <rect x={28} y={28} width={W - 56} height={H - 56} fill="none" stroke={ink.outline} strokeWidth={5} />
++    </svg>
++  </AbsoluteFill>
++);
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/kit/SafeAreaGuide.tsx src/kit/SafeAreaGuide.tsx
+--- docs/superpowers/sdd/snap/base1/src/kit/SafeAreaGuide.tsx	1970-01-01 08:00:00
++++ src/kit/SafeAreaGuide.tsx	2026-12-07 10:18:52
+@@ -0,0 +1,15 @@
++import React from "react";
++import { getInputProps } from "remotion";
++
++/** Red overlays on the Shorts UI zones: top 8%, bottom 22%, right 12%. Only when props.guides === true. */
++export const SafeAreaGuide: React.FC = () => {
++  if (getInputProps().guides !== true) return null;
++  const c = "rgba(255,0,0,0.28)";
++  return (
++    <>
++      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 154, background: c }} />
++      <div style={{ position: "absolute", left: 0, top: 1498, width: 1080, height: 422, background: c }} />
++      <div style={{ position: "absolute", left: 950, top: 154, width: 130, height: 1344, background: c }} />
++    </>
++  );
++};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/kit/Stamp.tsx src/kit/Stamp.tsx
+--- docs/superpowers/sdd/snap/base1/src/kit/Stamp.tsx	1970-01-01 08:00:00
++++ src/kit/Stamp.tsx	2026-12-07 10:18:52
+@@ -0,0 +1,54 @@
++import React from "react";
++import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
++import { bodyFont } from "./fonts";
++import { ink } from "./palette";
++
++/** Rubber stamp thump: scales 1.6 -> 1 with a small shake. Positioned by centre (x, y). */
++export const Stamp: React.FC<{
++  text: string;
++  color?: string;
++  x: number;
++  y: number;
++  rotateDeg?: number;
++  enterFrame?: number;
++  fontSize?: number;
++}> = ({ text, color = ink.brick, x, y, rotateDeg = -8, enterFrame = 0, fontSize = 96 }) => {
++  const frame = useCurrentFrame();
++  const { fps } = useVideoConfig();
++  const t = frame - enterFrame;
++  if (t < 0) return null;
++  const p = spring({ frame: t, fps, config: { damping: 12, stiffness: 260, mass: 0.6 } });
++  const scale = interpolate(p, [0, 1], [1.6, 1]);
++  const opacity = interpolate(t, [0, 3], [0, 0.92], { extrapolateRight: "clamp" });
++  const shake = t < 8 ? Math.sin(t * 3.1) * (8 - t) * 0.5 : 0;
++  const w = text.length * fontSize * 0.62 + 56;
++  const h = fontSize + 44;
++  return (
++    <div
++      style={{
++        position: "absolute",
++        left: x - w / 2,
++        top: y - h / 2,
++        width: w,
++        height: h,
++        opacity,
++        transform: `translate(${shake}px, ${-shake * 0.6}px) rotate(${rotateDeg}deg) scale(${scale})`,
++        border: `8px solid ${color}`,
++        outline: `3px solid ${color}`,
++        outlineOffset: -20,
++        boxSizing: "border-box",
++        display: "flex",
++        alignItems: "center",
++        justifyContent: "center",
++        color,
++        fontFamily: bodyFont,
++        fontWeight: 700,
++        fontSize,
++        letterSpacing: 8,
++        lineHeight: 1,
++      }}
++    >
++      {text}
++    </div>
++  );
++};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/kit/Sunburst.tsx src/kit/Sunburst.tsx
+--- docs/superpowers/sdd/snap/base1/src/kit/Sunburst.tsx	1970-01-01 08:00:00
++++ src/kit/Sunburst.tsx	2026-12-07 10:18:52
+@@ -0,0 +1,34 @@
++import React from "react";
++import { ink } from "./palette";
++
++/** Alternating rays radiating from (cx, cy), drawn in SVG. Place inside an <svg>. */
++export const Sunburst: React.FC<{
++  cx: number;
++  cy: number;
++  rays?: number;
++  color?: string;
++  altColor?: string;
++  rotateDeg?: number;
++  radius?: number;
++}> = ({ cx, cy, rays = 24, color = ink.navy, altColor = ink.paper, rotateDeg = 0, radius = 2600 }) => {
++  const step = (Math.PI * 2) / rays;
++  const rot = (rotateDeg * Math.PI) / 180;
++  const paths = [];
++  for (let i = 0; i < rays; i++) {
++    const a0 = rot + i * step;
++    const a1 = a0 + step / 2;
++    paths.push(
++      <path
++        key={i}
++        d={`M${cx},${cy} L${cx + Math.cos(a0) * radius},${cy + Math.sin(a0) * radius} L${cx + Math.cos(a1) * radius},${cy + Math.sin(a1) * radius}Z`}
++        fill={color}
++      />,
++    );
++  }
++  return (
++    <g>
++      <circle cx={cx} cy={cy} r={radius} fill={altColor} />
++      {paths}
++    </g>
++  );
++};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/kit/TitleCard.tsx src/kit/TitleCard.tsx
+--- docs/superpowers/sdd/snap/base1/src/kit/TitleCard.tsx	1970-01-01 08:00:00
++++ src/kit/TitleCard.tsx	2026-12-07 10:18:52
+@@ -0,0 +1,84 @@
++import React from "react";
++import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
++import { titleFont } from "./fonts";
++import { ink } from "./palette";
++
++/** Brick ribbon over a giant mustard word with an extruded brick+outline shadow. Slams in from enterFrame. */
++export const TitleCard: React.FC<{
++  ribbon: string;
++  big: string;
++  enterFrame?: number;
++  /** Vertical position of the ribbon centre. */
++  y?: number;
++}> = ({ ribbon, big, enterFrame = 0, y = 380 }) => {
++  const frame = useCurrentFrame();
++  const { fps } = useVideoConfig();
++  const t = frame - enterFrame;
++  const pr = spring({ frame: t, fps, config: { damping: 11, stiffness: 190, mass: 0.7 } });
++  const pb = spring({ frame: t - 6, fps, config: { damping: 9, stiffness: 160, mass: 0.9 } });
++  const ribbonX = interpolate(pr, [0, 1], [-1100, 0]);
++  const bigScale = interpolate(pb, [0, 1], [2.4, 1]);
++  const bigOpacity = t < 6 ? 0 : 1;
++  if (t < 0) return null;
++
++  const bigY = y + 336;
++  const bigSize = 320;
++  const bigLen = 880;
++  const bigText = (fill: string, dx: number, dy: number, stroke: string, sw: number) => (
++    <text
++      x={510}
++      y={bigY}
++      textAnchor="middle"
++      fontFamily={titleFont}
++      fontSize={bigSize}
++      fill={fill}
++      textLength={bigLen}
++      lengthAdjust="spacingAndGlyphs"
++      transform={`translate(${dx},${dy})`}
++      stroke={stroke}
++      strokeWidth={sw}
++      strokeLinejoin="round"
++      paintOrder="stroke"
++    >
++      {big}
++    </text>
++  );
++  const ribbonPath = "M44,318 L976,300 L958,376 L976,452 L44,470 L62,394Z";
++
++  return (
++    <svg
++      width={1080}
++      height={1920}
++      viewBox="0 0 1080 1920"
++      style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}
++    >
++      <g transform={`translate(0,${y - 380}) rotate(-2.2 510 380)`}>
++        <g transform={`translate(${ribbonX},0)`}>
++          <path d={ribbonPath} fill={ink.outline} transform="translate(8,9)" />
++          <path d={ribbonPath} fill={ink.brick} stroke={ink.outline} strokeWidth={7} strokeLinejoin="round" />
++          <path d="M96,330 L930,316 M96,442 L930,456" stroke={ink.paper} strokeWidth={3} opacity={0.8} />
++          <text
++            x={510}
++            y={420}
++            textAnchor="middle"
++            fontFamily={titleFont}
++            fontSize={82}
++            fill={ink.paper}
++            textLength={800}
++            lengthAdjust="spacingAndGlyphs"
++          >
++            {ribbon}
++          </text>
++        </g>
++      </g>
++      <g
++        opacity={bigOpacity}
++        transform={`rotate(-2.2 510 ${y + 260}) translate(510 ${bigY - 120}) scale(${bigScale}) translate(-510 ${-(bigY - 120)})`}
++      >
++        {bigText(ink.brick, 14, 15, ink.brick, 10)}
++        {bigText(ink.outline, 7, 8, ink.outline, 22)}
++        {bigText(ink.mustard, 0, 0, ink.outline, 8)}
++      </g>
++    </svg>
++  );
++};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/kit/fonts.ts src/kit/fonts.ts
+--- docs/superpowers/sdd/snap/base1/src/kit/fonts.ts	1970-01-01 08:00:00
++++ src/kit/fonts.ts	2026-12-07 10:18:52
+@@ -0,0 +1,5 @@
++import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
++import { loadFont as loadOswald } from "@remotion/google-fonts/Oswald";
++
++export const titleFont: string = loadAnton().fontFamily;
++export const bodyFont: string = loadOswald("normal", { weights: ["500", "700"] }).fontFamily;
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/kit/palette.ts src/kit/palette.ts
+--- docs/superpowers/sdd/snap/base1/src/kit/palette.ts	1970-01-01 08:00:00
++++ src/kit/palette.ts	2026-12-07 10:18:52
+@@ -0,0 +1,11 @@
++// Values lifted from the approved StylePoster test frame.
++export const ink = {
++  paper: "#f2e6c8",
++  brick: "#b73a2b",
++  navy: "#1d2c4d",
++  mustard: "#e5a52e",
++  khaki: "#9a8f56",
++  outline: "#19151a",
++} as const;
++
++export const OUTLINE_W = 8;
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/props/SwimGoggles.tsx src/props/SwimGoggles.tsx
+--- docs/superpowers/sdd/snap/base1/src/props/SwimGoggles.tsx	2026-12-07 10:18:06
++++ src/props/SwimGoggles.tsx	1970-01-01 08:00:00
+@@ -1,55 +0,0 @@
+-import React from "react";
+-import { colors } from "../theme";
+-
+-const INK = colors.ink;
+-
+-/**
+- * Swim goggles as an SVG <g>, centred between the eyes at (0, 0).
+- * `eyeDx` = half the distance between eye centres; `headRx` = half head width
+- * (the strap spans it). Used by the human rig (`goggles` prop) and standalone.
+- * Lenses are tinted but see-through, so the wearer's eyes stay readable.
+- */
+-export const SwimGogglesGlyph: React.FC<{ eyeDx?: number; headRx?: number; lens?: number; strap?: boolean }> = ({
+-  eyeDx = 33,
+-  headRx = 92,
+-  lens = 1,
+-  strap = true,
+-}) => {
+-  const lw = 30 * lens;
+-  const lh = 27 * lens;
+-  const strapD = `M ${-headRx - 6} 4 Q 0 -10 ${headRx + 6} 4`;
+-  return (
+-    <g>
+-      {strap && <path d={strapD} fill="none" stroke={INK} strokeWidth={24} strokeLinecap="round" />}
+-      {strap && <path d={strapD} fill="none" stroke={colors.sky} strokeWidth={13} strokeLinecap="round" />}
+-      {strap && <path d={strapD} fill="none" stroke={colors.skyLight} strokeWidth={3} strokeLinecap="round" />}
+-      {[-1, 1].map((s) => {
+-        const x = s * eyeDx - lw;
+-        return (
+-          <g key={s}>
+-            {/* tinted lens */}
+-            <rect x={x} y={-lh} width={lw * 2} height={lh * 2} rx={lh * 0.85} fill="rgba(91, 184, 245, 0.32)" />
+-            {/* rubber gasket: ink outline + yellow ring */}
+-            <rect x={x} y={-lh} width={lw * 2} height={lh * 2} rx={lh * 0.85} fill="none" stroke={INK} strokeWidth={17} />
+-            <rect x={x} y={-lh} width={lw * 2} height={lh * 2} rx={lh * 0.85} fill="none" stroke={colors.sun} strokeWidth={9} />
+-            {/* glare */}
+-            <path d={`M ${x + 12} ${-lh + 20} Q ${x + 14} ${-lh + 11} ${x + 24} ${-lh + 10}`} fill="none" stroke={colors.white} strokeWidth={5} strokeLinecap="round" />
+-          </g>
+-        );
+-      })}
+-      {/* nose bridge */}
+-      <path d={`M ${-eyeDx + lw} 0 Q 0 -9 ${eyeDx - lw} 0`} fill="none" stroke={INK} strokeWidth={11} strokeLinecap="round" />
+-      <path d={`M ${-eyeDx + lw} 0 Q 0 -9 ${eyeDx - lw} 0`} fill="none" stroke={colors.sunDeep} strokeWidth={5} strokeLinecap="round" />
+-    </g>
+-  );
+-};
+-
+-/** Standalone goggles positioned in composition px. */
+-export const SwimGoggles: React.FC<{ x: number; y: number; scale?: number; rotate?: number }> = ({ x, y, scale = 1, rotate = 0 }) => (
+-  <svg width={260 * scale} height={120 * scale} viewBox="-130 -60 260 120"
+-    style={{ position: "absolute", left: x - 130 * scale, top: y - 60 * scale, overflow: "visible" }}>
+-    <g transform={`rotate(${rotate})`}>
+-      <SwimGogglesGlyph />
+-    </g>
+-  </svg>
+-);
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/props/Swimwear.tsx src/props/Swimwear.tsx
+--- docs/superpowers/sdd/snap/base1/src/props/Swimwear.tsx	2026-12-07 10:18:06
++++ src/props/Swimwear.tsx	1970-01-01 08:00:00
+@@ -1,120 +0,0 @@
+-import React from "react";
+-import { colors } from "../theme";
+-
+-// Pool-day wardrobe pieces drawn by the character rig (rig px: feet on y = 0,
+-// character faces +x, shoulders at y = -282, waist ~ -170). All optional.
+-
+-const INK = colors.ink;
+-
+-export type TowelColors = { main: string; stripe: string; stripe2?: string };
+-export const DEFAULT_TOWEL: TowelColors = { main: colors.white, stripe: colors.sky, stripe2: colors.sun };
+-
+-/** One hanging towel end over a shoulder (side +1 front, -1 back). */
+-const towelEnd = (sx: number) =>
+-  `M ${sx * 12} -310 Q ${sx * 44} -322 ${sx * 66} -296 Q ${sx * 70} -250 ${sx * 60} -202 Q ${sx * 42} -194 ${sx * 24} -200 Q ${sx * 20} -250 ${sx * 12} -292 Z`;
+-
+-/**
+- * Towel draped over both shoulders. `layer="under"` draws the hanging ends
+- * (put it after the torso, before the arms); `layer="over"` draws the folds
+- * sitting on top of the shoulders (after the arms). `drop` 0..1 animates it
+- * flopping down onto the shoulders.
+- */
+-export const TowelDrape: React.FC<{ layer: "under" | "over"; drop?: number; c?: TowelColors; build?: number }> = ({ layer, drop = 1, c = DEFAULT_TOWEL, build = 1 }) => {
+-  const d = Math.min(1, Math.max(0, drop));
+-  const dy = -(1 - d) * 90;
+-  const squash = 1 + Math.sin(d * Math.PI) * 0.06;
+-  const stroke = { stroke: INK, strokeWidth: 5.5, strokeLinejoin: "round" as const };
+-  return (
+-    <g transform={`translate(0 ${dy}) scale(${build} ${squash})`} opacity={d > 0.01 ? 1 : 0}>
+-      {layer === "under" ? (
+-        [1, -1].map((sx) => (
+-          <g key={sx}>
+-            <path d={towelEnd(sx)} fill={c.main} {...stroke} />
+-            <path d={`M ${sx * 20} -230 L ${sx * 66} -230`} stroke={c.stripe} strokeWidth={9} />
+-            <path d={`M ${sx * 21} -216 L ${sx * 64} -216`} stroke={c.stripe2 ?? c.stripe} strokeWidth={7} />
+-            <path d={towelEnd(sx)} fill="none" {...stroke} />
+-            {/* fringe */}
+-            {[0, 1, 2, 3].map((i) => (
+-              <path key={i} d={`M ${sx * (27 + i * 10)} -197 l ${sx * 1} 9`} stroke={INK} strokeWidth={3.5} strokeLinecap="round" />
+-            ))}
+-            {/* fold line */}
+-            <path d={`M ${sx * 30} -290 Q ${sx * 34} -250 ${sx * 32} -232`} fill="none" stroke={c.stripe} strokeWidth={4} strokeLinecap="round" opacity={0.7} />
+-          </g>
+-        ))
+-      ) : (
+-        [1, -1].map((sx) => (
+-          <path key={sx} d={`M ${sx * 22} -302 Q ${sx * 50} -326 ${sx * 76} -296 Q ${sx * 70} -282 ${sx * 60} -280 Q ${sx * 44} -298 ${sx * 22} -292 Z`}
+-            fill={c.main} {...stroke} />
+-        ))
+-      )}
+-    </g>
+-  );
+-};
+-
+-/**
+- * Inflatable ring float around the waist, in two layers: `half="back"` (behind
+- * the torso) and `half="front"` (in front of it, behind the arms).
+- */
+-export const RingFloat: React.FC<{ half: "back" | "front"; uid: string; build?: number; y?: number; main?: string; stripe?: string }> = ({
+-  half, uid, build = 1, y = -172, main = colors.coral, stripe = colors.white,
+-}) => {
+-  const Rx = 92 * build;
+-  const Ry = 30;
+-  const T = 36;
+-  const id = `ring-${half}-${uid}`;
+-  const circ = Math.PI * (3 * (Rx + Ry) - Math.sqrt((3 * Rx + Ry) * (Rx + 3 * Ry)));
+-  const seg = circ / 8;
+-  return (
+-    <g>
+-      <defs>
+-        <clipPath id={id}>
+-          {half === "back" ? <rect x={-300} y={y - 200} width={600} height={200} /> : <rect x={-300} y={y} width={600} height={200} />}
+-        </clipPath>
+-      </defs>
+-      <g clipPath={`url(#${id})`}>
+-        <ellipse cx={0} cy={y} rx={Rx} ry={Ry} fill="none" stroke={INK} strokeWidth={T + 11} />
+-        <ellipse cx={0} cy={y} rx={Rx} ry={Ry} fill="none" stroke={stripe} strokeWidth={T} />
+-        <ellipse cx={0} cy={y} rx={Rx} ry={Ry} fill="none" stroke={main} strokeWidth={T} strokeDasharray={`${seg} ${seg}`} />
+-        {/* shine on the tube */}
+-        {half === "front" && (
+-          <path d={`M ${-Rx * 0.62} ${y + Ry * 0.95} Q ${-Rx * 0.2} ${y + Ry * 1.45} ${Rx * 0.18} ${y + Ry * 1.32}`} fill="none" stroke={colors.white} strokeWidth={7} strokeLinecap="round" opacity={0.8} />
+-        )}
+-        {/* valve */}
+-        {half === "front" && <rect x={Rx * 0.55} y={y + Ry * 0.5} width={12} height={16} rx={4} fill={colors.white} stroke={INK} strokeWidth={4} />}
+-      </g>
+-    </g>
+-  );
+-};
+-
+-/** Bare cartoon foot; (x, y) = sole line under the ankle, toes toward +x. */
+-export const BareFoot: React.FC<{ x: number; y: number; skin: string; shade: string }> = ({ x, y, skin, shade }) => (
+-  <g>
+-    <path d={`M ${x - 20} ${y} L ${x + 30} ${y} Q ${x + 42} ${y - 4} ${x + 36} ${y - 14} Q ${x + 18} ${y - 22} ${x + 2} ${y - 26} Q ${x - 22} ${y - 26} ${x - 20} ${y} Z`}
+-      fill={skin} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+-    <path d={`M ${x + 22} ${y - 13} q 5 3 2 8 M ${x + 30} ${y - 10} q 4 3 1 7`} fill="none" stroke={shade} strokeWidth={3.5} strokeLinecap="round" />
+-  </g>
+-);
+-
+-/**
+- * Falling water drips from a list of emitter points (rig px). `amount` 0..1
+- * sets how many emitters are active; drops fall `fall` px and fade.
+- */
+-export const WetDrips: React.FC<{ points: { x: number; y: number }[]; frame: number; amount: number; fall?: number; size?: number }> = ({ points, frame, amount, fall = 120, size = 1 }) => {
+-  if (amount <= 0.01) return null;
+-  const n = Math.max(1, Math.round(points.length * Math.min(1, amount)));
+-  return (
+-    <g>
+-      {points.slice(0, n).map((p, i) => {
+-        const P = 16 + (i % 4) * 4;
+-        const t = (((frame + i * 7) % P) + P) % P / P;
+-        const y = p.y + t * t * fall;
+-        const s = size * (1 - t * 0.35);
+-        const o = t > 0.75 ? (1 - t) / 0.25 : 1;
+-        return (
+-          <path key={i} transform={`translate(${p.x} ${y}) scale(${s})`} opacity={o}
+-            d="M 0 -12 Q 7 -2 7 3 A 7 7 0 1 1 -7 3 Q -7 -2 0 -12 Z" fill={colors.skyLight} stroke={INK} strokeWidth={3} />
+-        );
+-      })}
+-    </g>
+-  );
+-};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/props/Tears.tsx src/props/Tears.tsx
+--- docs/superpowers/sdd/snap/base1/src/props/Tears.tsx	2026-12-07 10:18:06
++++ src/props/Tears.tsx	1970-01-01 08:00:00
+@@ -1,58 +0,0 @@
+-import React from "react";
+-import { colors } from "../theme";
+-
+-const INK = colors.ink;
+-const TEAR = colors.skyLight;
+-
+-export const tearPath = (x: number, y: number, r: number) =>
+-  `M ${x} ${y - r * 2.1} Q ${x + r * 1.05} ${y - r * 0.6} ${x + r} ${y} A ${r} ${r} 0 1 1 ${x - r} ${y} Q ${x - r * 1.05} ${y - r * 0.6} ${x} ${y - r * 2.1} Z`;
+-
+-/** A single tear drop (SVG <g>), point up, centred on the round part. */
+-export const TearDrop: React.FC<{ x: number; y: number; r?: number; opacity?: number }> = ({ x, y, r = 7, opacity = 1 }) => (
+-  <path d={tearPath(x, y, r)} fill={TEAR} stroke={INK} strokeWidth={Math.max(2.5, r * 0.45)} strokeLinejoin="round" opacity={opacity} />
+-);
+-
+-/**
+- * Cartoon tears for one face (SVG <g> in the head's local coordinates):
+- * a glossy stream running down from under each eye plus drops that roll down
+- * and fall off. `amount` 0..1, `frame` drives the loop.
+- */
+-export const TearStreams: React.FC<{
+-  eyes: { x: number; y: number }[];
+-  amount: number;
+-  frame: number;
+-  length?: number;
+-  squirt?: boolean;
+-}> = ({ eyes, amount, frame, length = 70, squirt = false }) => {
+-  if (amount <= 0.01) return null;
+-  return (
+-    <g opacity={Math.min(1, amount * 1.6)}>
+-      {eyes.map((e, i) => {
+-        const L = length * Math.min(1, amount * 1.3);
+-        const side = i === 0 ? -1 : 1;
+-        const sx = e.x + side * 4;
+-        const stream = `M ${sx - 6} ${e.y} Q ${sx - 7} ${e.y + L * 0.6} ${sx - 3} ${e.y + L} L ${sx + 5} ${e.y + L} Q ${sx + 8} ${e.y + L * 0.6} ${sx + 6} ${e.y} Z`;
+-        const drops = [0, 0.5].map((ph) => {
+-          const t = ((frame / 22 + ph + i * 0.27) % 1 + 1) % 1;
+-          return { y: e.y + 8 + t * (L + 26), o: t < 0.85 ? 1 : (1 - t) / 0.15, r: 6 + t * 2 };
+-        });
+-        return (
+-          <g key={i}>
+-            <path d={stream} fill={TEAR} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+-            <path d={`M ${sx - 1} ${e.y + 6} L ${sx - 1} ${e.y + L * 0.7}`} stroke={colors.white} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
+-            {drops.map((d, k) => (
+-              <TearDrop key={k} x={sx + 1} y={d.y} r={d.r} opacity={d.o} />
+-            ))}
+-            {squirt &&
+-              [0, 1, 2].map((k) => {
+-                const t = ((frame / 14 + k / 3 + i * 0.4) % 1 + 1) % 1;
+-                const dx = side * (20 + t * 70);
+-                const dy = -10 - Math.sin(t * Math.PI) * 40 + t * t * 50;
+-                return <TearDrop key={`s${k}`} x={e.x + dx} y={e.y + dy} r={5 + (1 - t) * 3} opacity={1 - t * 0.7} />;
+-              })}
+-          </g>
+-        );
+-      })}
+-    </g>
+-  );
+-};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/styles/StyleCartoon.tsx src/styles/StyleCartoon.tsx
+--- docs/superpowers/sdd/snap/base1/src/styles/StyleCartoon.tsx	2026-12-07 10:18:06
++++ src/styles/StyleCartoon.tsx	1970-01-01 08:00:00
+@@ -1,158 +0,0 @@
+-import React from "react";
+-import { AbsoluteFill } from "remotion";
+-import { displayFont } from "../theme";
+-import { Dust, Emu, EmuFace, EmuPose } from "./cartoon/Emu";
+-import { INK, rng, scaleAt } from "./cartoon/common";
+-import { Clouds, Field, Horizon, Road, Sky, Wheat, WheatField } from "./cartoon/Scenery";
+-import { Truck } from "./cartoon/Truck";
+-
+-const W = 1080;
+-const H = 1920;
+-const TRUCK = { x: 392, y: 1415, s: 0.92 };
+-
+-type EmuSpec = {
+-  x: number;
+-  y: number;
+-  scale: number;
+-  facing: 1 | -1;
+-  pose: EmuPose;
+-  face: EmuFace;
+-  phase: number;
+-  tone: number;
+-  lift: number;
+-  hero?: boolean;
+-};
+-
+-const buildEmus = (): EmuSpec[] => {
+-  const r = rng(1932);
+-  const out: EmuSpec[] = [];
+-  const rows = [926, 934, 944, 955, 967, 980, 995, 1012, 1032, 1055, 1082, 1114, 1150, 1192, 1240, 1295, 1360, 1430, 1510];
+-  rows.forEach((y, ri) => {
+-    const count = Math.max(3, Math.round(9 - ri * 0.28));
+-    for (let k = 0; k < count; k++) {
+-      const x = ((k + r() * 0.9) / count) * (W + 160) - 60;
+-      // keep the truck footprint clear of mid-ground emus (they would be hidden / clutter).
+-      if (y > 990 && y < 1440 && x > 20 && x < 810) continue;
+-      if (y >= 1440) continue; // foreground is hand-placed below
+-      if (x > 800 && y > 1330) continue;
+-      const away = x > TRUCK.x ? 1 : -1;
+-      const facing = (r() < 0.82 ? away : -away) as 1 | -1;
+-      const roll = r();
+-      const pose: EmuPose = roll < 0.66 ? "run" : roll < 0.84 ? "look" : roll < 0.95 ? "alert" : "stand";
+-      const face: EmuFace = pose === "run" ? (r() < 0.6 ? "run" : "panic") : pose === "look" ? (r() < 0.6 ? "smug" : "cheeky") : "alert";
+-      out.push({
+-        x,
+-        y,
+-        scale: scaleAt(y) * (0.92 + r() * 0.2),
+-        facing,
+-        pose,
+-        face,
+-        phase: r() * Math.PI * 2,
+-        tone: Math.floor(r() * 4),
+-        lift: pose === "run" ? 6 + r() * 20 : 0,
+-      });
+-    }
+-  });
+-  return out;
+-};
+-
+-const HEROES: EmuSpec[] = [
+-  // foreground smug emu, looking back at the soldiers
+-  { x: 900, y: 1560, scale: 0.98, facing: 1, pose: "look", face: "smug", phase: 0.5, tone: 1, lift: 0, hero: true },
+-  // sprinting mid-right, eyes wide
+-  { x: 800, y: 1285, scale: 0.6, facing: 1, pose: "run", face: "panic", phase: 1.9, tone: 0, lift: 26, hero: true },
+-  { x: 960, y: 1210, scale: 0.5, facing: -1, pose: "look", face: "cheeky", phase: 0.2, tone: 3, lift: 0, hero: true },
+-  // in front of the truck
+-  { x: 60, y: 1620, scale: 0.84, facing: -1, pose: "run", face: "run", phase: 2.6, tone: 2, lift: 24, hero: true },
+-  { x: 560, y: 1610, scale: 0.7, facing: 1, pose: "run", face: "panic", phase: 4.4, tone: 3, lift: 22, hero: true },
+-  { x: 700, y: 1760, scale: 0.86, facing: -1, pose: "look", face: "cheeky", phase: 1.2, tone: 0, lift: 0, hero: true },
+-  { x: 330, y: 1515, scale: 0.64, facing: -1, pose: "run", face: "run", phase: 0.9, tone: 1, lift: 20, hero: true },
+-  { x: 1030, y: 1420, scale: 0.7, facing: 1, pose: "run", face: "panic", phase: 3.3, tone: 2, lift: 24, hero: true },
+-  { x: -20, y: 1330, scale: 0.62, facing: -1, pose: "run", face: "panic", phase: 5.2, tone: 1, lift: 20, hero: true },
+-];
+-
+-const emus = [...buildEmus(), ...HEROES].sort((a, b) => a.y - b.y);
+-
+-const TitleBlock: React.FC = () => {
+-  const style = {
+-    fontFamily: displayFont,
+-    fontWeight: 800,
+-    textAnchor: "middle" as const,
+-    paintOrder: "stroke fill" as const,
+-    strokeLinejoin: "round" as const,
+-  };
+-  const line = (txt: string, y: number, size: number, fill: string, k: string) => (
+-    <g key={k}>
+-      <text x={512} y={y + 10} fontSize={size} fill={INK} stroke={INK} strokeWidth={26} style={style}>
+-        {txt}
+-      </text>
+-      <text x={508} y={y} fontSize={size} fill={fill} stroke={INK} strokeWidth={16} style={style}>
+-        {txt}
+-      </text>
+-    </g>
+-  );
+-  return (
+-    <g transform="rotate(-2.5 510 420)">
+-      {line("THE ARMY LOST", 340, 118, "#ffffff", "a")}
+-      {line("A WAR...", 462, 118, "#ffffff", "b")}
+-      {line("TO BIRDS", 622, 168, "#ffc531", "c")}
+-    </g>
+-  );
+-};
+-
+-const Tag: React.FC = () => (
+-  <g transform="rotate(-2 510 215)">
+-    <rect x={150} y={172} width={716} height={76} rx={38} fill="#fff4d2" stroke={INK} strokeWidth={6} />
+-    <text
+-      x={508}
+-      y={226}
+-      textAnchor="middle"
+-      fontFamily={displayFont}
+-      fontWeight={800}
+-      fontSize={44}
+-      letterSpacing={3}
+-      fill={INK}
+-    >
+-      1932 · WESTERN AUSTRALIA
+-    </text>
+-  </g>
+-);
+-
+-const StyleCartoon: React.FC = () => {
+-  const truckIdx = emus.findIndex((e) => e.y > TRUCK.y);
+-  const before = emus.slice(0, truckIdx < 0 ? emus.length : truckIdx);
+-  const after = truckIdx < 0 ? [] : emus.slice(truckIdx);
+-  const renderEmu = (e: EmuSpec, i: number) => (
+-    <g key={`${e.x}-${e.y}-${i}`}>
+-      {e.pose === "run" && <Dust x={e.x} y={e.y} scale={e.scale} facing={e.facing} seed={i} />}
+-      <Emu {...e} />
+-      {/* wheat poking up in front of the feet */}
+-      <Wheat x={e.x - 18 * e.scale * e.facing} y={e.y + 8 * e.scale} s={e.scale * 0.55} seed={i * 13 + 3} />
+-      <Wheat x={e.x + 40 * e.scale * e.facing} y={e.y + 12 * e.scale} s={e.scale * 0.5} seed={i * 17 + 5} />
+-    </g>
+-  );
+-  return (
+-    <AbsoluteFill style={{ backgroundColor: "#f0c24a" }}>
+-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+-        <Sky />
+-        <Clouds />
+-        <Horizon />
+-        <Field />
+-        <Road />
+-        <WheatField minY={915} maxY={1700} count={620} seed={77} />
+-        {before.map(renderEmu)}
+-        {/* truck + dust */}
+-        <g transform={`translate(${TRUCK.x} ${TRUCK.y}) scale(${TRUCK.s})`}>
+-          <Truck />
+-        </g>
+-        {after.map(renderEmu)}
+-        {/* foreground wheat framing */}
+-        <WheatField minY={1700} maxY={1900} count={24} seed={5} ink />
+-        <TitleBlock />
+-        <Tag />
+-      </svg>
+-    </AbsoluteFill>
+-  );
+-};
+-
+-export default StyleCartoon;
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/styles/StyleCutout.tsx src/styles/StyleCutout.tsx
+--- docs/superpowers/sdd/snap/base1/src/styles/StyleCutout.tsx	2026-12-07 10:18:06
++++ src/styles/StyleCutout.tsx	1970-01-01 08:00:00
+@@ -1,652 +0,0 @@
+-import React from "react";
+-import { AbsoluteFill } from "remotion";
+-import { loadFont as loadAbril } from "@remotion/google-fonts/AbrilFatface";
+-import { loadFont as loadAlfa } from "@remotion/google-fonts/AlfaSlabOne";
+-import { Cut, P, blobPts, jitter, leafPts, lerp, limbPts, polyPath, rng, smoothPath } from "./cutout/geom";
+-import { Emu, EmuSpec, NeckMode } from "./cutout/emu";
+-
+-const { fontFamily: abril } = loadAbril("normal", { weights: ["400"], subsets: ["latin"] });
+-const { fontFamily: alfa } = loadAlfa("normal", { weights: ["400"], subsets: ["latin"] });
+-
+-const W = 1080;
+-const H = 1920;
+-
+-const PAL = {
+-  cream: "#f6e9c8",
+-  parchment: "#e9d9b3",
+-  brick: "#b4452e",
+-  navy: "#1b2c4a",
+-  mustard: "#e5a93e",
+-  sage: "#8f8b56",
+-  sageDark: "#6f6d41",
+-  brown: "#6b4a34",
+-  ink: "#17141a",
+-  skin: "#e0b088",
+-};
+-
+-/* ------------------------------------------------------------------ */
+-/* Wheat rows                                                          */
+-/* ------------------------------------------------------------------ */
+-
+-type Row = { top: number; fill: string; ear: string; earD: string };
+-const ROWS: Row[] = [
+-  { top: 1005, fill: "#e9c76f", ear: "#f6dd98", earD: "#d2aa4a" },
+-  { top: 1062, fill: "#ddb054", ear: "#efcb78", earD: "#c0933a" },
+-  { top: 1135, fill: "#d19a38", ear: "#e6bb5c", earD: "#b17c27" },
+-  { top: 1252, fill: "#c0862c", ear: "#d8a346", earD: "#9c6a20" },
+-  { top: 1362, fill: "#af7527", ear: "#cf9440", earD: "#8a591b" },
+-  { top: 1492, fill: "#9a6221", ear: "#bd8434", earD: "#744a16" },
+-  { top: 1672, fill: "#6e4519", ear: "#9a6226", earD: "#4a2d10" },
+-];
+-
+-const edgeY = (i: number, x: number) =>
+-  ROWS[i].top + 7 * Math.sin(x / 83 + i * 2) + 4 * Math.sin(x / 29 + i * 1.3);
+-
+-const WheatRow: React.FC<{ i: number }> = ({ i }) => {
+-  const row = ROWS[i];
+-  const r = rng(900 + i * 17);
+-  const pts: P[] = [];
+-  for (let x = -30; x <= W + 40; x += 18) pts.push([x, edgeY(i, x) + (r() - 0.5) * 5]);
+-  pts.push([W + 40, H + 40], [-30, H + 40]);
+-  const ears: React.ReactNode[] = [];
+-  const spacing = 9 + i * 1.4;
+-  const h = 14 + i * 7;
+-  const w = 3.6 + i * 1.5;
+-  let k = 0;
+-  for (let x = -10; x < W + 20; x += spacing + r() * 4) {
+-    const by = edgeY(i, x) + 5;
+-    const ang = -90 + (r() - 0.5) * 30;
+-    const len = h * (0.8 + r() * 0.5);
+-    const cx = x + Math.cos((ang * Math.PI) / 180) * len * 0.4;
+-    const cy = by + Math.sin((ang * Math.PI) / 180) * len * 0.4;
+-    ears.push(<path key={`e${k}`} d={polyPath(jitter(leafPts(cx, cy, len, w, ang), 0.5, k + i * 500))} fill={k % 3 === 0 ? row.earD : row.ear} />);
+-    if (k % 2 === 0) {
+-      ears.push(
+-        <path key={`s${k}`} d={polyPath(limbPts([[x, by + 6], [x + (r() - 0.5) * 8, by + 26 + i * 9]], 2.2, 1.2))} fill={row.earD} opacity={0.45} />,
+-      );
+-    }
+-    k++;
+-  }
+-  return (
+-    <g filter="url(#shRow)">
+-      <path d={polyPath(pts)} fill={row.fill} stroke="rgba(255,246,222,0.25)" strokeWidth={1.4} />
+-      {ears}
+-    </g>
+-  );
+-};
+-
+-/* ------------------------------------------------------------------ */
+-/* Emu herd                                                            */
+-/* ------------------------------------------------------------------ */
+-
+-const scaleAt = (y: number) => 0.11 + 0.66 * Math.pow(Math.max(0, (y - 1000) / 600), 1.05);
+-
+-const buildHerd = (): EmuSpec[][] => {
+-  const r = rng(77);
+-  const counts = [9, 7, 5, 8, 7, 4];
+-  const fixed: EmuSpec[][] = [
+-    [],
+-    [],
+-    [{ x: 905, y: 1215, s: 0, flip: 1, run: 0.9, phase: 1, neck: "back", seed: 31, smug: true }],
+-    [{ x: 450, y: 1340, s: 0, flip: 1, run: 1, phase: 0.2, neck: "fwd", seed: 33 }],
+-    [
+-      { x: 240, y: 1440, s: 0, flip: 1, run: 0.9, phase: 4, neck: "back", seed: 34, smug: true },
+-      { x: 860, y: 1425, s: 0, flip: -1, run: 1, phase: 5.5, neck: "fwd", seed: 35 },
+-    ],
+-    [{ x: 300, y: 1580, s: 0, flip: -1, run: 1, phase: 2.6, neck: "fwd", seed: 36 }],
+-  ];
+-  return counts.map((n, k) => {
+-    const yMin = ROWS[k].top + 18;
+-    const yMax = ROWS[k + 1].top + 22;
+-    const placed: EmuSpec[] = fixed[k].map((f) => ({ ...f, s: scaleAt(f.y) }));
+-    let guard = 0;
+-    while (placed.length < n && guard++ < 6000) {
+-      const y = lerp(yMin, yMax, r());
+-      const s = scaleAt(y);
+-      const margin = 110 * s + 30;
+-      const x = margin + r() * (W - 2 * margin);
+-      if (k <= 2 && x < 850) continue; // hidden behind the truck otherwise
+-      if (k === 3 && ((x > 130 && x < 330) || (x > 560 && x < 760))) continue; // keep the wheels visible
+-      if (placed.some((p) => Math.abs(p.x - x) < 210 * Math.max(s, p.s) && Math.abs(p.y - y) < 40 * Math.max(s, p.s) + 6)) continue;
+-      const toward = x > 560 ? 1 : r() < 0.5 ? 1 : -1;
+-      const flip = (r() < 0.78 ? toward : -toward) as 1 | -1;
+-      const roll = r();
+-      const neck: NeckMode = roll < 0.62 ? "fwd" : roll < 0.84 ? "up" : "back";
+-      const standing = r() < 0.12;
+-      placed.push({ x, y, s, flip, run: standing ? 0.15 : 0.75 + r() * 0.25, phase: r() * 6.28, neck: standing ? "up" : neck, seed: Math.floor(r() * 9000), smug: neck === "back" && !standing && s > 0.3 });
+-    }
+-    return placed.sort((a, b) => a.y - b.y);
+-  });
+-};
+-
+-const HERD = buildHerd();
+-const HERO: EmuSpec = { x: 770, y: 1600, s: 0.98, flip: 1, run: 0.92, phase: 1.1, neck: "back", seed: 4242, smug: true };
+-
+-/* ------------------------------------------------------------------ */
+-/* Soldiers + truck                                                    */
+-/* ------------------------------------------------------------------ */
+-
+-const Head: React.FC<{ cx: number; cy: number; r: number; dir: 1 | -1; seed: number }> = ({ cx, cy, r, dir, seed }) => (
+-  <g>
+-    <Cut pts={blobPts(cx - dir * r * 0.5, cy + r * 0.25, r * 0.22, r * 0.3, 0, seed, 0.05, 8)} fill="#c99a72" amp={0.4} hl={false} />
+-    <Cut pts={blobPts(cx, cy, r * 0.92, r * 1.02, 0, seed + 1, 0.04, 16)} fill={PAL.skin} amp={0.6} />
+-    <Cut pts={[[cx + dir * r * 0.86, cy + r * 0.08], [cx + dir * r * 1.12, cy + r * 0.34], [cx + dir * r * 0.82, cy + r * 0.38]]} fill="#d39d74" amp={0.3} hl={false} />
+-    <circle cx={cx + dir * r * 0.28} cy={cy + r * 0.12} r={r * 0.09} fill={PAL.ink} />
+-    <circle cx={cx + dir * r * 0.66} cy={cy + r * 0.12} r={r * 0.09} fill={PAL.ink} />
+-    <path d={`M${cx + dir * r * 0.14},${cy - r * 0.06} Q${cx + dir * r * 0.28},${cy - r * 0.2} ${cx + dir * r * 0.44},${cy - r * 0.04}`} stroke={PAL.ink} strokeWidth={r * 0.07} fill="none" strokeLinecap="round" />
+-    <path d={`M${cx + dir * r * 0.52},${cy - r * 0.04} Q${cx + dir * r * 0.68},${cy - r * 0.2} ${cx + dir * r * 0.84},${cy - r * 0.06}`} stroke={PAL.ink} strokeWidth={r * 0.07} fill="none" strokeLinecap="round" />
+-    <ellipse cx={cx + dir * r * 0.5} cy={cy + r * 0.6} rx={r * 0.2} ry={r * 0.27} fill="#3a1d18" />
+-    <circle cx={cx + dir * r * 0.44} cy={cy + r * 0.42} r={r * 0.17} fill={PAL.brick} opacity={0.35} />
+-  </g>
+-);
+-
+-const Hat: React.FC<{ cx: number; cy: number; r: number; seed: number }> = ({ cx, cy, r, seed }) => (
+-  <g>
+-    <Cut pts={blobPts(cx + r * 0.2, cy - r * 0.3, r * 1.75, r * 0.3, 3, seed, 0.03, 16)} fill={PAL.sageDark} amp={0.5} />
+-    <Cut
+-      pts={[[cx - r * 0.95, cy - r * 0.38], [cx - r * 0.82, cy - r * 1.32], [cx - r * 0.2, cy - r * 1.62], [cx + r * 0.2, cy - r * 1.4], [cx + r * 0.75, cy - r * 1.46], [cx + r * 1.0, cy - r * 1.1], [cx + r * 1.02, cy - r * 0.38]]}
+-      fill="#85824c"
+-      amp={0.5}
+-      seed={seed + 1}
+-    />
+-    <Cut pts={[[cx - r * 0.96, cy - r * 0.62], [cx + r * 1.03, cy - r * 0.62], [cx + r * 1.03, cy - r * 0.36], [cx - r * 0.96, cy - r * 0.36]]} fill="#4a3320" amp={0.3} hl={false} />
+-    {/* brim pinned up on the left */}
+-    <Cut pts={[[cx - r * 1.78, cy - r * 0.28], [cx - r * 1.5, cy - r * 1.2], [cx - r * 0.78, cy - r * 1.12], [cx - r * 0.95, cy - r * 0.32]]} fill="#a6a265" amp={0.5} seed={seed + 2} />
+-    <Cut pts={[[cx - r * 1.5, cy - r * 1.2], [cx - r * 1.25, cy - r * 0.75], [cx - r * 0.82, cy - r * 0.9], [cx - r * 0.78, cy - r * 1.12]]} fill="#5d5a35" amp={0.3} hl={false} />
+-    <circle cx={cx - r * 1.08} cy={cy - r * 0.74} r={r * 0.13} fill={PAL.mustard} />
+-  </g>
+-);
+-
+-const Sweat: React.FC<{ x: number; y: number; k?: number }> = ({ x, y, k = 1 }) => (
+-  <path d={`M${x},${y - 9 * k} Q${x + 7 * k},${y + 2 * k} ${x},${y + 7 * k} Q${x - 7 * k},${y + 2 * k} ${x},${y - 9 * k}Z`} fill="#c6dde4" stroke="#6f8fa0" strokeWidth={1} />
+-);
+-
+-const Limb: React.FC<{ path: P[]; w0: number; w1: number; fill: string; seed: number; hand?: boolean }> = ({ path, w0, w1, fill, seed, hand }) => {
+-  const end = path[path.length - 1];
+-  return (
+-    <g>
+-      <Cut pts={limbPts(smoothPath(path, 5), w0, w1)} fill={fill} amp={0.5} seed={seed} />
+-      {hand && <Cut pts={blobPts(end[0], end[1], 9, 9, 0, seed + 2, 0.08, 10)} fill={PAL.skin} amp={0.4} hl={false} />}
+-    </g>
+-  );
+-};
+-
+-const fender = (cx: number, cy: number, r: number): P[] => {
+-  const outer: P[] = [];
+-  const inner: P[] = [];
+-  for (let i = 0; i <= 12; i++) {
+-    const a = Math.PI + (i / 12) * Math.PI;
+-    outer.push([cx + Math.cos(a) * (r + 12), cy + Math.sin(a) * (r + 12)]);
+-    inner.push([cx + Math.cos(a) * (r + 2), cy + Math.sin(a) * (r + 2)]);
+-  }
+-  return [...outer, ...inner.reverse()];
+-};
+-
+-const Truck: React.FC = () => {
+-  const wheel = (cx: number, cy: number, r: number, seed: number) => (
+-    <g>
+-      <Cut pts={blobPts(cx, cy, r, r, 0, seed, 0.02, 20)} fill="#26231f" amp={0.8} />
+-      <Cut pts={blobPts(cx, cy, r * 0.62, r * 0.62, 0, seed + 1, 0.03, 16)} fill="#c9b27a" amp={0.5} />
+-      <Cut pts={blobPts(cx, cy, r * 0.26, r * 0.26, 0, seed + 2, 0.03, 12)} fill="#4a3320" amp={0.4} hl={false} />
+-      {[0, 60, 120, 180, 240, 300].map((a) => (
+-        <circle key={a} cx={cx + Math.cos((a * Math.PI) / 180) * r * 0.46} cy={cy + Math.sin((a * Math.PI) / 180) * r * 0.46} r={2.4} fill="#6b5a3a" />
+-      ))}
+-    </g>
+-  );
+-  const boardLines = [-176, -162, -149].map((y) => (
+-    <path key={y} d={`M4,${y} H296`} stroke="#6b4421" strokeWidth={2.4} opacity={0.55} />
+-  ));
+-  return (
+-    <g>
+-      {/* chassis */}
+-      <Cut pts={[[18, -122], [548, -122], [548, -96], [18, -96]]} fill="#3a2c22" />
+-      {/* rear wheel behind fender */}
+-      {wheel(112, -52, 54, 11)}
+-      {wheel(432, -48, 49, 21)}
+-      <Cut pts={fender(112, -52, 54)} fill={PAL.sageDark} amp={0.5} />
+-      <Cut pts={fender(432, -48, 49)} fill={PAL.sageDark} amp={0.5} />
+-      {/* flatbed: deck, side boards, stakes */}
+-      <Cut pts={[[0, -142], [302, -142], [302, -112], [0, -112]]} fill="#7a4d29" amp={0.8} />
+-      <Cut pts={[[2, -196], [300, -196], [300, -140], [2, -140]]} fill="#b27a42" amp={0.9} seed={5} />
+-      {boardLines}
+-      {[10, 100, 196, 290].map((x) => (
+-        <Cut key={x} pts={[[x - 6, -202], [x + 6, -202], [x + 6, -122], [x - 6, -122]]} fill="#7a4d29" amp={0.5} />
+-      ))}
+-      {/* cab */}
+-      <Cut pts={[[305, -112], [305, -262], [440, -262], [472, -216], [474, -112]]} fill="#7f8a52" amp={0.9} seed={8} />
+-      <Cut pts={[[296, -276], [458, -276], [458, -258], [296, -258]]} fill="#566038" amp={0.7} />
+-      <Cut pts={[[322, -250], [428, -250], [455, -208], [455, -186], [322, -186]]} fill={PAL.navy} amp={0.5} hl={false} />
+-      <Cut pts={[[318, -176], [462, -176], [462, -118], [318, -118]]} fill="#6f7a45" amp={0.6} hl={false} />
+-      <rect x={440} y={-165} width={14} height={5} rx={2} fill="#d9c9a0" />
+-      {/* hood + radiator + headlight */}
+-      <Cut pts={[[462, -198], [548, -184], [562, -112], [462, -112]]} fill="#8a965a" amp={0.9} seed={9} />
+-      {[-170, -158, -146, -134].map((y) => (
+-        <path key={y} d={`M486,${y} L530,${y + 3}`} stroke="#566038" strokeWidth={3} strokeLinecap="round" />
+-      ))}
+-      <Cut pts={[[546, -194], [566, -192], [570, -114], [552, -114]]} fill="#d9cba3" amp={0.5} />
+-      {[552, 558, 564].map((x) => (
+-        <path key={x} d={`M${x},-186 V-120`} stroke="#8c7a52" strokeWidth={1.8} />
+-      ))}
+-      <Cut pts={blobPts(558, -176, 13, 13, 0, 77, 0.04, 12)} fill="#f2b93f" amp={0.4} />
+-      <circle cx={560} cy={-177} r={5} fill={PAL.cream} />
+-      <Cut pts={[[540, -126], [580, -126], [580, -112], [540, -112]]} fill="#26231f" amp={0.4} hl={false} />
+-      <Cut pts={[[300, -122], [474, -122], [474, -108], [300, -108]]} fill="#2c231b" amp={0.4} hl={false} />
+-    </g>
+-  );
+-};
+-
+-const SoldiersAndGun: React.FC = () => (
+-  <g>
+-    {/* standing soldier, arms thrown up in panic (behind the gunner) */}
+-    <Cut pts={[[246, -196], [254, -290], [296, -294], [302, -196]]} fill={PAL.sage} amp={0.8} seed={61} />
+-    <Cut pts={[[246, -246], [302, -250], [302, -240], [246, -236]]} fill="#5a3a22" amp={0.4} hl={false} />
+-    <Limb path={[[258, -280], [238, -318], [224, -352]]} w0={19} w1={15} fill={PAL.sage} seed={62} hand />
+-    <Limb path={[[292, -284], [314, -322], [330, -356]]} w0={19} w1={15} fill={PAL.sage} seed={64} hand />
+-    <Head cx={277} cy={-322} r={26} dir={-1} seed={66} />
+-    <Hat cx={277} cy={-322} r={26} seed={68} />
+-    <Sweat x={246} y={-336} k={1.1} />
+-    <Sweat x={310} y={-300} k={0.9} />
+-
+-    {/* Lewis gun on its tripod, pointing back over the tailgate */}
+-    {/* tripod */}
+-    <Cut pts={limbPts([[120, -238], [88, -192]], 7, 6)} fill="#2a2420" amp={0.4} hl={false} />
+-    <Cut pts={limbPts([[132, -238], [166, -192]], 7, 6)} fill="#2a2420" amp={0.4} hl={false} />
+-    {/* cooling jacket */}
+-    <Cut pts={[[-30, -258], [118, -256], [118, -232], [-30, -234]]} fill="#3a3530" amp={0.7} seed={70} />
+-    <Cut pts={[[-62, -250], [-28, -250], [-28, -242], [-62, -242]]} fill="#26221f" amp={0.4} hl={false} />
+-    {[-14, 14, 42, 70].map((x) => (
+-      <path key={x} d={`M${x},-257 V-233`} stroke="#6a625a" strokeWidth={2.2} />
+-    ))}
+-    <Cut pts={[[112, -262], [186, -262], [200, -232], [112, -230]]} fill="#26221f" amp={0.6} seed={72} />
+-    {/* pan magazine */}
+-    <Cut pts={blobPts(138, -282, 26, 26, 0, 73, 0.02, 20)} fill="#2a2630" amp={0.6} />
+-    <Cut pts={blobPts(138, -282, 10, 10, 0, 74, 0.03, 10)} fill="#8b7d63" amp={0.4} hl={false} />
+-
+-    {/* gunner */}
+-    <Cut pts={[[176, -196], [186, -272], [236, -276], [248, -196]]} fill={PAL.sage} amp={0.9} seed={80} />
+-    <Cut pts={[[186, -214], [248, -218], [248, -208], [184, -204]]} fill="#5a3a22" amp={0.4} hl={false} />
+-    <Limb path={[[192, -262], [170, -276], [142, -270]]} w0={19} w1={14} fill="#a39f63" seed={81} hand />
+-    <Limb path={[[200, -250], [178, -244], [160, -246]]} w0={19} w1={14} fill={PAL.sage} seed={83} hand />
+-    <Head cx={212} cy={-300} r={27} dir={-1} seed={85} />
+-    <Hat cx={212} cy={-300} r={27} seed={87} />
+-    <Sweat x={188} y={-318} k={1.2} />
+-    <Sweat x={186} y={-292} k={0.9} />
+-    <g transform="rotate(-12 150 -330)" filter="url(#shS)">
+-      {[128, 158].map((x) => (
+-        <g key={x}>
+-          <Cut pts={[[x - 8, -372], [x + 8, -372], [x + 4, -330], [x - 4, -330]]} fill={PAL.brick} amp={0.5} />
+-          <Cut pts={blobPts(x, -318, 6, 6, 0, x, 0.05, 8)} fill={PAL.brick} amp={0.3} />
+-        </g>
+-      ))}
+-    </g>
+-
+-    {/* driver in the cab window */}
+-    <clipPath id="cabwin">
+-      <path d="M322,-250 L428,-250 L455,-208 L455,-186 L322,-186 Z" />
+-    </clipPath>
+-    <g clipPath="url(#cabwin)">
+-      <Cut pts={[[352, -170], [362, -228], [432, -232], [446, -170]]} fill="#7a7746" amp={0.6} seed={90} />
+-      <Head cx={398} cy={-222} r={23} dir={1} seed={91} />
+-      <Hat cx={398} cy={-222} r={23} seed={93} />
+-      <Sweat x={426} y={-238} k={1} />
+-    </g>
+-    <path d="M322,-250 L428,-250 L455,-208 L455,-186 L322,-186 Z" fill="none" stroke="#3a4a36" strokeWidth={3} />
+-    {/* steering wheel + glare */}
+-    <ellipse cx={436} cy={-194} rx={6} ry={17} fill="none" stroke="#26231f" strokeWidth={4} transform="rotate(-18 436 -194)" />
+-    <path d="M334,-246 L360,-246 L336,-196 Z" fill={PAL.cream} opacity={0.18} />
+-  </g>
+-);
+-
+-/* ------------------------------------------------------------------ */
+-/* Sky, hills, dressing                                                */
+-/* ------------------------------------------------------------------ */
+-
+-const tornEdge = (yBase: number, seed: number, amp: number, step = 16): P[] => {
+-  const r = rng(seed);
+-  const pts: P[] = [];
+-  for (let x = -30; x <= W + 50; x += step) pts.push([x, yBase + Math.sin(x / 110 + seed) * amp * 0.7 + (r() - 0.5) * amp * 1.6]);
+-  return pts;
+-};
+-
+-const SkyBand: React.FC<{ yBase: number; fill: string; seed: number; amp?: number; filterId?: string }> = ({ yBase, fill, seed, amp = 14, filterId = "shBand" }) => {
+-  const edge = tornEdge(yBase, seed, amp);
+-  const core = edge.map(([x, y]) => [x + 1, y + 7 + ((x * 7) % 5)] as P);
+-  const poly = (e: P[]) => polyPath([[-30, -40], [W + 50, -40], ...e.slice().reverse()]);
+-  return (
+-    <g filter={`url(#${filterId})`}>
+-      <path d={poly(core)} fill="#f7ecd0" />
+-      <path d={poly(edge)} fill={fill} />
+-    </g>
+-  );
+-};
+-
+-const Cloud: React.FC<{ x: number; y: number; k: number; seed: number }> = ({ x, y, k, seed }) => (
+-  <g transform={`translate(${x},${y}) scale(${k})`} filter="url(#shS)">
+-    <Cut pts={blobPts(-62, -14, 52, 34, 0, seed, 0.05, 14)} fill="#f4e2b8" amp={1} />
+-    <Cut pts={blobPts(2, -34, 64, 44, 0, seed + 1, 0.05, 14)} fill="#f8ebc9" amp={1} />
+-    <Cut pts={blobPts(66, -12, 54, 32, 0, seed + 2, 0.05, 14)} fill="#f4e2b8" amp={1} />
+-    <Cut pts={[[-118, -2], [120, -2], [120, 18], [-118, 18]]} fill="#f1dcae" amp={1.4} />
+-  </g>
+-);
+-
+-const Hills: React.FC = () => {
+-  const r = rng(555);
+-  const ridge = (base: number, amp: number, seed: number): P[] => {
+-    const pts: P[] = [];
+-    for (let x = -30; x <= W + 40; x += 30) pts.push([x, base + amp * Math.sin(x / 150 + seed) + amp * 0.5 * Math.sin(x / 61 + seed * 2) + (r() - 0.5) * 6]);
+-    return pts;
+-  };
+-  const far = ridge(952, 24, 1);
+-  const near = ridge(990, 20, 3.4);
+-  const close = (e: P[]) => polyPath([...e, [W + 40, 1060], [-30, 1060]]);
+-  const trees = [150, 330, 640, 900].map((x, i) => {
+-    const y = 988 + 20 * Math.sin(x / 150 + 3.4) + 10 * Math.sin(x / 61 + 6.8) + 4;
+-    return (
+-      <g key={i} transform={`translate(${x},${y}) scale(${0.8 + (i % 2) * 0.3})`}>
+-        <Cut pts={limbPts([[0, 0], [2, -26], [-2, -40]], 6, 3)} fill="#3c3a22" amp={0.4} hl={false} />
+-        <Cut pts={blobPts(0, -48, 26, 14, 0, 40 + i, 0.1, 10)} fill="#4f5332" amp={1} />
+-        <Cut pts={blobPts(-18, -38, 14, 8, 0, 50 + i, 0.1, 8)} fill="#5c6038" amp={0.8} />
+-      </g>
+-    );
+-  });
+-  return (
+-    <>
+-      <g filter="url(#shRow)">
+-        <path d={close(far)} fill="#8c4a38" stroke="rgba(255,246,222,0.2)" strokeWidth={1.3} />
+-      </g>
+-      <g filter="url(#shRow)">
+-        <path d={close(near)} fill="#6b6f43" stroke="rgba(255,246,222,0.2)" strokeWidth={1.3} />
+-        {trees}
+-      </g>
+-    </>
+-  );
+-};
+-
+-const Stalk: React.FC<{ x: number; base: number; h: number; lean: number; seed: number; color: string; dark: string }> = ({ x, base, h, lean, seed, color, dark }) => {
+-  const r = rng(seed);
+-  const top: P = [x + lean, base - h];
+-  const stem = smoothPath([[x, base], [x + lean * 0.3, base - h * 0.5], top], 6);
+-  const dx = top[0] - (x + lean * 0.3);
+-  const dy = top[1] - (base - h * 0.5);
+-  const dir = Math.atan2(dy, dx);
+-  const dirDeg = (dir * 180) / Math.PI;
+-  const grains: React.ReactNode[] = [];
+-  const n = 7;
+-  for (let i = 0; i < n; i++) {
+-    const t = 1 - i / (n + 0.5);
+-    const gx = top[0] - Math.cos(dir) * i * 17;
+-    const gy = top[1] - Math.sin(dir) * i * 17;
+-    for (const side of [-1, 1]) {
+-      const ang = dirDeg + side * (32 + r() * 8);
+-      const len = 30 * (0.7 + t * 0.4);
+-      grains.push(<path key={`${i}${side}`} d={polyPath(jitter(leafPts(gx + Math.cos((ang * Math.PI) / 180) * len * 0.5, gy + Math.sin((ang * Math.PI) / 180) * len * 0.5, len, 8.5, ang), 0.6, seed + i * 3 + side))} fill={i % 2 ? color : dark} />);
+-      const tipx = gx + Math.cos((ang * Math.PI) / 180) * len;
+-      const tipy = gy + Math.sin((ang * Math.PI) / 180) * len;
+-      grains.push(<path key={`a${i}${side}`} d={polyPath(limbPts([[tipx, tipy], [tipx + Math.cos((dirDeg * Math.PI) / 180) * 34, tipy + Math.sin((dirDeg * Math.PI) / 180) * 34]], 2, 0.6))} fill={dark} />);
+-    }
+-  }
+-  grains.push(<path key="tip" d={polyPath(leafPts(top[0] + Math.cos(dir) * 18, top[1] + Math.sin(dir) * 18, 40, 7, dirDeg))} fill={color} />);
+-  return (
+-    <g>
+-      <path d={polyPath(limbPts(stem, 7, 3.5))} fill={dark} />
+-      {grains}
+-    </g>
+-  );
+-};
+-
+-const ForegroundStalks: React.FC = () => {
+-  const r = rng(321);
+-  const items: React.ReactNode[] = [];
+-  const cols = ["#8a5a22", "#a06a2a", "#74481b"];
+-  for (let i = 0; i < 30; i++) {
+-    const x = 20 + (i / 29) * (W - 40) + (r() - 0.5) * 26;
+-    const edge = x < 90 || x > 990;
+-    let h: number;
+-    if (edge) h = 380 + r() * 300;
+-    else h = 110 + r() * 110;
+-    items.push(<Stalk key={i} x={x} base={H - 100 + r() * 60} h={h} lean={(r() - 0.5) * 70} seed={i * 11 + 3} color={cols[i % 3]} dark="#4a2d10" />);
+-  }
+-  return <g filter="url(#shFg)">{items}</g>;
+-};
+-
+-const Stars: React.FC = () => {
+-  const spots: [number, number, number][] = [[120, 120, 7], [250, 150, 5], [930, 130, 6], [880, 210, 4], [90, 330, 4], [980, 360, 5], [70, 560, 5], [1000, 600, 6], [60, 700, 4], [990, 730, 4]];
+-  return (
+-    <g>
+-      {spots.map(([x, y, s], i) => (
+-        <path key={i} d={`M${x},${y - s * 2.2} L${x + s * 0.55},${y - s * 0.55} L${x + s * 2.2},${y} L${x + s * 0.55},${y + s * 0.55} L${x},${y + s * 2.2} L${x - s * 0.55},${y + s * 0.55} L${x - s * 2.2},${y} L${x - s * 0.55},${y - s * 0.55}Z`} fill={PAL.cream} opacity={0.85} />
+-      ))}
+-    </g>
+-  );
+-};
+-
+-/* ------------------------------------------------------------------ */
+-/* Typography                                                          */
+-/* ------------------------------------------------------------------ */
+-
+-const Ticket: React.FC = () => {
+-  const x0 = 170;
+-  const x1 = 910;
+-  const y0 = 182;
+-  const y1 = 254;
+-  const mid = (y0 + y1) / 2;
+-  const d = `M${x0},${y0} H${x1} V${mid - 13} a13,13 0 0 0 0,26 V${y1} H${x0} V${mid + 13} a13,13 0 0 0 0,-26 Z`;
+-  return (
+-    <g transform="rotate(-1.2 540 218)">
+-      <g filter="url(#shM)">
+-        <path d={d} fill={PAL.brick} stroke="rgba(255,246,222,0.3)" strokeWidth={1.4} />
+-      </g>
+-      <rect x={x0 + 14} y={y0 + 9} width={x1 - x0 - 28} height={y1 - y0 - 18} fill="none" stroke={PAL.cream} strokeWidth={2} strokeDasharray="7 6" opacity={0.7} />
+-      <text x={540} y={mid + 14} textAnchor="middle" fontFamily={alfa} fontSize={40} letterSpacing={3} fill={PAL.cream} textLength={600} lengthAdjust="spacingAndGlyphs">
+-        1932 · WESTERN AUSTRALIA
+-      </text>
+-      {[222, 858].map((cx) => (
+-        <path key={cx} d={`M${cx},${mid - 14} L${cx + 4},${mid - 4} L${cx + 14},${mid} L${cx + 4},${mid + 4} L${cx},${mid + 14} L${cx - 4},${mid + 4} L${cx - 14},${mid} L${cx - 4},${mid - 4}Z`} fill={PAL.cream} opacity={0.9} />
+-      ))}
+-    </g>
+-  );
+-};
+-
+-const PaperText: React.FC<{ y: number; size: number; children: string; len?: number }> = ({ y, size, children, len }) => {
+-  const common = { x: 540, y, textAnchor: "middle" as const, fontFamily: abril, fontSize: size, textLength: len, lengthAdjust: "spacingAndGlyphs" as const };
+-  return (
+-    <g>
+-      <text {...common} transform="translate(9,11)" fill="#0b1322" opacity={0.55}>{children}</text>
+-      <text {...common} transform="translate(4.5,5.5)" fill={PAL.brick}>{children}</text>
+-      <text {...common} fill={PAL.cream} stroke="rgba(255,255,255,0.35)" strokeWidth={1}>{children}</text>
+-    </g>
+-  );
+-};
+-
+-const Title: React.FC = () => {
+-  const lx0 = 128;
+-  const lx1 = 930;
+-  const ly0 = 538;
+-  const ly1 = 706;
+-  const label = jitter([[lx0, ly0], [lx1, ly0 + 4], [lx1 - 4, ly1], [lx0 + 3, ly1 - 3]], 3, 12, 6);
+-  return (
+-    <g>
+-      <PaperText y={386} size={100} len={820}>THE ARMY LOST</PaperText>
+-      <PaperText y={492} size={100} len={640}>A WAR...</PaperText>
+-      <g transform="rotate(-2.2 540 622)">
+-        <g filter="url(#shM)">
+-          <path d={polyPath(label)} fill={PAL.cream} stroke="rgba(120,90,50,0.35)" strokeWidth={1.5} />
+-        </g>
+-        <path d={polyPath(jitter([[lx0 + 14, ly0 + 14], [lx1 - 14, ly0 + 16], [lx1 - 16, ly1 - 14], [lx0 + 16, ly1 - 14]], 1.2, 5, 5))} fill="none" stroke={PAL.brick} strokeWidth={3} strokeDasharray="2 0" opacity={0.85} />
+-        <text x={(lx0 + lx1) / 2} y={668} textAnchor="middle" fontFamily={abril} fontSize={150} fill={PAL.brick} textLength={700} lengthAdjust="spacingAndGlyphs">
+-          TO BIRDS
+-        </text>
+-        {/* masking tape */}
+-        <g filter="url(#shS)">
+-          <Cut pts={[[lx0 - 28, ly0 - 4], [lx0 + 34, ly0 - 22], [lx0 + 48, ly0 + 8], [lx0 - 14, ly0 + 24]]} fill="#e5a93e" opacity={0.88} amp={1.2} />
+-          <Cut pts={[[lx1 - 44, ly1 - 18], [lx1 + 14, ly1 - 40], [lx1 + 26, ly1 - 8], [lx1 - 32, ly1 + 12]]} fill="#e5a93e" opacity={0.88} amp={1.2} />
+-        </g>
+-      </g>
+-    </g>
+-  );
+-};
+-
+-/* ------------------------------------------------------------------ */
+-/* Frame + paper textures                                              */
+-/* ------------------------------------------------------------------ */
+-
+-const frameEdge = (inset: number, step: number, amp: number, seed: number): P[] => {
+-  const r = rng(seed);
+-  const pts: P[] = [];
+-  const j = () => (r() - 0.5) * 2 * amp;
+-  for (let x = inset; x < W - inset; x += step) pts.push([x, inset + j()]);
+-  for (let y = inset; y < H - inset; y += step) pts.push([W - inset + j(), y]);
+-  for (let x = W - inset; x > inset; x -= step) pts.push([x, H - inset + j()]);
+-  for (let y = H - inset; y > inset; y -= step) pts.push([inset + j(), y]);
+-  return pts;
+-};
+-
+-const SHEET = polyPath(frameEdge(10, 12, 3.2, 3));
+-const WINDOW = polyPath(frameEdge(46, 22, 3.4, 9));
+-
+-const Defs: React.FC = () => (
+-  <defs>
+-    <filter id="shS" x="-30%" y="-30%" width="170%" height="170%">
+-      <feDropShadow dx="2.5" dy="4.5" stdDeviation="2.6" floodColor="#1c120a" floodOpacity="0.5" />
+-    </filter>
+-    <filter id="shM" x="-20%" y="-30%" width="150%" height="190%">
+-      <feDropShadow dx="4" dy="7" stdDeviation="4.5" floodColor="#140c06" floodOpacity="0.5" />
+-    </filter>
+-    <filter id="shRow" x="-5%" y="-30%" width="110%" height="140%">
+-      <feDropShadow dx="0" dy="-5" stdDeviation="6" floodColor="#2a1606" floodOpacity="0.5" />
+-    </filter>
+-    <filter id="shBand" x="-5%" y="-10%" width="110%" height="130%">
+-      <feDropShadow dx="0" dy="9" stdDeviation="7" floodColor="#1a1008" floodOpacity="0.45" />
+-    </filter>
+-    <filter id="shFg" x="-5%" y="-30%" width="110%" height="140%">
+-      <feDropShadow dx="3" dy="-3" stdDeviation="5" floodColor="#1a0e04" floodOpacity="0.55" />
+-    </filter>
+-    <filter id="tooth" x="0" y="0" width="100%" height="100%">
+-      <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="4" seed="7" result="n" />
+-      <feDiffuseLighting in="n" surfaceScale="2.2" lightingColor="#ffffff" result="l">
+-        <feDistantLight azimuth="225" elevation="55" />
+-      </feDiffuseLighting>
+-      <feColorMatrix in="l" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.09  0 0 0 0 0.03  -6 0 0 0 5.1" />
+-    </filter>
+-    <filter id="toothHi" x="0" y="0" width="100%" height="100%">
+-      <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="4" seed="7" result="n" />
+-      <feDiffuseLighting in="n" surfaceScale="2.2" lightingColor="#ffffff" result="l">
+-        <feDistantLight azimuth="225" elevation="55" />
+-      </feDiffuseLighting>
+-      <feColorMatrix in="l" type="matrix" values="0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.88  6 0 0 0 -5.3" />
+-    </filter>
+-    <filter id="fibre" x="0" y="0" width="100%" height="100%">
+-      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.4" numOctaves="3" seed="11" />
+-      <feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.26  0 0 0 0 0.15  2.2 0 0 0 -1.05" />
+-    </filter>
+-    <filter id="fibre2" x="0" y="0" width="100%" height="100%">
+-      <feTurbulence type="fractalNoise" baseFrequency="0.45 0.05" numOctaves="2" seed="23" />
+-      <feColorMatrix type="matrix" values="1 0 0 0 0.9  0 1 0 0 0.85  0 0 1 0 0.7  2.2 0 0 0 -1.12" />
+-    </filter>
+-    <filter id="blotch" x="0" y="0" width="100%" height="100%">
+-      <feTurbulence type="fractalNoise" baseFrequency="0.0035" numOctaves="3" seed="5" />
+-      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.12  1.4 0 0 0 -0.45" />
+-    </filter>
+-    <radialGradient id="vig" cx="50%" cy="48%" r="75%">
+-      <stop offset="55%" stopColor="#2a1606" stopOpacity="0" />
+-      <stop offset="100%" stopColor="#2a1606" stopOpacity="0.5" />
+-    </radialGradient>
+-    <radialGradient id="sheetAge" cx="50%" cy="50%" r="72%">
+-      <stop offset="60%" stopColor="#e9d9b3" />
+-      <stop offset="100%" stopColor="#c9a972" />
+-    </radialGradient>
+-    <clipPath id="sheetClip"><path d={SHEET} /></clipPath>
+-    <clipPath id="windowClip"><path d={WINDOW} /></clipPath>
+-  </defs>
+-);
+-
+-const Dust: React.FC<{ spots: [number, number, number][] }> = ({ spots }) => (
+-  <g>
+-    {spots.map(([x, y, k], i) => (
+-      <Cut key={i} pts={blobPts(x, y, 46 * k, 30 * k, 0, 600 + i, 0.14, 12)} fill="#ecdcb0" amp={1.5} hl={false} opacity={0.8} />
+-    ))}
+-  </g>
+-);
+-
+-const StyleCutout: React.FC = () => {
+-  return (
+-    <AbsoluteFill style={{ backgroundColor: "#231a14" }}>
+-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ display: "block" }}>
+-        <Defs />
+-        {/* backdrop + deckled parchment sheet */}
+-        <rect width={W} height={H} fill="#231a14" />
+-        <g filter="url(#shM)">
+-          <path d={SHEET} fill="url(#sheetAge)" />
+-        </g>
+-
+-        {/* the diorama window */}
+-        <g filter="url(#shM)">
+-          <path d={WINDOW} fill="#d9a05a" />
+-        </g>
+-        <g clipPath="url(#windowClip)">
+-          <rect width={W} height={H} fill="#f7ecd0" />
+-          {/* SKY: stacked torn paper bands */}
+-          <rect x={0} y={0} width={W} height={1040} fill="#f4e3b6" />
+-          <SkyBand yBase={935} fill={PAL.mustard} seed={2} amp={12} />
+-          <SkyBand yBase={862} fill={PAL.brick} seed={4} amp={14} />
+-          <SkyBand yBase={792} fill={PAL.navy} seed={6} amp={16} />
+-          <Stars />
+-          {/* sun sinking behind the hills */}
+-          <g filter="url(#shS)">
+-            <Cut pts={blobPts(860, 950, 148, 148, 0, 301, 0.012, 40)} fill="#f2c866" amp={1.2} />
+-            <Cut pts={blobPts(860, 950, 112, 112, 0, 302, 0.012, 36)} fill="#f8e2a0" amp={1.1} />
+-            <Cut pts={blobPts(860, 950, 70, 70, 0, 303, 0.012, 30)} fill="#fbf0cf" amp={1} />
+-          </g>
+-          <Cloud x={190} y={850} k={0.95} seed={21} />
+-          <Cloud x={905} y={820} k={0.55} seed={25} />
+-          <Cloud x={470} y={905} k={0.45} seed={29} />
+-
+-          <Hills />
+-
+-          <WheatRow i={0} />
+-          {HERD[0].map((e, i) => <Emu key={`a${i}`} e={e} />)}
+-          <WheatRow i={1} />
+-          {HERD[1].map((e, i) => <Emu key={`b${i}`} e={e} />)}
+-          <WheatRow i={2} />
+-          {HERD[2].map((e, i) => <Emu key={`c${i}`} e={e} />)}
+-
+-          {/* TRUCK + SOLDIERS (mirrored so it faces left, gun swings to the right) */}
+-          <ellipse cx={420} cy={1274} rx={390} ry={18} fill="#5d3b14" opacity={0.35} />
+-          <g filter="url(#shM)">
+-            <g transform="translate(822,1262) scale(-1.3,1.3)">
+-              <Truck />
+-              <SoldiersAndGun />
+-            </g>
+-          </g>
+-
+-          <WheatRow i={3} />
+-          {HERD[3].map((e, i) => <Emu key={`d${i}`} e={e} />)}
+-          <WheatRow i={4} />
+-          {HERD[4].map((e, i) => <Emu key={`e${i}`} e={e} />)}
+-          <WheatRow i={5} />
+-          {HERD[5].map((e, i) => <Emu key={`f${i}`} e={e} />)}
+-          <Emu e={HERO} />
+-          <WheatRow i={6} />
+-          <ForegroundStalks />
+-
+-          <Ticket />
+-          <Title />
+-
+-          {/* edge vignette inside the window */}
+-          <rect width={W} height={H} fill="url(#vig)" />
+-        </g>
+-
+-        {/* paper texture over everything, clipped to the sheet */}
+-        <g clipPath="url(#sheetClip)">
+-          <rect width={W} height={H} filter="url(#blotch)" opacity={0.2} />
+-          <rect width={W} height={H} filter="url(#tooth)" opacity={0.4} />
+-          <rect width={W} height={H} filter="url(#toothHi)" opacity={0.32} />
+-          <rect width={W} height={H} filter="url(#fibre)" opacity={0.18} />
+-          <rect width={W} height={H} filter="url(#fibre2)" opacity={0.1} />
+-        </g>
+-      </svg>
+-    </AbsoluteFill>
+-  );
+-};
+-
+-export default StyleCutout;
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/styles/cartoon/Emu.tsx src/styles/cartoon/Emu.tsx
+--- docs/superpowers/sdd/snap/base1/src/styles/cartoon/Emu.tsx	2026-12-07 10:18:06
++++ src/styles/cartoon/Emu.tsx	1970-01-01 08:00:00
+@@ -1,253 +0,0 @@
+-import React from "react";
+-import { INK } from "./common";
+-
+-export type EmuPose = "stand" | "run" | "look" | "alert";
+-export type EmuFace = "run" | "panic" | "smug" | "alert" | "cheeky";
+-
+-const BODY = ["#8f6e4c", "#a07a52", "#85694a", "#9a7e5c"];
+-const BODY_DARK = ["#6b4f35", "#7a5a3a", "#634b34", "#735a40"];
+-const BODY_LIGHT = ["#b99a73", "#c4a57a", "#ad9272", "#c0a784"];
+-const NECK = "#a9bccb";
+-const BEAK = "#4d3b2e";
+-const THIGH = 78;
+-const SHIN = 104;
+-const rad = (d: number) => (d * Math.PI) / 180;
+-
+-// Shaggy feather-edged body blob (centre 0,0), built once.
+-const shaggyBody = (() => {
+-  const n = 26;
+-  const pts: { o: [number, number]; i: [number, number] }[] = [];
+-  for (let k = 0; k < n; k++) {
+-    const th = (k / n) * Math.PI * 2;
+-    const tail = Math.max(0, Math.cos(th - Math.PI)) ** 2;
+-    const rx = 108 + 14 * tail;
+-    const ry = 80 + 4 * tail;
+-    const j = 1 + 0.06 * Math.sin(k * 2.7);
+-    pts.push({
+-      i: [Math.cos(th) * rx * 0.93 * j, Math.sin(th) * ry * 0.93 * j + 10 * tail],
+-      o: [Math.cos(th + Math.PI / n) * rx * 1.13, Math.sin(th + Math.PI / n) * ry * 1.15 + 14 * tail],
+-    });
+-  }
+-  let d = `M ${pts[0].i[0]} ${pts[0].i[1]}`;
+-  for (let k = 0; k < n; k++) {
+-    const nxt = pts[(k + 1) % n];
+-    d += ` Q ${pts[k].o[0]} ${pts[k].o[1]} ${nxt.i[0]} ${nxt.i[1]}`;
+-  }
+-  return d + " Z";
+-})();
+-
+-type Pt = { x: number; y: number };
+-const pl = (pts: Pt[]) => pts.map((p) => `${p.x},${p.y}`).join(" ");
+-
+-const legAngles = (pose: EmuPose, theta: number) => {
+-  if (pose === "run") {
+-    const s = Math.sin(theta);
+-    const a = 8 + 44 * s;
+-    return { a, b: -12 + 42 * s };
+-  }
+-  const s = Math.sin(theta);
+-  return { a: 6 * s + 4, b: -3 * s };
+-};
+-
+-export type EmuProps = {
+-  x: number;
+-  y: number;
+-  scale: number;
+-  facing?: 1 | -1;
+-  pose?: EmuPose;
+-  face?: EmuFace;
+-  phase?: number;
+-  tone?: number;
+-  lift?: number;
+-  shadow?: boolean;
+-  lean?: number;
+-};
+-
+-export const Emu: React.FC<EmuProps> = ({
+-  x,
+-  y,
+-  scale,
+-  facing = 1,
+-  pose = "stand",
+-  face = "alert",
+-  phase = 0,
+-  tone = 0,
+-  lift = 0,
+-  shadow = true,
+-  lean,
+-}) => {
+-  const ow = Math.min(Math.max(7 * scale, 1.5), 6.5) / scale;
+-  const t = tone % BODY.length;
+-  const fill = BODY[t];
+-  const dark = BODY_DARK[t];
+-  const light = BODY_LIGHT[t];
+-  const stroke = { stroke: INK, strokeWidth: ow, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+-
+-  // Legs.
+-  const legs = [phase, phase + Math.PI].map((th) => legAngles(pose, th));
+-  const reach = (l: { a: number; b: number }) => THIGH * Math.cos(rad(l.a)) + SHIN * Math.cos(rad(l.b));
+-  const H = 14 + Math.max(reach(legs[0]), reach(legs[1])) + lift;
+-  const hipX = [20, -16];
+-  const legGeo = legs.map((l, i) => {
+-    const hip = { x: hipX[i], y: -H };
+-    const knee = { x: hip.x + THIGH * Math.sin(rad(l.a)), y: hip.y + THIGH * Math.cos(rad(l.a)) };
+-    const ank = { x: knee.x + SHIN * Math.sin(rad(l.b)), y: knee.y + SHIN * Math.cos(rad(l.b)) };
+-    return { hip, knee, ank, b: l.b };
+-  });
+-  const LEG_C = "#b8a58f";
+-  const leg = (g: (typeof legGeo)[number], front: boolean) => {
+-    const pts = [g.hip, g.knee, g.ank];
+-    const rot = Math.max(-30, Math.min(30, g.b * 0.6));
+-    const tc = front ? "#a89580" : "#97846f";
+-    const toes = [[46, 14], [36, 25], [12, 26], [-14, 8]];
+-    const foot = (w: number, color: string) => (
+-      <g transform={`translate(${g.ank.x} ${g.ank.y}) rotate(${rot})`}>
+-        {toes.map(([tx, ty], k) => (
+-          <line key={k} x1={0} y1={0} x2={tx} y2={ty} stroke={color} strokeWidth={w} strokeLinecap="round" />
+-        ))}
+-        <circle cx={0} cy={0} r={w * 0.9} fill={color} />
+-      </g>
+-    );
+-    const thigh = [g.hip, g.knee];
+-    const shin = [g.knee, g.ank];
+-    return (
+-      <g key={front ? "f" : "b"}>
+-        <polyline points={pl(shin)} fill="none" stroke={INK} strokeWidth={19 + ow * 2} strokeLinecap="round" />
+-        {foot(14 + ow * 2, INK)}
+-        <polyline points={pl(shin)} fill="none" stroke={tc} strokeWidth={19} strokeLinecap="round" />
+-        {foot(14, tc)}
+-        <polyline points={pl(thigh)} fill="none" stroke={INK} strokeWidth={36 + ow * 2} strokeLinecap="round" />
+-        <polyline points={pl(thigh)} fill="none" stroke={front ? fill : dark} strokeWidth={36} strokeLinecap="round" />
+-        <path
+-          d={`M ${g.knee.x - 16} ${g.knee.y - 8} q 8 12 16 14 q 8 -2 16 -14`}
+-          fill="none"
+-          stroke={dark}
+-          strokeWidth={5}
+-          strokeLinecap="round"
+-        />
+-      </g>
+-    );
+-  };
+-
+-  // Neck + head per pose.
+-  const leanDeg = lean ?? (pose === "run" ? 9 : pose === "look" ? 2 : 0);
+-  let neckD = "M 62 -30 C 95 -70 80 -150 100 -195";
+-  let head = { x: 106, y: -205, rot: 0, flip: 1 };
+-  if (pose === "alert") {
+-    neckD = "M 60 -30 C 72 -90 70 -150 82 -222";
+-    head = { x: 88, y: -232, rot: 0, flip: 1 };
+-  } else if (pose === "run") {
+-    neckD = "M 62 -28 C 110 -52 138 -80 172 -92";
+-    head = { x: 180, y: -98, rot: 10, flip: 1 };
+-  } else if (pose === "look") {
+-    neckD = "M 62 -30 C 120 -60 128 -140 92 -192";
+-    head = { x: 80, y: -206, rot: -4, flip: -1 };
+-  }
+-
+-  const eyeR = face === "panic" ? 19 : 16.5;
+-  const pupilR = face === "panic" ? 3.8 : face === "smug" ? 7 : 6.2;
+-  const open = face === "panic" || face === "cheeky";
+-  const lid = face === "smug" || face === "cheeky";
+-
+-  return (
+-    <g transform={`translate(${x} ${y}) scale(${scale * facing} ${scale})`}>
+-      {shadow && <ellipse cx={0} cy={2} rx={95} ry={13} fill="#8a5a10" opacity={0.28} />}
+-      <g transform={`translate(0 ${-lift * 0}) `}>
+-        {leg(legGeo[1], false)}
+-        <g transform={`translate(0 ${-H - 52}) rotate(${leanDeg})`}>
+-          {/* neck */}
+-          <path d={neckD} fill="none" stroke={INK} strokeWidth={30 + ow * 2} strokeLinecap="round" />
+-          <path d={neckD} fill="none" stroke={NECK} strokeWidth={30} strokeLinecap="round" />
+-          {/* tail plumes */}
+-          {[
+-            "M -90 -26 Q -140 -44 -172 8 Q -130 0 -86 22 Z",
+-            "M -92 -4 Q -148 -4 -166 52 Q -122 36 -84 30 Z",
+-            "M -80 -42 Q -116 -80 -156 -50 Q -124 -46 -84 -14 Z",
+-          ].map((d, k) => (
+-            <path key={k} d={d} fill={dark} {...stroke} />
+-          ))}
+-          {/* body */}
+-          <path d={shaggyBody} fill={fill} {...stroke} />
+-          <path d="M -70 28 Q -10 70 70 30" fill="none" stroke={light} strokeWidth={9} strokeLinecap="round" opacity={0.9} />
+-          {[
+-            "M -60 -34 q 14 12 6 34",
+-            "M -20 -48 q 16 14 8 38",
+-            "M 22 -40 q 14 12 6 34",
+-            "M -46 20 q 12 8 4 24",
+-            "M 8 12 q 12 8 4 26",
+-          ].map((d, k) => (
+-            <path key={k} d={d} fill="none" stroke={dark} strokeWidth={6} strokeLinecap="round" />
+-          ))}
+-          <path d="M -80 -44 Q -50 -64 -10 -62" fill="none" stroke={light} strokeWidth={7} strokeLinecap="round" opacity={0.8} />
+-          {/* chest ruff over the neck base */}
+-          <path d="M 52 -52 Q 78 -48 84 -22 Q 74 -34 60 -30 Z" fill={fill} {...stroke} />
+-          {/* head */}
+-          <g transform={`translate(${head.x} ${head.y}) rotate(${head.rot}) scale(${head.flip} 1)`}>
+-            {/* crest */}
+-            {[[-6, -22, -14, -46], [4, -24, 4, -50], [12, -20, 24, -42]].map(([a, b, c, d], k) => (
+-              <path key={k} d={`M ${a} ${b} Q ${(a + c) / 2 - 6} ${(b + d) / 2} ${c} ${d}`} fill="none" stroke={INK} strokeWidth={9 + ow * 2} strokeLinecap="round" />
+-            ))}
+-            {[[-6, -22, -14, -46], [4, -24, 4, -50], [12, -20, 24, -42]].map(([a, b, c, d], k) => (
+-              <path key={k} d={`M ${a} ${b} Q ${(a + c) / 2 - 6} ${(b + d) / 2} ${c} ${d}`} fill="none" stroke={dark} strokeWidth={9} strokeLinecap="round" />
+-            ))}
+-            <ellipse cx={0} cy={0} rx={42} ry={32} fill={NECK} {...stroke} />
+-            {/* beak */}
+-            {open ? (
+-              <g>
+-                <path d="M 24 -14 Q 54 -20 80 -4 L 70 6 L 24 4 Z" fill={BEAK} {...stroke} />
+-                <path d="M 24 10 Q 52 12 74 24 Q 50 32 24 22 Z" fill={BEAK} {...stroke} />
+-                <path d="M 26 4 L 68 7 L 70 22 Q 50 14 26 12 Z" fill="#7c2a22" />
+-              </g>
+-            ) : (
+-              <g>
+-                <path d="M 24 -12 Q 54 -18 80 0 Q 84 10 74 14 Q 48 20 24 16 Z" fill={BEAK} {...stroke} />
+-                {face === "smug" && <path d="M 30 8 Q 56 14 72 6" fill="none" stroke={INK} strokeWidth={ow * 0.7} strokeLinecap="round" />}
+-              </g>
+-            )}
+-            <circle cx={60} cy={-6} r={3} fill={INK} />
+-            {/* eye */}
+-            <g>
+-              <circle cx={8} cy={-8} r={eyeR} fill="#fff" {...stroke} />
+-              <circle cx={face === "panic" ? 8 : 12} cy={-7} r={eyeR * 0.68} fill="#f29a2e" />
+-              <circle cx={face === "panic" ? 8 : 13} cy={-7} r={pupilR} fill={INK} />
+-              <circle cx={face === "panic" ? 6 : 10} cy={-11} r={2.8} fill="#fff" />
+-              {lid && (
+-                <g>
+-                  <path d={`M ${8 - eyeR} -8 A ${eyeR} ${eyeR} 0 0 1 ${8 + eyeR} -8 Z`} fill={NECK} stroke={INK} strokeWidth={ow} strokeLinejoin="round" />
+-                </g>
+-              )}
+-              {face === "run" && <path d="M -10 -32 L 26 -22" stroke={INK} strokeWidth={ow * 1.1} strokeLinecap="round" />}
+-              {face === "panic" && <path d="M -8 -34 Q 8 -42 26 -32" fill="none" stroke={INK} strokeWidth={ow} strokeLinecap="round" />}
+-              {face === "smug" && <path d="M -10 -28 Q 8 -36 26 -30" fill="none" stroke={INK} strokeWidth={ow * 0.9} strokeLinecap="round" />}
+-            </g>
+-          </g>
+-        </g>
+-        {leg(legGeo[0], true)}
+-      </g>
+-    </g>
+-  );
+-};
+-
+-/** A trail of dust puffs behind a running emu (screen px; direction = -facing). */
+-export const Dust: React.FC<{ x: number; y: number; scale: number; facing: 1 | -1; seed?: number }> = ({ x, y, scale, facing, seed = 0 }) => {
+-  const sw = Math.max(2, 4.5 * scale);
+-  const puffs = [
+-    [-70, -8, 34], [-120, -18, 44], [-175, -6, 36], [-210, -34, 32], [-100, -46, 26], [-150, -52, 30],
+-  ];
+-  return (
+-    <g transform={`translate(${x} ${y})`}>
+-      {puffs.map(([dx, dy, r], k) => (
+-        <circle
+-          key={k}
+-          cx={dx * scale * facing * (1 + 0.05 * ((seed + k) % 3))}
+-          cy={dy * scale}
+-          r={r * scale}
+-          fill={k % 2 ? "#f6e2b4" : "#eacb94"}
+-          stroke="#b9824a"
+-          strokeWidth={sw}
+-          opacity={0.95}
+-        />
+-      ))}
+-    </g>
+-  );
+-};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/styles/cartoon/Scenery.tsx src/styles/cartoon/Scenery.tsx
+--- docs/superpowers/sdd/snap/base1/src/styles/cartoon/Scenery.tsx	2026-12-07 10:18:06
++++ src/styles/cartoon/Scenery.tsx	1970-01-01 08:00:00
+@@ -1,173 +0,0 @@
+-import React from "react";
+-import { HORIZON, INK, rng } from "./common";
+-
+-const W = 1080;
+-const H = 1920;
+-
+-export const Sky: React.FC = () => (
+-  <g>
+-    <defs>
+-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+-        <stop offset="0" stopColor="#2f86d6" />
+-        <stop offset="0.45" stopColor="#5db4ef" />
+-        <stop offset="0.8" stopColor="#bfe6f7" />
+-        <stop offset="1" stopColor="#ffe7ae" />
+-      </linearGradient>
+-    </defs>
+-    <rect x={0} y={0} width={W} height={HORIZON + 4} fill="url(#sky)" />
+-    {/* sun with flat halo rings */}
+-    <circle cx={830} cy={760} r={190} fill="#fff6d0" opacity={0.13} />
+-    <circle cx={830} cy={760} r={140} fill="#fff6d0" opacity={0.4} />
+-    <circle cx={830} cy={760} r={92} fill="#ffe27a" stroke={INK} strokeWidth={6} />
+-  </g>
+-);
+-
+-const Cloud: React.FC<{ x: number; y: number; s: number; flip?: boolean }> = ({ x, y, s, flip }) => (
+-  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+-    <path
+-      d="M -150 40 Q -190 40 -190 4 Q -190 -30 -150 -30 Q -146 -80 -96 -80 Q -66 -120 -20 -96 Q 30 -130 66 -86 Q 120 -92 126 -40 Q 176 -34 170 10 Q 168 40 126 40 Z"
+-      fill="#fff"
+-      stroke={INK}
+-      strokeWidth={6 / s}
+-      strokeLinejoin="round"
+-    />
+-    <path d="M -150 24 Q -90 40 -30 26 Q 30 40 100 24" fill="none" stroke="#cfe6f7" strokeWidth={10} strokeLinecap="round" />
+-  </g>
+-);
+-
+-export const Clouds: React.FC = () => (
+-  <g>
+-    <Cloud x={150} y={760} s={0.62} />
+-    <Cloud x={560} y={690} s={0.42} flip />
+-    <Cloud x={1010} y={420} s={0.5} />
+-  </g>
+-);
+-
+-const Tree: React.FC<{ x: number; s: number }> = ({ x, s }) => (
+-  <g transform={`translate(${x} ${HORIZON + 6}) scale(${s})`}>
+-    <rect x={-3} y={-30} width={6} height={30} fill="#6b4a2a" />
+-    <ellipse cx={0} cy={-38} rx={20} ry={14} fill="#6f8a4a" />
+-    <ellipse cx={-10} cy={-32} rx={14} ry={10} fill="#5d7a3e" />
+-  </g>
+-);
+-
+-export const Horizon: React.FC = () => (
+-  <g>
+-    <path d={`M 0 ${HORIZON - 40} Q 120 ${HORIZON - 70} 260 ${HORIZON - 44} T 520 ${HORIZON - 52} T 800 ${HORIZON - 42} T 1080 ${HORIZON - 62} L 1080 ${HORIZON + 6} L 0 ${HORIZON + 6} Z`} fill="#e0a77a" />
+-    <path d={`M 0 ${HORIZON - 18} Q 160 ${HORIZON - 40} 330 ${HORIZON - 20} T 700 ${HORIZON - 26} T 1080 ${HORIZON - 30} L 1080 ${HORIZON + 6} L 0 ${HORIZON + 6} Z`} fill="#cf9560" />
+-    {[40, 130, 210, 330, 440, 560, 690, 760, 900, 1010].map((x, i) => (
+-      <Tree key={x} x={x} s={0.6 + (i % 3) * 0.25} />
+-    ))}
+-    {/* windmill */}
+-    <g transform={`translate(965 ${HORIZON + 4})`} stroke={INK} strokeWidth={3} strokeLinecap="round" fill="none">
+-      <path d="M -14 0 L -3 -92 M 14 0 L 3 -92 M -10 -30 L 10 -30 M -7 -62 L 7 -62" />
+-      <g transform="translate(0 -100)">
+-        {[0, 60, 120, 180, 240, 300].map((r) => (
+-          <path key={r} d="M 0 0 L 0 -34" transform={`rotate(${r})`} stroke="#f4efe0" strokeWidth={6} />
+-        ))}
+-        <circle r={5} fill={INK} />
+-      </g>
+-    </g>
+-  </g>
+-);
+-
+-const FIELD_TOP = HORIZON;
+-
+-export const Field: React.FC = () => {
+-  const vpX = 560;
+-  const wedges = [];
+-  for (let i = -30; i < 32; i++) {
+-    const x1 = vpX + i * 75 - 40;
+-    const x2 = x1 + 37;
+-    wedges.push(
+-      <polygon
+-        key={i}
+-        points={`${vpX + (i * 75 - 40) * 0.04},${FIELD_TOP} ${vpX + (i * 75 + 35) * 0.04},${FIELD_TOP} ${vpX + (x2 - vpX) * 9},${H} ${vpX + (x1 - vpX) * 9},${H}`}
+-        fill={i % 2 ? "#c07d12" : "#f6d467"}
+-        opacity={0.13}
+-      />,
+-    );
+-  }
+-  return (
+-    <g>
+-      <defs>
+-        <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+-          <stop offset="0" stopColor="#f8dc86" />
+-          <stop offset="0.25" stopColor="#f0c24a" />
+-          <stop offset="1" stopColor="#d9941c" />
+-        </linearGradient>
+-        <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+-          <stop offset="0" stopColor="#fff0c0" stopOpacity={0.85} />
+-          <stop offset="1" stopColor="#fff0c0" stopOpacity={0} />
+-        </linearGradient>
+-      </defs>
+-      <rect x={0} y={FIELD_TOP} width={W} height={H - FIELD_TOP} fill="url(#field)" />
+-      <g>{wedges}</g>
+-      <rect x={0} y={FIELD_TOP} width={W} height={140} fill="url(#haze)" />
+-      <line x1={0} y1={FIELD_TOP + 1} x2={W} y2={FIELD_TOP + 1} stroke="#b9772e" strokeWidth={3} />
+-    </g>
+-  );
+-};
+-
+-const roadLeft = (y: number) => 590 + (-80 - 590) * ((y - HORIZON) / (1480 - HORIZON));
+-const roadRight = (y: number) => 640 + (860 - 640) * ((y - HORIZON) / (1400 - HORIZON));
+-export const onRoad = (x: number, y: number) => y < 1640 && x > roadLeft(y) - 30 && x < roadRight(y) + 20;
+-
+-export const Road: React.FC = () => (
+-  <g>
+-    <path d="M 590 900 L 640 900 L 860 1400 Q 800 1560 520 1620 Q 200 1680 -80 1700 L -80 1480 Z" fill="#dd9650" />
+-    <path d="M 604 900 L 624 900 L 700 1400 Q 600 1520 380 1580 Q 120 1630 -80 1650 L -80 1560 Q 200 1520 330 1450 Z" fill="#eab06a" opacity={0.75} />
+-    {/* tyre ruts */}
+-    <path d="M 610 920 L 440 1400 Q 380 1500 140 1560 L -60 1600" fill="none" stroke="#c47a38" strokeWidth={6} strokeLinecap="round" opacity={0.6} />
+-    <path d="M 626 920 L 650 1400 Q 600 1520 380 1600 L 100 1660" fill="none" stroke="#c47a38" strokeWidth={6} strokeLinecap="round" opacity={0.6} />
+-  </g>
+-);
+-
+-/** One wheat clump (feet at x,y). */
+-export const Wheat: React.FC<{ x: number; y: number; s: number; seed: number; ink?: boolean }> = ({ x, y, s, seed, ink }) => {
+-  const r = rng(seed);
+-  const n = 6;
+-  const stalks = Array.from({ length: n }).map((_, k) => {
+-    const ang = -34 + (k / (n - 1)) * 68 + (r() - 0.5) * 12;
+-    const len = (70 + r() * 36) * s;
+-    const tx = Math.sin((ang * Math.PI) / 180) * len;
+-    const ty = -Math.cos((ang * Math.PI) / 180) * len;
+-    return { tx, ty, ang, len };
+-  });
+-  const sw = Math.max(1.6, 5 * s);
+-  return (
+-    <g transform={`translate(${x} ${y})`} strokeLinecap="round">
+-      {ink &&
+-        stalks.map((a, k) => (
+-          <path key={`o${k}`} d={`M 0 0 Q ${a.tx * 0.2} ${a.ty * 0.6} ${a.tx} ${a.ty}`} fill="none" stroke={INK} strokeWidth={sw + 6 * Math.min(s, 1)} />
+-        ))}
+-      {stalks.map((a, k) => (
+-        <path key={k} d={`M 0 0 Q ${a.tx * 0.2} ${a.ty * 0.6} ${a.tx} ${a.ty}`} fill="none" stroke={k % 2 ? "#e2a62a" : "#f3c744"} strokeWidth={sw} />
+-      ))}
+-      {stalks.map((a, k) => (
+-        <g key={`e${k}`} transform={`translate(${a.tx} ${a.ty}) rotate(${a.ang})`}>
+-          <ellipse cx={0} cy={-9 * s} rx={6.5 * s} ry={14 * s} fill={k % 2 ? "#f0b93a" : "#ffd75e"} stroke={ink ? INK : "#b9771a"} strokeWidth={ink ? Math.max(2, 4 * s) : Math.max(1, 1.6 * s)} />
+-        </g>
+-      ))}
+-    </g>
+-  );
+-};
+-
+-export const WheatField: React.FC<{ minY: number; maxY: number; count: number; seed: number; ink?: boolean }> = ({ minY, maxY, count, seed, ink }) => {
+-  const r = rng(seed);
+-  const items = Array.from({ length: count })
+-    .map((_, i) => {
+-      const t = r() ** 1.2;
+-      const y = minY + t * (maxY - minY);
+-      return { x: r() * (W + 100) - 50, y, s: 0.1 + 0.00105 * (y - HORIZON) * 0.8, i };
+-    })
+-    .filter((it) => !onRoad(it.x, it.y))
+-    .sort((a, b) => a.y - b.y);
+-  return (
+-    <g>
+-      {items.map((it) => (
+-        <Wheat key={it.i} x={it.x} y={it.y} s={it.s} seed={seed + it.i * 7} ink={ink} />
+-      ))}
+-    </g>
+-  );
+-};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/styles/cartoon/Soldier.tsx src/styles/cartoon/Soldier.tsx
+--- docs/superpowers/sdd/snap/base1/src/styles/cartoon/Soldier.tsx	2026-12-07 10:18:06
++++ src/styles/cartoon/Soldier.tsx	1970-01-01 08:00:00
+@@ -1,185 +0,0 @@
+-import React from "react";
+-import { INK } from "./common";
+-
+-export type SoldierFace = "shock" | "scream" | "grit" | "stare";
+-type Pt = [number, number];
+-
+-const SKIN = "#f0bd94";
+-const SKIN_SHADE = "#d99d73";
+-const TUNIC = "#c2a85f";
+-const TUNIC_SHADE = "#a38a45";
+-const FELT = "#b39d5e";
+-const FELT_BAND = "#5e4528";
+-const BELT = "#7a5632";
+-const OW = 6;
+-
+-const ik = (s: Pt, h: Pt, l1: number, l2: number, dir: 1 | -1): Pt => {
+-  let dx = h[0] - s[0];
+-  let dy = h[1] - s[1];
+-  let d = Math.hypot(dx, dy);
+-  const max = l1 + l2 - 0.5;
+-  if (d > max) {
+-    dx *= max / d;
+-    dy *= max / d;
+-    d = max;
+-  }
+-  const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+-  const hh = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+-  const ux = dx / d;
+-  const uy = dy / d;
+-  return [s[0] + ux * a + dir * -uy * hh, s[1] + uy * a + dir * ux * hh];
+-};
+-
+-const Drop: React.FC<{ x: number; y: number; s?: number; r?: number }> = ({ x, y, s = 1, r = 0 }) => (
+-  <path
+-    transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}
+-    d="M 0 -26 Q 16 -2 0 10 Q -16 -2 0 -26 Z"
+-    fill="#9fdcff"
+-    stroke={INK}
+-    strokeWidth={4}
+-    strokeLinejoin="round"
+-  />
+-);
+-
+-const Arm: React.FC<{ s: Pt; h: Pt; dir: 1 | -1 }> = ({ s, h, dir }) => {
+-  const e = ik(s, h, 74, 70, dir);
+-  const mid: Pt = [e[0] + (h[0] - e[0]) * 0.22, e[1] + (h[1] - e[1]) * 0.22];
+-  return (
+-    <g strokeLinecap="round" strokeLinejoin="round" fill="none">
+-      <polyline points={`${s} ${e} ${h}`} stroke={INK} strokeWidth={32 + OW * 2} />
+-      <polyline points={`${e} ${h}`} stroke={SKIN} strokeWidth={30} />
+-      <polyline points={`${s} ${e}`} stroke={TUNIC} strokeWidth={38} />
+-      <polyline points={`${e} ${mid}`} stroke={TUNIC_SHADE} strokeWidth={40} />
+-      <circle cx={h[0]} cy={h[1]} r={20 + OW} fill={INK} stroke="none" />
+-      <circle cx={h[0]} cy={h[1]} r={20} fill={SKIN} stroke="none" />
+-    </g>
+-  );
+-};
+-
+-export type SoldierProps = {
+-  x: number;
+-  y: number; // waist centre
+-  lean?: number;
+-  face: SoldierFace;
+-  look?: Pt;
+-  hatTilt?: number;
+-  front: Pt; // hand targets in local frame (facing +x)
+-  back: Pt;
+-  sweat?: boolean;
+-  hatOff?: boolean;
+-};
+-
+-export const Soldier: React.FC<SoldierProps> = ({ x, y, lean = 0, face, look = [3, 0], hatTilt = 0, front, back, sweat = true }) => {
+-  const sh = { f: [50, -130] as Pt, b: [-52, -132] as Pt };
+-  const eyeY = -232;
+-  const eyes: Pt[] = [
+-    [-8, eyeY],
+-    [30, eyeY],
+-  ];
+-  const wide = face === "shock" || face === "scream";
+-  return (
+-    <g transform={`translate(${x} ${y}) rotate(${lean})`}>
+-      {/* back arm */}
+-      <Arm s={sh.b} h={back} dir={-1} />
+-      {/* torso */}
+-      <path d="M -66 -120 Q -70 -150 -40 -156 L 40 -156 Q 72 -150 68 -120 L 60 70 L -60 70 Z" fill={TUNIC} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-      <path d="M -62 -40 L 62 -40 L 60 70 L -60 70 Z" fill={TUNIC_SHADE} opacity={0.35} />
+-      {/* open collar + shirt */}
+-      <path d="M -26 -156 L 0 -118 L 28 -156 Z" fill="#e9e1c6" stroke={INK} strokeWidth={OW - 1} strokeLinejoin="round" />
+-      <path d="M -40 -156 L -16 -108 L -4 -140 Z M 40 -156 L 18 -108 L 6 -140 Z" fill={TUNIC_SHADE} stroke={INK} strokeWidth={OW - 2} strokeLinejoin="round" />
+-      {/* webbing strap + belt + pockets */}
+-      <path d="M 44 -150 L 58 -140 L -12 0 L -34 0 Z" fill={BELT} stroke={INK} strokeWidth={OW - 2} strokeLinejoin="round" />
+-      <rect x={-62} y={-4} width={124} height={22} fill={BELT} stroke={INK} strokeWidth={OW - 1} />
+-      <rect x={-12} y={-6} width={24} height={26} rx={4} fill="#f2c94a" stroke={INK} strokeWidth={4} />
+-      <rect x={-52} y={-96} width={30} height={34} rx={4} fill={TUNIC_SHADE} stroke={INK} strokeWidth={4} />
+-      <circle cx={-37} cy={-90} r={3.5} fill={INK} />
+-      {/* neck */}
+-      <rect x={-18} y={-186} width={46} height={42} fill={SKIN_SHADE} stroke={INK} strokeWidth={OW} />
+-      {/* ears */}
+-      <ellipse cx={-52} cy={-226} rx={13} ry={18} fill={SKIN} stroke={INK} strokeWidth={OW - 1} />
+-      <ellipse cx={66} cy={-228} rx={10} ry={17} fill={SKIN_SHADE} stroke={INK} strokeWidth={OW - 1} />
+-      {/* head */}
+-      <ellipse cx={8} cy={-232} rx={64} ry={60} fill={SKIN} stroke={INK} strokeWidth={OW} />
+-      <ellipse cx={-34} cy={-206} rx={20} ry={12} fill="#e8856a" opacity={0.55} />
+-      <ellipse cx={52} cy={-206} rx={16} ry={11} fill="#e8856a" opacity={0.55} />
+-      {/* nose */}
+-      <ellipse cx={26} cy={-210} rx={12} ry={11} fill={SKIN} stroke={INK} strokeWidth={5} />
+-      {/* eyes */}
+-      {eyes.map(([ex, ey], i) => (
+-        <g key={i}>
+-          <ellipse cx={ex} cy={ey} rx={wide ? 19 : 16} ry={wide ? 24 : 20} fill="#fff" stroke={INK} strokeWidth={5} />
+-          <circle cx={ex + look[0]} cy={ey + look[1]} r={wide ? 6.5 : 8.5} fill={INK} />
+-          <circle cx={ex + look[0] - 2} cy={ey + look[1] - 3} r={2.6} fill="#fff" />
+-        </g>
+-      ))}
+-      {/* brows */}
+-      {face === "grit" ? (
+-        <g stroke={INK} strokeWidth={8} strokeLinecap="round" fill="none">
+-          <path d="M -30 -262 L 6 -250" />
+-          <path d="M 50 -262 L 16 -250" />
+-        </g>
+-      ) : face === "stare" ? (
+-        <g stroke={INK} strokeWidth={7} strokeLinecap="round" fill="none">
+-          <path d="M -28 -258 Q -10 -266 6 -258" />
+-          <path d="M 18 -256 Q 36 -268 52 -260" />
+-        </g>
+-      ) : (
+-        <g stroke={INK} strokeWidth={7} strokeLinecap="round" fill="none">
+-          <path d="M -28 -268 Q -10 -282 6 -266" />
+-          <path d="M 18 -266 Q 36 -282 54 -268" />
+-        </g>
+-      )}
+-      {/* mouth */}
+-      {face === "scream" && (
+-        <g>
+-          <path d="M -14 -190 Q 14 -170 42 -190 Q 40 -150 14 -146 Q -12 -150 -14 -190 Z" fill="#7c2a22" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+-          <path d="M -6 -186 L 36 -186 L 34 -176 L -4 -176 Z" fill="#fff" />
+-          <ellipse cx={14} cy={-156} rx={14} ry={7} fill="#ff7d6b" />
+-        </g>
+-      )}
+-      {face === "shock" && (
+-        <g>
+-          <ellipse cx={14} cy={-170} rx={15} ry={20} fill="#7c2a22" stroke={INK} strokeWidth={5} />
+-          <ellipse cx={14} cy={-160} rx={9} ry={7} fill="#ff7d6b" />
+-        </g>
+-      )}
+-      {face === "grit" && (
+-        <g>
+-          <path d="M -12 -178 Q 14 -190 40 -178 L 38 -158 Q 14 -150 -10 -158 Z" fill="#fff" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+-          <path d="M -10 -168 L 38 -168 M 4 -182 L 4 -156 M 20 -182 L 20 -156" stroke={INK} strokeWidth={3} />
+-        </g>
+-      )}
+-      {face === "stare" && (
+-        <path d="M -6 -172 Q 14 -182 36 -168" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+-      )}
+-      {/* hat */}
+-      <g transform={`translate(8 -276) rotate(${hatTilt})`}>
+-        <path d="M -62 -2 C -108 -2 -118 32 -88 40 C -30 56 70 56 112 30 C 118 14 100 -4 70 -2 Z" fill="#a38c52" stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-        <path d="M -52 8 C -80 18 -76 30 -50 34" fill="none" stroke="#8a7440" strokeWidth={5} strokeLinecap="round" />
+-        <path d="M -54 6 C -50 -24 -50 -52 -62 -76 C -92 -64 -118 -30 -112 -2 C -100 8 -70 10 -54 6 Z" fill={FELT} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-        <path d="M -52 4 C -54 -50 -40 -84 -10 -90 C 6 -96 22 -90 40 -84 C 66 -66 62 -20 60 4 C 30 14 -20 14 -52 4 Z" fill={FELT} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-        <path d="M -8 -92 C 2 -66 10 -62 24 -86" fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+-        <path d="M -52 -8 C -20 4 30 4 60 -8 L 61 6 C 30 16 -20 16 -52 6 Z" fill={FELT_BAND} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+-        {/* rising-sun badge pinning the brim */}
+-        <g transform="translate(-70 -52)">
+-          {Array.from({ length: 9 }).map((_, k) => (
+-            <line key={k} x1={0} y1={0} x2={Math.cos((k / 9) * Math.PI * 2) * 22} y2={Math.sin((k / 9) * Math.PI * 2) * 22} stroke={INK} strokeWidth={9} strokeLinecap="round" />
+-          ))}
+-          {Array.from({ length: 9 }).map((_, k) => (
+-            <line key={k} x1={0} y1={0} x2={Math.cos((k / 9) * Math.PI * 2) * 22} y2={Math.sin((k / 9) * Math.PI * 2) * 22} stroke="#f2c94a" strokeWidth={4} strokeLinecap="round" />
+-          ))}
+-          <circle r={11} fill="#f2c94a" stroke={INK} strokeWidth={4} />
+-        </g>
+-      </g>
+-      {/* front arm */}
+-      <Arm s={sh.f} h={front} dir={1} />
+-      {sweat && (
+-        <g>
+-          <Drop x={-84} y={-270} s={1.15} r={-35} />
+-          <Drop x={-104} y={-216} s={0.9} r={-60} />
+-          <Drop x={96} y={-262} s={1.1} r={35} />
+-        </g>
+-      )}
+-    </g>
+-  );
+-};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/styles/cartoon/Truck.tsx src/styles/cartoon/Truck.tsx
+--- docs/superpowers/sdd/snap/base1/src/styles/cartoon/Truck.tsx	2026-12-07 10:18:06
++++ src/styles/cartoon/Truck.tsx	1970-01-01 08:00:00
+@@ -1,124 +0,0 @@
+-import React from "react";
+-import { INK } from "./common";
+-import { Soldier } from "./Soldier";
+-
+-const OW = 6;
+-const BODY = "#7d8b55";
+-const BODY_SHADE = "#66744a";
+-const WOOD = "#c79a5c";
+-const WOOD_DARK = "#a97a3f";
+-
+-const Wheel: React.FC<{ cx: number }> = ({ cx }) => (
+-  <g transform={`translate(${cx} -82)`}>
+-    <circle r={82} fill="#2a2f38" stroke={INK} strokeWidth={OW} />
+-    <circle r={66} fill="none" stroke="#454c58" strokeWidth={6} />
+-    <circle r={40} fill="#d9d2b8" stroke={INK} strokeWidth={OW} />
+-    {Array.from({ length: 6 }).map((_, k) => (
+-      <circle key={k} cx={Math.cos((k / 6) * Math.PI * 2) * 25} cy={Math.sin((k / 6) * Math.PI * 2) * 25} r={4.5} fill={INK} />
+-    ))}
+-    <circle r={11} fill="#a89f84" stroke={INK} strokeWidth={5} />
+-  </g>
+-);
+-
+-const LewisGun: React.FC = () => (
+-  <g>
+-    {/* tripod */}
+-    <g stroke={INK} strokeLinecap="round" fill="none">
+-      <path d="M 120 -330 L 40 -250 M 120 -330 L 190 -250 M 120 -330 L 112 -250" strokeWidth={20} />
+-      <path d="M 120 -330 L 40 -250 M 120 -330 L 190 -250 M 120 -330 L 112 -250" strokeWidth={9} stroke="#5d6670" />
+-    </g>
+-    <g transform="rotate(-6 120 -340)">
+-      {/* spade grip + stock */}
+-      <rect x={34} y={-350} width={50} height={22} rx={8} fill="#7a5632" stroke={INK} strokeWidth={OW} />
+-      {/* receiver */}
+-      <rect x={70} y={-366} width={78} height={50} rx={10} fill="#4d5560" stroke={INK} strokeWidth={OW} />
+-      {/* cooling jacket */}
+-      <rect x={140} y={-362} width={150} height={42} rx={14} fill="#6a747f" stroke={INK} strokeWidth={OW} />
+-      {[160, 182, 204, 226, 248, 270].map((fx) => (
+-        <line key={fx} x1={fx} y1={-358} x2={fx} y2={-324} stroke={INK} strokeWidth={4} />
+-      ))}
+-      <rect x={286} y={-350} width={46} height={18} rx={6} fill="#4d5560" stroke={INK} strokeWidth={OW - 1} />
+-      {/* pan magazine */}
+-      <ellipse cx={112} cy={-388} rx={44} ry={32} fill="#808a94" stroke={INK} strokeWidth={OW} />
+-      <ellipse cx={112} cy={-392} rx={30} ry={20} fill="#6a747f" stroke={INK} strokeWidth={4} />
+-      <circle cx={112} cy={-392} r={7} fill={INK} />
+-      {/* pistol grip */}
+-      <path d="M 96 -318 L 112 -318 L 106 -290 L 90 -292 Z" fill="#7a5632" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+-    </g>
+-  </g>
+-);
+-
+-const Steam: React.FC = () => (
+-  <g fill="#fff" stroke="#9aa9b8" strokeWidth={3} opacity={0.95}>
+-    <circle cx={230} cy={-402} r={16} />
+-    <circle cx={252} cy={-424} r={21} />
+-    <circle cx={226} cy={-448} r={14} />
+-    <circle cx={262} cy={-460} r={11} />
+-  </g>
+-);
+-
+-/** 1930s flatbed truck facing left, ground at y = 0, centred ~ x 0. */
+-export const Truck: React.FC = () => (
+-  <g>
+-    <ellipse cx={0} cy={4} rx={440} ry={24} fill="#6b4210" opacity={0.3} />
+-    {/* chassis */}
+-    <rect x={-330} y={-160} width={780} height={40} fill="#3a3f45" stroke={INK} strokeWidth={OW} />
+-    <Wheel cx={-236} />
+-    <Wheel cx={316} />
+-    {/* bed floor */}
+-    <rect x={-100} y={-206} width={560} height={48} fill={WOOD_DARK} stroke={INK} strokeWidth={OW} />
+-    {/* cab body */}
+-    <path d="M -232 -170 L -232 -372 Q -232 -420 -184 -420 L -118 -420 Q -92 -420 -92 -388 L -92 -170 Z" fill={BODY} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-    <path d="M -226 -178 L -226 -190 L -96 -190 L -96 -178 Z" fill={BODY_SHADE} />
+-    <path d="M -232 -402 Q -232 -428 -176 -428 L -104 -428 Q -84 -428 -86 -406 Z" fill={BODY_SHADE} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-    {/* hood */}
+-    <path d="M -352 -178 L -352 -276 Q -352 -296 -330 -300 L -236 -304 L -236 -178 Z" fill={BODY} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-    {[-296, -270, -244].map((hx) => (
+-      <path key={hx} d={`M ${hx} -290 L ${hx - 8} -204`} stroke={INK} strokeWidth={4} strokeLinecap="round" />
+-    ))}
+-    <rect x={-362} y={-286} width={18} height={108} rx={6} fill="#dcdcd2" stroke={INK} strokeWidth={OW - 1} />
+-    {[-276, -250, -224, -198].map((gy) => (
+-      <line key={gy} x1={-360} y1={gy} x2={-346} y2={gy} stroke={INK} strokeWidth={3} />
+-    ))}
+-    <circle cx={-338} cy={-318} r={0} />
+-    <ellipse cx={-336} cy={-262} rx={14} ry={22} fill="#fff3b8" stroke={INK} strokeWidth={OW - 1} transform="translate(-12 0)" />
+-    {/* cab window with driver */}
+-    <defs>
+-      <clipPath id="cabwin">
+-        <rect x={-214} y={-386} width={98} height={92} rx={12} />
+-      </clipPath>
+-    </defs>
+-    <rect x={-214} y={-386} width={98} height={92} rx={12} fill="#bfe3f5" stroke={INK} strokeWidth={OW} />
+-    <g clipPath="url(#cabwin)">
+-      <g transform="translate(-166 -300) scale(0.74)">
+-        <Soldier x={0} y={0} face="stare" front={[40, -60]} back={[-40, -60]} look={[-8, 6]} hatTilt={-6} sweat={false} />
+-      </g>
+-      {/* steering wheel */}
+-      <ellipse cx={-136} cy={-300} rx={8} ry={30} fill="none" stroke={INK} strokeWidth={8} transform="rotate(-10 -136 -300)" />
+-    </g>
+-    <rect x={-214} y={-386} width={98} height={92} rx={12} fill="none" stroke={INK} strokeWidth={OW} />
+-    <path d="M -214 -386 L -190 -386 L -214 -340 Z" fill="#fff" opacity={0.35} />
+-    {/* door seam + handle */}
+-    <path d="M -168 -290 L -168 -178" stroke={INK} strokeWidth={4} />
+-    <rect x={-150} y={-262} width={22} height={7} rx={3} fill="#dcdcd2" stroke={INK} strokeWidth={3} />
+-    {/* running board */}
+-    <rect x={-232} y={-170} width={150} height={12} rx={4} fill="#2a2f38" stroke={INK} strokeWidth={OW - 2} />
+-    {/* gun then soldiers */}
+-    <g transform="translate(130 0)"><LewisGun /></g>
+-    <Soldier x={126} y={-262} lean={20} face="grit" look={[6, 3]} hatTilt={12} front={[130, -108]} back={[110, -122]} />
+-    <Soldier x={-14} y={-258} lean={-4} face="scream" look={[-4, -6]} hatTilt={-14} front={[96, -318]} back={[-92, -312]} />
+-    <g transform="translate(130 0)"><Steam /></g>
+-    {/* bed side wall (hides hips) */}
+-    <rect x={-98} y={-268} width={562} height={70} fill={WOOD} stroke={INK} strokeWidth={OW} />
+-    <line x1={-98} y1={-244} x2={464} y2={-244} stroke={INK} strokeWidth={4} />
+-    <line x1={-98} y1={-222} x2={464} y2={-222} stroke={INK} strokeWidth={4} />
+-    {[-30, 120, 270, 450].map((sx) => (
+-      <rect key={sx} x={sx - 10} y={-272} width={20} height={78} rx={3} fill={WOOD_DARK} stroke={INK} strokeWidth={OW - 2} />
+-    ))}
+-    {/* fenders over wheels */}
+-    <path d="M -330 -168 Q -320 -176 -300 -182 Q -236 -210 -170 -182 L -140 -170 L -140 -158 L -330 -158 Z" fill={BODY_SHADE} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-    <path d="M 230 -160 Q 240 -190 316 -192 Q 394 -190 406 -160 Z" fill={BODY_SHADE} stroke={INK} strokeWidth={OW} strokeLinejoin="round" />
+-    {/* tow hook + tail light */}
+-    <rect x={452} y={-196} width={14} height={20} rx={4} fill="#e8473a" stroke={INK} strokeWidth={4} />
+-  </g>
+-);
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/styles/cartoon/common.ts src/styles/cartoon/common.ts
+--- docs/superpowers/sdd/snap/base1/src/styles/cartoon/common.ts	2026-12-07 10:18:06
++++ src/styles/cartoon/common.ts	1970-01-01 08:00:00
+@@ -1,12 +0,0 @@
+-export const INK = "#0d2a44";
+-export const HORIZON = 900;
+-/** Perspective scale for an emu whose feet are at screen y. */
+-export const scaleAt = (y: number) => 0.001 * (y - HORIZON);
+-
+-export const rng = (seed: number) => () => {
+-  seed |= 0;
+-  seed = (seed + 0x6d2b79f5) | 0;
+-  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+-  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+-};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/styles/cutout/emu.tsx src/styles/cutout/emu.tsx
+--- docs/superpowers/sdd/snap/base1/src/styles/cutout/emu.tsx	2026-12-07 10:18:06
++++ src/styles/cutout/emu.tsx	1970-01-01 08:00:00
+@@ -1,136 +0,0 @@
+-import React from "react";
+-import { Cut, P, blobPts, jitter, leafPts, lerp, lerpP, limbPts, polyPath, shaggyPts, smoothPath } from "./geom";
+-
+-export type NeckMode = "fwd" | "up" | "back";
+-
+-export type EmuSpec = {
+-  x: number;
+-  y: number;
+-  s: number;
+-  flip: 1 | -1;
+-  run: number; // 0 = standing, 1 = full sprint
+-  phase: number;
+-  neck: NeckMode;
+-  seed: number;
+-  smug?: boolean;
+-};
+-
+-const C = {
+-  body: "#8d6743",
+-  bodyDark: "#5b3d27",
+-  feather: "#a98258",
+-  plume: "#5a3d2a",
+-  neck: "#8fa0aa",
+-  neckDark: "#5f6d77",
+-  beak: "#2a2830",
+-  legBack: "#3f3228",
+-  legFront: "#574636",
+-  dust: "#ecdcb0",
+-};
+-
+-const NECK_PATHS: Record<NeckMode, { pts: P[]; head: P; dir: 1 | -1 }> = {
+-  fwd: { pts: [[52, -262], [74, -306], [96, -348], [128, -372]], head: [140, -374], dir: 1 },
+-  up: { pts: [[52, -262], [70, -320], [82, -376], [90, -420]], head: [98, -426], dir: 1 },
+-  back: { pts: [[52, -262], [84, -308], [106, -358], [96, -398], [66, -410]], head: [46, -405], dir: -1 },
+-};
+-
+-const legGeometry = (hipX: number, u: number, run: number) => {
+-  const A: [P, P] = [[hipX + 56, -108], [hipX + 112, -16]];
+-  const B: [P, P] = [[hipX - 24, -104], [hipX - 104, -66]];
+-  const S: [P, P] = [[hipX + 8, -100], [hipX + 4, -3]];
+-  const K = lerpP(S[0], lerpP(A[0], B[0], u), run);
+-  const F = lerpP(S[1], lerpP(A[1], B[1], u), run);
+-  return { hip: [hipX, -178] as P, K, F };
+-};
+-
+-const Leg: React.FC<{ hipX: number; u: number; run: number; fill: string; seed: number }> = ({ hipX, u, run, fill, seed }) => {
+-  const { hip, K, F } = legGeometry(hipX, u, run);
+-  const shin = limbPts([hip, K, F], 17, 7);
+-  const toeBase = Math.atan2(F[1] - K[1], F[0] - K[0]) * 0.25 + 0.15;
+-  const toes = [-0.55, 0, 0.55].map((o, i) => {
+-    const a = toeBase + o;
+-    const tip: P = [F[0] + Math.cos(a) * 34, F[1] + Math.sin(a) * 34 * 0.55 + 2];
+-    return <Cut key={i} pts={limbPts([F, tip], 8, 2)} fill={fill} amp={0.5} seed={seed + i} hl={false} />;
+-  });
+-  return (
+-    <g>
+-      <Cut pts={shin} fill={fill} amp={0.7} seed={seed} hl={false} />
+-      {toes}
+-    </g>
+-  );
+-};
+-
+-export const Emu: React.FC<{ e: EmuSpec }> = ({ e }) => {
+-  const { x, y, s, flip, run, phase, neck, seed, smug } = e;
+-  const u = (1 + Math.sin(phase)) / 2;
+-  const lift = run * 12 * (0.4 + 0.6 * Math.sin(phase * 0.5) ** 2);
+-  const np = NECK_PATHS[neck];
+-  const neckSmooth = smoothPath(np.pts, 6);
+-  const tilt = run * 7;
+-  const detail = s > 0.33;
+-  const hd = np.dir;
+-  const [hx, hy] = np.head;
+-
+-  // dust puffs trail behind runners (drawn first, so the bird stands in front of them)
+-  const dust: React.ReactNode[] = [];
+-  if (run > 0.5) {
+-    for (let i = 0; i < 4; i++) {
+-      const bx = -120 - i * 44 + (i % 2) * 10;
+-      const by = -12 - (i % 3) * 20;
+-      const rad = 24 + i * 7;
+-      dust.push(<Cut key={i} pts={blobPts(bx, by, rad, rad * 0.7, 0, seed + i, 0.14, 12)} fill="#dcc48e" amp={1.5} hl={false} opacity={0.7 - i * 0.14} />);
+-    }
+-  }
+-
+-  // feather slivers on the body for the cut-paper layering feel
+-  const slivers = [
+-    [-34, -238, 58, 12, -12],
+-    [8, -220, 62, 12, -6],
+-    [-50, -206, 48, 10, 8],
+-    [32, -246, 46, 10, -18],
+-    [-6, -264, 52, 10, -10],
+-  ] as const;
+-
+-  const eye = (
+-    <g transform={`translate(${hx},${hy}) scale(${hd},1)`}>
+-      <Cut pts={blobPts(2, 0, 30, 18.5, 0, seed + 41, 0.04, 14)} fill={C.neck} amp={0.5} hl={false} />
+-      <Cut pts={[[20, -10], [58, 2], [21, 11]]} fill={C.beak} amp={0.5} hl={false} />
+-      <circle cx={8} cy={-3} r={8} fill="#f0b040" />
+-      <circle cx={9.5} cy={-3} r={4.6} fill="#17141a" />
+-      {detail && <circle cx={9.6} cy={-4.4} r={1.3} fill="#fff6dc" />}
+-      {smug && (
+-        <>
+-          <path d="M0,-3 A8.5,8.5 0 0 1 17,-3 Z" fill={C.neckDark} />
+-          <path d="M-2,-9 L16,-12" stroke="#17141a" strokeWidth={2.4} strokeLinecap="round" />
+-          <path d="M18,6 Q30,12 42,2" stroke="#e8c98f" strokeWidth={1.6} fill="none" opacity={0.0} />
+-        </>
+-      )}
+-    </g>
+-  );
+-
+-  return (
+-    <g filter="url(#shS)">
+-      <g transform={`translate(${x},${y - lift * s}) scale(${flip * s},${s})`}>
+-        {dust}
+-        <ellipse cx={0} cy={lift + 6} rx={100} ry={9} fill="#5d3b14" opacity={0.28} />
+-        <Leg hipX={-16} u={1 - u} run={run} fill={C.legBack} seed={seed + 100} />
+-        <Leg hipX={22} u={u} run={run} fill={C.legFront} seed={seed + 200} />
+-        <g transform={`rotate(${tilt} 0 -226)`}>
+-          {/* drooping tail plume */}
+-          <Cut pts={[[-52, -262], [-100, -256], [-148, -214], [-134, -172], [-96, -182], [-54, -186]]} fill={C.plume} amp={2.2} sub={2} seed={seed + 3} />
+-          <Cut pts={shaggyPts(0, -226, 86, 62, -4, seed + 4, 28)} fill={C.body} amp={1.6} seed={seed + 5} />
+-          <Cut pts={blobPts(-4, -198, 66, 32, -3, seed + 6, 0.06, 16)} fill={C.bodyDark} amp={1} seed={seed + 7} hl={false} opacity={0.75} />
+-          {detail &&
+-            slivers.map((v, i) => (
+-              <Cut key={i} pts={leafPts(v[0], v[1], v[2], v[3], v[4])} fill={C.feather} amp={1.2} seed={seed + 10 + i} hl={false} opacity={0.9} />
+-            ))}
+-          {/* neck */}
+-          <Cut pts={limbPts(neckSmooth, 26, 14)} fill={C.neck} amp={0.8} seed={seed + 20} />
+-          {/* ruff of dark feathers at the neck base */}
+-          <Cut pts={shaggyPts(54, -262, 26, 22, 30, seed + 21, 14)} fill={C.body} amp={1} seed={seed + 22} hl={false} />
+-          {eye}
+-        </g>
+-      </g>
+-    </g>
+-  );
+-};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/styles/cutout/geom.tsx src/styles/cutout/geom.tsx
+--- docs/superpowers/sdd/snap/base1/src/styles/cutout/geom.tsx	2026-12-07 10:18:06
++++ src/styles/cutout/geom.tsx	1970-01-01 08:00:00
+@@ -1,166 +0,0 @@
+-import React from "react";
+-
+-export type P = [number, number];
+-
+-/** Small seeded PRNG so every render is identical. */
+-export const rng = (seed: number) => {
+-  let a = seed >>> 0;
+-  return () => {
+-    a |= 0;
+-    a = (a + 0x6d2b79f5) | 0;
+-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+-  };
+-};
+-
+-export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+-export const lerpP = (a: P, b: P, t: number): P => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
+-
+-export const polyPath = (pts: P[]) =>
+-  "M" + pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("L") + "Z";
+-
+-/** Subdivide each edge and nudge every vertex: the "hand-cut with scissors" wobble. */
+-export const jitter = (pts: P[], amp: number, seed: number, sub = 1): P[] => {
+-  const r = rng(seed);
+-  const out: P[] = [];
+-  for (let i = 0; i < pts.length; i++) {
+-    const a = pts[i];
+-    const b = pts[(i + 1) % pts.length];
+-    for (let k = 0; k < sub; k++) {
+-      const t = k / sub;
+-      out.push([
+-        a[0] + (b[0] - a[0]) * t + (r() - 0.5) * 2 * amp,
+-        a[1] + (b[1] - a[1]) * t + (r() - 0.5) * 2 * amp,
+-      ]);
+-    }
+-  }
+-  return out;
+-};
+-
+-export const blobPts = (
+-  cx: number,
+-  cy: number,
+-  rx: number,
+-  ry: number,
+-  rotDeg: number,
+-  seed: number,
+-  amp = 0.05,
+-  n = 18,
+-): P[] => {
+-  const r = rng(seed);
+-  const rot = (rotDeg * Math.PI) / 180;
+-  const out: P[] = [];
+-  for (let i = 0; i < n; i++) {
+-    const ang = (i / n) * Math.PI * 2;
+-    const rr = 1 + (r() - 0.5) * 2 * amp;
+-    const x = Math.cos(ang) * rx * rr;
+-    const y = Math.sin(ang) * ry * rr;
+-    out.push([cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)]);
+-  }
+-  return out;
+-};
+-
+-/** Scalloped (feathery) blob. */
+-export const shaggyPts = (
+-  cx: number,
+-  cy: number,
+-  rx: number,
+-  ry: number,
+-  rotDeg: number,
+-  seed: number,
+-  n = 28,
+-): P[] => {
+-  const r = rng(seed);
+-  const rot = (rotDeg * Math.PI) / 180;
+-  const out: P[] = [];
+-  for (let i = 0; i < n; i++) {
+-    const ang = (i / n) * Math.PI * 2;
+-    const rr = (i % 2 ? 0.88 : 1.05) * (1 + (r() - 0.5) * 0.1);
+-    const x = Math.cos(ang) * rx * rr;
+-    const y = Math.sin(ang) * ry * rr;
+-    out.push([cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)]);
+-  }
+-  return out;
+-};
+-
+-/** Pointed leaf / feather / wheat grain, centred on (cx,cy), pointing along angle (deg). */
+-export const leafPts = (cx: number, cy: number, len: number, w: number, angDeg: number): P[] => {
+-  const base: P[] = [
+-    [-len / 2, 0],
+-    [-len * 0.2, -w],
+-    [len * 0.22, -w * 0.85],
+-    [len / 2, 0],
+-    [len * 0.22, w * 0.85],
+-    [-len * 0.2, w],
+-  ];
+-  const a = (angDeg * Math.PI) / 180;
+-  return base.map(([x, y]) => [cx + x * Math.cos(a) - y * Math.sin(a), cy + x * Math.sin(a) + y * Math.cos(a)]);
+-};
+-
+-/** Tapered ribbon along a polyline (limbs, necks, stems). */
+-export const limbPts = (path: P[], w0: number, w1: number): P[] => {
+-  const left: P[] = [];
+-  const right: P[] = [];
+-  const n = path.length;
+-  for (let i = 0; i < n; i++) {
+-    const prev = path[Math.max(0, i - 1)];
+-    const next = path[Math.min(n - 1, i + 1)];
+-    let dx = next[0] - prev[0];
+-    let dy = next[1] - prev[1];
+-    const len = Math.hypot(dx, dy) || 1;
+-    dx /= len;
+-    dy /= len;
+-    const w = lerp(w0, w1, n === 1 ? 0 : i / (n - 1)) / 2;
+-    left.push([path[i][0] - dy * w, path[i][1] + dx * w]);
+-    right.push([path[i][0] + dy * w, path[i][1] - dx * w]);
+-  }
+-  return [...left, ...right.reverse()];
+-};
+-
+-/** Smooth a polyline through control points (Catmull-Rom sampling). */
+-export const smoothPath = (c: P[], per = 6): P[] => {
+-  const out: P[] = [];
+-  for (let i = 0; i < c.length - 1; i++) {
+-    const p0 = c[Math.max(0, i - 1)];
+-    const p1 = c[i];
+-    const p2 = c[i + 1];
+-    const p3 = c[Math.min(c.length - 1, i + 2)];
+-    for (let k = 0; k < per; k++) {
+-      const t = k / per;
+-      const t2 = t * t;
+-      const t3 = t2 * t;
+-      out.push([
+-        0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+-        0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3),
+-      ]);
+-    }
+-  }
+-  out.push(c[c.length - 1]);
+-  return out;
+-};
+-
+-type CutProps = {
+-  pts: P[];
+-  fill: string;
+-  amp?: number;
+-  seed?: number;
+-  sub?: number;
+-  hl?: boolean;
+-  opacity?: number;
+-};
+-
+-/** One piece of cut paper: jittered polygon with a faint bright cut edge. */
+-export const Cut: React.FC<CutProps> = ({ pts, fill, amp = 0.8, seed, sub = 1, hl = true, opacity }) => {
+-  const sd = seed ?? Math.round(pts[0][0] * 7 + pts[0][1] * 13 + pts.length);
+-  return (
+-    <path
+-      d={polyPath(jitter(pts, amp, sd, sub))}
+-      fill={fill}
+-      stroke={hl ? "rgba(255,246,222,0.30)" : "none"}
+-      strokeWidth={1.3}
+-      strokeLinejoin="round"
+-      opacity={opacity}
+-    />
+-  );
+-};
+diff --color -ruN docs/superpowers/sdd/snap/base1/src/theme.ts src/theme.ts
+--- docs/superpowers/sdd/snap/base1/src/theme.ts	2026-12-07 10:18:06
++++ src/theme.ts	1970-01-01 08:00:00
+@@ -1,46 +0,0 @@
+-import { loadFont as loadBaloo } from "@remotion/google-fonts/Baloo2";
+-import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
+-
+-/** Display font: titles, name labels, captions. */
+-export const { fontFamily: displayFont } = loadBaloo("normal", {
+-  weights: ["600", "700", "800"],
+-  subsets: ["latin"],
+-});
+-
+-/** Body font: small UI text, notes. */
+-export const { fontFamily: bodyFont } = loadInter("normal", {
+-  weights: ["400", "600", "700"],
+-  subsets: ["latin"],
+-});
+-
+-// "Why Does That Happen?" channel palette.
+-// Core: sky blue, sunshine yellow, deep ink. Fern gets leaf green; coral is the
+-// single warm accent. Use these and their listed tints/shades only.
+-export const colors = {
+-  // sky blue family
+-  sky: "#5bb8f5",
+-  skyLight: "#a9dbfb",
+-  skyPale: "#e4f4fe",
+-  skyDeep: "#2f8fd6",
+-  // sunshine yellow family
+-  sun: "#ffc531",
+-  sunLight: "#ffe08a",
+-  sunDeep: "#e8a400",
+-  // deep ink (outlines, text)
+-  ink: "#0d2a44",
+-  inkSoft: "#28496a",
+-  // leaf green family (Fern)
+-  leaf: "#3fa34d",
+-  leafLight: "#6cc477",
+-  leafDeep: "#2b7d37",
+-  // warm accent
+-  coral: "#ff6b57",
+-  coralLight: "#ff9c8c",
+-  coralDeep: "#d94a38",
+-  // neutrals
+-  white: "#ffffff",
+-  cream: "#fff8ea",
+-};
+-
+-export const fadeInk = (alpha: number) => `rgba(13, 42, 68, ${alpha})`;
+-export const fadeWhite = (alpha: number) => `rgba(255, 255, 255, ${alpha})`;
+--- docs/superpowers/sdd/snap/base1/package.json	2026-12-07 10:18:06
++++ package.json	2026-12-07 10:18:52
+@@ -2,13 +2,12 @@
+   "name": "weird-history",
+   "version": "1.0.0",
+   "private": true,
+-  "description": "Throwaway Remotion project for Weird History style tests",
++  "description": "Weird History: true weird stories from history, vintage poster style (Got Everything Covered)",
+   "scripts": {
+     "studio": "remotion studio",
+-    "still:cartoon": "remotion still src/index.ts StyleCartoon docs/screenshots/style-cartoon.png",
+-    "still:cutout": "remotion still src/index.ts StyleCutout docs/screenshots/style-cutout.png",
+     "still:poster": "remotion still src/index.ts StylePoster docs/screenshots/style-poster.png",
+-    "typecheck": "tsc --noEmit"
++    "typecheck": "tsc --noEmit",
++    "still:kit": "remotion still src/index.ts KitSheet docs/screenshots/kit-sheet.png"
+   },
+   "dependencies": {
+     "@remotion/cli": "4.0.548",

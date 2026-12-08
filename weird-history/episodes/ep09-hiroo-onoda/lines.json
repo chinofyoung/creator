@@ -1,0 +1,97 @@
+{
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1974, a Japanese soldier finally surrendered. The war had ended twenty-nine years earlier.",
+      "tts": "In nineteen seventy-four, a Japanese soldier finally surrendered. The war had ended twenty-nine years earlier.",
+      "visual": "Hook. Title card: ribbon \"HE KEPT FIGHTING FOR\" and giant \"29 YEARS\", over a navy sunburst. Onoda's silhouette stands in jungle fronds with his rifle shouldered."
+    },
+    {
+      "n": 2,
+      "caption": "Hiroo Onoda had been sent to a Philippine island in 1944.",
+      "tts": "Hiroo Onoda had been sent to a Philippine island in nineteen forty-four.",
+      "visual": "Tag \"1944 · LUBANG ISLAND\". A poster map of the Philippines with Lubang circled. Young Onoda, in a crisp khaki uniform and cap, salutes."
+    },
+    {
+      "n": 3,
+      "caption": "His orders: never surrender.",
+      "tts": "His orders: never surrender.",
+      "visual": "A sealed orders card stamped \"NEVER SURRENDER\". Onoda reads it and nods, jaw set."
+    },
+    {
+      "n": 4,
+      "caption": "In 1945, the war ended. But he didn't believe it.",
+      "tts": "In nineteen forty-five, the war ended. But he didn't believe it.",
+      "visual": "A newspaper headline \"WAR ENDS\" flutters across the frame. Deep in the jungle, Onoda keeps watch, unaware."
+    },
+    {
+      "n": 5,
+      "caption": "Leaflets fell from the sky saying the war was over. He thought they were enemy tricks.",
+      "tts": "Leaflets fell from the sky saying the war was over. He thought they were enemy tricks.",
+      "visual": "Paper leaflets drift down through the canopy. Onoda picks one up, frowns, and crumples it. A \"TRICK?\" tag."
+    },
+    {
+      "n": 6,
+      "caption": "So he stayed in the jungle. For years. Then decades.",
+      "tts": "So he stayed in the jungle. For years. Then decades.",
+      "visual": "Calendar pages fly from 1946 to 1973. His uniform fades and gets patched, and his hair greys. A small hut and a cooking fire."
+    },
+    {
+      "n": 7,
+      "caption": "Tragically, about thirty islanders were killed during his long holdout.",
+      "tts": "Tragically, about thirty islanders were killed during his long holdout.",
+      "visual": "Quiet. The island silhouette at dusk, with a row of small candle flames and flowers on the shore. No figures. Held pause."
+    },
+    {
+      "n": 8,
+      "caption": "In 1974, a young Japanese traveller went looking for him. And found him.",
+      "tts": "In nineteen seventy-four, a young Japanese traveller went looking for him. And found him.",
+      "visual": "Norio Suzuki (backpack, sunhat) pushes through the fronds. Older, patched Onoda steps out. The two face each other."
+    },
+    {
+      "n": 9,
+      "caption": "Onoda still wouldn't surrender. Not unless his commanding officer ordered it.",
+      "tts": "Onoda still wouldn't surrender. Not unless his commanding officer ordered it.",
+      "visual": "Onoda shakes his head, holding his rifle upright at his side. A dotted line from the island back to Japan."
+    },
+    {
+      "n": 10,
+      "caption": "So his old commander, now a bookseller, flew out and read him the order.",
+      "tts": "So his old commander, now a bookseller, flew out and read him the order.",
+      "visual": "Major Taniguchi (glasses, suit, a book under his arm) reads from a paper. A \"ORDER · MARCH 9, 1974\" stamp lands."
+    },
+    {
+      "n": 11,
+      "caption": "After twenty-nine years, Hiroo Onoda's war was finally over.",
+      "tts": "After twenty-nine years, Hiroo Onoda's war was finally over.",
+      "visual": "Onoda salutes, then hands over his sword with both hands. The sunburst softens to a sunrise."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "jungle",
+      "prompt": "dense tropical jungle ambience, birds and insects",
+      "duration": 4.0
+    },
+    {
+      "name": "paper",
+      "prompt": "newspaper rustle and page flutter",
+      "duration": 1.5
+    },
+    {
+      "name": "leaflets",
+      "prompt": "many paper leaflets fluttering down",
+      "duration": 2.0
+    },
+    {
+      "name": "pages",
+      "prompt": "calendar pages flipping fast",
+      "duration": 2.5
+    },
+    {
+      "name": "rustle",
+      "prompt": "someone pushing through jungle leaves",
+      "duration": 1.5
+    }
+  ]
+}

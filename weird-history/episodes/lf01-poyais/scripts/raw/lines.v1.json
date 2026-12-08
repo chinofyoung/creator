@@ -1,0 +1,481 @@
+{
+  "chapters": {
+    "C": null,
+    "1": "CHAPTER ONE · THE SOLDIER",
+    "2": "CHAPTER TWO · INVENTING A COUNTRY",
+    "3": "CHAPTER THREE · THE VOYAGE",
+    "4": "CHAPTER FOUR · AGAIN"
+  },
+  "lines": [
+    {
+      "id": "C.1",
+      "chapter": "C",
+      "caption": "This is a banknote from the country of Poyais.",
+      "tts": "This is a banknote from the country of Poyais.",
+      "visual": "Black, then a Poyais dollar note slides in centre, slow push-in, engraving detail, halftone."
+    },
+    {
+      "id": "C.2",
+      "chapter": "C",
+      "caption": "It's beautifully printed. It was really issued, in Britain, about two hundred years ago.",
+      "tts": "It's beautifully printed. It was really issued, in Britain, about two hundred years ago.",
+      "visual": "Camera glides over the note's engraving: crest, \"ONE DOLLAR\", \"BANK OF POYAIS\". Tag \"EDINBURGH, 1822\"."
+    },
+    {
+      "id": "C.3",
+      "chapter": "C",
+      "caption": "People traded their savings for notes like this. Some sold everything they owned to go and live there.",
+      "tts": "People traded their savings for notes like this. Some sold everything they owned to go and live there.",
+      "visual": "Hands exchange coins for a fan of Poyais notes; a family with trunks at a dock."
+    },
+    {
+      "id": "C.4",
+      "chapter": "C",
+      "caption": "There was just one problem.",
+      "tts": "There was just one problem.",
+      "visual": "Hold on the note. Silence beat."
+    },
+    {
+      "id": "C.5",
+      "chapter": "C",
+      "caption": "Poyais did not exist.",
+      "tts": "Poyais did not exist.",
+      "visual": "Stamp \"DOES NOT EXIST\" slams across the note (brick)."
+    },
+    {
+      "id": "C.6",
+      "chapter": "C",
+      "caption": "This is the story of the man who invented a country, sold it to thousands of people, and then did it all over again.",
+      "tts": "This is the story of the man who invented a country, sold it to thousands of people, and then did it all over again.",
+      "visual": "Silhouette of MacGregor in regalia, back to camera, over a sunburst; map of an invented coast unrolls."
+    },
+    {
+      "id": "1.1",
+      "chapter": "1",
+      "caption": "His name was Gregor MacGregor. He was born in Scotland in 1786, and joined the British Army as a teenager.",
+      "tts": "His name was Gregor MacGregor. He was born in Scotland in seventeen eighty-six, and joined the British Army as a teenager.",
+      "visual": "Scottish glen → young MacGregor in redcoat. Tag \"SCOTLAND, 1786\"."
+    },
+    {
+      "id": "1.2",
+      "chapter": "1",
+      "caption": "He served in Portugal during the war against Napoleon, and he loved the uniform, the medals and the titles even more than the fighting.",
+      "tts": "He served in Portugal during the war against Napoleon, and he loved the uniform, the medals and the titles even more than the fighting.",
+      "visual": "Peninsular battlefield in poster style (distant ranks, smoke); MacGregor admiring his own epaulettes in a mirror."
+    },
+    {
+      "id": "1.3",
+      "chapter": "1",
+      "caption": "In 1812 he sailed to South America, where Spain's colonies were fighting for their independence.",
+      "tts": "In eighteen twelve he sailed to South America, where Spain's colonies were fighting for their independence.",
+      "visual": "Sailing ship crossing the Atlantic map, dotted route Britain → Venezuela."
+    },
+    {
+      "id": "1.4",
+      "chapter": "1",
+      "caption": "And to be fair to him, he really did fight. He served with Simón Bolívar's forces, and rose to the rank of general.",
+      "tts": "And to be fair to him, he really did fight. He served with Simón Bolívar's forces, and rose to the rank of general.",
+      "visual": "MacGregor in a general's uniform on horseback, Bolívar-era flags (generic, not a real flag copy), cheering troops."
+    },
+    {
+      "id": "1.5",
+      "chapter": "1",
+      "caption": "He even married a woman said to be a cousin of Bolívar himself.",
+      "tts": "He even married a woman said to be a cousin of Bolívar himself.",
+      "visual": "Wedding portrait vignette: MacGregor and Josefa, framed oval."
+    },
+    {
+      "id": "1.6",
+      "chapter": "1",
+      "caption": "But his later adventures went badly. In 1817 he seized an island off Florida from Spain, and declared a new republic. It lasted about two months.",
+      "tts": "But his later adventures went badly. In eighteen seventeen he seized an island off Florida from Spain, and declared a new republic. It lasted about two months.",
+      "visual": "Amelia Island: MacGregor plants a flag; a \"REPUBLIC\" banner; calendar pages flip; the flag droops. Tag \"AMELIA ISLAND, 1817\"."
+    },
+    {
+      "id": "1.7",
+      "chapter": "1",
+      "caption": "Then he led raids on Spanish ports in Panama and Colombia. They ended in disaster. At Porto Bello, the story goes, he escaped by jumping out of a window and paddling out to his ship on a log.",
+      "tts": "Then he led raids on Spanish ports in Panama and Colombia. They ended in disaster. At Porto Bello, the story goes, he escaped by jumping out of a window and paddling out to his ship on a log.",
+      "visual": "Fort at Porto Bello, night; a window, a splash, a tiny figure heading to a ship; \"THE STORY GOES\" tag."
+    },
+    {
+      "id": "1.8",
+      "chapter": "1",
+      "caption": "By 1820, his reputation in South America was in ruins. So he went looking for somewhere new.",
+      "tts": "By eighteen twenty, his reputation in South America was in ruins. So he went looking for somewhere new.",
+      "visual": "MacGregor alone on a beach, looking at a map; camera pulls back to the Caribbean coastline."
+    },
+    {
+      "id": "2.1",
+      "chapter": "2",
+      "caption": "On the Mosquito Coast of Central America, in what is now Honduras and Nicaragua, lived a ruler the British called the Mosquito King.",
+      "tts": "On the Mosquito Coast of Central America, in what is now Honduras and Nicaragua, lived a ruler the British called the Mosquito King.",
+      "visual": "Map zoom to the Mosquito Coast; the Mosquito King (respectful portrait: crown, British-style red coat, as he was actually depicted)."
+    },
+    {
+      "id": "2.2",
+      "chapter": "2",
+      "caption": "In 1820, MacGregor met him and came away with a land grant of around eight million acres, near the Black River.",
+      "tts": "In eighteen twenty, MacGregor met him and came away with a land grant of around eight million acres, near the Black River.",
+      "visual": "Two men at a table, a document signed; a land grant scroll with a seal; \"8,000,000 ACRES\" tag."
+    },
+    {
+      "id": "2.3",
+      "chapter": "2",
+      "caption": "The price, it's said, was mostly rum and jewellery.",
+      "tts": "The price, it's said, was mostly rum and jewellery.",
+      "visual": "Crate of rum bottles and a jewellery box slide across the table."
+    },
+    {
+      "id": "2.4",
+      "chapter": "2",
+      "caption": "The land was real. But it was swamp and jungle, with a few huts and the ruins of an abandoned settlement.",
+      "tts": "The land was real. But it was swamp and jungle, with a few huts and the ruins of an abandoned settlement.",
+      "visual": "Pan across real Black River jungle: mangroves, a ruined hut, mosquitoes."
+    },
+    {
+      "id": "2.5",
+      "chapter": "2",
+      "caption": "In 1821, MacGregor arrived in London with a very different story. He was now Gregor the First, Cazique of Poyais. A prince.",
+      "tts": "In eighteen twenty-one, MacGregor arrived in London with a very different story. He was now Gregor the First, Cacique of Poyais. A prince.",
+      "visual": "London skyline; MacGregor in invented regalia (sash, star, plumed hat) steps from a carriage. Tag \"LONDON, 1821\"."
+    },
+    {
+      "id": "2.6",
+      "chapter": "2",
+      "caption": "London loved him. He was invited to grand dinners, and the Lord Mayor of London held an official reception in his honour.",
+      "tts": "London loved him. He was invited to grand dinners, and the Lord Mayor of London held an official reception in his honour.",
+      "visual": "Guildhall banquet: chandeliers, gentlemen and ladies (kit Gentleman/Lady), toasts; MacGregor at head of table."
+    },
+    {
+      "id": "2.7",
+      "chapter": "2",
+      "caption": "And everywhere he went, he described his country.",
+      "tts": "And everywhere he went, he described his country.",
+      "visual": "Slow zoom on MacGregor gesturing; a thought-cloud poster frame opens."
+    },
+    {
+      "id": "2.8",
+      "chapter": "2",
+      "caption": "Poyais, he said, had a capital, St Joseph, with broad streets, a cathedral, a bank and an opera house.",
+      "tts": "Poyais, he said, had a capital, Saint Joseph, with broad streets, a cathedral, a bank and an opera house.",
+      "visual": "FANTASY ST JOSEPH (mustard-lit, idealised): boulevards, cathedral, colonnaded bank, opera house. Label \"ST JOSEPH (AS PROMISED)\"."
+    },
+    {
+      "id": "2.9",
+      "chapter": "2",
+      "caption": "The soil was so rich it gave three harvests of corn a year. The rivers were full of gold, he said, lying on the riverbed for anyone to pick up.",
+      "tts": "The soil was so rich it gave three harvests of corn a year. The rivers were full of gold, he said, lying on the riverbed for anyone to pick up.",
+      "visual": "Golden fields with triple harvest; a river with glinting nuggets; a hand lifting one."
+    },
+    {
+      "id": "2.10",
+      "chapter": "2",
+      "caption": "It had a government, an army, its own flag and its own money.",
+      "tts": "It had a government, an army, its own flag and its own money.",
+      "visual": "Poyais flag, a toy-like Poyais army parade, ministers in a row."
+    },
+    {
+      "id": "2.11",
+      "chapter": "2",
+      "caption": "To back it up, a guidebook appeared: more than three hundred pages on the wonders of Poyais, by a Captain Thomas Strangeways.",
+      "tts": "To back it up, a guidebook appeared: more than three hundred pages on the wonders of Poyais, by a Captain Thomas Strangeways.",
+      "visual": "The guidebook (title page \"SKETCH OF THE MOSQUITO SHORE, INCLUDING THE TERRITORY OF POYAIS\") opens, pages flip."
+    },
+    {
+      "id": "2.12",
+      "chapter": "2",
+      "caption": "Historians think MacGregor wrote much of it himself. It's not even clear that Captain Strangeways existed.",
+      "tts": "Historians think MacGregor wrote much of it himself. It's not even clear that Captain Strangeways existed.",
+      "visual": "Author portrait frame \"CAPT. T. STRANGEWAYS\" — the portrait is an empty silhouette with \"?\"; stamp \"NOT FOUND\"."
+    },
+    {
+      "id": "2.13",
+      "chapter": "2",
+      "caption": "Then came the selling. Poyais offices opened in London and Edinburgh, offering land for just a few shillings an acre.",
+      "tts": "Then came the selling. Poyais offices opened in London and Edinburgh, offering land for just a few shillings an acre.",
+      "visual": "Shopfront \"POYAIS LAND OFFICE\", queue outside; price card \"2s 3d PER ACRE\"."
+    },
+    {
+      "id": "2.14",
+      "chapter": "2",
+      "caption": "In 1822, a London bank issued a Poyais government loan worth two hundred thousand pounds, a fortune at the time.",
+      "tts": "In eighteen twenty-two, a London bank issued a Poyais government loan worth two hundred thousand pounds, a fortune at the time.",
+      "visual": "Bond certificate \"POYAIS LOAN £200,000\" with seal, City of London bank facade. Tag \"1822\"."
+    },
+    {
+      "id": "2.15",
+      "chapter": "2",
+      "caption": "Loans to the new Latin American nations were the hottest investment in London. To many investors, Poyais looked just like the rest.",
+      "tts": "Loans to the new Latin American nations were the hottest investment in London. To many investors, Poyais looked just like the rest.",
+      "visual": "A board of bonds: COLOMBIA, CHILE, PERU, POYAIS; investors queue; the Poyais bond slots in among them."
+    },
+    {
+      "id": "2.16",
+      "chapter": "2",
+      "caption": "For the settlers, there was money too. A respected Edinburgh printer produced Poyais banknotes that looked as good as any real ones.",
+      "tts": "For the settlers, there was money too. A respected Edinburgh printer produced Poyais banknotes that looked as good as any real ones.",
+      "visual": "Printing press stamping out the banknote from the cold open (recurring prop)."
+    },
+    {
+      "id": "2.17",
+      "chapter": "2",
+      "caption": "Hundreds of people, farmers, clerks and craftsmen, swapped their savings for Poyais dollars. One shoemaker was even appointed official shoemaker to the Princess of Poyais.",
+      "tts": "Hundreds of people, farmers, clerks and craftsmen, swapped their savings for Poyais dollars. One shoemaker was even appointed official shoemaker to the Princess of Poyais.",
+      "visual": "Counter exchange; a shoemaker proudly holding a certificate and a tiny royal shoe."
+    },
+    {
+      "id": "2.18",
+      "chapter": "2",
+      "caption": "They were promised land, houses and work. A whole new life, waiting for them across the sea.",
+      "tts": "They were promised land, houses and work. A whole new life, waiting for them across the sea.",
+      "visual": "Settler family looking at the fantasy St Joseph poster on a wall; the poster glows."
+    },
+    {
+      "id": "3.1",
+      "chapter": "3",
+      "caption": "In September 1822, the first ship, the Honduras Packet, left London with about seventy settlers.",
+      "tts": "In September eighteen twenty-two, the first ship, the Honduras Packet, left London with about seventy settlers.",
+      "visual": "Sailing ship \"HONDURAS PACKET\" departs Thames; tag \"LONDON, SEPT 1822\"."
+    },
+    {
+      "id": "3.2",
+      "chapter": "3",
+      "caption": "A few months later, a second ship, the Kennersley Castle, sailed from Leith in Scotland with around two hundred more.",
+      "tts": "A few months later, a second ship, the Kennersley Castle, sailed from Leith in Scotland with around two hundred more.",
+      "visual": "Second ship \"KENNERSLEY CASTLE\" at Leith; families waving. Tag \"LEITH, JAN 1823\"."
+    },
+    {
+      "id": "3.3",
+      "chapter": "3",
+      "caption": "When the first settlers reached the coast of Poyais, they looked for the capital.",
+      "tts": "When the first settlers reached the coast of Poyais, they looked for the capital.",
+      "visual": "Ship anchors; settlers at the rail with telescope, looking ashore."
+    },
+    {
+      "id": "3.4",
+      "chapter": "3",
+      "caption": "There was no St Joseph. No cathedral. No opera house. No harbour.",
+      "tts": "There was no Saint Joseph. No cathedral. No opera house. No harbour.",
+      "visual": "Split-wipe: fantasy St Joseph (left) wipes away building by building to the real jungle; each \"No ...\" removes one building."
+    },
+    {
+      "id": "3.5",
+      "chapter": "3",
+      "caption": "Just jungle, a few ruined huts, and the Black River.",
+      "tts": "Just jungle, a few ruined huts, and the Black River.",
+      "visual": "Wide pan of the real coast; the Poyais notes in a settler's hand look small."
+    },
+    {
+      "id": "3.6",
+      "chapter": "3",
+      "caption": "At first, many refused to believe they'd been tricked. Surely there had been a mistake. Surely the Cazique would put it right.",
+      "tts": "At first, many refused to believe they'd been tricked. Surely there had been a mistake. Surely the Cacique would put it right.",
+      "visual": "Settlers making camp on the beach, tents, one reading the guidebook, puzzled."
+    },
+    {
+      "id": "3.7",
+      "chapter": "3",
+      "caption": "Then the rainy season came, and with it, malaria and yellow fever.",
+      "tts": "Then the rainy season came, and with it, malaria and yellow fever.",
+      "visual": "SOBER: rain sheets over the camp, dark navy palette, no figures in close-up."
+    },
+    {
+      "id": "3.8",
+      "chapter": "3",
+      "caption": "Their Poyais dollars were worthless. There was nothing to buy, and no one to buy it from.",
+      "tts": "Their Poyais dollars were worthless. There was nothing to buy, and no one to buy it from.",
+      "visual": "Rain-soaked notes in the mud, still."
+    },
+    {
+      "id": "3.9",
+      "chapter": "3",
+      "caption": "Help finally came from Belize, the British settlement up the coast. Ships carried the survivors there, but many were already too sick to recover.",
+      "tts": "Help finally came from Belize, the British settlement up the coast. Ships carried the survivors there, but many were already too sick to recover.",
+      "visual": "Small rescue boats in grey dawn; distant figures helped aboard, seen from far away."
+    },
+    {
+      "id": "3.10",
+      "chapter": "3",
+      "caption": "Of roughly two hundred and fifty people who sailed for Poyais, historians estimate that around one hundred and eighty died.",
+      "tts": "Of roughly two hundred and fifty people who sailed for Poyais, historians estimate that around one hundred and eighty died.",
+      "visual": "Plain paper card: \"ABOUT 180 OF 250 DID NOT SURVIVE\". No stamp, no SFX, music out, slow fade. Hold ≥ 1.2 s after the line."
+    },
+    {
+      "id": "3.11",
+      "chapter": "3",
+      "caption": "Fewer than fifty ever made it home.",
+      "tts": "Fewer than fifty ever made it home.",
+      "visual": "Quiet: a single ship on a grey sea heading home."
+    },
+    {
+      "id": "3.12",
+      "chapter": "3",
+      "caption": "When the survivors reached London, the newspapers finally took notice. Remarkably, some of them still defended MacGregor, and blamed the men around him.",
+      "tts": "When the survivors reached London, the newspapers finally took notice. Remarkably, some of them still defended MacGregor, and blamed the men around him.",
+      "visual": "Newspaper front pages \"THE POYAIS EMIGRANTS\"; a survivor speaking to a reporter. Tone lifts slightly here."
+    },
+    {
+      "id": "3.13",
+      "chapter": "3",
+      "caption": "But MacGregor wasn't there to answer questions. He had slipped away to Paris just before they arrived.",
+      "tts": "But MacGregor wasn't there to answer questions. He had slipped away to Paris just before they arrived.",
+      "visual": "Empty Poyais office, \"CLOSED\" sign; a carriage heading off; tag \"→ PARIS\"."
+    },
+    {
+      "id": "4.1",
+      "chapter": "4",
+      "caption": "In France, he started over. With new partners, he set up a company to sell Poyais land and bonds to French investors.",
+      "tts": "In France, he started over. With new partners, he set up a company to sell Poyais land and bonds to French investors.",
+      "visual": "Paris (generic rooftops, no Eiffel Tower — it's 1824); office sign \"NOUVELLE NEUSTRIE\"; tag \"PARIS, 1824\"."
+    },
+    {
+      "id": "4.2",
+      "chapter": "4",
+      "caption": "Same country. Same promises. New customers.",
+      "tts": "Same country. Same promises. New customers.",
+      "visual": "Triptych: same banknote, same guidebook (now in French), French investors."
+    },
+    {
+      "id": "4.3",
+      "chapter": "4",
+      "caption": "But this time, something gave the game away. Dozens of people applied for passports to travel to Poyais, a country French officials had never heard of.",
+      "tts": "But this time, something gave the game away. Dozens of people applied for passports to travel to Poyais, a country French officials had never heard of.",
+      "visual": "Passport office: a clerk with a stack of applications \"POYAIS?\"; he looks at a globe, then at the camera."
+    },
+    {
+      "id": "4.4",
+      "chapter": "4",
+      "caption": "In 1825, MacGregor was arrested, and in 1826 he stood trial in Paris.",
+      "tts": "In eighteen twenty-five, MacGregor was arrested, and in eighteen twenty-six he stood trial in Paris.",
+      "visual": "Gendarmes (kit Gendarme) escort him; Paris courtroom (kit Courtroom). Tag \"PARIS, 1826\"."
+    },
+    {
+      "id": "4.5",
+      "chapter": "4",
+      "caption": "And he was acquitted. His French partner was convicted instead, and MacGregor walked free.",
+      "tts": "And he was acquitted. His French partner was convicted instead, and MacGregor walked free.",
+      "visual": "Gavel; \"ACQUITTED\" stamp; MacGregor tips his hat on the courthouse steps."
+    },
+    {
+      "id": "4.6",
+      "chapter": "4",
+      "caption": "Back in Britain, believe it or not, he kept trying to sell Poyais, in smaller and smaller schemes, for about another ten years.",
+      "tts": "Back in Britain, believe it or not, he kept trying to sell Poyais, in smaller and smaller schemes, for about another ten years.",
+      "visual": "Smaller and smaller Poyais pamphlets and offices; calendar 1827 → 1837."
+    },
+    {
+      "id": "4.7",
+      "chapter": "4",
+      "caption": "In 1838, he moved to Venezuela, where his old war service was remembered. He was given citizenship, his general's rank, and a partial pension.",
+      "tts": "In eighteen thirty-eight, he moved to Venezuela, where his old war service was remembered. He was given citizenship, his general's rank, and a partial pension.",
+      "visual": "Caracas, warm light; MacGregor (old) receives a medal/document. Tag \"CARACAS, 1838\"."
+    },
+    {
+      "id": "4.8",
+      "chapter": "4",
+      "caption": "Gregor MacGregor died in Caracas in 1845, and was buried with full military honours, as a hero of independence.",
+      "tts": "Gregor MacGregor died in Caracas in eighteen forty-five, and was buried with full military honours, as a hero of independence.",
+      "visual": "Cathedral, honour guard, flag-draped procession at a distance."
+    },
+    {
+      "id": "4.9",
+      "chapter": "4",
+      "caption": "He was never punished for Poyais.",
+      "tts": "He was never punished for Poyais.",
+      "visual": "Hold on the banknote again (recurring), slow."
+    },
+    {
+      "id": "4.10",
+      "chapter": "4",
+      "caption": "He didn't just sell people a fake product. He sold them a whole country: its money, its maps, its government, and its future.",
+      "tts": "He didn't just sell people a fake product. He sold them a whole country: its money, its maps, its government, and its future.",
+      "visual": "Montage of the recurring props arranged like a poster: note, guidebook, bond, flag, map."
+    },
+    {
+      "id": "4.11",
+      "chapter": "4",
+      "caption": "And the land itself? It's still there, on the coast of Honduras. Jungle, river and sea, exactly as it always was.",
+      "tts": "And the land itself? It's still there, on the coast of Honduras. Jungle, river and sea, exactly as it always was.",
+      "visual": "Final wide: the Black River coast at sunset, unchanged; camera rises."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "seawaves",
+      "prompt": "gentle sea waves lapping on a tropical beach, calm ambience, no music",
+      "duration": 15
+    },
+    {
+      "name": "rain",
+      "prompt": "steady heavy tropical rain on canvas tents and leaves, dull and grey ambience, no thunder",
+      "duration": 15
+    },
+    {
+      "name": "jungle",
+      "prompt": "humid tropical swamp jungle ambience, insects and distant birds, river nearby",
+      "duration": 15
+    },
+    {
+      "name": "ship",
+      "prompt": "old wooden sailing ship creaking at sea, ropes and timber groaning, soft water",
+      "duration": 10
+    },
+    {
+      "name": "crowd",
+      "prompt": "grand banquet hall murmur, polite conversation, cutlery and glasses clinking, 1820s dinner",
+      "duration": 10
+    },
+    {
+      "name": "press",
+      "prompt": "old iron hand printing press, lever pull and heavy stamp, two impressions",
+      "duration": 4
+    },
+    {
+      "name": "splash",
+      "prompt": "single person splashing into sea water at night",
+      "duration": 2
+    }
+  ],
+  "reusedSfx": {
+    "ep01": [
+      "slam",
+      "stamp",
+      "whoosh",
+      "ding"
+    ],
+    "ep04": [
+      "wind",
+      "gavel"
+    ],
+    "ep05": [
+      "quill"
+    ],
+    "ep08": [
+      "coins"
+    ],
+    "ep09": [
+      "pages"
+    ],
+    "ep06": [
+      "carriage"
+    ]
+  },
+  "music": [
+    {
+      "name": "bed-wry",
+      "length_ms": 150000,
+      "prompt": "Instrumental only. Wry, light period chamber music in the style of the 1820s: string quartet with harpsichord, playful pizzicato, gently mischievous, understated, steady tempo, suitable as a quiet documentary underscore, loopable, no vocals, no drums."
+    },
+    {
+      "name": "bed-sombre",
+      "length_ms": 60000,
+      "prompt": "Instrumental only. Sombre, slow solo cello and soft string ensemble, quiet and respectful, minor key, sparse, mournful but restrained documentary underscore, no percussion, no vocals."
+    },
+    {
+      "name": "sting",
+      "length_ms": 4000,
+      "prompt": "Instrumental only. Short period orchestral sting, a bright brass and strings flourish ending on a held chord, like a title card in a historical documentary, no vocals."
+    }
+  ]
+}

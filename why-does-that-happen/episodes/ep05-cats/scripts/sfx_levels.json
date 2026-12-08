@@ -1,0 +1,32 @@
+{
+ "buzzer": {
+  "raw_lufs": -9.3,
+  "volume": 0.219,
+  "mixed_lufs": -22.5
+ },
+ "clatter": {
+  "raw_lufs": -16.8,
+  "volume": 0.519,
+  "mixed_lufs": -22.5
+ },
+ "ding": {
+  "raw_lufs": -23.0,
+  "volume": 1.0,
+  "mixed_lufs": -23.0
+ },
+ "meow": {
+  "raw_lufs": -6.6,
+  "volume": 0.16,
+  "mixed_lufs": -22.5
+ },
+ "purr": {
+  "raw_lufs": -27.3,
+  "volume": 1.0,
+  "mixed_lufs": -27.3
+ },
+ "scrape": {
+  "raw_lufs": -26.3,
+  "volume": 0.923,
+  "mixed_lufs": -27.0
+ }
+}

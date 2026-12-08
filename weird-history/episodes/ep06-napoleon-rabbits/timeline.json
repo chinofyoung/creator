@@ -1,0 +1,190 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1654,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1807, Napoleon Bonaparte was attacked. By rabbits.",
+      "vo": "ep06/vo/01.wav",
+      "voDurationSec": 4.954,
+      "startFrame": 0,
+      "durationInFrames": 164,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "ep06/sfx/slam.wav",
+          "atFrame": 2
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "He'd just signed a big peace treaty, and wanted to celebrate with a rabbit hunt.",
+      "vo": "ep06/vo/02.wav",
+      "voDurationSec": 4.53,
+      "startFrame": 164,
+      "durationInFrames": 142,
+      "voStartFrame": 164,
+      "sfx": [
+        {
+          "file": "ep06/sfx/stamp.wav",
+          "atFrame": 176
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "His chief of staff, Berthier, set it up. Some say three thousand rabbits were rounded up.",
+      "vo": "ep06/vo/03.wav",
+      "voDurationSec": 6.198,
+      "startFrame": 306,
+      "durationInFrames": 192,
+      "voStartFrame": 306,
+      "sfx": [
+        {
+          "file": "ep06/sfx/stamp.wav",
+          "atFrame": 414
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "The cages opened. The hunters got ready.",
+      "vo": "ep06/vo/04.wav",
+      "voDurationSec": 3.042,
+      "startFrame": 498,
+      "durationInFrames": 113,
+      "voStartFrame": 498,
+      "sfx": [
+        {
+          "file": "ep06/sfx/cages.wav",
+          "atFrame": 501
+        },
+        {
+          "file": "ep06/sfx/fanfare.wav",
+          "atFrame": 516
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "But the rabbits didn't run away. They ran straight at Napoleon.",
+      "vo": "ep06/vo/05.wav",
+      "voDurationSec": 4.043,
+      "startFrame": 611,
+      "durationInFrames": 128,
+      "voStartFrame": 611,
+      "sfx": [
+        {
+          "file": "ep06/sfx/hop.wav",
+          "atFrame": 679
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "Hundreds of them, hopping over boots and up his legs.",
+      "vo": "ep06/vo/06.wav",
+      "voDurationSec": 3.428,
+      "startFrame": 739,
+      "durationInFrames": 109,
+      "voStartFrame": 739,
+      "sfx": []
+    },
+    {
+      "n": 7,
+      "caption": "The men swung whips. The rabbits kept coming.",
+      "vo": "ep06/vo/07.wav",
+      "voDurationSec": 3.557,
+      "startFrame": 848,
+      "durationInFrames": 125,
+      "voStartFrame": 848,
+      "sfx": [
+        {
+          "file": "ep06/sfx/whip.wav",
+          "atFrame": 851
+        },
+        {
+          "file": "ep06/sfx/hop.wav",
+          "atFrame": 905
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "caption": "The Emperor of France retreated… to his carriage.",
+      "vo": "ep06/vo/08.wav",
+      "voDurationSec": 3.231,
+      "startFrame": 973,
+      "durationInFrames": 118,
+      "voStartFrame": 973,
+      "sfx": [
+        {
+          "file": "ep06/sfx/carriage.wav",
+          "atFrame": 1042
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "The problem? Berthier had bought tame rabbits from farmers. They thought Napoleon had food.",
+      "vo": "ep06/vo/09.wav",
+      "voDurationSec": 6.071,
+      "startFrame": 1091,
+      "durationInFrames": 189,
+      "voStartFrame": 1091,
+      "sfx": [
+        {
+          "file": "ep06/sfx/ding.wav",
+          "atFrame": 1223
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "At least, that's how one general told it in his memoirs.",
+      "vo": "ep06/vo/10.wav",
+      "voDurationSec": 3.329,
+      "startFrame": 1280,
+      "durationInFrames": 106,
+      "voStartFrame": 1280,
+      "sfx": [
+        {
+          "file": "ep06/sfx/whoosh.wav",
+          "atFrame": 1283
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "Europe's greatest general. Defeated… by bunnies.",
+      "vo": "ep06/vo/11.wav",
+      "voDurationSec": 4.5,
+      "startFrame": 1386,
+      "durationInFrames": 178,
+      "voStartFrame": 1386,
+      "sfx": [
+        {
+          "file": "ep06/sfx/stamp.wav",
+          "atFrame": 1521
+        },
+        {
+          "file": "ep06/sfx/wahwah.wav",
+          "atFrame": 1524
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1564,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "ep06/sfx/ding.wav",
+        "atFrame": 1570
+      }
+    ]
+  }
+}

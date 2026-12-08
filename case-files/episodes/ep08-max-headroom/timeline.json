@@ -1,0 +1,352 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 2001,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1987, someone hijacked two Chicago TV stations in one night. They were never caught.",
+      "vo": "ep08/vo/01.wav",
+      "voDurationSec": 6.733,
+      "startFrame": 0,
+      "durationInFrames": 223,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 3,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 24,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 60,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 213,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "It began on November 22nd, during the nine o'clock news on WGN-TV.",
+      "vo": "ep08/vo/02.wav",
+      "voDurationSec": 5.183,
+      "startFrame": 223,
+      "durationInFrames": 163,
+      "voStartFrame": 223,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 226,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 250,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 337,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "At 9:14 p.m., during the sports report, the screen went black.",
+      "vo": "ep08/vo/03.wav",
+      "voDurationSec": 4.515,
+      "startFrame": 386,
+      "durationInFrames": 143,
+      "voStartFrame": 386,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 386,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 398,
+          "volume": 0.6
+        },
+        {
+          "file": "ep08/sfx/crtoff.wav",
+          "atFrame": 502,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "Then a masked figure appeared, dressed as Max Headroom, a popular TV character.",
+      "vo": "ep08/vo/04.wav",
+      "voDurationSec": 5.405,
+      "startFrame": 529,
+      "durationInFrames": 170,
+      "voStartFrame": 529,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 529,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 601,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "There was no sound, only a buzz. Engineers cut it off in under half a minute.",
+      "vo": "ep08/vo/05.wav",
+      "voDurationSec": 5.14,
+      "startFrame": 699,
+      "durationInFrames": 162,
+      "voStartFrame": 699,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 699,
+          "volume": 0.8
+        },
+        {
+          "file": "ep08/sfx/buzz.wav",
+          "atFrame": 745,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 795,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "About two hours later, it struck again, on WTTW, during an episode of Doctor Who.",
+      "vo": "ep08/vo/06.wav",
+      "voDurationSec": 6.354,
+      "startFrame": 861,
+      "durationInFrames": 199,
+      "voStartFrame": 861,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 861,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 912,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 948,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "This time it lasted about ninety seconds. Nobody was at the transmitter to stop it.",
+      "vo": "ep08/vo/07.wav",
+      "voDurationSec": 5.058,
+      "startFrame": 1060,
+      "durationInFrames": 160,
+      "voStartFrame": 1060,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1060,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1102,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "caption": "Whoever did it overpowered the stations' own microwave signals. That took skill and serious gear.",
+      "vo": "ep08/vo/08.wav",
+      "voDurationSec": 6.332,
+      "startFrame": 1220,
+      "durationInFrames": 198,
+      "voStartFrame": 1220,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1220,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1252,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1343,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "The FCC investigated. No one was ever identified.",
+      "vo": "ep08/vo/09.wav",
+      "voDurationSec": 4.006,
+      "startFrame": 1418,
+      "durationInFrames": 133,
+      "voStartFrame": 1418,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1418,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1421,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1541,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "Some suspect a station insider. Others, Chicago's hacker underground.",
+      "vo": "ep08/vo/10.wav",
+      "voDurationSec": 5.162,
+      "startFrame": 1551,
+      "durationInFrames": 167,
+      "voStartFrame": 1551,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1551,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1615,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1627,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1708,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "The deadline to charge anyone passed in 1992. No one knows who was behind the mask.",
+      "vo": "ep08/vo/11.wav",
+      "voDurationSec": 5.768,
+      "startFrame": 1718,
+      "durationInFrames": 193,
+      "voStartFrame": 1718,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1718,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1721,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1817,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/folder.wav",
+          "atFrame": 1892,
+          "volume": 0.9
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1895,
+          "volume": 1.0
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1911,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "shared/sfx/endsting.wav",
+        "atFrame": 1917,
+        "volume": 0.7
+      }
+    ]
+  },
+  "ambient": [
+    {
+      "file": "ep08/sfx/tvstatic.wav",
+      "startFrame": 0,
+      "durationInFrames": 223,
+      "volume": 0.18,
+      "loop": true
+    },
+    {
+      "file": "ep08/sfx/tvstatic.wav",
+      "startFrame": 386,
+      "durationInFrames": 143,
+      "volume": 0.18,
+      "loop": true
+    },
+    {
+      "file": "ep08/sfx/tvstatic.wav",
+      "startFrame": 529,
+      "durationInFrames": 170,
+      "volume": 0.18,
+      "loop": true
+    },
+    {
+      "file": "ep08/sfx/tvstatic.wav",
+      "startFrame": 861,
+      "durationInFrames": 199,
+      "volume": 0.18,
+      "loop": true
+    },
+    {
+      "file": "ep08/sfx/tvstatic.wav",
+      "startFrame": 1060,
+      "durationInFrames": 160,
+      "volume": 0.18,
+      "loop": true
+    }
+  ]
+}

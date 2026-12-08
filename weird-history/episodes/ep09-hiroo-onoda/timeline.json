@@ -1,0 +1,188 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1857,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1974, a Japanese soldier finally surrendered. The war had ended twenty-nine years earlier.",
+      "vo": "ep09/vo/01.wav",
+      "voDurationSec": 7.315,
+      "startFrame": 0,
+      "durationInFrames": 235,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "ep09/sfx/slam.wav",
+          "atFrame": 2
+        },
+        {
+          "file": "ep09/sfx/jungle.wav",
+          "atFrame": 0,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "Hiroo Onoda had been sent to a Philippine island in 1944.",
+      "vo": "ep09/vo/02.wav",
+      "voDurationSec": 4.498,
+      "startFrame": 235,
+      "durationInFrames": 141,
+      "voStartFrame": 235,
+      "sfx": [
+        {
+          "file": "ep09/sfx/stamp.wav",
+          "atFrame": 247
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "His orders: never surrender.",
+      "vo": "ep09/vo/03.wav",
+      "voDurationSec": 2.433,
+      "startFrame": 376,
+      "durationInFrames": 79,
+      "voStartFrame": 376,
+      "sfx": [
+        {
+          "file": "ep09/sfx/stamp.wav",
+          "atFrame": 415
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "In 1945, the war ended. But he didn't believe it.",
+      "vo": "ep09/vo/04.wav",
+      "voDurationSec": 4.633,
+      "startFrame": 455,
+      "durationInFrames": 146,
+      "voStartFrame": 455,
+      "sfx": [
+        {
+          "file": "ep09/sfx/paper.wav",
+          "atFrame": 506
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "Leaflets fell from the sky saying the war was over. He thought they were enemy tricks.",
+      "vo": "ep09/vo/05.wav",
+      "voDurationSec": 5.569,
+      "startFrame": 601,
+      "durationInFrames": 174,
+      "voStartFrame": 601,
+      "sfx": [
+        {
+          "file": "ep09/sfx/jungle.wav",
+          "atFrame": 601,
+          "volume": 0.3
+        },
+        {
+          "file": "ep09/sfx/leaflets.wav",
+          "atFrame": 603
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "So he stayed in the jungle. For years. Then decades.",
+      "vo": "ep09/vo/06.wav",
+      "voDurationSec": 4.724,
+      "startFrame": 775,
+      "durationInFrames": 148,
+      "voStartFrame": 775,
+      "sfx": [
+        {
+          "file": "ep09/sfx/jungle.wav",
+          "atFrame": 775,
+          "volume": 0.3
+        },
+        {
+          "file": "ep09/sfx/pages.wav",
+          "atFrame": 841
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "Tragically, about thirty islanders were killed during his long holdout.",
+      "vo": "ep09/vo/07.wav",
+      "voDurationSec": 4.675,
+      "startFrame": 923,
+      "durationInFrames": 177,
+      "voStartFrame": 923,
+      "sfx": []
+    },
+    {
+      "n": 8,
+      "caption": "In 1974, a young Japanese traveller went looking for him. And found him.",
+      "vo": "ep09/vo/08.wav",
+      "voDurationSec": 5.616,
+      "startFrame": 1100,
+      "durationInFrames": 175,
+      "voStartFrame": 1100,
+      "sfx": [
+        {
+          "file": "ep09/sfx/jungle.wav",
+          "atFrame": 1100,
+          "volume": 0.3
+        },
+        {
+          "file": "ep09/sfx/rustle.wav",
+          "atFrame": 1244
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "Onoda still wouldn't surrender. Not unless his commanding officer ordered it.",
+      "vo": "ep09/vo/09.wav",
+      "voDurationSec": 5.028,
+      "startFrame": 1275,
+      "durationInFrames": 157,
+      "voStartFrame": 1275,
+      "sfx": []
+    },
+    {
+      "n": 10,
+      "caption": "So his old commander, now a bookseller, flew out and read him the order.",
+      "vo": "ep09/vo/10.wav",
+      "voDurationSec": 4.96,
+      "startFrame": 1432,
+      "durationInFrames": 155,
+      "voStartFrame": 1432,
+      "sfx": [
+        {
+          "file": "ep09/sfx/stamp.wav",
+          "atFrame": 1558
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "After twenty-nine years, Hiroo Onoda's war was finally over.",
+      "vo": "ep09/vo/11.wav",
+      "voDurationSec": 4.583,
+      "startFrame": 1587,
+      "durationInFrames": 180,
+      "voStartFrame": 1587,
+      "sfx": []
+    }
+  ],
+  "endCard": {
+    "startFrame": 1767,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "ep09/sfx/ding.wav",
+        "atFrame": 1773
+      }
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "voice": {
+    "id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1987, someone hijacked two Chicago TV stations in one night. They were never caught.",
+      "tts": "In nineteen eighty-seven, someone hijacked two Chicago TV stations in one night. They were never caught.",
+      "visual": "Hook. Typed \"STILL UNSOLVED · CASE 08\". Stencil title \"THE NIGHT TV WAS HIJACKED\" thuds in. A print of an old CRT television glowing with static in a dark room slides in, and the UNSOLVED stamp lands."
+    },
+    {
+      "n": 2,
+      "caption": "It began on November 22nd, during the nine o'clock news on WGN-TV.",
+      "tts": "It began on November twenty-second, during the nine o'clock news on W G N T V.",
+      "visual": "The tab types \"CASE NO. 1987-11 · CHICAGO\". A print of the Chicago skyline at night with broadcast antennas on the tallest towers. Typed tag \"WGN-TV · CHICAGO\"."
+    },
+    {
+      "n": 3,
+      "caption": "At 9:14 p.m., during the sports report, the screen went black.",
+      "tts": "At nine fourteen p.m., during the sports report, the screen went black.",
+      "visual": "A print of a TV showing an empty news desk, then the screen cuts to black. Typed tag \"9:14 PM · SPORTS\". Keyword \"BLACK\"."
+    },
+    {
+      "n": 4,
+      "caption": "Then a masked figure appeared, dressed as Max Headroom, a popular TV character.",
+      "tts": "Then a masked figure appeared, dressed as Max Headroom, a popular TV character.",
+      "visual": "A TV print showing a blank, featureless head-and-shoulders silhouette in front of vertical metal stripes. No face, mask detail or sunglasses. Keyword \"MASKED\"."
+    },
+    {
+      "n": 5,
+      "caption": "There was no sound, only a buzz. Engineers cut it off in under half a minute.",
+      "tts": "There was no sound, only a buzz. Engineers cut it off in under half a minute.",
+      "visual": "A print of a control-room rack with a big frequency switch flipping over. Typed tag \"SIGNAL CUT · UNDER 30 SEC\". Keyword \"BUZZ\"."
+    },
+    {
+      "n": 6,
+      "caption": "About two hours later, it struck again, on WTTW, during an episode of Doctor Who.",
+      "tts": "About two hours later, it struck again, on W T T W, during an episode of Doctor Who.",
+      "visual": "A print of an armchair facing a glowing TV in a dark living room. Typed tag \"WTTW · 11 PM\". Red string from the first TV print to this one."
+    },
+    {
+      "n": 7,
+      "caption": "This time it lasted about ninety seconds. Nobody was at the transmitter to stop it.",
+      "tts": "This time it lasted about ninety seconds. Nobody was at the transmitter to stop it.",
+      "visual": "A broadcast tower print at night with a blinking red beacon. Typed tag \"≈90 SECONDS\". Keyword \"NINETY\"."
+    },
+    {
+      "n": 8,
+      "caption": "Whoever did it overpowered the stations' own microwave signals. That took skill and serious gear.",
+      "tts": "Whoever did it overpowered the stations' own microwave signals. That took skill and serious gear.",
+      "visual": "A print of a rooftop microwave dish with beam arcs reaching a tower. Red marker note \"WHO HAD THE GEAR?\". Keyword \"MICROWAVE\"."
+    },
+    {
+      "n": 9,
+      "caption": "The FCC investigated. No one was ever identified.",
+      "tts": "The F.C.C. investigated. No one was ever identified.",
+      "visual": "Typed memo slip \"FCC · INVESTIGATION · 1987\". An UNIDENTIFIED stamp lands just after \"identified\"."
+    },
+    {
+      "n": 10,
+      "caption": "Some suspect a station insider. Others, Chicago's hacker underground.",
+      "tts": "Some suspect a station insider. Others, Chicago's hacker underground.",
+      "visual": "Two theory cards: \"THEORY 1 · A STATION INSIDER\" and \"THEORY 2 · CHICAGO HACKERS\". Each is stamped \"UNPROVEN\" just after its phrase."
+    },
+    {
+      "n": 11,
+      "caption": "The deadline to charge anyone passed in 1992. No one knows who was behind the mask.",
+      "tts": "The deadline to charge anyone passed in nineteen ninety-two. No one knows who was behind the mask.",
+      "visual": "A typed slip \"STATUTE EXPIRED · 1992\". Pull back to the folder with all exhibits strung together. The folder closes, and CASE OPEN lands just after \"mask\"."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "shared/roomtone",
+      "prompt": "quiet rain on a window at night, distant, soft room tone",
+      "duration": 8.0
+    },
+    {
+      "name": "shared/typewriter",
+      "prompt": "old manual typewriter, a short burst of key strikes",
+      "duration": 1.5
+    },
+    {
+      "name": "shared/stamp",
+      "prompt": "rubber stamp thud on paper on a wooden desk",
+      "duration": 0.6
+    },
+    {
+      "name": "shared/paper",
+      "prompt": "photograph slid across a desk, paper whoosh",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/pin",
+      "prompt": "push pin pressed into cork, small click",
+      "duration": 0.5,
+      "trim": 0.4
+    },
+    {
+      "name": "shared/folder",
+      "prompt": "cardboard folder closing on a desk, soft slap",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/endsting",
+      "prompt": "single low soft piano note with a long reverb tail, mysterious",
+      "duration": 2.5
+    },
+    {
+      "name": "ep08/tvstatic",
+      "prompt": "old CRT television static hiss, soft, steady, continuous, loopable",
+      "duration": 5.0
+    },
+    {
+      "name": "ep08/crtoff",
+      "prompt": "old CRT television picture cutting out with a soft pop and fading whine",
+      "duration": 1.5,
+      "lead": 0,
+      "gain_db": -5.5
+    },
+    {
+      "name": "ep08/buzz",
+      "prompt": "low electronic video buzz from a TV speaker, broadcast interference, short",
+      "duration": 2.0,
+      "lead": 0,
+      "gain_db": -17
+    }
+  ]
+}

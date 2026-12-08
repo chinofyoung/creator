@@ -1,0 +1,1446 @@
+[
+  {
+    "id": "C.1",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 0,
+    "durationFrames": 262,
+    "audio": "lf01/vo/C.1.wav",
+    "voStartFrame": 9,
+    "voDurationSec": 7.877,
+    "sfx": [
+      {
+        "file": "lf01/sfx/rainloop.wav",
+        "atFrame": 0,
+        "volume": 0.3,
+        "durationFrames": 132
+      },
+      {
+        "file": "lf01/sfx/rainloop.wav",
+        "atFrame": 120,
+        "volume": 0.3,
+        "durationFrames": 132
+      },
+      {
+        "file": "lf01/sfx/rainloop.wav",
+        "atFrame": 240,
+        "volume": 0.3,
+        "durationFrames": 132
+      },
+      {
+        "file": "lf01/sfx/rainloop.wav",
+        "atFrame": 360,
+        "volume": 0.3,
+        "durationFrames": 46
+      },
+      {
+        "file": "lf01/sfx/paper.wav",
+        "atFrame": 20,
+        "volume": 0.5
+      }
+    ],
+    "caption": "On the night before Thanksgiving, 1971, a jetliner flew slowly south through the dark, over southwest Washington."
+  },
+  {
+    "id": "C.2",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 262,
+    "durationFrames": 144,
+    "audio": "lf01/vo/C.2.wav",
+    "voStartFrame": 262,
+    "voDurationSec": 4.238,
+    "sfx": [
+      {
+        "file": "lf01/sfx/windrush.wav",
+        "atFrame": 281,
+        "volume": 0.4
+      }
+    ],
+    "caption": "Its rear stairs were hanging open, down into the wind and the rain."
+  },
+  {
+    "id": "C.3",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 406,
+    "durationFrames": 302,
+    "audio": "lf01/vo/C.3.wav",
+    "voStartFrame": 406,
+    "voDurationSec": 9.484,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 663,
+        "volume": 0.5
+      },
+      {
+        "file": "lf01/sfx/windroar.wav",
+        "atFrame": 406,
+        "volume": 0.3,
+        "durationFrames": 302
+      }
+    ],
+    "caption": "Somewhere back there, a man in a business suit walked down those stairs, with a parachute and two hundred thousand dollars. He was never seen again."
+  },
+  {
+    "id": "C.4",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 708,
+    "durationFrames": 222,
+    "audio": "lf01/vo/C.4.wav",
+    "voStartFrame": 708,
+    "voDurationSec": 6.839,
+    "sfx": [
+      {
+        "file": "lf01/sfx/lapping.wav",
+        "atFrame": 708,
+        "volume": 0.3,
+        "durationFrames": 222
+      },
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 898,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Nine years later, a boy found rotting twenty-dollar bills in the sand of a riverbank. The serial numbers matched."
+  },
+  {
+    "id": "C.5",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 930,
+    "durationFrames": 321,
+    "audio": "lf01/vo/C.5.wav",
+    "voStartFrame": 930,
+    "voDurationSec": 9.636,
+    "sfx": [
+      {
+        "file": "lf01/sfx/pin.wav",
+        "atFrame": 946,
+        "volume": 0.6
+      },
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 1226,
+        "volume": 0.9
+      }
+    ],
+    "caption": "It is the only piece of the money ever found. This is the case of the man called D.B. Cooper. And the question nobody has answered: who was he?"
+  },
+  {
+    "id": "T",
+    "kind": "title",
+    "startFrame": 1251,
+    "durationFrames": 150,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 1255,
+        "volume": 0.8
+      }
+    ]
+  },
+  {
+    "id": "ch1",
+    "kind": "chapter",
+    "chapter": "1",
+    "startFrame": 1401,
+    "durationFrames": 120,
+    "sfx": [
+      {
+        "file": "lf01/sfx/folder.wav",
+        "atFrame": 1403,
+        "volume": 0.6
+      }
+    ],
+    "label": "CHAPTER ONE · THE FLIGHT"
+  },
+  {
+    "id": "1.1",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 1521,
+    "durationFrames": 145,
+    "audio": "lf01/vo/1.1.wav",
+    "voStartFrame": 1521,
+    "voDurationSec": 4.259,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 1527,
+        "volume": 0.5
+      }
+    ],
+    "caption": "November 24th, 1971. Portland, Oregon."
+  },
+  {
+    "id": "1.2",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 1666,
+    "durationFrames": 320,
+    "audio": "lf01/vo/1.2.wav",
+    "voStartFrame": 1666,
+    "voDurationSec": 10.089,
+    "sfx": [
+      {
+        "file": "lf01/sfx/pin.wav",
+        "atFrame": 1725,
+        "volume": 0.6
+      },
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 1929,
+        "volume": 0.5
+      }
+    ],
+    "caption": "A man paid cash for a one-way ticket on Northwest Orient Flight 305, a short hop to Seattle. Twenty dollars. He gave his name as Dan Cooper."
+  },
+  {
+    "id": "1.3",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 1986,
+    "durationFrames": 318,
+    "audio": "lf01/vo/1.3.wav",
+    "voStartFrame": 1986,
+    "voDurationSec": 10.036,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 2035,
+        "volume": 0.5
+      }
+    ],
+    "caption": "The crew described a man in his mid-forties, about six feet tall, with dark hair and brown eyes. A dark suit, a thin black tie, a black briefcase."
+  },
+  {
+    "id": "1.4",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 2304,
+    "durationFrames": 176,
+    "audio": "lf01/vo/1.4.wav",
+    "voStartFrame": 2304,
+    "voDurationSec": 5.289,
+    "sfx": [
+      {
+        "file": "lf01/sfx/cabinhum.wav",
+        "atFrame": 2304,
+        "volume": 0.22,
+        "durationFrames": 660
+      },
+      {
+        "file": "lf01/sfx/cabinhum.wav",
+        "atFrame": 2952,
+        "volume": 0.22,
+        "durationFrames": 660
+      },
+      {
+        "file": "lf01/sfx/cabinhum.wav",
+        "atFrame": 3600,
+        "volume": 0.22,
+        "durationFrames": 356
+      }
+    ],
+    "caption": "He sat near the back, in row 18, lit a cigarette, and ordered a bourbon and soda."
+  },
+  {
+    "id": "1.5",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 2480,
+    "durationFrames": 246,
+    "audio": "lf01/vo/1.5.wav",
+    "voStartFrame": 2480,
+    "voDurationSec": 7.621,
+    "sfx": [
+      {
+        "file": "lf01/sfx/paper.wav",
+        "atFrame": 2653,
+        "volume": 0.4
+      }
+    ],
+    "caption": "Soon after takeoff, he handed a flight attendant a note. She assumed it was his phone number, and slipped it into her bag unread."
+  },
+  {
+    "id": "1.6",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 2726,
+    "durationFrames": 156,
+    "audio": "lf01/vo/1.6.wav",
+    "voStartFrame": 2726,
+    "voDurationSec": 4.636,
+    "sfx": [
+      {
+        "file": "lf01/sfx/pin.wav",
+        "atFrame": 2836,
+        "volume": 0.8
+      }
+    ],
+    "caption": "He leaned over and told her to read it. It said he had a bomb in his briefcase."
+  },
+  {
+    "id": "1.7",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 2882,
+    "durationFrames": 275,
+    "audio": "lf01/vo/1.7.wav",
+    "voStartFrame": 2882,
+    "voDurationSec": 8.601,
+    "sfx": [],
+    "caption": "He opened the case just enough for her to see inside: wires, and what looked like sticks of dynamite. No one ever learned if it was real."
+  },
+  {
+    "id": "1.8",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 3157,
+    "durationFrames": 282,
+    "audio": "lf01/vo/1.8.wav",
+    "voStartFrame": 3157,
+    "voDurationSec": 8.822,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 3257,
+        "volume": 0.5
+      },
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 3335,
+        "volume": 0.5
+      },
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 3375,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Then he told her what he wanted. 200,000 dollars, in twenty-dollar bills. Four parachutes. And a fuel truck waiting in Seattle."
+  },
+  {
+    "id": "1.9",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 3439,
+    "durationFrames": 140,
+    "audio": "lf01/vo/1.9.wav",
+    "voStartFrame": 3439,
+    "voDurationSec": 4.098,
+    "sfx": [],
+    "caption": "The captain radioed the ground, and word came back: cooperate."
+  },
+  {
+    "id": "1.10",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 3579,
+    "durationFrames": 197,
+    "audio": "lf01/vo/1.10.wav",
+    "voStartFrame": 3579,
+    "voDurationSec": 5.994,
+    "sfx": [],
+    "caption": "Most of the passengers had no idea. The plane just circled, while the money and parachutes were gathered."
+  },
+  {
+    "id": "1.11",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 3776,
+    "durationFrames": 180,
+    "audio": "lf01/vo/1.11.wav",
+    "voStartFrame": 3776,
+    "voDurationSec": 5.423,
+    "sfx": [],
+    "caption": "And the man in row 18, by the crew's accounts, stayed calm. Polite, even."
+  },
+  {
+    "id": "ch2",
+    "kind": "chapter",
+    "chapter": "2",
+    "startFrame": 3956,
+    "durationFrames": 120,
+    "sfx": [
+      {
+        "file": "lf01/sfx/folder.wav",
+        "atFrame": 3958,
+        "volume": 0.6
+      }
+    ],
+    "label": "CHAPTER TWO · THE JUMP"
+  },
+  {
+    "id": "2.1",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4076,
+    "durationFrames": 224,
+    "audio": "lf01/vo/2.1.wav",
+    "voStartFrame": 4076,
+    "voDurationSec": 6.913,
+    "sfx": [
+      {
+        "file": "lf01/sfx/jetwhine.wav",
+        "atFrame": 4076,
+        "volume": 0.3,
+        "durationFrames": 450
+      },
+      {
+        "file": "lf01/sfx/jetwhine.wav",
+        "atFrame": 4514,
+        "volume": 0.3,
+        "durationFrames": 233
+      }
+    ],
+    "caption": "At about a quarter to six, Flight 305 landed in Seattle, on a remote, half-lit stretch of the airfield."
+  },
+  {
+    "id": "2.2",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4300,
+    "durationFrames": 279,
+    "audio": "lf01/vo/2.2.wav",
+    "voStartFrame": 4300,
+    "voDurationSec": 8.726,
+    "sfx": [
+      {
+        "file": "lf01/sfx/paper.wav",
+        "atFrame": 4511,
+        "volume": 0.5
+      }
+    ],
+    "caption": "A Seattle bank had gathered the ransom: ten thousand twenty-dollar bills. Before it went out, the FBI photographed every serial number."
+  },
+  {
+    "id": "2.3",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4579,
+    "durationFrames": 168,
+    "audio": "lf01/vo/2.3.wav",
+    "voStartFrame": 4579,
+    "voDurationSec": 5.035,
+    "sfx": [],
+    "caption": "The money bag and the parachutes were brought aboard. And Cooper let the passengers go."
+  },
+  {
+    "id": "2.4",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4747,
+    "durationFrames": 154,
+    "audio": "lf01/vo/2.4.wav",
+    "voStartFrame": 4747,
+    "voDurationSec": 4.569,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 4803,
+        "volume": 0.5
+      }
+    ],
+    "caption": "No one on Flight 305 was hurt. But four crew were still aboard."
+  },
+  {
+    "id": "2.5",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4901,
+    "durationFrames": 200,
+    "audio": "lf01/vo/2.5.wav",
+    "voStartFrame": 4901,
+    "voDurationSec": 6.102,
+    "sfx": [
+      {
+        "file": "lf01/sfx/paper.wav",
+        "atFrame": 4918,
+        "volume": 0.5
+      }
+    ],
+    "caption": "He wanted Mexico City, with a fuel stop in Reno, Nevada. And he told them exactly how to fly."
+  },
+  {
+    "id": "2.6",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 5101,
+    "durationFrames": 326,
+    "audio": "lf01/vo/2.6.wav",
+    "voStartFrame": 5101,
+    "voDurationSec": 10.315,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 5101,
+        "volume": 0.45
+      },
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 5185,
+        "volume": 0.45
+      },
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 5214,
+        "volume": 0.45
+      },
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 5259,
+        "volume": 0.45
+      },
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 5307,
+        "volume": 0.45
+      },
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 5375,
+        "volume": 0.45
+      }
+    ],
+    "caption": "Low, under ten thousand feet. Slow. Landing gear down. Wing flaps lowered. The cabin unpressurized. And the rear stairs, open."
+  },
+  {
+    "id": "2.7",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 5427,
+    "durationFrames": 263,
+    "audio": "lf01/vo/2.7.wav",
+    "voStartFrame": 5427,
+    "voDurationSec": 8.21,
+    "sfx": [
+      {
+        "file": "lf01/sfx/jetwhine.wav",
+        "atFrame": 5490,
+        "volume": 0.4,
+        "durationFrames": 200
+      }
+    ],
+    "caption": "At about twenty to eight, the jet took off again. Minutes later, Cooper sent the last flight attendant to the cockpit, and told her to stay there."
+  },
+  {
+    "id": "2.8",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 5690,
+    "durationFrames": 81,
+    "audio": "lf01/vo/2.8.wav",
+    "voStartFrame": 5690,
+    "voDurationSec": 2.121,
+    "sfx": [
+      {
+        "file": "lf01/sfx/cabinhum.wav",
+        "atFrame": 5690,
+        "volume": 0.22,
+        "durationFrames": 546
+      }
+    ],
+    "caption": "She was the last of the crew to see him."
+  },
+  {
+    "id": "2.9",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 5771,
+    "durationFrames": 229,
+    "audio": "lf01/vo/2.9.wav",
+    "voStartFrame": 5771,
+    "voDurationSec": 7.08,
+    "sfx": [],
+    "caption": "A little after eight, the crew called back to the cabin. Cooper answered. It is the last time he is known to have spoken."
+  },
+  {
+    "id": "2.10",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6000,
+    "durationFrames": 236,
+    "audio": "lf01/vo/2.10.wav",
+    "voStartFrame": 6000,
+    "voDurationSec": 7.304,
+    "sfx": [
+      {
+        "file": "lf01/sfx/thump.wav",
+        "atFrame": 6108,
+        "volume": 0.9
+      }
+    ],
+    "caption": "Then, at about 8:13, the crew felt a sudden jolt. The tail lurched, and the cabin pressure shifted."
+  },
+  {
+    "id": "2.11",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6236,
+    "durationFrames": 133,
+    "audio": "lf01/vo/2.11.wav",
+    "voStartFrame": 6236,
+    "voDurationSec": 3.066,
+    "sfx": [
+      {
+        "file": "lf01/sfx/windroar.wav",
+        "atFrame": 6236,
+        "volume": 0.4,
+        "durationFrames": 390
+      }
+    ],
+    "caption": "Investigators believe that was the moment he jumped."
+  },
+  {
+    "id": "2.12",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6369,
+    "durationFrames": 257,
+    "audio": "lf01/vo/2.12.wav",
+    "voStartFrame": 6369,
+    "voDurationSec": 8.016,
+    "sfx": [
+      {
+        "file": "lf01/sfx/rainloop.wav",
+        "atFrame": 6369,
+        "volume": 0.25,
+        "durationFrames": 132
+      },
+      {
+        "file": "lf01/sfx/rainloop.wav",
+        "atFrame": 6489,
+        "volume": 0.25,
+        "durationFrames": 132
+      },
+      {
+        "file": "lf01/sfx/rainloop.wav",
+        "atFrame": 6609,
+        "volume": 0.25,
+        "durationFrames": 17
+      }
+    ],
+    "caption": "Below him: cloud, freezing air, by most accounts rain, and miles of dark forest north of Portland."
+  },
+  {
+    "id": "2.13",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6626,
+    "durationFrames": 297,
+    "audio": "lf01/vo/2.13.wav",
+    "voStartFrame": 6626,
+    "voDurationSec": 8.522,
+    "sfx": [
+      {
+        "file": "lf01/sfx/jetwhine.wav",
+        "atFrame": 6626,
+        "volume": 0.3,
+        "durationFrames": 297
+      },
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 6890,
+        "volume": 0.9
+      }
+    ],
+    "caption": "Late that night, the jet landed in Reno, stairs still down. The cabin was empty. Cooper was gone, and so was the money."
+  },
+  {
+    "id": "2.14",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6923,
+    "durationFrames": 332,
+    "audio": "lf01/vo/2.14.wav",
+    "voStartFrame": 6923,
+    "voDurationSec": 10.484,
+    "sfx": [
+      {
+        "file": "lf01/sfx/pin.wav",
+        "atFrame": 7230,
+        "volume": 0.7
+      }
+    ],
+    "caption": "He left a few things behind. Two of the four parachutes. His cigarette butts. And a black clip-on tie, with a gold tie clip. That tie would turn out to matter."
+  },
+  {
+    "id": "ch3",
+    "kind": "chapter",
+    "chapter": "3",
+    "startFrame": 7255,
+    "durationFrames": 120,
+    "sfx": [
+      {
+        "file": "lf01/sfx/folder.wav",
+        "atFrame": 7257,
+        "volume": 0.6
+      }
+    ],
+    "label": "CHAPTER THREE · THE MANHUNT"
+  },
+  {
+    "id": "3.1",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 7375,
+    "durationFrames": 207,
+    "audio": "lf01/vo/3.1.wav",
+    "voStartFrame": 7375,
+    "voDurationSec": 6.347,
+    "sfx": [
+      {
+        "file": "lf01/sfx/phonering.wav",
+        "atFrame": 7375,
+        "volume": 0.45
+      },
+      {
+        "file": "lf01/sfx/folder.wav",
+        "atFrame": 7490,
+        "volume": 0.6
+      }
+    ],
+    "caption": "By morning, the hunt was on. The FBI called it NORJAK. Northwest hijacking."
+  },
+  {
+    "id": "3.2",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 7582,
+    "durationFrames": 205,
+    "audio": "lf01/vo/3.2.wav",
+    "voStartFrame": 7582,
+    "voDurationSec": 6.251,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 7726,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Investigators settled on steep, wooded country north of Portland, around Lake Merwin and the Lewis River."
+  },
+  {
+    "id": "3.3",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 7787,
+    "durationFrames": 228,
+    "audio": "lf01/vo/3.3.wav",
+    "voStartFrame": 7787,
+    "voDurationSec": 7.027,
+    "sfx": [
+      {
+        "file": "lf01/sfx/rainloop.wav",
+        "atFrame": 7787,
+        "volume": 0.2,
+        "durationFrames": 132
+      },
+      {
+        "file": "lf01/sfx/rainloop.wav",
+        "atFrame": 7907,
+        "volume": 0.2,
+        "durationFrames": 108
+      },
+      {
+        "file": "lf01/sfx/helicopter.wav",
+        "atFrame": 7916,
+        "volume": 0.35,
+        "durationFrames": 246
+      }
+    ],
+    "caption": "In the spring of 1972, FBI agents and hundreds of soldiers searched it on foot, for weeks."
+  },
+  {
+    "id": "3.4",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8015,
+    "durationFrames": 147,
+    "audio": "lf01/vo/3.4.wav",
+    "voStartFrame": 8015,
+    "voDurationSec": 4.339,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 8155,
+        "volume": 0.9
+      }
+    ],
+    "caption": "They found nothing. No body. No parachute. No money."
+  },
+  {
+    "id": "3.5",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8162,
+    "durationFrames": 371,
+    "audio": "lf01/vo/3.5.wav",
+    "voStartFrame": 8162,
+    "voDurationSec": 11.803,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 8359,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Meanwhile, he got a new name. Police had briefly checked out an unrelated man named D.B. Cooper, and cleared him. A reporter on deadline mixed up the names, and the wire services ran with it."
+  },
+  {
+    "id": "3.6",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8533,
+    "durationFrames": 226,
+    "audio": "lf01/vo/3.6.wav",
+    "voStartFrame": 8533,
+    "voDurationSec": 6.977,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 8627,
+        "volume": 0.6
+      }
+    ],
+    "caption": "Who made the mistake is still argued about. It was corrected the next day, but he has been D.B. Cooper ever since."
+  },
+  {
+    "id": "3.7",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8759,
+    "durationFrames": 232,
+    "audio": "lf01/vo/3.7.wav",
+    "voStartFrame": 8759,
+    "voDurationSec": 7.183,
+    "sfx": [
+      {
+        "file": "lf01/sfx/paper.wav",
+        "atFrame": 8776,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Artists sketched him from the crew's memories, and the FBI sent the serial numbers to banks. Not one bill turned up."
+  },
+  {
+    "id": "3.8",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8991,
+    "durationFrames": 341,
+    "audio": "lf01/vo/3.8.wav",
+    "voStartFrame": 8991,
+    "voDurationSec": 10.791,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 9252,
+        "volume": 0.5
+      },
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 9290,
+        "volume": 0.7
+      }
+    ],
+    "caption": "What did turn up was copycats. In 1972, more than a dozen hijackers tried the same trick on American planes. Several jumped. None got away."
+  },
+  {
+    "id": "3.9",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 9332,
+    "durationFrames": 353,
+    "audio": "lf01/vo/3.9.wav",
+    "voStartFrame": 9332,
+    "voDurationSec": 11.196,
+    "sfx": [
+      {
+        "file": "lf01/sfx/paper.wav",
+        "atFrame": 9373,
+        "volume": 0.4
+      }
+    ],
+    "caption": "So a small hinged paddle was fitted under the 727's tail. In flight, the airflow holds it in place, and the rear stairs can't be lowered. It is still called the Cooper vane."
+  },
+  {
+    "id": "ch4",
+    "kind": "chapter",
+    "chapter": "4",
+    "startFrame": 9685,
+    "durationFrames": 120,
+    "sfx": [
+      {
+        "file": "lf01/sfx/folder.wav",
+        "atFrame": 9687,
+        "volume": 0.6
+      }
+    ],
+    "label": "CHAPTER FOUR · THE MONEY"
+  },
+  {
+    "id": "4.1",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 9805,
+    "durationFrames": 212,
+    "audio": "lf01/vo/4.1.wav",
+    "voStartFrame": 9805,
+    "voDurationSec": 6.498,
+    "sfx": [
+      {
+        "file": "lf01/sfx/lapping.wav",
+        "atFrame": 9805,
+        "volume": 0.3,
+        "durationFrames": 540
+      },
+      {
+        "file": "lf01/sfx/lapping.wav",
+        "atFrame": 10333,
+        "volume": 0.3,
+        "durationFrames": 27
+      }
+    ],
+    "caption": "In February 1980, a family picnicked on the Columbia River, at a sandy beach called Tena Bar."
+  },
+  {
+    "id": "4.2",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 10017,
+    "durationFrames": 144,
+    "audio": "lf01/vo/4.2.wav",
+    "voStartFrame": 10017,
+    "voDurationSec": 4.217,
+    "sfx": [
+      {
+        "file": "lf01/sfx/shovel.wav",
+        "atFrame": 10061,
+        "volume": 0.35
+      }
+    ],
+    "caption": "Their eight-year-old son was smoothing out the sand, when his hands hit something."
+  },
+  {
+    "id": "4.3",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 10161,
+    "durationFrames": 199,
+    "audio": "lf01/vo/4.3.wav",
+    "voStartFrame": 10161,
+    "voDurationSec": 6.08,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 10173,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Three bundles of twenty-dollar bills, rotted and crumbling. About 5,800 dollars."
+  },
+  {
+    "id": "4.4",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 10360,
+    "durationFrames": 181,
+    "audio": "lf01/vo/4.4.wav",
+    "voStartFrame": 10360,
+    "voDurationSec": 5.459,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 10485,
+        "volume": 0.9
+      }
+    ],
+    "caption": "The FBI checked the serial numbers against the list. They matched. It was the ransom."
+  },
+  {
+    "id": "4.5",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 10541,
+    "durationFrames": 193,
+    "audio": "lf01/vo/4.5.wav",
+    "voStartFrame": 10541,
+    "voDurationSec": 5.87,
+    "sfx": [
+      {
+        "file": "lf01/sfx/pin.wav",
+        "atFrame": 10564,
+        "volume": 0.6
+      }
+    ],
+    "caption": "That's where the puzzle starts. How did it get there, miles from where the FBI thought he came down?"
+  },
+  {
+    "id": "4.6",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 10734,
+    "durationFrames": 292,
+    "audio": "lf01/vo/4.6.wav",
+    "voStartFrame": 10734,
+    "voDurationSec": 9.154,
+    "sfx": [
+      {
+        "file": "lf01/sfx/pin.wav",
+        "atFrame": 10808,
+        "volume": 0.5
+      }
+    ],
+    "caption": "One theory says it washed down a stream into the Columbia. But the river that drains the FBI's first search area joins the Columbia downstream of Tena Bar."
+  },
+  {
+    "id": "4.7",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 11026,
+    "durationFrames": 263,
+    "audio": "lf01/vo/4.7.wav",
+    "voStartFrame": 11026,
+    "voDurationSec": 8.2,
+    "sfx": [
+      {
+        "file": "lf01/sfx/shovel.wav",
+        "atFrame": 11244,
+        "volume": 0.45
+      }
+    ],
+    "caption": "Some researchers point to river dredging in the 1970s, which piled sand onto the bar. Others think someone buried the money there."
+  },
+  {
+    "id": "4.8",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 11289,
+    "durationFrames": 351,
+    "audio": "lf01/vo/4.8.wav",
+    "voStartFrame": 11289,
+    "voDurationSec": 11.122,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 11630,
+        "volume": 0.9
+      }
+    ],
+    "caption": "Even studies of microscopic algae on the bills haven't settled it. And the rest of the money, more than 190,000 dollars, has never surfaced. Not one bill."
+  },
+  {
+    "id": "4.9",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 11640,
+    "durationFrames": 286,
+    "audio": "lf01/vo/4.9.wav",
+    "voStartFrame": 11640,
+    "voDurationSec": 8.972,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 11773,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Then there's the tie. In 2001, the FBI took a partial DNA profile from it. But no one can be sure the DNA is his."
+  },
+  {
+    "id": "4.10",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 11926,
+    "durationFrames": 511,
+    "audio": "lf01/vo/4.10.wav",
+    "voStartFrame": 11926,
+    "voDurationSec": 16.467,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 12312,
+        "volume": 0.4
+      },
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 12334,
+        "volume": 0.4
+      },
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 12399,
+        "volume": 0.4
+      }
+    ],
+    "caption": "Later, independent scientists called the Citizen Sleuths put the tie under an electron microscope. In 2017, they reported more than a hundred thousand tiny particles, including rare elements like cerium and strontium, and specks of pure titanium."
+  },
+  {
+    "id": "4.11",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 12437,
+    "durationFrames": 239,
+    "audio": "lf01/vo/4.11.wav",
+    "voStartFrame": 12437,
+    "voDurationSec": 7.384,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 12667,
+        "volume": 0.9
+      }
+    ],
+    "caption": "Their theory: the tie's owner may have worked in or around the aerospace industry. It has never named anyone."
+  },
+  {
+    "id": "ch5",
+    "kind": "chapter",
+    "chapter": "5",
+    "startFrame": 12676,
+    "durationFrames": 120,
+    "sfx": [
+      {
+        "file": "lf01/sfx/folder.wav",
+        "atFrame": 12678,
+        "volume": 0.6
+      }
+    ],
+    "label": "CHAPTER FIVE · THE SUSPECTS"
+  },
+  {
+    "id": "5.1",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 12796,
+    "durationFrames": 285,
+    "audio": "lf01/vo/5.1.wav",
+    "voStartFrame": 12796,
+    "voDurationSec": 8.939,
+    "sfx": [
+      {
+        "file": "lf01/sfx/paper.wav",
+        "atFrame": 12965,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Within five years, the FBI had looked at more than 800 suspects. Here are three names that keep coming up, and what the record says about each."
+  },
+  {
+    "id": "5.2",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 13081,
+    "durationFrames": 332,
+    "audio": "lf01/vo/5.2.wav",
+    "voStartFrame": 13081,
+    "voDurationSec": 10.504,
+    "sfx": [
+      {
+        "file": "lf01/sfx/paper.wav",
+        "atFrame": 13081,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Richard McCoy. Five months after Cooper, McCoy hijacked a United jet out of Denver, demanded half a million dollars and four parachutes, and jumped over Utah."
+  },
+  {
+    "id": "5.3",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 13413,
+    "durationFrames": 264,
+    "audio": "lf01/vo/5.3.wav",
+    "voStartFrame": 13413,
+    "voDurationSec": 8.243,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 13425,
+        "volume": 0.5
+      }
+    ],
+    "caption": "He was arrested within days, escaped from prison in 1974, and was killed in a shootout with FBI agents that same year."
+  },
+  {
+    "id": "5.4",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 13677,
+    "durationFrames": 326,
+    "audio": "lf01/vo/5.4.wav",
+    "voStartFrame": 13677,
+    "voDurationSec": 10.312,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 13994,
+        "volume": 0.9
+      }
+    ],
+    "caption": "Some writers have argued he was Cooper. But the FBI ruled him out. McCoy was 29, far younger than the man the crew described, and didn't match their description."
+  },
+  {
+    "id": "5.5",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 14003,
+    "durationFrames": 257,
+    "audio": "lf01/vo/5.5.wav",
+    "voStartFrame": 14003,
+    "voDurationSec": 7.999,
+    "sfx": [
+      {
+        "file": "lf01/sfx/paper.wav",
+        "atFrame": 14003,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Duane Weber. In 1995, as he was dying, Weber is said to have told his wife, \"I'm Dan Cooper.\""
+  },
+  {
+    "id": "5.6",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 14260,
+    "durationFrames": 182,
+    "audio": "lf01/vo/5.6.wav",
+    "voStartFrame": 14260,
+    "voDurationSec": 5.501,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 14434,
+        "volume": 0.9
+      }
+    ],
+    "caption": "The FBI checked. His fingerprints didn't match the prints found on the plane, and he was ruled out."
+  },
+  {
+    "id": "5.7",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 14442,
+    "durationFrames": 336,
+    "audio": "lf01/vo/5.7.wav",
+    "voStartFrame": 14442,
+    "voDurationSec": 10.622,
+    "sfx": [
+      {
+        "file": "lf01/sfx/paper.wav",
+        "atFrame": 14442,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Kenneth Christiansen, a former paratrooper who had worked for Northwest Orient. In 2007, years after his death, his brother publicly suggested he was Cooper."
+  },
+  {
+    "id": "5.8",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 14778,
+    "durationFrames": 256,
+    "audio": "lf01/vo/5.8.wav",
+    "voStartFrame": 14778,
+    "voDurationSec": 7.973,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 15025,
+        "volume": 0.9
+      }
+    ],
+    "caption": "The FBI said he wasn't a viable suspect. He was shorter and lighter than the man the crew described, and nothing put him on the plane."
+  },
+  {
+    "id": "5.9",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 15034,
+    "durationFrames": 137,
+    "audio": "lf01/vo/5.9.wav",
+    "voStartFrame": 15034,
+    "voDurationSec": 4.014,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 15164,
+        "volume": 0.9
+      }
+    ],
+    "caption": "Many others have been named since. None has ever been proven."
+  },
+  {
+    "id": "5.10",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 15171,
+    "durationFrames": 231,
+    "audio": "lf01/vo/5.10.wav",
+    "voStartFrame": 15171,
+    "voDurationSec": 7.148,
+    "sfx": [
+      {
+        "file": "lf01/sfx/paper.wav",
+        "atFrame": 15310,
+        "volume": 0.5
+      }
+    ],
+    "caption": "So what happened to him? The FBI's own investigators leaned toward the simplest answer. He didn't survive."
+  },
+  {
+    "id": "5.11",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 15402,
+    "durationFrames": 361,
+    "audio": "lf01/vo/5.11.wav",
+    "voStartFrame": 15402,
+    "voDurationSec": 11.459,
+    "sfx": [],
+    "caption": "Think about what he jumped into. Night. Cloud. Freezing air, over steep, wooded hills. A business suit and loafers. A parachute he couldn't steer."
+  },
+  {
+    "id": "5.12",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 15763,
+    "durationFrames": 277,
+    "audio": "lf01/vo/5.12.wav",
+    "voStartFrame": 15763,
+    "voDurationSec": 8.675,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 15839,
+        "volume": 0.5
+      },
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 15979,
+        "volume": 0.5
+      }
+    ],
+    "caption": "The FBI came to believe he wasn't an expert skydiver, and had no help on the ground. So if he lived, why was the money never spent?"
+  },
+  {
+    "id": "5.13",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 16040,
+    "durationFrames": 290,
+    "audio": "lf01/vo/5.13.wav",
+    "voStartFrame": 16040,
+    "voDurationSec": 9.093,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 16321,
+        "volume": 0.9
+      }
+    ],
+    "caption": "Others think he made it. No body and no parachute have ever been found. To them, the Tena Bar money suggests someone had it after that night."
+  },
+  {
+    "id": "5.14",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 16330,
+    "durationFrames": 324,
+    "audio": "lf01/vo/5.14.wav",
+    "voStartFrame": 16330,
+    "voDurationSec": 10.24,
+    "sfx": [
+      {
+        "file": "lf01/sfx/typewriter.wav",
+        "atFrame": 16500,
+        "volume": 0.5
+      }
+    ],
+    "caption": "In 1976, before the time limit on the crime ran out, a federal grand jury indicted him anyway, as John Doe, also known as Dan Cooper."
+  },
+  {
+    "id": "5.15",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 16654,
+    "durationFrames": 330,
+    "audio": "lf01/vo/5.15.wav",
+    "voStartFrame": 16654,
+    "voDurationSec": 10.43,
+    "sfx": [
+      {
+        "file": "lf01/sfx/folder.wav",
+        "atFrame": 16812,
+        "volume": 0.6
+      }
+    ],
+    "caption": "Then, in July 2016, after 45 years, the FBI ended its active investigation, one of the longest and most exhaustive in its history."
+  },
+  {
+    "id": "5.16",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 16984,
+    "durationFrames": 149,
+    "audio": "lf01/vo/5.16.wav",
+    "voStartFrame": 16984,
+    "voDurationSec": 4.393,
+    "sfx": [],
+    "caption": "It is still the only unsolved airline hijacking in American history."
+  },
+  {
+    "id": "5.17",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 17133,
+    "durationFrames": 248,
+    "audio": "lf01/vo/5.17.wav",
+    "voStartFrame": 17133,
+    "voDurationSec": 7.704,
+    "sfx": [],
+    "caption": "Some have turned him into a folk hero. The record is plainer. He threatened a plane full of people with a bomb, and took the money."
+  },
+  {
+    "id": "5.18",
+    "kind": "vo",
+    "chapter": "5",
+    "startFrame": 17381,
+    "durationFrames": 246,
+    "audio": "lf01/vo/5.18.wav",
+    "voStartFrame": 17381,
+    "voDurationSec": 6.041,
+    "sfx": [
+      {
+        "file": "lf01/sfx/folder.wav",
+        "atFrame": 17433,
+        "volume": 0.6
+      },
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 17565,
+        "volume": 1.0
+      }
+    ],
+    "caption": "To this day, no one knows who he really was. Or whether he ever reached the ground alive."
+  },
+  {
+    "id": "E",
+    "kind": "end",
+    "startFrame": 17627,
+    "durationFrames": 180,
+    "sfx": [
+      {
+        "file": "lf01/sfx/endsting.wav",
+        "atFrame": 17633,
+        "volume": 0.7
+      }
+    ]
+  }
+]

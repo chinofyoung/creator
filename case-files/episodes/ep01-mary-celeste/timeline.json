@@ -1,0 +1,334 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1824,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "December 1872. A ship is found sailing across the Atlantic. With no one on board.",
+      "vo": "ep01/vo/01.wav",
+      "voDurationSec": 6.864,
+      "startFrame": 0,
+      "durationInFrames": 223,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 3,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 37,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 91,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 174,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "She was the Mary Celeste, bound from New York to Genoa with a cargo of alcohol.",
+      "vo": "ep01/vo/02.wav",
+      "voDurationSec": 5.043,
+      "startFrame": 223,
+      "durationInFrames": 159,
+      "voStartFrame": 223,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 226,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 280,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 346,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "On board: Captain Benjamin Briggs, his wife, their two-year-old daughter, and seven crew.",
+      "vo": "ep01/vo/03.wav",
+      "voDurationSec": 6.203,
+      "startFrame": 382,
+      "durationInFrames": 194,
+      "voStartFrame": 382,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 385,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 416,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 498,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "A passing ship, the Dei Gratia, found her drifting near the Azores.",
+      "vo": "ep01/vo/04.wav",
+      "voDurationSec": 4.35,
+      "startFrame": 576,
+      "durationInFrames": 139,
+      "voStartFrame": 576,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 579,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 615,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "The ship was seaworthy. Six months of food and water. Belongings left behind.",
+      "vo": "ep01/vo/05.wav",
+      "voDurationSec": 5.225,
+      "startFrame": 715,
+      "durationInFrames": 165,
+      "voStartFrame": 715,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 717,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 725,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 765,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 773,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 831,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 840,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "But the lifeboat was gone. And so were all ten people.",
+      "vo": "ep01/vo/06.wav",
+      "voDurationSec": 3.82,
+      "startFrame": 880,
+      "durationInFrames": 123,
+      "voStartFrame": 880,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 880,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 943,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "The last log entry was nine days earlier. Nothing unusual.",
+      "vo": "ep01/vo/07.wav",
+      "voDurationSec": 3.839,
+      "startFrame": 1003,
+      "durationInFrames": 123,
+      "voStartFrame": 1003,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1003,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1033,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1077,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "caption": "Some think fumes from the alcohol made the captain fear an explosion, so everyone fled into the lifeboat.",
+      "vo": "ep01/vo/08.wav",
+      "voDurationSec": 6.18,
+      "startFrame": 1126,
+      "durationInFrames": 193,
+      "voStartFrame": 1126,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1126,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1135,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1292,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "Others point to a broken pump and fear of sinking. Or a sudden waterspout.",
+      "vo": "ep01/vo/09.wav",
+      "voDurationSec": 5.198,
+      "startFrame": 1319,
+      "durationInFrames": 164,
+      "voStartFrame": 1319,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1319,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1406,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1424,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1463,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "The lifeboat was never found.",
+      "vo": "ep01/vo/10.wav",
+      "voDurationSec": 2.009,
+      "startFrame": 1483,
+      "durationInFrames": 98,
+      "voStartFrame": 1483,
+      "sfx": []
+    },
+    {
+      "n": 11,
+      "caption": "To this day, no one knows what happened on the Mary Celeste.",
+      "vo": "ep01/vo/11.wav",
+      "voDurationSec": 3.631,
+      "startFrame": 1581,
+      "durationInFrames": 153,
+      "voStartFrame": 1581,
+      "sfx": [
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1587,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/folder.wav",
+          "atFrame": 1650,
+          "volume": 0.9
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1680,
+          "volume": 1.0
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1734,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "shared/sfx/endsting.wav",
+        "atFrame": 1740,
+        "volume": 0.7
+      }
+    ]
+  },
+  "ambient": [
+    {
+      "file": "ep01/sfx/sea.wav",
+      "startFrame": 0,
+      "durationInFrames": 223,
+      "volume": 0.25,
+      "loop": true
+    },
+    {
+      "file": "ep01/sfx/sea.wav",
+      "startFrame": 576,
+      "durationInFrames": 139,
+      "volume": 0.25,
+      "loop": true
+    },
+    {
+      "file": "ep01/sfx/sea.wav",
+      "startFrame": 880,
+      "durationInFrames": 123,
+      "volume": 0.25,
+      "loop": true
+    },
+    {
+      "file": "ep01/sfx/sea.wav",
+      "startFrame": 1483,
+      "durationInFrames": 98,
+      "volume": 0.25,
+      "loop": true
+    }
+  ]
+}

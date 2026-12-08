@@ -1,0 +1,11 @@
+# Sources: Ep07 Amelia Earhart (checked 2026-12-08)
+
+- https://en.wikipedia.org/wiki/Amelia_Earhart (route, Lae departure 2 Jul 1937, 2,556 mi to Howland, 22,000/7,000 mi, Itasca, search to 19 Jul, declared dead 5 Jan 1939, Sept 2025 declassification, Oct 2026 Taraia expedition)
+- https://tighar.org/Projects/Earhart/Research/ResearchPapers/first24hours.html (Itasca log, 7:42 a.m. message wording)
+- https://tighar.org/Projects/Earhart/Research/ResearchPapers/Worldflight/finalflight3.html (7:42 local / 1912 GMT; transcription variants)
+- https://www.nationalgeographic.com/history/world-history-magazine/article/aviator-amelia-earhart-last-flight (last-flight account and message)
+- https://www.npr.org/2024/11/25/nx-s1-5205033/amelia-earhart-plane-rock-formation (2024 sonar target confirmed as rock)
+- https://www.cbsnews.com/news/sonar-not-amelia-earhart-plane-rock-formation-exploration-team (Deep Sea Vision statement, Nov 2024)
+- https://www.nationalgeographic.com/history/article/amelia-earhart-airplane-sonar-image (sonar limits; Nikumaroro hypothesis)
+- https://www.foxla.com/news/amelia-earhart-search-ends-disappointment (20 Oct 2026: Purdue/ALI Taraia Object likely trees; "no conclusive evidence")
+- https://www.newsweek.com/amelia-earhart-search-setback-expedition-rules-out-taraia-object-theory-12586588 (same, Oct 2026)

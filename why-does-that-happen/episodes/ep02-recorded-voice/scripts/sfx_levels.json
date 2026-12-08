@@ -1,0 +1,27 @@
+{
+ "buzzer": {
+  "raw_lufs": -9.3,
+  "volume": 0.219,
+  "mixed_lufs": -22.5
+ },
+ "ding": {
+  "raw_lufs": -23.0,
+  "volume": 1.0,
+  "mixed_lufs": -23.0
+ },
+ "playback_chime": {
+  "raw_lufs": -18.5,
+  "volume": 0.631,
+  "mixed_lufs": -22.5
+ },
+ "record_bloop": {
+  "raw_lufs": -12.3,
+  "volume": 0.309,
+  "mixed_lufs": -22.5
+ },
+ "skull_hum": {
+  "raw_lufs": -2.7,
+  "volume": 0.061,
+  "mixed_lufs": -27.0
+ }
+}

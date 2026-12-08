@@ -1,0 +1,382 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 2063,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "At CIA headquarters stands a sculpture covered in code. One part has never been publicly cracked.",
+      "vo": "ep09/vo/01.wav",
+      "voDurationSec": 6.744,
+      "startFrame": 0,
+      "durationInFrames": 222,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 3,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 24,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 69,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 212,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "It's called Kryptos. Artist Jim Sanborn unveiled it in 1990.",
+      "vo": "ep09/vo/02.wav",
+      "voDurationSec": 4.921,
+      "startFrame": 222,
+      "durationInFrames": 156,
+      "voStartFrame": 222,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 225,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 274,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 278,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "Its copper screen is cut with hundreds of letters, hiding four secret messages.",
+      "vo": "ep09/vo/03.wav",
+      "voDurationSec": 4.926,
+      "startFrame": 378,
+      "durationInFrames": 156,
+      "voStartFrame": 378,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 378,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 469,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 496,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "He built the codes with help from a veteran CIA code expert.",
+      "vo": "ep09/vo/04.wav",
+      "voDurationSec": 3.528,
+      "startFrame": 534,
+      "durationInFrames": 114,
+      "voStartFrame": 534,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 534,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 594,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "By 1999, code breakers had cracked the first three.",
+      "vo": "ep09/vo/05.wav",
+      "voDurationSec": 3.814,
+      "startFrame": 648,
+      "durationInFrames": 128,
+      "voStartFrame": 648,
+      "sfx": [
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 651,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 660,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 669,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 762,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 764,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 766,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "One hints at something buried nearby. Another retells the opening of King Tut's tomb.",
+      "vo": "ep09/vo/06.wav",
+      "voDurationSec": 5.557,
+      "startFrame": 776,
+      "durationInFrames": 175,
+      "voStartFrame": 776,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 776,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 806,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 863,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 894,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "But the fourth, just ninety-seven characters, refused to break.",
+      "vo": "ep09/vo/07.wav",
+      "voDurationSec": 4.393,
+      "startFrame": 951,
+      "durationInFrames": 140,
+      "voStartFrame": 951,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 951,
+          "volume": 0.8
+        },
+        {
+          "file": "ep09/sfx/tumbler.wav",
+          "atFrame": 986,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "caption": "Over the years, Sanborn released clues: Berlin. Clock. Northeast. East.",
+      "vo": "ep09/vo/08.wav",
+      "voDurationSec": 7.031,
+      "startFrame": 1091,
+      "durationInFrames": 219,
+      "voStartFrame": 1091,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1091,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1185,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1219,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1248,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1286,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "Some think K4 points to a final location. Others think it tells a story about Berlin.",
+      "vo": "ep09/vo/09.wav",
+      "voDurationSec": 5.833,
+      "startFrame": 1310,
+      "durationInFrames": 186,
+      "voStartFrame": 1310,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1310,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1402,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1418,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1486,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "In 2025, two writers found the answer in his archived papers, without cracking the code. The papers were sealed, and the answer was sold to a private buyer.",
+      "vo": "ep09/vo/10.wav",
+      "voDurationSec": 10.079,
+      "startFrame": 1496,
+      "durationInFrames": 313,
+      "voStartFrame": 1496,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1496,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1546,
+          "volume": 0.6
+        },
+        {
+          "file": "ep09/sfx/drawer.wav",
+          "atFrame": 1710,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1799,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "Somebody knows what K4 says. But no one has ever publicly cracked it.",
+      "vo": "ep09/vo/11.wav",
+      "voDurationSec": 4.791,
+      "startFrame": 1809,
+      "durationInFrames": 164,
+      "voStartFrame": 1809,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1809,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1882,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/folder.wav",
+          "atFrame": 1951,
+          "volume": 0.9
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1954,
+          "volume": 1.0
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1973,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "shared/sfx/endsting.wav",
+        "atFrame": 1979,
+        "volume": 0.7
+      }
+    ]
+  },
+  "ambient": [
+    {
+      "file": "ep09/sfx/courtyard.wav",
+      "startFrame": 0,
+      "durationInFrames": 222,
+      "volume": 0.18,
+      "loop": true
+    },
+    {
+      "file": "ep09/sfx/courtyard.wav",
+      "startFrame": 222,
+      "durationInFrames": 156,
+      "volume": 0.18,
+      "loop": true
+    },
+    {
+      "file": "ep09/sfx/courtyard.wav",
+      "startFrame": 378,
+      "durationInFrames": 156,
+      "volume": 0.18,
+      "loop": true
+    },
+    {
+      "file": "ep09/sfx/courtyard.wav",
+      "startFrame": 951,
+      "durationInFrames": 140,
+      "volume": 0.18,
+      "loop": true
+    },
+    {
+      "file": "ep09/sfx/courtyard.wav",
+      "startFrame": 1310,
+      "durationInFrames": 186,
+      "volume": 0.18,
+      "loop": true
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1942,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1518, a whole town started dancing. And couldn't stop.",
+      "vo": "ep03/vo/01.wav",
+      "voDurationSec": 5.238,
+      "startFrame": 0,
+      "durationInFrames": 173,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "ep03/sfx/slam.wav",
+          "atFrame": 2
+        },
+        {
+          "file": "ep03/sfx/jig.wav",
+          "atFrame": 24
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "It began in Strasbourg, when a woman named Frau Troffea stepped outside… and began to dance.",
+      "vo": "ep03/vo/02.wav",
+      "voDurationSec": 6.489,
+      "startFrame": 173,
+      "durationInFrames": 201,
+      "voStartFrame": 173,
+      "sfx": [
+        {
+          "file": "ep03/sfx/stamp.wav",
+          "atFrame": 185
+        },
+        {
+          "file": "ep03/sfx/jig.wav",
+          "atFrame": 203
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "She danced for days. She didn't rest. And she didn't look like she was having fun.",
+      "vo": "ep03/vo/03.wav",
+      "voDurationSec": 5.84,
+      "startFrame": 374,
+      "durationInFrames": 182,
+      "voStartFrame": 374,
+      "sfx": [
+        {
+          "file": "ep03/sfx/stamp.wav",
+          "atFrame": 456
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "Within a week, dozens had joined her. By August, some say hundreds.",
+      "vo": "ep03/vo/04.wav",
+      "voDurationSec": 5.174,
+      "startFrame": 556,
+      "durationInFrames": 162,
+      "voStartFrame": 556,
+      "sfx": [
+        {
+          "file": "ep03/sfx/stomp.wav",
+          "atFrame": 562
+        },
+        {
+          "file": "ep03/sfx/stamp.wav",
+          "atFrame": 653
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "Local doctors made a diagnosis: \"hot blood.\" The cure? More dancing.",
+      "vo": "ep03/vo/05.wav",
+      "voDurationSec": 5.675,
+      "startFrame": 718,
+      "durationInFrames": 177,
+      "voStartFrame": 718,
+      "sfx": [
+        {
+          "file": "ep03/sfx/stamp.wav",
+          "atFrame": 798
+        },
+        {
+          "file": "ep03/sfx/stamp.wav",
+          "atFrame": 860
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "So the town built a stage, hired musicians, and paid strong men to keep the dancers on their feet.",
+      "vo": "ep03/vo/06.wav",
+      "voDurationSec": 6.315,
+      "startFrame": 895,
+      "durationInFrames": 196,
+      "voStartFrame": 895,
+      "sfx": [
+        {
+          "file": "ep03/sfx/jig.wav",
+          "atFrame": 905
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "It did not help.",
+      "vo": "ep03/vo/07.wav",
+      "voDurationSec": 1.242,
+      "startFrame": 1091,
+      "durationInFrames": 44,
+      "voStartFrame": 1091,
+      "sfx": [
+        {
+          "file": "ep03/sfx/slam.wav",
+          "atFrame": 1103
+        },
+        {
+          "file": "ep03/sfx/sour.wav",
+          "atFrame": 1109
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "caption": "So they banned the music, and sent the dancers to a mountain shrine. In red shoes.",
+      "vo": "ep03/vo/08.wav",
+      "voDurationSec": 6.0,
+      "startFrame": 1135,
+      "durationInFrames": 187,
+      "voStartFrame": 1135,
+      "sfx": [
+        {
+          "file": "ep03/sfx/stamp.wav",
+          "atFrame": 1145
+        },
+        {
+          "file": "ep03/sfx/bell.wav",
+          "atFrame": 1247
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "By September, the dancing finally stopped.",
+      "vo": "ep03/vo/09.wav",
+      "voDurationSec": 3.0,
+      "startFrame": 1322,
+      "durationInFrames": 96,
+      "voStartFrame": 1322,
+      "sfx": [
+        {
+          "file": "ep03/sfx/bell.wav",
+          "atFrame": 1330
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "What caused it? Historians still argue. Famine, fear… maybe a kind of mass hysteria.",
+      "vo": "ep03/vo/10.wav",
+      "voDurationSec": 7.433,
+      "startFrame": 1418,
+      "durationInFrames": 229,
+      "voStartFrame": 1418,
+      "sfx": [
+        {
+          "file": "ep03/sfx/whoosh.wav",
+          "atFrame": 1498
+        },
+        {
+          "file": "ep03/sfx/whoosh.wav",
+          "atFrame": 1544
+        },
+        {
+          "file": "ep03/sfx/whoosh.wav",
+          "atFrame": 1590
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "Five hundred years later, nobody can explain it. Some parties, you just can't leave.",
+      "vo": "ep03/vo/11.wav",
+      "voDurationSec": 6.23,
+      "startFrame": 1647,
+      "durationInFrames": 205,
+      "voStartFrame": 1647,
+      "sfx": [
+        {
+          "file": "ep03/sfx/tap.wav",
+          "atFrame": 1811
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1852,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "ep03/sfx/ding.wav",
+        "atFrame": 1858
+      }
+    ]
+  }
+}

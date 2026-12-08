@@ -1,0 +1,326 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1974,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1590, a man returned to his colony in America. Everyone was gone.",
+      "vo": "ep02/vo/01.wav",
+      "voDurationSec": 5.415,
+      "startFrame": 0,
+      "durationInFrames": 179,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 3,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 19,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 58,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 139,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "Three years earlier, John White had brought about 115 English settlers to Roanoke Island.",
+      "vo": "ep02/vo/02.wav",
+      "voDurationSec": 6.016,
+      "startFrame": 179,
+      "durationInFrames": 188,
+      "voStartFrame": 179,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 182,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 223,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 284,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "His granddaughter, Virginia Dare, was the first English child born in the Americas.",
+      "vo": "ep02/vo/03.wav",
+      "voDurationSec": 5.115,
+      "startFrame": 367,
+      "durationInFrames": 161,
+      "voStartFrame": 367,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 370,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 402,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 441,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "White sailed home for supplies. But war with Spain kept him away for three years.",
+      "vo": "ep02/vo/04.wav",
+      "voDurationSec": 5.269,
+      "startFrame": 528,
+      "durationInFrames": 166,
+      "voStartFrame": 528,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 531,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 597,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 615,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 654,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "When he finally returned, the houses had been taken down. No bodies. No sign of a fight.",
+      "vo": "ep02/vo/05.wav",
+      "voDurationSec": 5.909,
+      "startFrame": 694,
+      "durationInFrames": 185,
+      "voStartFrame": 694,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 696,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 808,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 832,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "Carved into a post was a single word: Croatoan.",
+      "vo": "ep02/vo/06.wav",
+      "voDurationSec": 3.833,
+      "startFrame": 879,
+      "durationInFrames": 138,
+      "voStartFrame": 879,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 879,
+          "volume": 0.8
+        },
+        {
+          "file": "ep02/sfx/carve.wav",
+          "atFrame": 967,
+          "volume": 0.9
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "They had agreed: if they left in danger, they'd carve a cross. There was no cross.",
+      "vo": "ep02/vo/07.wav",
+      "voDurationSec": 5.683,
+      "startFrame": 1017,
+      "durationInFrames": 178,
+      "voStartFrame": 1017,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1017,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1170,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1181,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "caption": "Croatoan was a nearby island, home to friendly Native people.",
+      "vo": "ep02/vo/08.wav",
+      "voDurationSec": 3.891,
+      "startFrame": 1195,
+      "durationInFrames": 125,
+      "voStartFrame": 1195,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1195,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1231,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1265,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "A storm stopped White from searching there. He never came back.",
+      "vo": "ep02/vo/09.wav",
+      "voDurationSec": 3.918,
+      "startFrame": 1320,
+      "durationInFrames": 126,
+      "voStartFrame": 1320,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1320,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1398,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "Some think the colonists joined the Croatoan people. Others think they moved inland, or died of disease or attack.",
+      "vo": "ep02/vo/10.wav",
+      "voDurationSec": 7.001,
+      "startFrame": 1446,
+      "durationInFrames": 218,
+      "voStartFrame": 1446,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1446,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1527,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1546,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1591,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1598,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1644,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "Archaeologists are still digging. To this day, no one knows what happened to the lost colony.",
+      "vo": "ep02/vo/11.wav",
+      "voDurationSec": 5.851,
+      "startFrame": 1664,
+      "durationInFrames": 220,
+      "voStartFrame": 1664,
+      "sfx": [
+        {
+          "file": "ep02/sfx/dig.wav",
+          "atFrame": 1667,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1737,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/folder.wav",
+          "atFrame": 1799,
+          "volume": 0.9
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1841,
+          "volume": 1.0
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1884,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "shared/sfx/endsting.wav",
+        "atFrame": 1890,
+        "volume": 0.7
+      }
+    ]
+  },
+  "ambient": []
+}

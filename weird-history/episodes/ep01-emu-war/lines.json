@@ -1,0 +1,101 @@
+{
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1932, Australia went to war… against birds.",
+      "tts": "In nineteen thirty-two, Australia went to war... against birds.",
+      "visual": "Hook. The title card slams in: ribbon \"THE ARMY LOST A WAR...\" and giant \"TO BIRDS\", sunburst behind, one emu silhouette crossing."
+    },
+    {
+      "n": 2,
+      "caption": "After World War One, veterans were given farmland in Western Australia to grow wheat.",
+      "tts": "After World War One, veterans were given farmland in Western Australia to grow wheat.",
+      "visual": "Tag \"1932 · WESTERN AUSTRALIA\" stamps in. A farmer veteran in a slouch hat stands proudly by golden wheat rows under a big sun."
+    },
+    {
+      "n": 3,
+      "caption": "Then twenty thousand emus showed up. And ate it.",
+      "tts": "Then twenty thousand emus showed up. And ate it.",
+      "visual": "A horizon line fills with emus marching in. A cut to emus munching, wheat stalks vanishing, a smug emu chewing."
+    },
+    {
+      "n": 4,
+      "caption": "So the farmers called the army. The army sent… two soldiers. Two machine guns. And ten thousand bullets.",
+      "tts": "So the farmers called the army. The army sent… two soldiers. Two machine guns. And ten thousand bullets.",
+      "visual": "Major in front of a sunburst, saluting. Items pop in one by one in a row, poster-style: soldier, soldier, gun, gun, an ammo crate labelled \"10,000\"."
+    },
+    {
+      "n": 5,
+      "caption": "Every time they got close, the emus split into tiny groups and ran in every direction.",
+      "tts": "Every time they got close, the emus split into tiny groups and ran in every direction.",
+      "visual": "Top-down map-like field. One big emu flock bursts into many small groups racing outward with speed lines. A soldier spins in confusion."
+    },
+    {
+      "n": 6,
+      "caption": "So they put a gun on a truck. The emus could run fifty kilometres an hour, over bumpy fields. The truck… could not.",
+      "tts": "So they put a gun on a truck. The emus could run fifty kilometres an hour, over bumpy fields. The truck... could not.",
+      "visual": "The approved test-frame composition, animated. The truck bounces, the gunner flails, and emus stream past it in a diagonal and leave it in dust."
+    },
+    {
+      "n": 7,
+      "caption": "The commander said the birds could face machine guns like tanks.",
+      "tts": "The commander said the birds could face machine guns like tanks.",
+      "visual": "A poster panel: an emu drawn heroically like a WWI tank recruitment poster, with the caption plate \"LIKE TANKS\"."
+    },
+    {
+      "n": 8,
+      "caption": "After about a month, the army packed up and went home.",
+      "tts": "After about a month, the army packed up and went home.",
+      "visual": "Truck driving away to the left, small, with soldiers slumped. Calendar pages flip in a corner panel."
+    },
+    {
+      "n": 9,
+      "caption": "Farmers asked for help again. Several times. The army said no.",
+      "tts": "Farmers asked for help again. Several times. The army said no.",
+      "visual": "Three telegram slips stamp in one after another, each stamped \"DENIED\" in brick red."
+    },
+    {
+      "n": 10,
+      "caption": "The emus? Still there. Undefeated.",
+      "tts": "The emus? Still there. Undefeated.",
+      "visual": "A hero emu on a hilltop at sunset with the sunburst behind and a smug half-lidded look, other emus around."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "slam",
+      "prompt": "deep cinematic drum slam hit",
+      "duration": 1.0
+    },
+    {
+      "name": "stamp",
+      "prompt": "rubber stamp thump on paper",
+      "duration": 0.6
+    },
+    {
+      "name": "crowd",
+      "prompt": "many large birds running, thumping feet, low drumming boom",
+      "duration": 3.0
+    },
+    {
+      "name": "truck",
+      "prompt": "old 1930s truck engine sputtering over bumpy ground",
+      "duration": 4.0
+    },
+    {
+      "name": "rattle",
+      "prompt": "distant comedic machine gun rattle that sputters out",
+      "duration": 1.5
+    },
+    {
+      "name": "whoosh",
+      "prompt": "quick cartoon whoosh",
+      "duration": 0.6
+    },
+    {
+      "name": "ding",
+      "prompt": "single bright bell ding",
+      "duration": 1.0
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+### Task 8: Render, check and deliver
+- [ ] Preflight:
+  - Node 22
+  - `df -h ~` (stop and report if less than 8 GB is free)
+  - check what other remotion processes are running (the parallel session may be rendering; never kill them)
+- [ ] Render the audio-only WAV and a muted h264 with `--timeout=120000` and `--concurrency=4`, in the background, then mux them.
+- [ ] Run a two-pass loudnorm to −14 LUFS with TP ≤ −1.0, and add `alimiter=limit=0.8` if AAC overshoots. Verify with ebur128.
+- [ ] Run blackdetect, freezedetect (over 4 s) and silencedetect (over 3 s), and explain every hit.
+- [ ] Grab 15 frames to `docs/screenshots/lf01-final-*.png` and view them.
+- [ ] Write `YouTube copy.txt`:
+  - title "D.B. Cooper: The Hijacker Who Vanished Into Thin Air", plus 2 alternates
+  - a 3-paragraph description with a sources line
+  - chapter timestamps from the timeline, starting at 0:00
+  - tags
+  - a Facebook caption
+- [ ] Deliver to `/Users/chinoyoung/Desktop/Creator/Got Everything Covered/Still Unsolved/Longform/01 - D.B. Cooper/`:
+  - `D.B. Cooper - The Man Who Jumped.mp4`
+  - `Thumbnail.png`
+  - `Script.md` (clean lines with chapter headings)
+  - `YouTube copy.txt`
+- [ ] Make `out/lf01-preview-phone.mp4` at 480p, under 28 MB.

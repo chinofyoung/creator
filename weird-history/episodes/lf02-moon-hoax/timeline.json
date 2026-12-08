@@ -1,0 +1,1153 @@
+[
+  {
+    "id": "C.1",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 0,
+    "durationFrames": 236,
+    "audio": "lf02/vo/C.1.wav",
+    "voStartFrame": 9,
+    "voDurationSec": 7.04,
+    "sfx": [
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 3,
+        "volume": 0.6
+      },
+      {
+        "file": "lf02/sfx/night.wav",
+        "atFrame": 0,
+        "volume": 0.25,
+        "durationFrames": 420
+      }
+    ],
+    "caption": "In the summer of 1835, a New York newspaper announced the greatest scientific discovery in history."
+  },
+  {
+    "id": "C.2",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 236,
+    "durationFrames": 184,
+    "audio": "lf02/vo/C.2.wav",
+    "voStartFrame": 236,
+    "voDurationSec": 5.626,
+    "sfx": [
+      {
+        "file": "lf02/sfx/crank.wav",
+        "atFrame": 258,
+        "volume": 0.5
+      },
+      {
+        "file": "lf02/sfx/wonder.wav",
+        "atFrame": 390,
+        "volume": 0.6
+      }
+    ],
+    "caption": "A giant telescope had been pointed at the Moon. And on the Moon, there was life."
+  },
+  {
+    "id": "C.3",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 420,
+    "durationFrames": 168,
+    "audio": "lf02/vo/C.3.wav",
+    "voStartFrame": 420,
+    "voDurationSec": 5.1,
+    "sfx": [
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 420,
+        "volume": 0.4
+      },
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 461,
+        "volume": 0.4
+      },
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 494,
+        "volume": 0.4
+      },
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 547,
+        "volume": 0.4
+      }
+    ],
+    "caption": "Forests. Seas. Herds of animals. Unicorns."
+  },
+  {
+    "id": "C.4",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 588,
+    "durationFrames": 113,
+    "audio": "lf02/vo/C.4.wav",
+    "voStartFrame": 588,
+    "voDurationSec": 2.654,
+    "sfx": [],
+    "caption": "And people. People with wings."
+  },
+  {
+    "id": "C.5",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 701,
+    "durationFrames": 80,
+    "audio": "lf02/vo/C.5.wav",
+    "voStartFrame": 701,
+    "voDurationSec": 2.156,
+    "sfx": [
+      {
+        "file": "lf02/sfx/crowd.wav",
+        "atFrame": 701,
+        "volume": 0.35,
+        "durationFrames": 80
+      }
+    ],
+    "caption": "Thousands of New Yorkers believed it."
+  },
+  {
+    "id": "C.6",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 781,
+    "durationFrames": 247,
+    "audio": "lf02/vo/C.6.wav",
+    "voStartFrame": 781,
+    "voDurationSec": 7.319,
+    "sfx": [
+      {
+        "file": "lf02/sfx/stamp.wav",
+        "atFrame": 807
+      }
+    ],
+    "caption": "None of it was true. This is the story of the newspaper that found life on the Moon, and got away with it."
+  },
+  {
+    "id": "T",
+    "kind": "title",
+    "startFrame": 1028,
+    "durationFrames": 150,
+    "sfx": [
+      {
+        "file": "lf02/sfx/slam.wav",
+        "atFrame": 1032
+      }
+    ]
+  },
+  {
+    "id": "ch1",
+    "kind": "chapter",
+    "chapter": "1",
+    "startFrame": 1178,
+    "durationFrames": 120,
+    "sfx": [
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 1180,
+        "volume": 0.6
+      }
+    ],
+    "label": "CHAPTER ONE · THE PENNY PAPER"
+  },
+  {
+    "id": "1.1",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 1298,
+    "durationFrames": 287,
+    "audio": "lf02/vo/1.1.wav",
+    "voStartFrame": 1298,
+    "voDurationSec": 9.04,
+    "sfx": [],
+    "caption": "In the 1830s, most newspapers cost around six cents. That was a lot of money, and the papers were written for merchants and politicians."
+  },
+  {
+    "id": "1.2",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 1585,
+    "durationFrames": 297,
+    "audio": "lf02/vo/1.2.wav",
+    "voStartFrame": 1585,
+    "voDurationSec": 9.378,
+    "sfx": [
+      {
+        "file": "lf02/sfx/press.wav",
+        "atFrame": 1675,
+        "volume": 0.6
+      }
+    ],
+    "caption": "Then, in 1833, a young printer named Benjamin Day started a paper that cost just one cent. He called it The Sun."
+  },
+  {
+    "id": "1.3",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 1882,
+    "durationFrames": 200,
+    "audio": "lf02/vo/1.3.wav",
+    "voStartFrame": 1882,
+    "voDurationSec": 6.139,
+    "sfx": [],
+    "caption": "The Sun was cheap, it was lively, and it was full of crime, gossip and strange stories."
+  },
+  {
+    "id": "1.4",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 2082,
+    "durationFrames": 186,
+    "audio": "lf02/vo/1.4.wav",
+    "voStartFrame": 2082,
+    "voDurationSec": 5.69,
+    "sfx": [
+      {
+        "file": "lf02/sfx/newsboys.wav",
+        "atFrame": 2082,
+        "volume": 0.5,
+        "durationFrames": 240
+      }
+    ],
+    "caption": "Instead of waiting for subscribers, Day had boys sell it on the street, shouting the headlines."
+  },
+  {
+    "id": "1.4a",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 2268,
+    "durationFrames": 100,
+    "audio": "lf02/vo/1.4a.wav",
+    "voStartFrame": 2268,
+    "voDurationSec": 2.824,
+    "sfx": [],
+    "caption": "Its slogan was \"It Shines for All.\""
+  },
+  {
+    "id": "1.5",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 2368,
+    "durationFrames": 319,
+    "audio": "lf02/vo/1.5.wav",
+    "voStartFrame": 2368,
+    "voDurationSec": 10.117,
+    "sfx": [],
+    "caption": "It worked. Within two years, The Sun was one of the most-read papers in the city. But the competition was fierce, and Day always needed a bigger story."
+  },
+  {
+    "id": "1.6",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 2687,
+    "durationFrames": 182,
+    "audio": "lf02/vo/1.6.wav",
+    "voStartFrame": 2687,
+    "voDurationSec": 5.56,
+    "sfx": [
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 2745,
+        "volume": 0.4
+      }
+    ],
+    "caption": "Meanwhile, on the other side of the world, the most famous astronomer in Britain was at work."
+  },
+  {
+    "id": "1.7",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 2869,
+    "durationFrames": 211,
+    "audio": "lf02/vo/1.7.wav",
+    "voStartFrame": 2869,
+    "voDurationSec": 6.526,
+    "sfx": [
+      {
+        "file": "lf02/sfx/night.wav",
+        "atFrame": 2869,
+        "volume": 0.25,
+        "durationFrames": 211
+      }
+    ],
+    "caption": "Sir John Herschel had sailed to the Cape of Good Hope, in South Africa, to map the stars of the southern sky."
+  },
+  {
+    "id": "1.8",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 3080,
+    "durationFrames": 273,
+    "audio": "lf02/vo/1.8.wav",
+    "voStartFrame": 3080,
+    "voDurationSec": 8.585,
+    "sfx": [
+      {
+        "file": "lf02/sfx/ship.wav",
+        "atFrame": 3080,
+        "volume": 0.4,
+        "durationFrames": 300
+      }
+    ],
+    "caption": "He was real, he was respected, and he was very, very far away. News from South Africa took months to reach New York."
+  },
+  {
+    "id": "1.8a",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 3353,
+    "durationFrames": 261,
+    "audio": "lf02/vo/1.8a.wav",
+    "voStartFrame": 3353,
+    "voDurationSec": 8.184,
+    "sfx": [],
+    "caption": "And he really was busy. He had set up a twenty-one-foot telescope near Cape Town, and he was not reading New York papers."
+  },
+  {
+    "id": "1.9",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 3614,
+    "durationFrames": 80,
+    "audio": "lf02/vo/1.9.wav",
+    "voStartFrame": 3614,
+    "voDurationSec": 1.558,
+    "sfx": [
+      {
+        "file": "lf02/sfx/quill.wav",
+        "atFrame": 3640,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Which made him perfect."
+  },
+  {
+    "id": "ch2",
+    "kind": "chapter",
+    "chapter": "2",
+    "startFrame": 3694,
+    "durationFrames": 120,
+    "sfx": [
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 3696,
+        "volume": 0.6
+      }
+    ],
+    "label": "CHAPTER TWO · SIX ARTICLES"
+  },
+  {
+    "id": "2.1",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 3814,
+    "durationFrames": 174,
+    "audio": "lf02/vo/2.1.wav",
+    "voStartFrame": 3814,
+    "voDurationSec": 5.28,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 3817,
+        "volume": 0.7
+      }
+    ],
+    "caption": "On August 25th, 1835, The Sun printed the first article."
+  },
+  {
+    "id": "2.1a",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 3988,
+    "durationFrames": 202,
+    "audio": "lf02/vo/2.1a.wav",
+    "voStartFrame": 3988,
+    "voDurationSec": 6.215,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 3991,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Four days earlier, a small notice on page two had promised something remarkable from Scotland."
+  },
+  {
+    "id": "2.2",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4190,
+    "durationFrames": 242,
+    "audio": "lf02/vo/2.2.wav",
+    "voStartFrame": 4190,
+    "voDurationSec": 7.541,
+    "sfx": [
+      {
+        "file": "lf02/sfx/stamp.wav",
+        "atFrame": 4287,
+        "volume": 0.7
+      }
+    ],
+    "caption": "It said it was reprinted from a respected Scottish science journal, and written by Herschel's assistant, a Dr Andrew Grant."
+  },
+  {
+    "id": "2.3",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4432,
+    "durationFrames": 195,
+    "audio": "lf02/vo/2.3.wav",
+    "voStartFrame": 4432,
+    "voDurationSec": 5.995,
+    "sfx": [
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 4593,
+        "volume": 0.5
+      }
+    ],
+    "caption": "The journal had actually stopped publishing a few years before. And Dr Grant did not exist."
+  },
+  {
+    "id": "2.4",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4627,
+    "durationFrames": 285,
+    "audio": "lf02/vo/2.4.wav",
+    "voStartFrame": 4627,
+    "voDurationSec": 8.967,
+    "sfx": [
+      {
+        "file": "lf02/sfx/crank.wav",
+        "atFrame": 4627,
+        "volume": 0.5
+      }
+    ],
+    "caption": "The first day was all about the telescope. Its main lens, the paper said, was twenty-four feet across and weighed nearly seven tons."
+  },
+  {
+    "id": "2.4a",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4912,
+    "durationFrames": 269,
+    "audio": "lf02/vo/2.4a.wav",
+    "voStartFrame": 4912,
+    "voDurationSec": 8.445,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 4915,
+        "volume": 0.5
+      }
+    ],
+    "caption": "All six articles together ran to about seventeen thousand words. That is a very long way to get a unicorn onto the front page."
+  },
+  {
+    "id": "2.5",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 5181,
+    "durationFrames": 193,
+    "audio": "lf02/vo/2.5.wav",
+    "voStartFrame": 5181,
+    "voDurationSec": 5.909,
+    "sfx": [
+      {
+        "file": "lf02/sfx/wonder.wav",
+        "atFrame": 5270,
+        "volume": 0.5
+      }
+    ],
+    "caption": "It was so powerful it could see objects on the Moon not much more than eighteen inches wide."
+  },
+  {
+    "id": "2.6",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 5374,
+    "durationFrames": 96,
+    "audio": "lf02/vo/2.6.wav",
+    "voStartFrame": 5374,
+    "voDurationSec": 2.678,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 5377,
+        "volume": 0.7
+      }
+    ],
+    "caption": "On the second day, the discoveries began."
+  },
+  {
+    "id": "2.7",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 5470,
+    "durationFrames": 227,
+    "audio": "lf02/vo/2.7.wav",
+    "voStartFrame": 5470,
+    "voDurationSec": 7.039,
+    "sfx": [
+      {
+        "file": "lf02/sfx/seawaves.wav",
+        "atFrame": 5602,
+        "volume": 0.35,
+        "durationFrames": 95
+      }
+    ],
+    "caption": "First, dark red flowers. Then forests, and an ocean with white waves breaking on a beach."
+  },
+  {
+    "id": "2.8",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 5697,
+    "durationFrames": 281,
+    "audio": "lf02/vo/2.8.wav",
+    "voStartFrame": 5697,
+    "voDurationSec": 8.866,
+    "sfx": [
+      {
+        "file": "lf02/sfx/wonder.wav",
+        "atFrame": 5942,
+        "volume": 0.6
+      }
+    ],
+    "caption": "Then animals: brown, bison-like creatures, and a bluish, goat-sized creature with a single horn. A unicorn."
+  },
+  {
+    "id": "2.9",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 5978,
+    "durationFrames": 327,
+    "audio": "lf02/vo/2.9.wav",
+    "voStartFrame": 5978,
+    "voDurationSec": 10.378,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 5981,
+        "volume": 0.7
+      }
+    ],
+    "caption": "On the third day, readers met beavers. Beavers that walked on two legs, carried their babies in their arms, and lived in huts with smoke coming out of the chimneys."
+  },
+  {
+    "id": "2.10",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6305,
+    "durationFrames": 130,
+    "audio": "lf02/vo/2.10.wav",
+    "voStartFrame": 6305,
+    "voDurationSec": 3.305,
+    "sfx": [],
+    "caption": "Which meant, the paper reasoned, that they had fire."
+  },
+  {
+    "id": "2.11",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6435,
+    "durationFrames": 111,
+    "audio": "lf02/vo/2.11.wav",
+    "voStartFrame": 6435,
+    "voDurationSec": 3.194,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 6438,
+        "volume": 0.7
+      }
+    ],
+    "caption": "And then, on the fourth day, came the big one."
+  },
+  {
+    "id": "2.12",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6546,
+    "durationFrames": 197,
+    "audio": "lf02/vo/2.12.wav",
+    "voStartFrame": 6546,
+    "voDurationSec": 6.047,
+    "sfx": [
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 6689,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Creatures about four feet tall, covered in short copper-coloured hair, with wings like a bat's."
+  },
+  {
+    "id": "2.13",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6743,
+    "durationFrames": 188,
+    "audio": "lf02/vo/2.13.wav",
+    "voStartFrame": 6743,
+    "voDurationSec": 5.76,
+    "sfx": [],
+    "caption": "They walked upright, they seemed to talk to each other, and they waved their hands as they spoke."
+  },
+  {
+    "id": "2.14",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6931,
+    "durationFrames": 226,
+    "audio": "lf02/vo/2.14.wav",
+    "voStartFrame": 6931,
+    "voDurationSec": 7.006,
+    "sfx": [
+      {
+        "file": "lf02/sfx/stamp.wav",
+        "atFrame": 7120
+      }
+    ],
+    "caption": "The scientists, the paper said, gave them a Latin name: Vespertilio-homo. The man-bat."
+  },
+  {
+    "id": "2.15",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 7157,
+    "durationFrames": 245,
+    "audio": "lf02/vo/2.15.wav",
+    "voStartFrame": 7157,
+    "voDurationSec": 7.652,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 7160,
+        "volume": 0.7
+      },
+      {
+        "file": "lf02/sfx/wonder.wav",
+        "atFrame": 7311,
+        "volume": 0.5
+      }
+    ],
+    "caption": "On the fifth day, a temple. A great temple, apparently of polished sapphire, with a roof of yellow metal."
+  },
+  {
+    "id": "2.16",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 7402,
+    "durationFrames": 257,
+    "audio": "lf02/vo/2.16.wav",
+    "voStartFrame": 7402,
+    "voDurationSec": 8.048,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 7405,
+        "volume": 0.7
+      }
+    ],
+    "caption": "On the sixth and final day, the paper described an even finer race of man-bats living near the temple, peacefully eating fruit."
+  },
+  {
+    "id": "2.17",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 7659,
+    "durationFrames": 98,
+    "audio": "lf02/vo/2.17.wav",
+    "voStartFrame": 7659,
+    "voDurationSec": 2.362,
+    "sfx": [],
+    "caption": "And there was one more convenient detail."
+  },
+  {
+    "id": "2.18",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 7757,
+    "durationFrames": 318,
+    "audio": "lf02/vo/2.18.wav",
+    "voStartFrame": 7757,
+    "voDurationSec": 10.099,
+    "sfx": [
+      {
+        "file": "lf02/sfx/fire.wav",
+        "atFrame": 7966,
+        "volume": 0.7
+      }
+    ],
+    "caption": "At one point, the paper said, the great lens had been left facing the Sun. It focused the sunlight, and burned a hole fifteen feet around in the observatory."
+  },
+  {
+    "id": "2.19",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 8075,
+    "durationFrames": 203,
+    "audio": "lf02/vo/2.19.wav",
+    "voStartFrame": 8075,
+    "voDurationSec": 5.651,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 8125,
+        "volume": 0.6
+      }
+    ],
+    "caption": "Then the articles simply stopped. And from New York, there was no way to check any of it."
+  },
+  {
+    "id": "ch3",
+    "kind": "chapter",
+    "chapter": "3",
+    "startFrame": 8278,
+    "durationFrames": 120,
+    "sfx": [
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 8280,
+        "volume": 0.6
+      }
+    ],
+    "label": "CHAPTER THREE · EVERYONE BELIEVED IT"
+  },
+  {
+    "id": "3.1",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8398,
+    "durationFrames": 69,
+    "audio": "lf02/vo/3.1.wav",
+    "voStartFrame": 8398,
+    "voDurationSec": 1.793,
+    "sfx": [
+      {
+        "file": "lf02/sfx/newsboys.wav",
+        "atFrame": 8398,
+        "volume": 0.5,
+        "durationFrames": 240
+      }
+    ],
+    "caption": "New York went wild."
+  },
+  {
+    "id": "3.2",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8467,
+    "durationFrames": 288,
+    "audio": "lf02/vo/3.2.wav",
+    "voStartFrame": 8467,
+    "voDurationSec": 9.08,
+    "sfx": [
+      {
+        "file": "lf02/sfx/crowd.wav",
+        "atFrame": 8467,
+        "volume": 0.35,
+        "durationFrames": 288
+      }
+    ],
+    "caption": "Crowds gathered outside The Sun's office for the latest edition. Other newspapers reprinted the story, and some praised it as a triumph of science."
+  },
+  {
+    "id": "3.3",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8755,
+    "durationFrames": 240,
+    "audio": "lf02/vo/3.3.wav",
+    "voStartFrame": 8755,
+    "voDurationSec": 7.499,
+    "sfx": [],
+    "caption": "The Sun boasted that it now sold more copies than any newspaper in the world. It had been making that boast for weeks."
+  },
+  {
+    "id": "3.4",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8995,
+    "durationFrames": 235,
+    "audio": "lf02/vo/3.4.wav",
+    "voStartFrame": 8995,
+    "voDurationSec": 7.327,
+    "sfx": [
+      {
+        "file": "lf02/sfx/press.wav",
+        "atFrame": 9038,
+        "volume": 0.6
+      }
+    ],
+    "caption": "It printed the series as a pamphlet, which was said to have sold tens of thousands. Prints of the man-bats went on sale."
+  },
+  {
+    "id": "3.5",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 9230,
+    "durationFrames": 329,
+    "audio": "lf02/vo/3.5.wav",
+    "voStartFrame": 9230,
+    "voDurationSec": 10.446,
+    "sfx": [],
+    "caption": "Why did so many people believe it? Partly because it sounded like real science. It was full of measurements, technical details and real scientists' names."
+  },
+  {
+    "id": "3.6",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 9559,
+    "durationFrames": 406,
+    "audio": "lf02/vo/3.6.wav",
+    "voStartFrame": 9559,
+    "voDurationSec": 13.009,
+    "sfx": [],
+    "caption": "And partly because some respected writers of the time really did believe other worlds were inhabited. The Scottish author Thomas Dick, a bestseller on both sides of the Atlantic, argued that every planet was."
+  },
+  {
+    "id": "3.7",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 9965,
+    "durationFrames": 400,
+    "audio": "lf02/vo/3.7.wav",
+    "voStartFrame": 9965,
+    "voDurationSec": 12.805,
+    "sfx": [],
+    "caption": "The story goes that some professors from Yale came to New York to see the original Scottish journal, and were sent from office to office until they gave up. It's a great story, but historians doubt the details."
+  },
+  {
+    "id": "3.8",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 10365,
+    "durationFrames": 298,
+    "audio": "lf02/vo/3.8.wav",
+    "voStartFrame": 10365,
+    "voDurationSec": 9.42,
+    "sfx": [
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 10633,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Not everyone was fooled. Rival editors smelled a rat, especially one newspaper that had just been started that year: the New York Herald."
+  },
+  {
+    "id": "ch4",
+    "kind": "chapter",
+    "chapter": "4",
+    "startFrame": 10663,
+    "durationFrames": 120,
+    "sfx": [
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 10665,
+        "volume": 0.6
+      }
+    ],
+    "label": "CHAPTER FOUR · THE MAN BEHIND IT"
+  },
+  {
+    "id": "4.1",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 10783,
+    "durationFrames": 149,
+    "audio": "lf02/vo/4.1.wav",
+    "voStartFrame": 10783,
+    "voDurationSec": 4.446,
+    "sfx": [
+      {
+        "file": "lf02/sfx/night.wav",
+        "atFrame": 10783,
+        "volume": 0.25,
+        "durationFrames": 349
+      },
+      {
+        "file": "lf02/sfx/quill.wav",
+        "atFrame": 10905,
+        "volume": 0.5
+      }
+    ],
+    "caption": "The man who wrote it was a writer at The Sun named Richard Adams Locke."
+  },
+  {
+    "id": "4.2",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 10932,
+    "durationFrames": 200,
+    "audio": "lf02/vo/4.2.wav",
+    "voStartFrame": 10932,
+    "voDurationSec": 6.156,
+    "sfx": [],
+    "caption": "Locke was a well-educated Englishman, and he knew enough real astronomy to make it all sound convincing."
+  },
+  {
+    "id": "4.3",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 11132,
+    "durationFrames": 365,
+    "audio": "lf02/vo/4.3.wav",
+    "voStartFrame": 11132,
+    "voDurationSec": 11.636,
+    "sfx": [
+      {
+        "file": "lf02/sfx/tavern.wav",
+        "atFrame": 11132,
+        "volume": 0.35,
+        "durationFrames": 300
+      },
+      {
+        "file": "lf02/sfx/stamp.wav",
+        "atFrame": 11218,
+        "volume": 0.8
+      }
+    ],
+    "caption": "Within days, rival papers were calling it a hoax, and the Herald pointed the finger at Locke. The story goes that he later admitted it over drinks to a reporter from another paper."
+  },
+  {
+    "id": "4.3a",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 11497,
+    "durationFrames": 186,
+    "audio": "lf02/vo/4.3a.wav",
+    "voStartFrame": 11497,
+    "voDurationSec": 5.697,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 11500,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Locke himself only admitted it in public in eighteen forty, in a letter to a weekly paper."
+  },
+  {
+    "id": "4.3b",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 11683,
+    "durationFrames": 204,
+    "audio": "lf02/vo/4.3b.wav",
+    "voStartFrame": 11683,
+    "voDurationSec": 6.272,
+    "sfx": [
+      {
+        "file": "lf02/sfx/quill.wav",
+        "atFrame": 11689,
+        "volume": 0.5
+      }
+    ],
+    "caption": "He said it was meant as satire, aimed at the astronomers who loved to speculate about life on other worlds."
+  },
+  {
+    "id": "4.4",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 11887,
+    "durationFrames": 173,
+    "audio": "lf02/vo/4.4.wav",
+    "voStartFrame": 11887,
+    "voDurationSec": 5.239,
+    "sfx": [],
+    "caption": "And The Sun? It never retracted the story, and it never really apologised."
+  },
+  {
+    "id": "4.5",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 12060,
+    "durationFrames": 163,
+    "audio": "lf02/vo/4.5.wav",
+    "voStartFrame": 12060,
+    "voDurationSec": 4.902,
+    "sfx": [],
+    "caption": "People were amused, and The Sun stayed one of the most popular papers in New York."
+  },
+  {
+    "id": "4.6",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 12223,
+    "durationFrames": 148,
+    "audio": "lf02/vo/4.6.wav",
+    "voStartFrame": 12223,
+    "voDurationSec": 4.417,
+    "sfx": [],
+    "caption": "One person who did mind was a young writer named Edgar Allan Poe."
+  },
+  {
+    "id": "4.7",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 12371,
+    "durationFrames": 237,
+    "audio": "lf02/vo/4.7.wav",
+    "voStartFrame": 12371,
+    "voDurationSec": 7.367,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 12440,
+        "volume": 0.5
+      }
+    ],
+    "caption": "That summer, Poe had published his own story about a trip to the Moon. He later claimed Locke had stolen his idea."
+  },
+  {
+    "id": "4.8",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 12608,
+    "durationFrames": 291,
+    "audio": "lf02/vo/4.8.wav",
+    "voStartFrame": 12608,
+    "voDurationSec": 9.19,
+    "sfx": [
+      {
+        "file": "lf02/sfx/press.wav",
+        "atFrame": 12678,
+        "volume": 0.6
+      },
+      {
+        "file": "lf02/sfx/whoosh.wav",
+        "atFrame": 12804,
+        "volume": 0.4
+      }
+    ],
+    "caption": "Nine years later, Poe got his own hoax printed in the very same newspaper: a fake story about a balloon crossing the Atlantic in three days."
+  },
+  {
+    "id": "4.8a",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 12899,
+    "durationFrames": 207,
+    "audio": "lf02/vo/4.8a.wav",
+    "voStartFrame": 12899,
+    "voDurationSec": 6.377,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 12930,
+        "volume": 0.5
+      }
+    ],
+    "caption": "The Sun printed a correction two days later. It said it was inclined to think the report was wrong."
+  },
+  {
+    "id": "4.9",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 13106,
+    "durationFrames": 212,
+    "audio": "lf02/vo/4.9.wav",
+    "voStartFrame": 13106,
+    "voDurationSec": 6.565,
+    "sfx": [],
+    "caption": "And Herschel himself? When the news reached him in South Africa, he's said to have found it funny, at first."
+  },
+  {
+    "id": "4.10",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 13318,
+    "durationFrames": 146,
+    "audio": "lf02/vo/4.10.wav",
+    "voStartFrame": 13318,
+    "voDurationSec": 4.36,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 13396,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Later, he got rather tired of people asking him about the man-bats."
+  },
+  {
+    "id": "4.10a",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 13464,
+    "durationFrames": 279,
+    "audio": "lf02/vo/4.10a.wav",
+    "voStartFrame": 13464,
+    "voDurationSec": 8.793,
+    "sfx": [
+      {
+        "file": "lf02/sfx/pages.wav",
+        "atFrame": 13572,
+        "volume": 0.5
+      }
+    ],
+    "caption": "When Locke died in eighteen seventy-one, the paper's own obituary called the hoax one of the most successful scientific jokes ever published."
+  },
+  {
+    "id": "4.11",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 13743,
+    "durationFrames": 335,
+    "audio": "lf02/vo/4.11.wav",
+    "voStartFrame": 13743,
+    "voDurationSec": 10.64,
+    "sfx": [
+      {
+        "file": "lf02/sfx/press.wav",
+        "atFrame": 13743,
+        "volume": 0.6
+      }
+    ],
+    "caption": "The Great Moon Hoax was one of the first big media hoaxes. A story that spread faster than anyone could check it, because it was exciting, and because it sounded official."
+  },
+  {
+    "id": "4.12",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 14078,
+    "durationFrames": 179,
+    "audio": "lf02/vo/4.12.wav",
+    "voStartFrame": 14078,
+    "voDurationSec": 4.052,
+    "sfx": [
+      {
+        "file": "lf02/sfx/night.wav",
+        "atFrame": 14078,
+        "volume": 0.3,
+        "durationFrames": 179
+      },
+      {
+        "file": "lf02/sfx/wonder.wav",
+        "atFrame": 14102,
+        "volume": 0.5
+      }
+    ],
+    "caption": "Nearly two hundred years later, that part hasn't changed at all."
+  },
+  {
+    "id": "E",
+    "kind": "end",
+    "startFrame": 14257,
+    "durationFrames": 180,
+    "sfx": [
+      {
+        "file": "lf02/sfx/ding.wav",
+        "atFrame": 14263
+      }
+    ]
+  }
+]

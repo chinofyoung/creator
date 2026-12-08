@@ -1,0 +1,213 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "beats": [
+    {
+      "n": 1,
+      "who": null,
+      "line": null,
+      "vo": null,
+      "voDurationSec": null,
+      "sfx": [
+        {
+          "file": "ep05/sfx/scrape.wav",
+          "atSec": 0,
+          "volume": 0.923
+        },
+        {
+          "file": "ep05/sfx/clatter.wav",
+          "atSec": 2.5,
+          "volume": 0.519
+        }
+      ],
+      "startFrame": 0,
+      "durationInFrames": 108,
+      "visual": "Cold open: Biscuit on the coffee table, staring at Jess while slowly pushing her plastic cup to the edge... it falls. SFX: slow scrape, plastic clatter."
+    },
+    {
+      "n": 2,
+      "who": "jess",
+      "line": "Biscuit! Why do you keep knocking my stuff off the table?",
+      "vo": "ep05/vo/02-jess.wav",
+      "voDurationSec": 3.383,
+      "sfx": [
+        {
+          "file": "ep05/sfx/meow.wav",
+          "atSec": 3.483,
+          "volume": 0.16
+        }
+      ],
+      "startFrame": 108,
+      "durationInFrames": 129,
+      "visual": "Jess, hands up, exasperated. Biscuit blinks innocently. SFX: short meow."
+    },
+    {
+      "n": 3,
+      "who": "max",
+      "line": "Easy. It's revenge. You looked at him funny last Tuesday. Cats remember everything.",
+      "vo": "ep05/vo/03-max.wav",
+      "voDurationSec": 5.94,
+      "sfx": [],
+      "startFrame": 237,
+      "durationInFrames": 186,
+      "visual": "Max leaning in, conspiratorial; Biscuit narrows eyes."
+    },
+    {
+      "n": 4,
+      "who": null,
+      "line": null,
+      "vo": null,
+      "voDurationSec": null,
+      "sfx": [
+        {
+          "file": "ep05/sfx/buzzer.wav",
+          "atSec": 0,
+          "volume": 0.219
+        }
+      ],
+      "startFrame": 423,
+      "durationInFrames": 27,
+      "visual": "SFX: wrong-answer buzzer. Fern wakes on the bookshelf."
+    },
+    {
+      "n": 5,
+      "who": "fern",
+      "line": "Mmm... not revenge, Max. Probably.",
+      "vo": "ep05/vo/05-fern.wav",
+      "voDurationSec": 3.891,
+      "sfx": [],
+      "startFrame": 450,
+      "durationInFrames": 125,
+      "visual": "Fern yawns."
+    },
+    {
+      "n": 6,
+      "who": "fern",
+      "line": "Cats are hunters. Tapping things with a paw is how they test if something might be prey. Is it alive? Will it move?",
+      "vo": "ep05/vo/06-fern.wav",
+      "voDurationSec": 8.374,
+      "sfx": [],
+      "startFrame": 575,
+      "durationInFrames": 259,
+      "visual": "Biscuit taps a pen; cartoon hunting view (crosshair-free: just a spotlight on the pen with \"?\")."
+    },
+    {
+      "n": 7,
+      "who": "fern",
+      "line": "And when it falls, it moves. Very exciting, if you're a cat.",
+      "vo": "ep05/vo/07-fern.wav",
+      "voDurationSec": 5.201,
+      "sfx": [],
+      "startFrame": 834,
+      "durationInFrames": 164,
+      "visual": "Pen rolls off; Biscuit's pupils go huge, tail swish."
+    },
+    {
+      "n": 8,
+      "who": "jess",
+      "line": "So he thinks my cup is a mouse?",
+      "vo": "ep05/vo/08-jess.wav",
+      "voDurationSec": 2.509,
+      "sfx": [],
+      "startFrame": 998,
+      "durationInFrames": 83,
+      "visual": ""
+    },
+    {
+      "n": 9,
+      "who": "fern",
+      "line": "Maybe. It's also just fun to play with. And scientists think there's one more reason...",
+      "vo": "ep05/vo/09-fern.wav",
+      "voDurationSec": 5.983,
+      "sfx": [],
+      "startFrame": 1081,
+      "durationInFrames": 187,
+      "visual": "Biscuit bats a ball of yarn."
+    },
+    {
+      "n": 10,
+      "who": null,
+      "line": null,
+      "vo": null,
+      "voDurationSec": null,
+      "sfx": [
+        {
+          "file": "ep05/sfx/purr.wav",
+          "atSec": 0.2,
+          "volume": 1.0
+        }
+      ],
+      "startFrame": 1268,
+      "durationInFrames": 72,
+      "visual": "Biscuit stares at Jess and slowly pushes a TV remote toward the edge. Jess immediately rushes over and picks him up. SFX: purr."
+    },
+    {
+      "n": 11,
+      "who": "fern",
+      "line": "...it gets your attention. Every single time.",
+      "vo": "ep05/vo/11-fern.wav",
+      "voDurationSec": 3.388,
+      "sfx": [],
+      "startFrame": 1340,
+      "durationInFrames": 110,
+      "visual": "Jess holding Biscuit, who looks smug."
+    },
+    {
+      "n": 12,
+      "who": "jess",
+      "line": "...Oh no. He's training me.",
+      "vo": "ep05/vo/12-jess.wav",
+      "voDurationSec": 2.517,
+      "sfx": [],
+      "startFrame": 1450,
+      "durationInFrames": 81,
+      "visual": ""
+    },
+    {
+      "n": 13,
+      "who": "max",
+      "line": "So it IS revenge.",
+      "vo": "ep05/vo/13-max.wav",
+      "voDurationSec": 1.862,
+      "sfx": [],
+      "startFrame": 1531,
+      "durationInFrames": 61,
+      "visual": ""
+    },
+    {
+      "n": 14,
+      "who": "fern",
+      "line": "...I'm going back to sleep.",
+      "vo": "ep05/vo/14-fern.wav",
+      "voDurationSec": 1.56,
+      "sfx": [],
+      "startFrame": 1592,
+      "durationInFrames": 52,
+      "visual": "Fern closes her eyes."
+    },
+    {
+      "n": 15,
+      "who": "jess",
+      "line": "Got a question? Drop it in the comments!",
+      "vo": "ep05/vo/15-jess.wav",
+      "voDurationSec": 2.369,
+      "sfx": [
+        {
+          "file": "ep05/sfx/meow.wav",
+          "atSec": 2.469,
+          "volume": 0.16
+        },
+        {
+          "file": "ep05/sfx/ding.wav",
+          "atSec": 3.169,
+          "volume": 1.0
+        }
+      ],
+      "startFrame": 1644,
+      "durationInFrames": 126,
+      "visual": "Jess points (holding Biscuit); end card. SFX: meow + ding."
+    }
+  ],
+  "totalFrames": 1770
+}

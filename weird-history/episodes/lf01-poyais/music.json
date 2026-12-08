@@ -1,0 +1,82 @@
+[
+  {
+    "file": "lf01/music/bed-wry.mp3",
+    "startFrame": 0,
+    "endFrame": 9964,
+    "loop": true,
+    "volume": 0.12,
+    "fadeInFrames": 30,
+    "fadeOutFrames": 60,
+    "note": "cold open to end of 3.6b"
+  },
+  {
+    "file": "lf01/music/sting-short.mp3",
+    "startFrame": 939,
+    "endFrame": 1026,
+    "loop": false,
+    "volume": 0.5,
+    "fadeInFrames": 0,
+    "fadeOutFrames": 0,
+    "note": "sting on T"
+  },
+  {
+    "file": "lf01/music/sting-short.mp3",
+    "startFrame": 1089,
+    "endFrame": 1176,
+    "loop": false,
+    "volume": 0.5,
+    "fadeInFrames": 0,
+    "fadeOutFrames": 0,
+    "note": "sting on ch1"
+  },
+  {
+    "file": "lf01/music/sting-short.mp3",
+    "startFrame": 3294,
+    "endFrame": 3381,
+    "loop": false,
+    "volume": 0.5,
+    "fadeInFrames": 0,
+    "fadeOutFrames": 0,
+    "note": "sting on ch2"
+  },
+  {
+    "file": "lf01/music/sting-short.mp3",
+    "startFrame": 8126,
+    "endFrame": 8213,
+    "loop": false,
+    "volume": 0.5,
+    "fadeInFrames": 0,
+    "fadeOutFrames": 0,
+    "note": "sting on ch3"
+  },
+  {
+    "file": "lf01/music/bed-sombre.mp3",
+    "startFrame": 9964,
+    "endFrame": 11107,
+    "loop": true,
+    "volume": 0.12,
+    "fadeInFrames": 45,
+    "fadeOutFrames": 45,
+    "note": "illness 3.7-3.9a; out before 3.10"
+  },
+  {
+    "file": "lf01/music/bed-wry.mp3",
+    "startFrame": 11507,
+    "endFrame": 15871,
+    "loop": true,
+    "volume": 0.1,
+    "fadeInFrames": 90,
+    "fadeOutFrames": 90,
+    "note": "tone lifts at 3.12, through end card"
+  },
+  {
+    "file": "lf01/music/sting-short.mp3",
+    "startFrame": 12002,
+    "endFrame": 12089,
+    "loop": false,
+    "volume": 0.5,
+    "fadeInFrames": 0,
+    "fadeOutFrames": 0,
+    "note": "sting on ch4"
+  }
+]

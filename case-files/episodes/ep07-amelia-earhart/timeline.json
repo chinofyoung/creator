@@ -1,0 +1,367 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1906,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1937, Amelia Earhart vanished over the Pacific. She was never found.",
+      "vo": "ep07/vo/01.wav",
+      "voDurationSec": 5.883,
+      "startFrame": 0,
+      "durationInFrames": 199,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 3,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 24,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 61,
+          "volume": 0.8
+        },
+        {
+          "file": "ep07/sfx/engine.wav",
+          "atFrame": 61,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 188,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "She was trying to become the first woman to fly around the world.",
+      "vo": "ep07/vo/02.wav",
+      "voDurationSec": 3.552,
+      "startFrame": 199,
+      "durationInFrames": 115,
+      "voStartFrame": 199,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 202,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 226,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "With navigator Fred Noonan, she had seven thousand miles to go.",
+      "vo": "ep07/vo/03.wav",
+      "voDurationSec": 4.083,
+      "startFrame": 314,
+      "durationInFrames": 130,
+      "voStartFrame": 314,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 317,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 360,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 370,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "On July 2nd, they took off for Howland Island, a tiny speck in the Pacific.",
+      "vo": "ep07/vo/04.wav",
+      "voDurationSec": 5.04,
+      "startFrame": 444,
+      "durationInFrames": 159,
+      "voStartFrame": 444,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 444,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 450,
+          "volume": 0.6
+        },
+        {
+          "file": "ep07/sfx/engine.wav",
+          "atFrame": 483,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 551,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "A Coast Guard ship waited there, listening by radio.",
+      "vo": "ep07/vo/05.wav",
+      "voDurationSec": 3.065,
+      "startFrame": 603,
+      "durationInFrames": 100,
+      "voStartFrame": 603,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 603,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 607,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "Her voice came through: \"We must be on you, but cannot see you. Gas is running low.\"",
+      "vo": "ep07/vo/06.wav",
+      "voDurationSec": 6.139,
+      "startFrame": 703,
+      "durationInFrames": 207,
+      "voStartFrame": 703,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 703,
+          "volume": 0.8
+        },
+        {
+          "file": "ep07/sfx/radio.wav",
+          "atFrame": 733,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 754,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 830,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "About an hour later, she radioed one last position. Then the ship heard nothing.",
+      "vo": "ep07/vo/07.wav",
+      "voDurationSec": 5.551,
+      "startFrame": 910,
+      "durationInFrames": 175,
+      "voStartFrame": 910,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 910,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 958,
+          "volume": 0.6
+        },
+        {
+          "file": "ep07/sfx/radio.wav",
+          "atFrame": 1018,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "caption": "The Navy and Coast Guard searched for over two weeks. They found nothing.",
+      "vo": "ep07/vo/08.wav",
+      "voDurationSec": 4.466,
+      "startFrame": 1085,
+      "durationInFrames": 148,
+      "voStartFrame": 1085,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1085,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1100,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1221,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "Most experts think they ran out of fuel and sank. Others think they died as castaways on a remote island.",
+      "vo": "ep07/vo/09.wav",
+      "voDurationSec": 6.336,
+      "startFrame": 1233,
+      "durationInFrames": 210,
+      "voStartFrame": 1233,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1233,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1318,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1335,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1359,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1426,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "In 2024, a sonar image looked like her plane. It turned out to be rocks.",
+      "vo": "ep07/vo/10.wav",
+      "voDurationSec": 5.624,
+      "startFrame": 1443,
+      "durationInFrames": 183,
+      "voStartFrame": 1443,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1443,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1452,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1614,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "Nearly ninety years later, no one knows exactly what happened to Amelia Earhart.",
+      "vo": "ep07/vo/11.wav",
+      "voDurationSec": 4.866,
+      "startFrame": 1626,
+      "durationInFrames": 190,
+      "voStartFrame": 1626,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1626,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1656,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/folder.wav",
+          "atFrame": 1772,
+          "volume": 0.9
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1775,
+          "volume": 1.0
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1816,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "shared/sfx/endsting.wav",
+        "atFrame": 1822,
+        "volume": 0.7
+      }
+    ]
+  },
+  "ambient": [
+    {
+      "file": "ep07/sfx/ocean.wav",
+      "startFrame": 0,
+      "durationInFrames": 199,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep07/sfx/ocean.wav",
+      "startFrame": 444,
+      "durationInFrames": 159,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep07/sfx/ocean.wav",
+      "startFrame": 603,
+      "durationInFrames": 100,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep07/sfx/ocean.wav",
+      "startFrame": 1085,
+      "durationInFrames": 148,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep07/sfx/ocean.wav",
+      "startFrame": 1443,
+      "durationInFrames": 183,
+      "volume": 0.2,
+      "loop": true
+    }
+  ]
+}

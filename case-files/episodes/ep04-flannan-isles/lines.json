@@ -1,0 +1,130 @@
+{
+  "voice": {
+    "id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In December 1900, three lighthouse keepers vanished from a tiny Scottish island.",
+      "tts": "In December nineteen hundred, three lighthouse keepers vanished from a tiny Scottish island.",
+      "visual": "Hook. Typed \"STILL UNSOLVED · CASE 04\". Stencil title \"THE KEEPERS WHO VANISHED\" thuds in. A print of a lighthouse on a cliff in a storm slides in. The UNSOLVED stamp lands."
+    },
+    {
+      "n": 2,
+      "caption": "The Flannan Isles lighthouse stood on a lonely rock off the west coast of Scotland.",
+      "tts": "The Flannan Isles lighthouse stood on a lonely rock off the west coast of Scotland.",
+      "visual": "The tab types \"CASE NO. 1900-12 · FLANNAN ISLES\". A map print of the Outer Hebrides with Eilean Mòr circled. A typed note: \"EILEAN MÒR · OUTER HEBRIDES\"."
+    },
+    {
+      "n": 3,
+      "caption": "Three men kept the light: James Ducat, Thomas Marshall, and Donald MacArthur.",
+      "tts": "Three men kept the light: James Ducat, Thomas Marshall, and Donald MacArthur.",
+      "visual": "A roster card typed \"KEEPERS ON DUTY\", followed by the three names, typed one by one. No portraits."
+    },
+    {
+      "n": 4,
+      "caption": "On December 15th, a passing ship noticed the light was out.",
+      "tts": "On December fifteenth, a passing ship noticed the light was out.",
+      "visual": "A print of a steamer at night passing a dark lighthouse. Typed tag \"15 DEC 1900 · LIGHT NOT LIT\"."
+    },
+    {
+      "n": 5,
+      "caption": "Storms kept the relief boat away until December 26th.",
+      "tts": "Storms kept the relief boat away until December twenty-sixth.",
+      "visual": "A print of the relief ship in heavy seas. A calendar slip: \"11 DAYS\"."
+    },
+    {
+      "n": 6,
+      "caption": "The station was empty. The clock had stopped. The fire hadn't been lit for days.",
+      "tts": "The station was empty. The clock had stopped. The fire hadn't been lit for days.",
+      "visual": "A print of the keepers' kitchen: a table and a wall clock. Typed checklist \"KEEPERS: NONE · CLOCK: STOPPED\". Keyword \"EMPTY\"."
+    },
+    {
+      "n": 7,
+      "caption": "Two sets of oilskins were gone. One was still hanging on its hook.",
+      "tts": "Two sets of oilskins were gone. One was still hanging on its hook.",
+      "visual": "A print of three coat hooks: two empty, one with an oilskin coat. Red marker circles the remaining coat with \"?\". Keyword \"HANGING\"."
+    },
+    {
+      "n": 8,
+      "caption": "At the west landing, railings were bent, and a heavy box had been torn from high on the cliff.",
+      "tts": "At the west landing, railings were bent, and a heavy box had been torn from high on the cliff.",
+      "visual": "A print of the west landing: steps, bent railings, a high crevice. A typed tag \"WEST LANDING · 110 FT UP\". Red string from the coat print to this print."
+    },
+    {
+      "n": 9,
+      "caption": "No bodies were ever found.",
+      "tts": "No bodies were ever found.",
+      "visual": "A print of empty sea below the cliffs. Typed \"BODIES: NEVER FOUND\"."
+    },
+    {
+      "n": 10,
+      "caption": "The official report said a huge wave swept them away. Others think one man fell, and the others were lost trying to save him.",
+      "tts": "The official report said a huge wave swept them away. Others think one man fell, and the others were lost trying to save him.",
+      "visual": "Two theory cards slide in: \"THEORY 1 · FREAK WAVE\" and \"THEORY 2 · A RESCUE GONE WRONG\". Each is stamped \"UNPROVEN\"."
+    },
+    {
+      "n": 11,
+      "caption": "The light still shines today. But no one knows what happened to the keepers of Flannan Isles.",
+      "tts": "The light still shines today. But no one knows what happened to the keepers of Flannan Isles.",
+      "visual": "A print of the lighthouse beam at dusk. Pull back to the folder with all exhibits strung together. The folder closes and CASE OPEN lands just after the last word."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "shared/roomtone",
+      "prompt": "quiet rain on a window at night, distant, soft room tone",
+      "duration": 8.0
+    },
+    {
+      "name": "shared/typewriter",
+      "prompt": "old manual typewriter, a short burst of key strikes",
+      "duration": 1.5
+    },
+    {
+      "name": "shared/stamp",
+      "prompt": "rubber stamp thud on paper on a wooden desk",
+      "duration": 0.6
+    },
+    {
+      "name": "shared/paper",
+      "prompt": "photograph slid across a desk, paper whoosh",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/pin",
+      "prompt": "push pin pressed into cork, small click",
+      "duration": 0.5,
+      "trim": 0.4
+    },
+    {
+      "name": "shared/folder",
+      "prompt": "cardboard folder closing on a desk, soft slap",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/endsting",
+      "prompt": "single low soft piano note with a long reverb tail, mysterious",
+      "duration": 2.5
+    },
+    {
+      "name": "ep04/storm",
+      "prompt": "North Atlantic gale over rocky island, wind and distant surf, steady, continuous, loopable",
+      "duration": 5.0
+    },
+    {
+      "name": "ep04/wave",
+      "prompt": "single huge ocean wave crashing on rocks",
+      "duration": 2.0,
+      "gain_db": -15
+    },
+    {
+      "name": "ep04/clock",
+      "prompt": "old wall clock ticking then stopping",
+      "duration": 2.0,
+      "lead": 0.4,
+      "gain_db": -5
+    }
+  ]
+}

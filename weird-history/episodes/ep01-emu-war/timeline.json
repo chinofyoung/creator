@@ -1,0 +1,164 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1819,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1932, Australia went to war… against birds.",
+      "vo": "ep01/vo/01.wav",
+      "voDurationSec": 4.946,
+      "startFrame": 0,
+      "durationInFrames": 168,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "ep01/sfx/slam.wav",
+          "atFrame": 2
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "After World War One, veterans were given farmland in Western Australia to grow wheat.",
+      "vo": "ep01/vo/02.wav",
+      "voDurationSec": 5.44,
+      "startFrame": 168,
+      "durationInFrames": 174,
+      "voStartFrame": 168,
+      "sfx": [
+        {
+          "file": "ep01/sfx/stamp.wav",
+          "atFrame": 180
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "Then twenty thousand emus showed up. And ate it.",
+      "vo": "ep01/vo/03.wav",
+      "voDurationSec": 4.01,
+      "startFrame": 342,
+      "durationInFrames": 131,
+      "voStartFrame": 342,
+      "sfx": [
+        {
+          "file": "ep01/sfx/crowd.wav",
+          "atFrame": 362
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "So the farmers called the army. The army sent… two soldiers. Two machine guns. And ten thousand bullets.",
+      "vo": "ep01/vo/04.wav",
+      "voDurationSec": 8.585,
+      "startFrame": 473,
+      "durationInFrames": 269,
+      "voStartFrame": 473,
+      "sfx": []
+    },
+    {
+      "n": 5,
+      "caption": "Every time they got close, the emus split into tiny groups and ran in every direction.",
+      "vo": "ep01/vo/05.wav",
+      "voDurationSec": 5.61,
+      "startFrame": 742,
+      "durationInFrames": 179,
+      "voStartFrame": 742,
+      "sfx": [
+        {
+          "file": "ep01/sfx/whoosh.wav",
+          "atFrame": 757
+        },
+        {
+          "file": "ep01/sfx/crowd.wav",
+          "atFrame": 767
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "So they put a gun on a truck. The emus could run fifty kilometres an hour, over bumpy fields. The truck… could not.",
+      "vo": "ep01/vo/06.wav",
+      "voDurationSec": 8.96,
+      "startFrame": 921,
+      "durationInFrames": 280,
+      "voStartFrame": 921,
+      "sfx": [
+        {
+          "file": "ep01/sfx/truck.wav",
+          "atFrame": 921
+        },
+        {
+          "file": "ep01/sfx/rattle.wav",
+          "atFrame": 1075
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "The commander said the birds could face machine guns like tanks.",
+      "vo": "ep01/vo/07.wav",
+      "voDurationSec": 3.742,
+      "startFrame": 1201,
+      "durationInFrames": 123,
+      "voStartFrame": 1201,
+      "sfx": []
+    },
+    {
+      "n": 8,
+      "caption": "After about a month, the army packed up and went home.",
+      "vo": "ep01/vo/08.wav",
+      "voDurationSec": 3.537,
+      "startFrame": 1324,
+      "durationInFrames": 117,
+      "voStartFrame": 1324,
+      "sfx": []
+    },
+    {
+      "n": 9,
+      "caption": "Farmers asked for help again. Several times. The army said no.",
+      "vo": "ep01/vo/09.wav",
+      "voDurationSec": 5.09,
+      "startFrame": 1441,
+      "durationInFrames": 164,
+      "voStartFrame": 1441,
+      "sfx": [
+        {
+          "file": "ep01/sfx/stamp.wav",
+          "atFrame": 1482
+        },
+        {
+          "file": "ep01/sfx/stamp.wav",
+          "atFrame": 1523
+        },
+        {
+          "file": "ep01/sfx/stamp.wav",
+          "atFrame": 1564
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "The emus? Still there. Undefeated.",
+      "vo": "ep01/vo/10.wav",
+      "voDurationSec": 3.376,
+      "startFrame": 1605,
+      "durationInFrames": 124,
+      "voStartFrame": 1605,
+      "sfx": []
+    }
+  ],
+  "endCard": {
+    "startFrame": 1729,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "ep01/sfx/ding.wav",
+        "atFrame": 1735
+      }
+    ]
+  }
+}

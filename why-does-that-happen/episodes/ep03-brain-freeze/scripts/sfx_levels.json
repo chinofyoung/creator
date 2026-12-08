@@ -1,0 +1,32 @@
+{
+ "ding": {
+  "raw_lufs": -23.0,
+  "volume": 1.0,
+  "mixed_lufs": -23.0
+ },
+ "sizzle": {
+  "raw_lufs": -12.9,
+  "volume": 0.197,
+  "mixed_lufs": -27.0
+ },
+ "slurp": {
+  "raw_lufs": -15.4,
+  "volume": 0.442,
+  "mixed_lufs": -22.5
+ },
+ "squeak": {
+  "raw_lufs": -10.9,
+  "volume": 0.263,
+  "mixed_lufs": -22.5
+ },
+ "truck_chime": {
+  "raw_lufs": -16.8,
+  "volume": 0.519,
+  "mixed_lufs": -22.5
+ },
+ "whoosh": {
+  "raw_lufs": -10.8,
+  "volume": 0.26,
+  "mixed_lufs": -22.5
+ }
+}

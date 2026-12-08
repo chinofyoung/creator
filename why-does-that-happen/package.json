@@ -1,0 +1,25 @@
+{
+  "name": "why-does-that-happen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Why Does That Happen? Animated everyday-science explainers for YouTube Shorts / Facebook Reels (9:16)",
+  "scripts": {
+    "studio": "remotion studio",
+    "still:sheet": "remotion still src/index.ts CharacterSheet docs/screenshots/character-sheet.png --frame=60",
+    "still:cast": "remotion still src/index.ts CastVertical docs/screenshots/cast-vertical.png --frame=30",
+    "render:cast": "remotion render src/index.ts CastVertical out/cast-vertical.mp4 --codec=h264",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "5.9.3"
+  }
+}

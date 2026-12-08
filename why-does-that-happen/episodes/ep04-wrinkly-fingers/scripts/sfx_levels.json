@@ -1,0 +1,32 @@
+{
+ "boing": {
+  "raw_lufs": -15.2,
+  "volume": 0.432,
+  "mixed_lufs": -22.5
+ },
+ "buzzer": {
+  "raw_lufs": -9.3,
+  "volume": 0.219,
+  "mixed_lufs": -22.5
+ },
+ "ding": {
+  "raw_lufs": -23.0,
+  "volume": 1.0,
+  "mixed_lufs": -23.0
+ },
+ "drips": {
+  "raw_lufs": -26.7,
+  "volume": 0.966,
+  "mixed_lufs": -27.0
+ },
+ "splash": {
+  "raw_lufs": -21.7,
+  "volume": 0.912,
+  "mixed_lufs": -22.5
+ },
+ "zap": {
+  "raw_lufs": -14.0,
+  "volume": 0.376,
+  "mixed_lufs": -22.5
+ }
+}

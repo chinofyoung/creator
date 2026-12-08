@@ -1,0 +1,572 @@
+{
+  "chapters": {
+    "C": null,
+    "1": "CHAPTER ONE · THE FLIGHT",
+    "2": "CHAPTER TWO · THE JUMP",
+    "3": "CHAPTER THREE · THE MANHUNT",
+    "4": "CHAPTER FOUR · THE MONEY",
+    "5": "CHAPTER FIVE · THE SUSPECTS"
+  },
+  "lines": [
+    {
+      "id": "C.1",
+      "chapter": "C",
+      "caption": "On the night before Thanksgiving, 1971, a jetliner flew slowly south through the dark, over southwest Washington.",
+      "tts": "On the night before Thanksgiving, nineteen seventy-one, a jetliner flew slowly south through the dark, over southwest Washington.",
+      "visual": "Desk under the lamp, rain on the window. A duotone print slides in: a 727 silhouette in cloud and rain. Push in until it fills the frame."
+    },
+    {
+      "id": "C.2",
+      "chapter": "C",
+      "caption": "Its rear stairs were hanging open, down into the wind and the rain.",
+      "tts": "Its rear stairs were hanging open, down into the wind and the rain.",
+      "visual": "Low angle on the tail: the aft airstair lowered, rain streaking past."
+    },
+    {
+      "id": "C.3",
+      "chapter": "C",
+      "caption": "Somewhere back there, a man in a business suit walked down those stairs, with a parachute and two hundred thousand dollars. He was never seen again.",
+      "tts": "Somewhere back there, a man in a business suit walked down those stairs, with a parachute and two hundred thousand dollars. He was never seen again.",
+      "visual": "A faceless silhouette at the top of the stairs, a bag at his waist. He steps into the dark; the stairs are empty. Typed tag \"24 NOV 1971\"."
+    },
+    {
+      "id": "C.4",
+      "chapter": "C",
+      "caption": "Nine years later, a boy found rotting twenty-dollar bills in the sand of a riverbank. The serial numbers matched.",
+      "tts": "Nine years later, a boy found rotting twenty-dollar bills in the sand of a riverbank. The serial numbers matched.",
+      "visual": "A second print: a sandbar on a wide river, crumbling bills half buried. Tag \"1980 · SERIALS MATCH\"."
+    },
+    {
+      "id": "C.5",
+      "chapter": "C",
+      "caption": "It is the only piece of the money ever found. This is the case of the man called D.B. Cooper. And the question nobody has answered: who was he?",
+      "tts": "It is the only piece of the money ever found. This is the case of the man called D. B. Cooper. And the question nobody has answered: who was he?",
+      "visual": "Red string draws from the cash print back to the 727 print. A marker \"?\" between them. The folder is squared on the desk; the UNSOLVED stamp lands after \"who was he\"."
+    },
+    {
+      "id": "1.1",
+      "chapter": "1",
+      "caption": "November 24th, 1971. Portland, Oregon.",
+      "tts": "November twenty-fourth, nineteen seventy-one. Portland, Oregon.",
+      "visual": "Typed index card \"PORTLAND, OR · WED 24 NOV 1971\". Print: a 1970s terminal at dusk, rain."
+    },
+    {
+      "id": "1.2",
+      "chapter": "1",
+      "caption": "A man paid cash for a one-way ticket on Northwest Orient Flight 305, a short hop to Seattle. Twenty dollars. He gave his name as Dan Cooper.",
+      "tts": "A man paid cash for a one-way ticket on Northwest Orient Flight three-oh-five, a short hop to Seattle. Twenty dollars. He gave his name as Dan Cooper.",
+      "visual": "A ticket card pinned to the board, typed \"NORTHWEST ORIENT · FLT 305 · PDX → SEA · $20 CASH\", then \"PASSENGER: DAN COOPER\"."
+    },
+    {
+      "id": "1.3",
+      "chapter": "1",
+      "caption": "The crew described a man in his mid-forties, about six feet tall, with dark hair and brown eyes. A dark suit, a thin black tie, a black briefcase.",
+      "tts": "The crew described a man in his mid-forties, about six feet tall, with dark hair and brown eyes. A dark suit, a thin black tie, a black briefcase.",
+      "visual": "A description card types line by line: \"MALE · MID-40s · ABOUT 6 FT · DARK HAIR · BROWN EYES\". A faceless suit silhouette with a briefcase under an airport light."
+    },
+    {
+      "id": "1.4",
+      "chapter": "1",
+      "caption": "He sat near the back, in row 18, lit a cigarette, and ordered a bourbon and soda.",
+      "tts": "He sat near the back, in row eighteen, lit a cigarette, and ordered a bourbon and soda.",
+      "visual": "Cabin cross-section print, a red marker circle on row 18. Detail: a glass on a tray table, a curl of smoke."
+    },
+    {
+      "id": "1.5",
+      "chapter": "1",
+      "caption": "Soon after takeoff, he handed a flight attendant a note. She assumed it was his phone number, and slipped it into her bag unread.",
+      "tts": "Soon after takeoff, he handed a flight attendant a note. She assumed it was his phone number, and slipped it into her bag unread.",
+      "visual": "A hand passes a folded slip across the aisle; the attendant is a silhouette. The slip drops into a handbag."
+    },
+    {
+      "id": "1.6",
+      "chapter": "1",
+      "caption": "He leaned over and told her to read it. It said he had a bomb in his briefcase.",
+      "tts": "He leaned over and told her to read it. It said he had a bomb in his briefcase.",
+      "visual": "The slip is drawn back out and unfolded: a typed note pinned to the board, \"…BOMB IN MY BRIEFCASE…\". Keyword \"BOMB\"; red pin lands after the word."
+    },
+    {
+      "id": "1.7",
+      "chapter": "1",
+      "caption": "He opened the case just enough for her to see inside: wires, and what looked like sticks of dynamite. No one ever learned if it was real.",
+      "tts": "He opened the case just enough for her to see inside: wires, and what looked like sticks of dynamite. No one ever learned if it was real.",
+      "visual": "Print of the briefcase opened a crack: wires and banded cylinders in shadow. Marker note \"REAL?\"."
+    },
+    {
+      "id": "1.8",
+      "chapter": "1",
+      "caption": "Then he told her what he wanted. 200,000 dollars, in twenty-dollar bills. Four parachutes. And a fuel truck waiting in Seattle.",
+      "tts": "Then he told her what he wanted. Two hundred thousand dollars, in twenty-dollar bills. Four parachutes. And a fuel truck waiting in Seattle.",
+      "visual": "A typed demand list: \"$200,000 · IN $20s\" / \"4 PARACHUTES\" / \"FUEL TRUCK · SEATTLE\", each line on its word."
+    },
+    {
+      "id": "1.9",
+      "chapter": "1",
+      "caption": "The captain radioed the ground, and word came back: cooperate.",
+      "tts": "The captain radioed the ground, and word came back: cooperate.",
+      "visual": "The cockpit from behind, two silhouettes, a radio glow. Tag \"ORDER: COMPLY\"."
+    },
+    {
+      "id": "1.10",
+      "chapter": "1",
+      "caption": "Most of the passengers had no idea. The plane just circled, while the money and parachutes were gathered.",
+      "tts": "Most of the passengers had no idea. The plane just circled, while the money and parachutes were gathered.",
+      "visual": "A flight-path print: a slow loop near Seattle in red marker."
+    },
+    {
+      "id": "1.11",
+      "chapter": "1",
+      "caption": "And the man in row 18, by the crew's accounts, stayed calm. Polite, even.",
+      "tts": "And the man in row eighteen, by the crew's accounts, stayed calm. Polite, even.",
+      "visual": "The silhouette in the back row, perfectly still. Board pulls back: ticket, note, demands pinned in a row."
+    },
+    {
+      "id": "2.1",
+      "chapter": "2",
+      "caption": "At about a quarter to six, Flight 305 landed in Seattle, on a remote, half-lit stretch of the airfield.",
+      "tts": "At about a quarter to six, Flight three-oh-five landed in Seattle, on a remote, half-lit stretch of the airfield.",
+      "visual": "The lone jet under a few floodlights on a wet apron. Tag \"SEATTLE · ABOUT 5:45 PM\"."
+    },
+    {
+      "id": "2.2",
+      "chapter": "2",
+      "caption": "A Seattle bank had gathered the ransom: ten thousand twenty-dollar bills. Before it went out, the FBI photographed every serial number.",
+      "tts": "A Seattle bank had gathered the ransom: ten thousand twenty-dollar bills. Before it went out, the F.B.I. photographed every serial number.",
+      "visual": "Stacks of twenties under a copy camera; a strip of film unspools. Tag \"10,000 × $20 · SERIALS RECORDED\"."
+    },
+    {
+      "id": "2.3",
+      "chapter": "2",
+      "caption": "The money bag and the parachutes were brought aboard. And Cooper let the passengers go.",
+      "tts": "The money bag and the parachutes were brought aboard. And Cooper let the passengers go.",
+      "visual": "Silhouettes file down the front stairs into the rain."
+    },
+    {
+      "id": "2.4",
+      "chapter": "2",
+      "caption": "No one on Flight 305 was hurt. But four crew were still aboard.",
+      "tts": "No one on Flight three-oh-five was hurt. But four crew were still aboard.",
+      "visual": "Hold on the empty stairs. Four small crew silhouettes on an index card. Typed \"NO INJURIES\"."
+    },
+    {
+      "id": "2.5",
+      "chapter": "2",
+      "caption": "He wanted Mexico City, with a fuel stop in Reno, Nevada. And he told them exactly how to fly.",
+      "tts": "He wanted Mexico City, with a fuel stop in Reno, Nevada. And he told them exactly how to fly.",
+      "visual": "A map print: a red line from Seattle south toward Reno, a dotted line on toward Mexico."
+    },
+    {
+      "id": "2.6",
+      "chapter": "2",
+      "caption": "Low, under ten thousand feet. Slow. Landing gear down. Wing flaps lowered. The cabin unpressurized. And the rear stairs, open.",
+      "tts": "Low, under ten thousand feet. Slow. Landing gear down. Wing flaps lowered. The cabin unpressurized. And the rear stairs, open.",
+      "visual": "A typed list \"FLIGHT INSTRUCTIONS\" types on line by line: \"UNDER 10,000 FT\" / \"SLOW\" / \"GEAR DOWN\" / \"FLAPS 15°\" / \"UNPRESSURIZED\" / \"AFT STAIRS OPEN\", the last underlined in red."
+    },
+    {
+      "id": "2.7",
+      "chapter": "2",
+      "caption": "At about twenty to eight, the jet took off again. Minutes later, Cooper sent the last flight attendant to the cockpit, and told her to stay there.",
+      "tts": "At about twenty to eight, the jet took off again. Minutes later, Cooper sent the last flight attendant to the cockpit, and told her to stay there.",
+      "visual": "The jet lifts into black cloud, gear hanging. The cabin curtain; a silhouette walks forward."
+    },
+    {
+      "id": "2.8",
+      "chapter": "2",
+      "caption": "She was the last of the crew to see him.",
+      "tts": "She was the last of the crew to see him.",
+      "visual": "The cabin print darkens to one shape in the back row."
+    },
+    {
+      "id": "2.9",
+      "chapter": "2",
+      "caption": "A little after eight, the crew called back to the cabin. Cooper answered. It is the last time he is known to have spoken.",
+      "tts": "A little after eight, the crew called back to the cabin. Cooper answered. It is the last time he is known to have spoken.",
+      "visual": "An intercom handset print; a typed slip \"LAST CONTACT\"."
+    },
+    {
+      "id": "2.10",
+      "chapter": "2",
+      "caption": "Then, at about 8:13, the crew felt a sudden jolt. The tail lurched, and the cabin pressure shifted.",
+      "tts": "Then, at about eight thirteen, the crew felt a sudden jolt. The tail lurched, and the cabin pressure shifted.",
+      "visual": "The 727 print shudders; the tail tips. Tag \"ABOUT 8:13 PM\"."
+    },
+    {
+      "id": "2.11",
+      "chapter": "2",
+      "caption": "Investigators believe that was the moment he jumped.",
+      "tts": "Investigators believe that was the moment he jumped.",
+      "visual": "The empty airstair over a black forest, rain streaking. Keyword \"JUMPED\"."
+    },
+    {
+      "id": "2.12",
+      "chapter": "2",
+      "caption": "Below him: cloud, freezing air, by most accounts rain, and miles of dark forest north of Portland.",
+      "tts": "Below him: cloud, freezing air, by most accounts rain, and miles of dark forest north of Portland.",
+      "visual": "Slow downward drift through cloud to a forest canopy at night."
+    },
+    {
+      "id": "2.13",
+      "chapter": "2",
+      "caption": "Late that night, the jet landed in Reno, stairs still down. The cabin was empty. Cooper was gone, and so was the money.",
+      "tts": "Late that night, the jet landed in Reno, stairs still down. The cabin was empty. Cooper was gone, and so was the money.",
+      "visual": "The 727 lands on a lit runway, aft stairs down. Torchlight sweeps an empty cabin. Stamp \"GONE\" lands after \"money\"."
+    },
+    {
+      "id": "2.14",
+      "chapter": "2",
+      "caption": "He left a few things behind. Two of the four parachutes. His cigarette butts. And a black clip-on tie, with a gold tie clip. That tie would turn out to matter.",
+      "tts": "He left a few things behind. Two of the four parachutes. His cigarette butts. And a black clip-on tie, with a gold tie clip. That tie would turn out to matter.",
+      "visual": "An evidence tray print: two parachute packs, an ashtray, a clip-on tie and clip. The tie is pinned to the board beside the note; red string links them."
+    },
+    {
+      "id": "3.1",
+      "chapter": "3",
+      "caption": "By morning, the hunt was on. The FBI called it NORJAK. Northwest hijacking.",
+      "tts": "By morning, the hunt was on. The F.B.I. called it nor-jack. Northwest hijacking.",
+      "visual": "A case folder stamped \"NORJAK\"."
+    },
+    {
+      "id": "3.2",
+      "chapter": "3",
+      "caption": "Investigators settled on steep, wooded country north of Portland, around Lake Merwin and the Lewis River.",
+      "tts": "Investigators settled on steep, wooded country north of Portland, around Lake Merwin and the Lewis River.",
+      "visual": "The map zooms to southwest Washington; \"LAKE MERWIN\" typed; a red-marked search zone."
+    },
+    {
+      "id": "3.3",
+      "chapter": "3",
+      "caption": "In the spring of 1972, FBI agents and hundreds of soldiers searched it on foot, for weeks.",
+      "tts": "In the spring of nineteen seventy-two, F.B.I. agents and hundreds of soldiers searched it on foot, for weeks.",
+      "visual": "Lines of small silhouettes in rain gear moving through wet forest; a helicopter silhouette overhead. Tag \"SPRING 1972\"."
+    },
+    {
+      "id": "3.4",
+      "chapter": "3",
+      "caption": "They found nothing. No body. No parachute. No money.",
+      "tts": "They found nothing. No body. No parachute. No money.",
+      "visual": "Three typed lines; the stamp \"NO TRACE\" lands after \"money\"."
+    },
+    {
+      "id": "3.5",
+      "chapter": "3",
+      "caption": "Meanwhile, he got a new name. Police had briefly checked out an unrelated man named D.B. Cooper, and cleared him. A reporter on deadline mixed up the names, and the wire services ran with it.",
+      "tts": "Meanwhile, he got a new name. Police had briefly checked out an unrelated man named D. B. Cooper, and cleared him. A reporter on deadline mixed up the names, and the wire services ran with it.",
+      "visual": "A typed police-check card: \"COOPER, D.B. · CLEARED\"."
+    },
+    {
+      "id": "3.6",
+      "chapter": "3",
+      "caption": "Who made the mistake is still argued about. It was corrected the next day, but he has been D.B. Cooper ever since.",
+      "tts": "Who made the mistake is still argued about. It was corrected the next day, but he has been D. B. Cooper ever since.",
+      "visual": "A teletype print: \"D.B. COOPER\" chattering out on wire copy."
+    },
+    {
+      "id": "3.7",
+      "chapter": "3",
+      "caption": "Artists sketched him from the crew's memories, and the FBI sent the serial numbers to banks. Not one bill turned up.",
+      "tts": "Artists sketched him from the crew's memories, and the F.B.I. sent the serial numbers to banks. Not one bill turned up.",
+      "visual": "A stylised noir sketch slides onto the board: an outline of a man in a suit and narrow tie, no detailed features, tag \"COMPOSITE · ILLUSTRATION\". Serial lists fan out, then settle."
+    },
+    {
+      "id": "3.8",
+      "chapter": "3",
+      "caption": "What did turn up was copycats. In 1972, more than a dozen hijackers tried the same trick on American planes. Several jumped. None got away.",
+      "tts": "What did turn up was copycats. In nineteen seventy-two, more than a dozen hijackers tried the same trick on American planes. Several jumped. None got away.",
+      "visual": "A spread of period-style clippings (fake), each with a 727 outline, stamped \"CAUGHT\" one after another. Tag \"1972\"."
+    },
+    {
+      "id": "3.9",
+      "chapter": "3",
+      "caption": "So a small hinged paddle was fitted under the 727's tail. In flight, the airflow holds it in place, and the rear stairs can't be lowered. It is still called the Cooper vane.",
+      "tts": "So a small hinged paddle was fitted under the seven twenty-seven's tail. In flight, the airflow holds it in place, and the rear stairs can't be lowered. It is still called the Cooper vane.",
+      "visual": "A technical diagram of the tail; the vane swings down into the airflow, locking the stair."
+    },
+    {
+      "id": "4.1",
+      "chapter": "4",
+      "caption": "In February 1980, a family picnicked on the Columbia River, at a sandy beach called Tena Bar.",
+      "tts": "In February nineteen eighty, a family picnicked on the Columbia River, at a sandy beach called Tena Bar.",
+      "visual": "A wide river print under a grey winter sky. Tag \"FEB 1980 · TENA BAR · COLUMBIA RIVER\"."
+    },
+    {
+      "id": "4.2",
+      "chapter": "4",
+      "caption": "Their eight-year-old son was smoothing out the sand, when his hands hit something.",
+      "tts": "Their eight-year-old son was smoothing out the sand, when his hands hit something.",
+      "visual": "A small figure seen from behind, kneeling in the sand. No face."
+    },
+    {
+      "id": "4.3",
+      "chapter": "4",
+      "caption": "Three bundles of twenty-dollar bills, rotted and crumbling. About 5,800 dollars.",
+      "tts": "Three bundles of twenty-dollar bills, rotted and crumbling. About fifty-eight hundred dollars.",
+      "visual": "Close print: three decayed bundles in damp sand. Tag \"3 BUNDLES · ABOUT $5,800\"."
+    },
+    {
+      "id": "4.4",
+      "chapter": "4",
+      "caption": "The FBI checked the serial numbers against the list. They matched. It was the ransom.",
+      "tts": "The F.B.I. checked the serial numbers against the list. They matched. It was the ransom.",
+      "visual": "A serial list and a bill side by side; a red tick. Stamp \"MATCH\" after \"matched\"."
+    },
+    {
+      "id": "4.5",
+      "chapter": "4",
+      "caption": "That's where the puzzle starts. How did it get there, miles from where the FBI thought he came down?",
+      "tts": "That's where the puzzle starts. How did it get there, miles from where the F.B.I. thought he came down?",
+      "visual": "Red string from the Tena Bar pin to the search zone. Marker \"?\" on the string."
+    },
+    {
+      "id": "4.6",
+      "chapter": "4",
+      "caption": "One theory says it washed down a stream into the Columbia. But the river that drains the FBI's first search area joins the Columbia downstream of Tena Bar.",
+      "tts": "One theory says it washed down a stream into the Columbia. But the river that drains the F.B.I.'s first search area joins the Columbia downstream of Tena Bar.",
+      "visual": "Map: a red arrow down the Lewis River meets the Columbia below the Tena Bar pin."
+    },
+    {
+      "id": "4.7",
+      "chapter": "4",
+      "caption": "Some researchers point to river dredging in the 1970s, which piled sand onto the bar. Others think someone buried the money there.",
+      "tts": "Some researchers point to river dredging in the nineteen seventies, which piled sand onto the bar. Others think someone buried the money there.",
+      "visual": "A dredge-barge silhouette spraying sand; then a lone silhouette with a shovel at dusk. Both tagged \"THEORY\"."
+    },
+    {
+      "id": "4.8",
+      "chapter": "4",
+      "caption": "Even studies of microscopic algae on the bills haven't settled it. And the rest of the money, more than 190,000 dollars, has never surfaced. Not one bill.",
+      "tts": "Even studies of microscopic algae on the bills haven't settled it. And the rest of the money, more than a hundred and ninety thousand dollars, has never surfaced. Not one bill.",
+      "visual": "Microscope circle with diatom shapes; then the serial list, every line unticked. Stamp \"UNPROVEN\"."
+    },
+    {
+      "id": "4.9",
+      "chapter": "4",
+      "caption": "Then there's the tie. In 2001, the FBI took a partial DNA profile from it. But no one can be sure the DNA is his.",
+      "tts": "Then there's the tie. In two thousand one, the F.B.I. took a partial DNA profile from it. But no one can be sure the DNA is his.",
+      "visual": "The tie print under a lab lamp; a partial DNA ladder graphic. Tag \"PARTIAL PROFILE\"."
+    },
+    {
+      "id": "4.10",
+      "chapter": "4",
+      "caption": "Later, independent scientists called the Citizen Sleuths put the tie under an electron microscope. In 2017, they reported more than a hundred thousand tiny particles, including rare elements like cerium and strontium, and specks of pure titanium.",
+      "tts": "Later, independent scientists called the Citizen Sleuths put the tie under an electron microscope. In twenty seventeen, they reported more than a hundred thousand tiny particles, including rare elements like cerium and strontium, and specks of pure titanium.",
+      "visual": "Microscope eyepiece; the tie weave at huge magnification. Particle specks light up; typed labels \"CERIUM\", \"STRONTIUM\", \"PURE TITANIUM\"."
+    },
+    {
+      "id": "4.11",
+      "chapter": "4",
+      "caption": "Their theory: the tie's owner may have worked in or around the aerospace industry. It has never named anyone.",
+      "tts": "Their theory: the tie's owner may have worked in or around the aerospace industry. It has never named anyone.",
+      "visual": "Index card \"THEORY · AEROSPACE?\" pinned next to the tie. Stamp \"UNPROVEN\"."
+    },
+    {
+      "id": "5.1",
+      "chapter": "5",
+      "caption": "Within five years, the FBI had looked at more than 800 suspects. Here are three names that keep coming up, and what the record says about each.",
+      "tts": "Within five years, the F.B.I. had looked at more than eight hundred suspects. Here are three names that keep coming up, and what the record says about each.",
+      "visual": "A drawer of index cards riffles past. Tag \"800+\". Three typed cards are dealt face down."
+    },
+    {
+      "id": "5.2",
+      "chapter": "5",
+      "caption": "Richard McCoy. Five months after Cooper, McCoy hijacked a United jet out of Denver, demanded half a million dollars and four parachutes, and jumped over Utah.",
+      "tts": "Richard McCoy. Five months after Cooper, McCoy hijacked a United jet out of Denver, demanded half a million dollars and four parachutes, and jumped over Utah.",
+      "visual": "Card turns over: \"McCOY, RICHARD · 1942–1974 · HIJACKING, APRIL 1972\". A 727 print over desert mountains."
+    },
+    {
+      "id": "5.3",
+      "chapter": "5",
+      "caption": "He was arrested within days, escaped from prison in 1974, and was killed in a shootout with FBI agents that same year.",
+      "tts": "He was arrested within days, escaped from prison in nineteen seventy-four, and was killed in a shootout with F.B.I. agents that same year.",
+      "visual": "Typed lines: \"ARRESTED · ESCAPED 1974 · KILLED 1974\"."
+    },
+    {
+      "id": "5.4",
+      "chapter": "5",
+      "caption": "Some writers have argued he was Cooper. But the FBI ruled him out. McCoy was 29, far younger than the man the crew described, and didn't match their description.",
+      "tts": "Some writers have argued he was Cooper. But the F.B.I. ruled him out. McCoy was twenty-nine, far younger than the man the crew described, and didn't match their description.",
+      "visual": "Red string reaches from the McCoy card toward the Cooper sketch, then goes slack. Stamp \"RULED OUT\"."
+    },
+    {
+      "id": "5.5",
+      "chapter": "5",
+      "caption": "Duane Weber. In 1995, as he was dying, Weber is said to have told his wife, \"I'm Dan Cooper.\"",
+      "tts": "Duane Weber. In nineteen ninety-five, as he was dying, Weber is said to have told his wife, \"I'm Dan Cooper.\"",
+      "visual": "Card: \"WEBER, DUANE · 1924–1995 · DEATHBED CLAIM\"."
+    },
+    {
+      "id": "5.6",
+      "chapter": "5",
+      "caption": "The FBI checked. His fingerprints didn't match the prints found on the plane, and he was ruled out.",
+      "tts": "The F.B.I. checked. His fingerprints didn't match the prints found on the plane, and he was ruled out.",
+      "visual": "A fingerprint card beside the evidence tray; a red cross. Stamp \"RULED OUT\"."
+    },
+    {
+      "id": "5.7",
+      "chapter": "5",
+      "caption": "Kenneth Christiansen, a former paratrooper who had worked for Northwest Orient. In 2007, years after his death, his brother publicly suggested he was Cooper.",
+      "tts": "Kenneth Christiansen, a former paratrooper who had worked for Northwest Orient. In two thousand seven, years after his death, his brother publicly suggested he was Cooper.",
+      "visual": "Card: \"CHRISTIANSEN, KENNETH · 1926–1994 · NAMED 2007\"."
+    },
+    {
+      "id": "5.8",
+      "chapter": "5",
+      "caption": "The FBI said he wasn't a viable suspect. He was shorter and lighter than the man the crew described, and nothing put him on the plane.",
+      "tts": "The F.B.I. said he wasn't a viable suspect. He was shorter and lighter than the man the crew described, and nothing put him on the plane.",
+      "visual": "A height chart beside the description card; the gap marked in red. Stamp \"NOT A MATCH\"."
+    },
+    {
+      "id": "5.9",
+      "chapter": "5",
+      "caption": "Many others have been named since. None has ever been proven.",
+      "tts": "Many others have been named since. None has ever been proven.",
+      "visual": "A heap of index cards, all stamped \"UNPROVEN\"."
+    },
+    {
+      "id": "5.10",
+      "chapter": "5",
+      "caption": "So what happened to him? The FBI's own investigators leaned toward the simplest answer. He didn't survive.",
+      "tts": "So what happened to him? The F.B.I.'s own investigators leaned toward the simplest answer. He didn't survive.",
+      "visual": "Theory card \"THEORY 1 · DIED IN THE JUMP\"."
+    },
+    {
+      "id": "5.11",
+      "chapter": "5",
+      "caption": "Think about what he jumped into. Night. Cloud. Freezing air, over steep, wooded hills. A business suit and loafers. A parachute he couldn't steer.",
+      "tts": "Think about what he jumped into. Night. Cloud. Freezing air, over steep, wooded hills. A business suit and loafers. A parachute he couldn't steer.",
+      "visual": "The airstair print again; the forest below, blacker."
+    },
+    {
+      "id": "5.12",
+      "chapter": "5",
+      "caption": "The FBI came to believe he wasn't an expert skydiver, and had no help on the ground. So if he lived, why was the money never spent?",
+      "tts": "The F.B.I. came to believe he wasn't an expert skydiver, and had no help on the ground. So if he lived, why was the money never spent?",
+      "visual": "Typed lines on the card: \"NOT AN EXPERT · NO HELP ON THE GROUND\". Marker \"WHY NOT SPEND IT?\" on the serial list."
+    },
+    {
+      "id": "5.13",
+      "chapter": "5",
+      "caption": "Others think he made it. No body and no parachute have ever been found. To them, the Tena Bar money suggests someone had it after that night.",
+      "tts": "Others think he made it. No body and no parachute have ever been found. To them, the Tena Bar money suggests someone had it after that night.",
+      "visual": "Theory card \"THEORY 2 · SURVIVED AND VANISHED\". Both cards stamped \"UNPROVEN\"."
+    },
+    {
+      "id": "5.14",
+      "chapter": "5",
+      "caption": "In 1976, before the time limit on the crime ran out, a federal grand jury indicted him anyway, as John Doe, also known as Dan Cooper.",
+      "tts": "In nineteen seventy-six, before the time limit on the crime ran out, a federal grand jury indicted him anyway, as John Doe, also known as Dan Cooper.",
+      "visual": "A typed indictment page: \"UNITED STATES v. JOHN DOE, A.K.A. DAN COOPER\"."
+    },
+    {
+      "id": "5.15",
+      "chapter": "5",
+      "caption": "Then, in July 2016, after 45 years, the FBI ended its active investigation, one of the longest and most exhaustive in its history.",
+      "tts": "Then, in July twenty sixteen, after forty-five years, the F.B.I. ended its active investigation, one of the longest and most exhaustive in its history.",
+      "visual": "A typed memo slip \"FBI · NORJAK · JULY 2016\". The tie print slides into an evidence box; the lid lowers."
+    },
+    {
+      "id": "5.16",
+      "chapter": "5",
+      "caption": "It is still the only unsolved airline hijacking in American history.",
+      "tts": "It is still the only unsolved airline hijacking in American history.",
+      "visual": "The full evidence board, every exhibit strung together in red. Slow pull back."
+    },
+    {
+      "id": "5.17",
+      "chapter": "5",
+      "caption": "Some have turned him into a folk hero. The record is plainer. He threatened a plane full of people with a bomb, and took the money.",
+      "tts": "Some have turned him into a folk hero. The record is plainer. He threatened a plane full of people with a bomb, and took the money.",
+      "visual": "The note print, \"…BOMB IN MY BRIEFCASE…\", under the lamp."
+    },
+    {
+      "id": "5.18",
+      "chapter": "5",
+      "caption": "To this day, no one knows who he really was. Or whether he ever reached the ground alive.",
+      "tts": "To this day, no one knows who he really was. Or whether he ever reached the ground alive.",
+      "visual": "The folder closes over the board; the CASE OPEN stamp lands just after \"alive\"."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "cabinhum",
+      "fade": 0.4,
+      "duration": 22,
+      "prompt": "steady low jet airliner cabin hum, constant engine drone heard from inside a dim cabin, soft air vents, no voices, no music, seamless ambience"
+    },
+    {
+      "name": "jetwhine",
+      "fade": 0.4,
+      "duration": 15,
+      "prompt": "a jet engine whining and idling on a wet airport tarmac at night, steady turbine whine, distant and heavy, no voices, no music"
+    },
+    {
+      "name": "windroar",
+      "fade": 0.4,
+      "duration": 15,
+      "prompt": "heavy wind roar rushing past an open aircraft doorway in flight, turbulent howling air, rain hissing in the slipstream, no voices, no music"
+    },
+    {
+      "name": "thump",
+      "duration": 2,
+      "prompt": "a single muffled low thump and a short metallic shudder, like a jolt on an aircraft tail, heavy and dull, then silence"
+    },
+    {
+      "name": "lapping",
+      "fade": 0.4,
+      "duration": 18,
+      "prompt": "gentle river water lapping on a sandy shore, soft small waves, quiet winter riverbank, no voices, no music, seamless ambience"
+    },
+    {
+      "name": "helicopter",
+      "fade": 0.4,
+      "duration": 15,
+      "prompt": "a distant helicopter flying over a forest, rotor thump approaching and receding, no voices, no music"
+    },
+    {
+      "name": "phonering",
+      "duration": 5,
+      "prompt": "an old nineteen seventies rotary telephone ringing twice, bell ringer, then it stops, quiet room, no voices"
+    }
+  ],
+  "reusedSfx": {
+    "shared": [
+      "stamp",
+      "pin",
+      "paper",
+      "typewriter",
+      "folder",
+      "endsting"
+    ],
+    "ep05": [
+      "cabin",
+      "rain",
+      "windrush"
+    ],
+    "ep10": [
+      "shovel"
+    ]
+  },
+  "derived": [
+    {
+      "name": "rainloop",
+      "src": "rain",
+      "fade": 0.4
+    }
+  ],
+  "music": [
+    {
+      "name": "bed-noir",
+      "length_ms": 180000,
+      "prompt": "Instrumental only. Low, slow noir jazz and ambient underscore for a late-night cold case: muted double bass, brushed drums barely there, soft Rhodes piano, a distant breathy muted trumpet, smoky and hushed, restrained, steady and unobtrusive, quiet documentary background, loopable, no vocals."
+    },
+    {
+      "name": "bed-tension",
+      "length_ms": 90000,
+      "prompt": "Instrumental only. Slow building tension bed: low sustained drone, subtle pulsing bass, faint high strings and a ticking pulse, dark and suspenseful but restrained, quiet underscore for a documentary, loopable, no melody, no vocals, no drums fills."
+    },
+    {
+      "name": "sting-short",
+      "length_ms": 3000,
+      "prompt": "Instrumental only. Very short noir sting, about two and a half seconds: a low muted trumpet and piano stab resolving to a dark soft chord that decays naturally to silence, crime documentary title card, no vocals."
+    }
+  ]
+}

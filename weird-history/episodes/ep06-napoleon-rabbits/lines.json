@@ -1,0 +1,102 @@
+{
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1807, Napoleon Bonaparte was attacked. By rabbits.",
+      "tts": "In eighteen-oh-seven, Napoleon Bonaparte was attacked. By rabbits.",
+      "visual": "Hook. Title slams in: ribbon \"NAPOLEON WAS ATTACKED BY...\" and giant \"RABBITS\" over a navy sunburst. Napoleon's silhouette stands with a single rabbit at his boot."
+    },
+    {
+      "n": 2,
+      "caption": "He'd just signed a big peace treaty, and wanted to celebrate with a rabbit hunt.",
+      "tts": "He'd just signed a big peace treaty, and wanted to celebrate with a rabbit hunt.",
+      "visual": "Tag \"1807 · FRANCE\". Napoleon signs a scroll marked \"TREATY OF TILSIT\" with a flourish, then points off toward a meadow."
+    },
+    {
+      "n": 3,
+      "caption": "His chief of staff, Berthier, set it up. Some say three thousand rabbits were rounded up.",
+      "tts": "His chief of staff, Berthier, set it up. Some say three thousand rabbits were rounded up.",
+      "visual": "Berthier, plumed hat and clipboard, ticks a list beside stacks of wooden crates with rabbit ears poking out. Tag \"~3,000?\"."
+    },
+    {
+      "n": 4,
+      "caption": "The cages opened. The hunters got ready.",
+      "tts": "The cages opened. The hunters got ready.",
+      "visual": "Hunters in line with muskets shouldered. Napoleon stands proudly at the front. The crate doors drop open."
+    },
+    {
+      "n": 5,
+      "caption": "But the rabbits didn't run away. They ran straight at Napoleon.",
+      "tts": "But the rabbits didn't run away. They ran straight at Napoleon.",
+      "visual": "A wave of rabbits pours out of the crates and charges toward the camera and Napoleon. His expression drops."
+    },
+    {
+      "n": 6,
+      "caption": "Hundreds of them, hopping over boots and up his legs.",
+      "tts": "Hundreds of them, hopping over boots and up his legs.",
+      "visual": "Close on Napoleon, with rabbits on his boots, climbing his coat and one on his bicorne. He stays mid-pose, aghast."
+    },
+    {
+      "n": 7,
+      "caption": "The men swung whips. The rabbits kept coming.",
+      "tts": "The men swung whips. The rabbits kept coming.",
+      "visual": "Coachmen crack whips in the air (never touching a rabbit). The rabbit tide keeps flowing in a looping hop cycle."
+    },
+    {
+      "n": 8,
+      "caption": "The Emperor of France retreated… to his carriage.",
+      "tts": "The Emperor of France retreated... to his carriage.",
+      "visual": "Napoleon dashes to his carriage and slams the door. Rabbits press against the wheels, and a few hop onto the step. The carriage pulls away."
+    },
+    {
+      "n": 9,
+      "caption": "The problem? Berthier had bought tame rabbits from farmers. They thought Napoleon had food.",
+      "tts": "The problem? Berthier had bought tame rabbits from farmers. They thought Napoleon had food.",
+      "visual": "Flashback card: a farmer hands Berthier a crate of fluffy rabbits. A thought bubble above a rabbit shows a carrot, next to Napoleon."
+    },
+    {
+      "n": 10,
+      "caption": "At least, that's how one general told it in his memoirs.",
+      "tts": "At least, that's how one general told it in his memoirs.",
+      "visual": "An old leather book titled \"MEMOIRS · GEN. THIÉBAULT\" opens, with a small rabbit sketch on the page."
+    },
+    {
+      "n": 11,
+      "caption": "Europe's greatest general. Defeated… by bunnies.",
+      "tts": "Europe's greatest general. Defeated... by bunnies.",
+      "visual": "Napoleon in the poster \"victory\" pose, but a rabbit sits smugly on his bicorne. A \"DEFEATED\" stamp lands."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "fanfare",
+      "prompt": "short brass hunting horn fanfare",
+      "duration": 2.0
+    },
+    {
+      "name": "cages",
+      "prompt": "wooden cage doors clattering open",
+      "duration": 1.5
+    },
+    {
+      "name": "hop",
+      "prompt": "swarm of many small animals scampering and hopping on grass",
+      "duration": 3.0
+    },
+    {
+      "name": "whip",
+      "prompt": "two whip cracks in the air",
+      "duration": 1.5
+    },
+    {
+      "name": "carriage",
+      "prompt": "carriage door slam then horses galloping away",
+      "duration": 3.0
+    },
+    {
+      "name": "wahwah",
+      "prompt": "comedic sad trombone wah wah",
+      "duration": 2.0
+    }
+  ]
+}

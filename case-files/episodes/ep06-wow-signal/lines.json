@@ -1,0 +1,130 @@
+{
+  "voice": {
+    "id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1977, a radio telescope caught a signal from deep space. It has never been heard again.",
+      "tts": "In nineteen seventy-seven, a radio telescope caught a signal from deep space. It has never been heard again.",
+      "visual": "Hook. Typed \"STILL UNSOLVED · CASE 06\". Stencil title \"THE SIGNAL FROM SPACE\" thuds in. A print of the Big Ear telescope under a starry sky slides in, and the UNSOLVED stamp lands."
+    },
+    {
+      "n": 2,
+      "caption": "It came from Big Ear, a radio telescope run by Ohio State University.",
+      "tts": "It came from Big Ear, a radio telescope run by Ohio State University.",
+      "visual": "The tab types \"CASE NO. 1977-08 · BIG EAR\". A print of Big Ear: a vast flat reflector field with a tilted reflector wall. Typed card \"BIG EAR · OHIO STATE UNIV.\""
+    },
+    {
+      "n": 3,
+      "caption": "Days later, volunteer astronomer Jerry Ehman was checking the computer printouts.",
+      "tts": "Days later, volunteer astronomer Jerry Ehman was checking the computer printouts.",
+      "visual": "A print of a stack of fanfold computer printout on a desk under a lamp. Typed card \"J. EHMAN · VOLUNTEER ASTRONOMER\". No portrait."
+    },
+    {
+      "n": 4,
+      "caption": "He spotted a burst so strong, he circled it and wrote one word: Wow!",
+      "tts": "He spotted a burst so strong, he circled it and wrote one word: Wow!",
+      "visual": "Close-up printout card: columns of characters with \"6EQUJ5\" running down one column. A red marker circle draws around it, then \"Wow!\" is written beside it in red. Keyword \"WOW!\"."
+    },
+    {
+      "n": 5,
+      "caption": "It lasted seventy-two seconds, exactly as long as Big Ear could watch one spot in the sky.",
+      "tts": "It lasted seventy-two seconds, exactly as long as Big Ear could watch one spot in the sky.",
+      "visual": "Typed card \"DURATION · 72 SECONDS\". A small sky-sweep diagram print showing the beam passing a fixed point."
+    },
+    {
+      "n": 6,
+      "caption": "And it sat right at the frequency of hydrogen, a channel some scientists thought aliens might use.",
+      "tts": "And it sat right at the frequency of hydrogen, a channel some scientists thought aliens might use.",
+      "visual": "Typed card \"1420 MHz · HYDROGEN LINE\". Marker note \"WHY HERE?\". Keyword \"HYDROGEN\"."
+    },
+    {
+      "n": 7,
+      "caption": "It seemed to come from the direction of Sagittarius.",
+      "tts": "It seemed to come from the direction of Sagittarius.",
+      "visual": "Star chart print of the Sagittarius constellation, with a red pin at the source area. Typed tag \"SAGITTARIUS\"."
+    },
+    {
+      "n": 8,
+      "caption": "Astronomers listened to that spot again and again. It never came back.",
+      "tts": "Astronomers listened to that spot again and again. It never came back.",
+      "visual": "Three small search slips (\"1977\", \"1995\", \"2012\") pinned in a row. Each gets a \"NO SIGNAL\" stamp, one after another."
+    },
+    {
+      "n": 9,
+      "caption": "Was it interference from Earth? Something natural in space? Or a message from someone out there?",
+      "tts": "Was it interference from Earth? Something natural in space? Or a message from someone out there?",
+      "visual": "Three theory cards slide in: \"THEORY 1 · EARTH INTERFERENCE\", \"THEORY 2 · NATURAL SOURCE\", \"THEORY 3 · A MESSAGE\". Each is stamped \"UNPROVEN\"."
+    },
+    {
+      "n": 10,
+      "caption": "One recent study suggests a flare from a hydrogen cloud. But no one has proven it.",
+      "tts": "One recent study suggests a flare from a hydrogen cloud. But no one has proven it.",
+      "visual": "A typed slip \"2024 STUDY · HYDROGEN CLOUD?\", stamped \"UNPROVEN\"."
+    },
+    {
+      "n": 11,
+      "caption": "Big Ear is gone now. But the Wow! signal has never been explained.",
+      "tts": "Big Ear is gone now. But the Wow signal has never been explained.",
+      "visual": "An empty-field print with a \"DEMOLISHED 1998\" tag. Pull back to the folder with all exhibits strung together. The folder closes, and CASE OPEN lands just after the last word."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "shared/roomtone",
+      "prompt": "quiet rain on a window at night, distant, soft room tone",
+      "duration": 8.0
+    },
+    {
+      "name": "shared/typewriter",
+      "prompt": "old manual typewriter, a short burst of key strikes",
+      "duration": 1.5
+    },
+    {
+      "name": "shared/stamp",
+      "prompt": "rubber stamp thud on paper on a wooden desk",
+      "duration": 0.6
+    },
+    {
+      "name": "shared/paper",
+      "prompt": "photograph slid across a desk, paper whoosh",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/pin",
+      "prompt": "push pin pressed into cork, small click",
+      "duration": 0.5,
+      "trim": 0.4
+    },
+    {
+      "name": "shared/folder",
+      "prompt": "cardboard folder closing on a desk, soft slap",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/endsting",
+      "prompt": "single low soft piano note with a long reverb tail, mysterious",
+      "duration": 2.5
+    },
+    {
+      "name": "ep06/static",
+      "prompt": "soft radio static hiss with faint warble, steady, continuous, loopable",
+      "duration": 5.0
+    },
+    {
+      "name": "ep06/printer",
+      "prompt": "1970s dot matrix line printer printing, short burst",
+      "duration": 2.0,
+      "gain_db": -15
+    },
+    {
+      "name": "ep06/tone",
+      "prompt": "single clean electronic radio tone swelling and fading, eerie but soft",
+      "duration": 2.5,
+      "lead": 0.3,
+      "gain_db": -14.5
+    }
+  ]
+}

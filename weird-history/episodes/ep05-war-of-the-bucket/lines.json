@@ -1,0 +1,102 @@
+{
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1325, two Italian cities went to war. Over a bucket.",
+      "tts": "In thirteen twenty-five, two Italian cities went to war. Over a bucket.",
+      "visual": "Hook. Title slams in: ribbon \"TWO CITIES WENT TO WAR OVER...\" and giant \"A BUCKET\", over a sunburst. A wooden bucket swings on its rope below."
+    },
+    {
+      "n": 2,
+      "caption": "Modena and Bologna were neighbors. And they could not stand each other.",
+      "tts": "Modena and Bologna were neighbors. And they could not stand each other.",
+      "visual": "Split screen. Left: Modena skyline and Ghirlandina in mustard/navy. Right: Bologna Two Towers in brick/paper. Banners, glaring across a dividing line. Tag \"1325 · NORTHERN ITALY\"."
+    },
+    {
+      "n": 3,
+      "caption": "One night, soldiers from Modena snuck into Bologna… and stole a wooden bucket from the town well.",
+      "tts": "One night, soldiers from Modena snuck into Bologna... and stole a wooden bucket from the town well.",
+      "visual": "Night, moon. Two Modenese soldiers tiptoe past the city wall to a stone well, unhook the bucket, sneak off with it held high."
+    },
+    {
+      "n": 4,
+      "caption": "The story goes, Bologna demanded it back. Modena said no.",
+      "tts": "The story goes, Bologna demanded it back. Modena said no.",
+      "visual": "A Bologna herald unrolls a scroll: \"RETURN OUR BUCKET\". A \"NO.\" stamp slams across it in mustard."
+    },
+    {
+      "n": 5,
+      "caption": "So Bologna marched out with a huge army. Some say thirty thousand men.",
+      "tts": "So Bologna marched out with a huge army. Some say thirty thousand men.",
+      "visual": "Rows of Bologna soldiers with brick banners march across. Tag \"~30,000?\"."
+    },
+    {
+      "n": 6,
+      "caption": "Modena had only a few thousand.",
+      "tts": "Modena had only a few thousand.",
+      "visual": "A much smaller Modena line, some soldiers nervously holding the bucket aloft like a standard."
+    },
+    {
+      "n": 7,
+      "caption": "They met at Zappolino. And somehow… Modena won.",
+      "tts": "They met at Zappolino. And somehow... Modena won.",
+      "visual": "Stylized clash of poster banners and spears at the \"ZAPPOLINO\" tag, then a mustard \"VICTORY\" banner unfurls with the bucket hoisted high. Bloodless."
+    },
+    {
+      "n": 8,
+      "caption": "Historians say the war was really about popes, emperors and power.",
+      "tts": "Historians say the war was really about popes, emperors and power.",
+      "visual": "Pope (tiara) behind Bologna and emperor (crown) behind Modena face off, small cities on a board."
+    },
+    {
+      "n": 9,
+      "caption": "But the bucket got all the fame. A poet even wrote an epic about it.",
+      "tts": "But the bucket got all the fame. A poet even wrote an epic about it.",
+      "visual": "A 1600s poet with a quill writes on a scroll \"THE STOLEN BUCKET\"; the bucket poses in a spotlight."
+    },
+    {
+      "n": 10,
+      "caption": "And Modena kept it. The bucket is still there today, seven hundred years later.",
+      "tts": "And Modena kept it. The bucket is still there today, seven hundred years later.",
+      "visual": "The bucket in a museum glass case with a plaque, Ghirlandina behind. Tag \"1325 → TODAY\"."
+    },
+    {
+      "n": 11,
+      "caption": "Bologna is still waiting.",
+      "tts": "Bologna is still waiting.",
+      "visual": "Dusk. A lone Bologna soldier sits on the empty well's edge, chin in hand. A tumbleweed leaf blows past."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "creak",
+      "prompt": "old well rope creaking and wooden bucket clunk",
+      "duration": 1.5
+    },
+    {
+      "name": "tiptoe",
+      "prompt": "comedic sneaky tiptoe footsteps",
+      "duration": 2.0
+    },
+    {
+      "name": "army",
+      "prompt": "large medieval army marching, drums and horns",
+      "duration": 4.0
+    },
+    {
+      "name": "clash",
+      "prompt": "distant medieval battle, swords and shouts, stylized",
+      "duration": 3.0
+    },
+    {
+      "name": "cheer",
+      "prompt": "crowd cheering victory",
+      "duration": 2.5
+    },
+    {
+      "name": "quill",
+      "prompt": "quill pen scratching on parchment",
+      "duration": 1.5
+    }
+  ]
+}

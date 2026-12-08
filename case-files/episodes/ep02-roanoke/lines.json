@@ -1,0 +1,99 @@
+{
+  "voice": {
+    "id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1590, a man returned to his colony in America. Everyone was gone.",
+      "tts": "In fifteen ninety, a man returned to his colony in America. Everyone was gone.",
+      "visual": "Hook. Typed line STILL UNSOLVED · CASE 02. Stencil title THE COLONY THAT VANISHED thuds in. Print of an empty palisade in fog slides in, UNSOLVED stamp lands."
+    },
+    {
+      "n": 2,
+      "caption": "Three years earlier, John White had brought about 115 English settlers to Roanoke Island.",
+      "tts": "Three years earlier, John White had brought about a hundred and fifteen English settlers to Roanoke Island.",
+      "visual": "Tab types CASE NO. 1587-08 · ROANOKE. Duotone map print of the Outer Banks with Roanoke Island circled. Typed note ~115 SETTLERS."
+    },
+    {
+      "n": 3,
+      "caption": "His granddaughter, Virginia Dare, was the first English child born in the Americas.",
+      "tts": "His granddaughter, Virginia Dare, was the first English child born in the Americas.",
+      "visual": "Record card typed VIRGINIA DARE · B. AUG 1587. Tiny cradle-and-quill icon print. No portrait."
+    },
+    {
+      "n": 4,
+      "caption": "White sailed home for supplies. But war with Spain kept him away for three years.",
+      "tts": "White sailed home for supplies. But war with Spain kept him away for three years.",
+      "visual": "Print: ship sailing away, then Armada silhouettes on the horizon. Tag 1588 · SPANISH ARMADA, calendar slip 3 YEARS."
+    },
+    {
+      "n": 5,
+      "caption": "When he finally returned, the houses had been taken down. No bodies. No sign of a fight.",
+      "tts": "When he finally returned, the houses had been taken down. No bodies. No sign of a fight.",
+      "visual": "Print: empty clearing inside a palisade, house frames dismantled. Checklist BODIES: NONE · STRUGGLE: NONE."
+    },
+    {
+      "n": 6,
+      "caption": "Carved into a post was a single word: Croatoan.",
+      "tts": "Carved into a post was a single word: Croatoan.",
+      "visual": "Close-up print of a weathered post with CROATOAN carved letter by letter. Caption keyword CROATOAN."
+    },
+    {
+      "n": 7,
+      "caption": "They had agreed: if they left in danger, they'd carve a cross. There was no cross.",
+      "tts": "They had agreed: if they left in danger, they'd carve a cross. There was no cross.",
+      "visual": "Index card IF IN DISTRESS: CARVE A CROSS, cross drawn in marker, red NONE stamp. Red string to the post print."
+    },
+    {
+      "n": 8,
+      "caption": "Croatoan was a nearby island, home to friendly Native people.",
+      "tts": "Croatoan was a nearby island, home to friendly Native people.",
+      "visual": "Map print, red dotted line from Roanoke south to Croatoan Island (Hatteras). Distant print of island shore at dusk with village smoke. Respectful."
+    },
+    {
+      "n": 9,
+      "caption": "A storm stopped White from searching there. He never came back.",
+      "tts": "A storm stopped White from searching there. He never came back.",
+      "visual": "Print: storm at sea, ship heeling. Tag WHITE NEVER RETURNED."
+    },
+    {
+      "n": 10,
+      "caption": "Some think the colonists joined the Croatoan people. Others think they moved inland, or died of disease or attack.",
+      "tts": "Some think the colonists joined the Croatoan people. Others think they moved inland, or died of disease or attack.",
+      "visual": "Three theory cards: THEORY 1 · JOINED THE CROATOAN, THEORY 2 · MOVED INLAND, THEORY 3 · DISEASE OR ATTACK. Each stamped UNPROVEN."
+    },
+    {
+      "n": 11,
+      "caption": "Archaeologists are still digging. To this day, no one knows what happened to the lost colony.",
+      "tts": "Archaeologists are still digging. To this day, no one knows what happened to the lost colony.",
+      "visual": "Print: dig trench with trowel and pot shard. Pull back to folder with exhibits strung together. Folder closes, CASE OPEN thuds on last word."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "ep02/wind",
+      "prompt": "coastal wind through pine trees, distant waves",
+      "duration": 5.0
+    },
+    {
+      "name": "ep02/carve",
+      "prompt": "knife scraping letters into wood, short",
+      "duration": 1.5,
+      "lead": 0.08
+    },
+    {
+      "name": "ep02/storm",
+      "prompt": "storm at sea, wind and waves, wooden ship creaking",
+      "duration": 3.0
+    },
+    {
+      "name": "ep02/dig",
+      "prompt": "trowel scraping soil, gentle",
+      "duration": 1.5,
+      "lead": 0.02,
+      "gain_db": 14
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "voice": {
+    "id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "caption": "At CIA headquarters stands a sculpture covered in code. One part has never been publicly cracked.",
+      "tts": "At C.I.A. headquarters stands a sculpture covered in code. One part has never been publicly cracked.",
+      "visual": "Hook. Typed \"STILL UNSOLVED · CASE 09\". Stencil title \"THE CODE NO ONE HAS BROKEN\" thuds in. A print of the S-curved screen in a courtyard slides in, and the UNSOLVED stamp lands."
+    },
+    {
+      "n": 2,
+      "caption": "It's called Kryptos. Artist Jim Sanborn unveiled it in 1990.",
+      "tts": "It's called Kryptos. Artist Jim Sanborn unveiled it in nineteen ninety.",
+      "visual": "The tab types \"CASE NO. 1990-11 · KRYPTOS\". Typed card \"KRYPTOS · J. SANBORN · LANGLEY, VA\". Keyword \"KRYPTOS\"."
+    },
+    {
+      "n": 3,
+      "caption": "Its copper screen is cut with hundreds of letters, hiding four secret messages.",
+      "tts": "Its copper screen is cut with hundreds of letters, hiding four secret messages.",
+      "visual": "A close print of the screen as abstract letter texture, with four bands bracketed in red marker \"K1 K2 K3 K4\". Keyword \"FOUR\"."
+    },
+    {
+      "n": 4,
+      "caption": "He built the codes with help from a veteran CIA code expert.",
+      "tts": "He built the codes with help from a veteran C.I.A. code expert.",
+      "visual": "A print of a desk with cipher wheels, pencils and graph paper under a lamp. Typed tag \"CODES DESIGNED WITH CIA HELP\"."
+    },
+    {
+      "n": 5,
+      "caption": "By 1999, code breakers had cracked the first three.",
+      "tts": "By nineteen ninety-nine, code breakers had cracked the first three.",
+      "visual": "Three slips \"K1\", \"K2\", \"K3\" pinned in a row. Each gets a SOLVED stamp, a rapid triple just after \"three\". Keyword \"CRACKED\"."
+    },
+    {
+      "n": 6,
+      "caption": "One hints at something buried nearby. Another retells the opening of King Tut's tomb.",
+      "tts": "One hints at something buried nearby. Another retells the opening of King Tut's tomb.",
+      "visual": "Two small prints: a spade in a lawn, and a sealed tomb doorway lit by a candle. Typed tags \"K2 · BURIED?\" and \"K3 · TUT'S TOMB\"."
+    },
+    {
+      "n": 7,
+      "caption": "But the fourth, just ninety-seven characters, refused to break.",
+      "tts": "But the fourth, just ninety-seven characters, refused to break.",
+      "visual": "The K4 band print, red marker circling it with \"97\". Keyword \"FOURTH\"."
+    },
+    {
+      "n": 8,
+      "caption": "Over the years, Sanborn released clues: Berlin. Clock. Northeast. East.",
+      "tts": "Over the years, Sanborn released clues: Berlin. Clock. Northeast. East.",
+      "visual": "Four typed slips pinned one by one: \"BERLIN\", \"CLOCK\", \"NORTHEAST\", \"EAST\", with a Berlin world-clock print. Red string joins them; marker \"WHAT DO THEY MEAN?\". Keyword \"CLUES\"."
+    },
+    {
+      "n": 9,
+      "caption": "Some think K4 points to a final location. Others think it tells a story about Berlin.",
+      "tts": "Some think K4 points to a final location. Others think it tells a story about Berlin.",
+      "visual": "Two theory cards: \"THEORY 1 · A FINAL LOCATION\" and \"THEORY 2 · A BERLIN STORY\". Each is stamped \"UNPROVEN\" just after its phrase."
+    },
+    {
+      "n": 10,
+      "caption": "In 2025, two writers found the answer in his archived papers, without cracking the code. The papers were sealed, and the answer was sold to a private buyer.",
+      "tts": "In twenty twenty-five, two writers found the answer in his archived papers, without cracking the code. The papers were sealed, and the answer was sold to a private buyer.",
+      "visual": "A print of archive shelves with one box tagged \"SANBORN PAPERS\". A typed slip \"2025 · FOUND, NOT DECIPHERED\". A NOT PUBLIC stamp lands just after \"buyer\"."
+    },
+    {
+      "n": 11,
+      "caption": "Somebody knows what K4 says. But no one has ever publicly cracked it.",
+      "tts": "Somebody knows what K4 says. But no one has ever publicly cracked it.",
+      "visual": "Pull back to the folder with all exhibits strung together. The folder closes, and CASE OPEN lands just after \"cracked it\"."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "shared/roomtone",
+      "prompt": "quiet rain on a window at night, distant, soft room tone",
+      "duration": 8.0
+    },
+    {
+      "name": "shared/typewriter",
+      "prompt": "old manual typewriter, a short burst of key strikes",
+      "duration": 1.5
+    },
+    {
+      "name": "shared/stamp",
+      "prompt": "rubber stamp thud on paper on a wooden desk",
+      "duration": 0.6
+    },
+    {
+      "name": "shared/paper",
+      "prompt": "photograph slid across a desk, paper whoosh",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/pin",
+      "prompt": "push pin pressed into cork, small click",
+      "duration": 0.5,
+      "trim": 0.4
+    },
+    {
+      "name": "shared/folder",
+      "prompt": "cardboard folder closing on a desk, soft slap",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/endsting",
+      "prompt": "single low soft piano note with a long reverb tail, mysterious",
+      "duration": 2.5
+    },
+    {
+      "name": "ep09/courtyard",
+      "prompt": "quiet outdoor courtyard ambience, soft breeze and gently trickling water, steady, continuous, loopable",
+      "duration": 5.0
+    },
+    {
+      "name": "ep09/tumbler",
+      "prompt": "soft mechanical clicks of a combination lock dial turning, short",
+      "duration": 2.0,
+      "lead": 0.06,
+      "gain_db": 5
+    },
+    {
+      "name": "ep09/drawer",
+      "prompt": "heavy metal archive drawer sliding shut with a muted clunk",
+      "duration": 1.5,
+      "lead": 0,
+      "gain_db": -14.3
+    }
+  ]
+}

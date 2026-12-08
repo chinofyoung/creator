@@ -1,0 +1,97 @@
+{
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1814, a London street was flooded. With beer.",
+      "tts": "In eighteen fourteen, a London street was flooded. With beer.",
+      "visual": "Hook. Title slams in: ribbon \"LONDON, 1814: A FLOOD OF...\" and giant \"BEER\" over a mustard sunburst; foamy dark wave over Georgian rooftops."
+    },
+    {
+      "n": 2,
+      "caption": "At the Horse Shoe Brewery, giant wooden vats held thousands of barrels of dark porter.",
+      "tts": "At the Horse Shoe Brewery, giant wooden vats held thousands of barrels of dark porter.",
+      "visual": "Tag \"OCT 17, 1814 · ST GILES\". Brewery facade, then cutaway of towering wooden vats with iron hoops."
+    },
+    {
+      "n": 3,
+      "caption": "That afternoon, an iron hoop slipped off one of the vats.",
+      "tts": "That afternoon, an iron hoop slipped off one of the vats.",
+      "visual": "Close on a vat. An iron hoop slides down with a clank. A worker glances up and makes a note."
+    },
+    {
+      "n": 4,
+      "caption": "About an hour later, it burst. And it smashed open the vats beside it.",
+      "tts": "About an hour later, it burst. And it smashed open the vats beside it.",
+      "visual": "Staves bow, then explode outward. Chain reaction through neighbouring vats. Foam sprays, white flash."
+    },
+    {
+      "n": 5,
+      "caption": "A wave of beer, maybe fifteen feet high, swept into the streets of St Giles.",
+      "tts": "A wave of beer, maybe fifteen feet high, swept into the streets of St Giles.",
+      "visual": "Foamy wave bursts through the brewery back wall and surges down an empty cobbled lane."
+    },
+    {
+      "n": 6,
+      "caption": "It knocked down two houses, and crashed through the wall of a pub.",
+      "tts": "It knocked down two houses, and crashed through the wall of a pub.",
+      "visual": "One house folds and a second collapses. Pub front \"TAVISTOCK ARMS\" has its side wall broken through. No people."
+    },
+    {
+      "n": 7,
+      "caption": "Eight people lost their lives.",
+      "tts": "Eight people lost their lives.",
+      "visual": "Quiet. Lane still, flooded ankle-deep. Plain paper card \"8 LIVES LOST\". No stamp, no SFX, slow fade."
+    },
+    {
+      "n": 8,
+      "caption": "Later stories claimed crowds drank from the gutters. Historians say there's little proof.",
+      "tts": "Later stories claimed crowds drank from the gutters. Historians say there's little proof.",
+      "visual": "Faded sepia halftone print of people with mugs at a gutter. \"MYTH?\" tag appears, print fades."
+    },
+    {
+      "n": 9,
+      "caption": "An inquest called it an act of God. Nobody was to blame.",
+      "tts": "An inquest called it an act of God. Nobody was to blame.",
+      "visual": "Courtroom. Gavel falls and a document stamped \"ACT OF GOD\" slides forward."
+    },
+    {
+      "n": 10,
+      "caption": "And the brewery even got its beer tax refunded.",
+      "tts": "And the brewery even got its beer tax refunded.",
+      "visual": "Brewery owner receives a ledger page. \"DUTY REFUNDED\" stamp lands, coin pouch handed over."
+    },
+    {
+      "n": 11,
+      "caption": "Today, a theatre stands where the brewery was. Few who pass by know what happened here.",
+      "tts": "Today, a theatre stands where the brewery was. Few who pass by know what happened here.",
+      "visual": "Evening street, generic \"THEATRE\" facade, marquee lights. People tiny. Plaque glints."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "creak",
+      "prompt": "huge wooden vat creaking under strain",
+      "duration": 2.0
+    },
+    {
+      "name": "hoop",
+      "prompt": "iron hoop slipping and clanking on wood",
+      "duration": 1.0
+    },
+    {
+      "name": "burst",
+      "prompt": "giant wooden barrel bursting, liquid gushing out",
+      "duration": 3.0
+    },
+    {
+      "name": "rush",
+      "prompt": "rushing flood of foamy liquid through a street, roar",
+      "duration": 4.0
+    },
+    {
+      "name": "wall",
+      "prompt": "brick wall and wooden house collapsing",
+      "duration": 2.5
+    }
+  ]
+}

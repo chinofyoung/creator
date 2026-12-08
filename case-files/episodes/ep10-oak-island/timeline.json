@@ -1,0 +1,357 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1951,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "For over 150 years, people have dug for treasure on one small island. None has ever been found.",
+      "vo": "ep10/vo/01.wav",
+      "voDurationSec": 7.408,
+      "startFrame": 0,
+      "durationInFrames": 243,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 3,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 24,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 81,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 231,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "It's Oak Island, in Mahone Bay, Nova Scotia.",
+      "vo": "ep10/vo/02.wav",
+      "voDurationSec": 3.151,
+      "startFrame": 243,
+      "durationInFrames": 103,
+      "voStartFrame": 243,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 246,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 258,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 282,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "The story goes that in 1795, a teenager found a strange hollow, and started digging.",
+      "vo": "ep10/vo/03.wav",
+      "voDurationSec": 6.167,
+      "startFrame": 346,
+      "durationInFrames": 193,
+      "voStartFrame": 346,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 346,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 358,
+          "volume": 0.6
+        },
+        {
+          "file": "ep10/sfx/shovel.wav",
+          "atFrame": 502,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "Legend says diggers hit logs every ten feet, and a stone carved with strange symbols.",
+      "vo": "ep10/vo/04.wav",
+      "voDurationSec": 5.903,
+      "startFrame": 539,
+      "durationInFrames": 185,
+      "voStartFrame": 539,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 539,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 647,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "But the first written accounts came decades later, and that stone is long lost.",
+      "vo": "ep10/vo/05.wav",
+      "voDurationSec": 5.037,
+      "startFrame": 724,
+      "durationInFrames": 164,
+      "voStartFrame": 724,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 724,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 733,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 876,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "On record: from the mid-1800s, crew after crew dug into the Money Pit.",
+      "vo": "ep10/vo/06.wav",
+      "voDurationSec": 5.92,
+      "startFrame": 888,
+      "durationInFrames": 186,
+      "voStartFrame": 888,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 888,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 927,
+          "volume": 0.6
+        },
+        {
+          "file": "ep10/sfx/shovel.wav",
+          "atFrame": 987,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "And again and again, seawater flooded in.",
+      "vo": "ep10/vo/07.wav",
+      "voDurationSec": 3.568,
+      "startFrame": 1074,
+      "durationInFrames": 115,
+      "voStartFrame": 1074,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1074,
+          "volume": 0.8
+        },
+        {
+          "file": "ep10/sfx/flood.wav",
+          "atFrame": 1134,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1164,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "caption": "Even a young Franklin Roosevelt joined a dig in 1909.",
+      "vo": "ep10/vo/08.wav",
+      "voDurationSec": 3.604,
+      "startFrame": 1189,
+      "durationInFrames": 116,
+      "voStartFrame": 1189,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1189,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1192,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1249,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "Some believe something was buried below. Others suspect a natural sinkhole, fed by the tides.",
+      "vo": "ep10/vo/09.wav",
+      "voDurationSec": 5.84,
+      "startFrame": 1305,
+      "durationInFrames": 188,
+      "voStartFrame": 1305,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1305,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1308,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1369,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1383,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1481,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "A 1995 study suggested the flooding was natural, and found no sign of man-made tunnels.",
+      "vo": "ep10/vo/10.wav",
+      "voDurationSec": 5.825,
+      "startFrame": 1493,
+      "durationInFrames": 187,
+      "voStartFrame": 1493,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1493,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1496,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1668,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "The digging goes on. But no one knows what, if anything, lies at the bottom.",
+      "vo": "ep10/vo/11.wav",
+      "voDurationSec": 5.358,
+      "startFrame": 1680,
+      "durationInFrames": 181,
+      "voStartFrame": 1680,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1680,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1734,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/folder.wav",
+          "atFrame": 1839,
+          "volume": 0.9
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1842,
+          "volume": 1.0
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1861,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "shared/sfx/endsting.wav",
+        "atFrame": 1867,
+        "volume": 0.7
+      }
+    ]
+  },
+  "ambient": [
+    {
+      "file": "ep10/sfx/surf.wav",
+      "startFrame": 0,
+      "durationInFrames": 243,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep10/sfx/surf.wav",
+      "startFrame": 243,
+      "durationInFrames": 103,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep10/sfx/surf.wav",
+      "startFrame": 346,
+      "durationInFrames": 193,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep10/sfx/surf.wav",
+      "startFrame": 1305,
+      "durationInFrames": 188,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep10/sfx/surf.wav",
+      "startFrame": 1680,
+      "durationInFrames": 181,
+      "volume": 0.2,
+      "loop": true
+    }
+  ]
+}

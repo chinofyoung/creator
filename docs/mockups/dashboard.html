@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Creator Dashboard — mockup</title>
+<style>
+  :root{--bg:#0f1114;--panel:#171a1f;--panel2:#1d2127;--line:#2a2f37;--text:#e7e9ec;--mute:#8b93a0;--accent:#e2b04a;--red:#e5534b;--green:#3fb950;--blue:#58a6ff;--yt:#ff4e45;--fb:#4f8cff}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:var(--bg);color:var(--text);display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+  aside{background:var(--panel);border-right:1px solid var(--line);padding:18px 12px}
+  .brand{font-weight:700;letter-spacing:.3px;padding:0 8px 16px;display:flex;gap:8px;align-items:center}
+  .brand b{color:var(--accent)}
+  .navlabel{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--mute);padding:10px 8px 6px}
+  .niche{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;color:var(--text);text-decoration:none;margin-bottom:2px}
+  .niche:hover{background:var(--panel2)}
+  .niche.active{background:#262b33;box-shadow:inset 3px 0 0 var(--accent)}
+  .niche small{color:var(--mute)}
+  main{padding:22px 28px 60px;max-width:1240px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+  h1{margin:0;font-size:24px}
+  .sub{color:var(--mute);margin-top:2px}
+  .tabs{display:flex;gap:6px}
+  .tab{padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mute);cursor:pointer;background:transparent}
+  .tab.active{background:var(--text);color:#111;border-color:var(--text);font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .stat .n{font-size:22px;font-weight:700}
+  .stat .l{color:var(--mute);font-size:12px}
+  /* render panel */
+  .render{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:20px}
+  .render h2{font-size:13px;margin:0 0 10px;text-transform:uppercase;letter-spacing:1px;color:var(--mute);display:flex;justify-content:space-between}
+  .job{display:grid;grid-template-columns:220px 1fr 170px 80px;gap:14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+  .job:first-of-type{border-top:0}
+  .steps{display:flex;gap:6px;font-size:11px;color:var(--mute);margin-top:4px}
+  .steps span.done{color:var(--green)} .steps span.now{color:var(--accent);font-weight:600}
+  .bar{height:8px;background:#0b0d10;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#f0c96f)}
+  .eta{color:var(--mute);font-size:12px;text-align:right}
+  .eta b{color:var(--text)}
+  .btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer;white-space:nowrap}
+  .btn:hover{border-color:#3a414c}
+  .btn.primary{background:var(--accent);color:#1a1405;border-color:var(--accent);font-weight:700}
+  .btn.danger{color:var(--red)}
+  .btn.ghost{background:transparent}
+  /* toolbar */
+  .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+  .toolbar input{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text)}
+  .chipf{padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--mute);font-size:12px}
+  .chipf.on{color:var(--text);border-color:var(--accent)}
+  /* episodes */
+  .eps{display:flex;flex-direction:column;gap:10px}
+  .ep{display:grid;grid-template-columns:96px 1fr 250px;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .ep.open{border-color:#3a414c}
+  .thumb{width:96px;height:170px;border-radius:8px;background:linear-gradient(160deg,#2b2418,#0e0d0b);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#d9c08a;font-size:28px}
+  .thumb .dur{position:absolute;bottom:6px;right:6px;font-size:11px;background:#000a;color:#fff;padding:1px 5px;border-radius:4px}
+  .eptitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .eptitle h3{margin:0;font-size:16px}
+  .num{color:var(--mute);font-weight:600}
+  .pill{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;border:1px solid transparent}
+  .p-del{background:#13291a;color:var(--green);border-color:#1f4a2c}
+  .p-ready{background:#14233a;color:var(--blue);border-color:#22406b}
+  .p-prod{background:#2a2414;color:var(--accent);border-color:#4d3f17}
+  .p-run{background:#2a2414;color:var(--accent);border-color:var(--accent)}
+  .yttitle{margin:8px 0 4px;font-weight:600}
+  .desc{color:#c3c8cf;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ep.open .desc{-webkit-line-clamp:unset}
+  .meta{color:var(--mute);font-size:12px;margin-top:6px}
+  .copyrow{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .side{display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--line);padding-left:16px}
+  .toggle{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+  .toggle .lbl{display:flex;gap:8px;align-items:center;font-weight:600}
+  .dot{width:10px;height:10px;border-radius:3px}
+  .sw{width:34px;height:20px;border-radius:99px;background:#333a44;position:relative}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#aab1bb;transition:.2s}
+  .sw.on{background:var(--green)} .sw.on::after{left:17px;background:#fff}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+  .ledger{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mute);background:#0b0d10;border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-top:8px}
+  .warn{font-size:12px;color:var(--accent)}
+  /* modal */
+  .modal-wrap{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center}
+  .modal-wrap.show{display:flex}
+  .modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;width:440px}
+  .modal h4{margin:0 0 8px;font-size:17px}
+  .modal ul{color:var(--mute);font-size:13px;padding-left:18px}
+  .modal .row{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+  .note{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#000c;color:var(--mute);font-size:12px;padding:6px 12px;border-radius:8px}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">🎬 <span><b>Creator</b> Dashboard</span></div>
+  <div class="navlabel">Niches</div>
+  <a class="niche active" href="#">Still Unsolved <small>S1 · 10</small></a>
+  <a class="niche" href="#">Weird History <small>S1 · 10 · LF 2</small></a>
+  <a class="niche" href="#">Why Does That Happen <small>S1 · 5</small></a>
+  <div class="navlabel" style="margin-top:14px">Renders</div>
+  <a class="niche" href="#">Queue <small>1 running · 2 queued</small></a>
+</aside>
+
+<main>
+  <header>
+    <div>
+      <h1>Still Unsolved</h1>
+      <div class="sub">Got Everything Covered · noir case-file Shorts</div>
+    </div>
+    <div class="tabs">
+      <button class="tab active">Season 1</button>
+      <button class="tab">Season 2</button>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="n">10</div><div class="l">Episodes</div></div>
+    <div class="stat"><div class="n">9</div><div class="l">Delivered</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">Rendering / queued</div></div>
+    <div class="stat"><div class="n">1 / 10</div><div class="l">On YouTube</div></div>
+    <div class="stat"><div class="n">0 / 10</div><div class="l">On Facebook</div></div>
+  </div>
+
+  <section class="render">
+    <h2><span>Render queue — one at a time</span><span>Mac · M1</span></h2>
+    <div class="job">
+      <div><b>Ep02 · Roanoke</b>
+        <div class="steps"><span class="done">✓ Prepare</span>› <span class="now">Render 63%</span>› <span>Master</span>› <span>Preview</span>› <span>Deliver</span></div>
+      </div>
+      <div class="bar"><i style="width:63%"></i></div>
+      <div class="eta">1 262 / 2 004 frames<br><b>1:48 left</b> · 3:06 elapsed</div>
+      <button class="btn danger">Cancel</button>
+    </div>
+    <div class="job">
+      <div><b>Ep03 · Voynich</b><div class="steps">Queued · #2</div></div>
+      <div class="bar"><i style="width:0"></i></div>
+      <div class="eta">waiting</div>
+      <button class="btn ghost">Remove</button>
+    </div>
+    <div class="job">
+      <div><b>Ep04 · Flannan Isles</b><div class="steps">Queued · #3</div></div>
+      <div class="bar"><i style="width:0"></i></div>
+      <div class="eta">waiting</div>
+      <button class="btn ghost">Remove</button>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <input placeholder="Search titles, descriptions…">
+    <span class="chipf on">All</span><span class="chipf">Not on YouTube</span><span class="chipf">Not on Facebook</span><span class="chipf">Ready to render</span>
+  </div>
+
+  <div class="eps">
+
+    <!-- Uploaded episode -->
+    <article class="ep">
+      <div class="thumb">⚓<span class="dur">0:59</span></div>
+      <div>
+        <div class="eptitle"><span class="num">Ep01</span><h3>The Mary Celeste</h3><span class="pill p-del">Delivered</span></div>
+        <div class="yttitle">A Ship Was Found Sailing With No One Aboard #shorts</div>
+        <div class="desc">In December 1872 the crew of the Dei Gratia found the Mary Celeste drifting between the Azores and Portugal, seaworthy, stocked with food, and completely empty. The lifeboat was gone and no one aboard was ever seen again…</div>
+        <div class="meta">Ep01 - The Mary Celeste.mp4 · 74 MB · −13.7 LUFS · −1.4 dBTP</div>
+        <div class="copyrow">
+          <button class="btn">⧉ YT title</button><button class="btn">⧉ YT description</button><button class="btn">⧉ FB text</button><button class="btn ghost">Script</button>
+        </div>
+      </div>
+      <div class="side">
+        <div class="toggle"><span class="lbl"><span class="dot" style="background:var(--yt)"></span>YouTube</span><span class="sw on"></span></div>
+        <div class="toggle"><span class="lbl"><span class="dot" style="background:var(--fb)"></span>Facebook</span><span class="sw"></span></div>
+        <div class="actions">
+          <button class="btn">▶ Preview</button><button class="btn">📂 Folder</button>
+          <button class="btn">↻ Re-render</button><button class="btn danger" onclick="document.getElementById('m').classList.add('show')">🗑 Delete</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Rendering episode -->
+    <article class="ep open">
+      <div class="thumb">🌲<span class="dur">1:07</span></div>
+      <div>
+        <div class="eptitle"><span class="num">Ep02</span><h3>The Lost Colony of Roanoke</h3><span class="pill p-run">Rendering 63%</span></div>
+        <div class="yttitle">115 Colonists Vanished. One Word Was Left Behind #shorts</div>
+        <div class="desc">In 1590 John White returned to Roanoke Island after three years away to find the settlement abandoned and the word CROATOAN carved into a post. The 115 colonists he left behind, including his granddaughter Virginia Dare, were never found…</div>
+        <div class="meta warn">Replacing the delivered file — the old MP4 goes to the Trash when this finishes.</div>
+        <div class="copyrow">
+          <button class="btn">⧉ YT title</button><button class="btn">⧉ YT description</button><button class="btn">⧉ FB text</button><button class="btn ghost">Script</button>
+        </div>
+      </div>
+      <div class="side">
+        <div class="toggle"><span class="lbl"><span class="dot" style="background:var(--yt)"></span>YouTube</span><span class="sw"></span></div>
+        <div class="toggle"><span class="lbl"><span class="dot" style="background:var(--fb)"></span>Facebook</span><span class="sw"></span></div>
+        <div class="actions">
+          <button class="btn">▶ Preview</button><button class="btn">📂 Folder</button>
+          <button class="btn" disabled style="opacity:.5">↻ Rendering…</button><button class="btn danger">🗑 Delete</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Ready to render (new season) -->
+    <article class="ep">
+      <div class="thumb" style="background:linear-gradient(160deg,#16243a,#0b0f16);color:#8db7ff">●<span class="dur">—</span></div>
+      <div>
+        <div class="eptitle"><span class="num">S2 · Ep01</span><h3>The Dyatlov Pass Incident</h3><span class="pill p-ready">Ready to render</span></div>
+        <div class="yttitle">Nine Hikers Cut Their Way Out of Their Tent #shorts</div>
+        <div class="desc">Prepared by Claude: script, voice-over, art and timeline are done. Press Render to make the video, master the loudness, and drop it into its folder.</div>
+        <div class="ledger">ledger › Task 4 complete (composition, review clean)</div>
+      </div>
+      <div class="side">
+        <button class="btn primary" style="padding:12px">▶ Render</button>
+        <div class="toggle" style="opacity:.45"><span class="lbl"><span class="dot" style="background:var(--yt)"></span>YouTube</span><span class="sw"></span></div>
+        <div class="toggle" style="opacity:.45"><span class="lbl"><span class="dot" style="background:var(--fb)"></span>Facebook</span><span class="sw"></span></div>
+        <div class="actions"><button class="btn">📂 Folder</button><button class="btn ghost">Script</button></div>
+      </div>
+    </article>
+
+    <!-- In production -->
+    <article class="ep">
+      <div class="thumb" style="background:linear-gradient(160deg,#2a2414,#0e0d0b);color:var(--accent)">✎<span class="dur">—</span></div>
+      <div>
+        <div class="eptitle"><span class="num">S2 · Ep02</span><h3>The Taos Hum</h3><span class="pill p-prod">In production</span></div>
+        <div class="desc">Claude is still preparing this one.</div>
+        <div class="ledger">ledger › Task 2 (audio) dispatched — VO generated, SFX pending</div>
+      </div>
+      <div class="side">
+        <button class="btn" disabled style="padding:12px;opacity:.5">Not ready yet</button>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<div class="modal-wrap" id="m" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal">
+    <h4>Move “Ep01 · The Mary Celeste” to the Trash?</h4>
+    <ul>
+      <li>Folder: Still Unsolved/Season 1/Ep01 - The Mary Celeste/</li>
+      <li>3 files: the MP4, Script.md and Post copy.txt</li>
+      <li style="color:var(--accent)">Marked as uploaded on YouTube. Deleting it here doesn't remove the online video.</li>
+    </ul>
+    <div class="sub">You can restore it from the Trash.</div>
+    <div class="row"><button class="btn ghost" onclick="document.getElementById('m').classList.remove('show')">Cancel</button><button class="btn danger" style="border-color:var(--red)">Move to Trash</button></div>
+  </div>
+</div>
+<div class="note">Static mockup. Click 🗑 Delete on Ep01 to see the confirmation. The Season 2 episodes are made-up examples.</div>
+</body>
+</html>

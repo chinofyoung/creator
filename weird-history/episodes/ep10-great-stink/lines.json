@@ -1,0 +1,102 @@
+{
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1858, London smelled so bad, it changed history.",
+      "tts": "In eighteen fifty-eight, London smelled so bad, it changed history.",
+      "visual": "Hook. Title slams in: ribbon \"LONDON, 1858\" and giant \"THE GREAT STINK\", over a mustard sunburst, with stink ribbons rising from a skyline. A gentleman pinches his nose."
+    },
+    {
+      "n": 2,
+      "caption": "For years, the city's sewage had been flowing straight into the River Thames.",
+      "tts": "For years, the city's sewage had been flowing straight into the River Thames.",
+      "visual": "Tag \"1858 · LONDON\". A cutaway of pipes from houses pouring murky water into the Thames. A boot and bottles bob past."
+    },
+    {
+      "n": 3,
+      "caption": "Then came a scorching hot summer. And the river started to cook.",
+      "tts": "Then came a scorching hot summer. And the river started to cook.",
+      "visual": "A huge mustard sun glares down. The river bubbles, and stink ribbons thicken and rise. A thermometer climbs."
+    },
+    {
+      "n": 4,
+      "caption": "People called it the Great Stink.",
+      "tts": "People called it the Great Stink.",
+      "visual": "Big title card \"THE GREAT STINK\" stamped in brick. Passers-by on a bridge reel, with hankies over their faces."
+    },
+    {
+      "n": 5,
+      "caption": "Right beside the river sat the Houses of Parliament. Lawmakers could barely breathe.",
+      "tts": "Right beside the river sat the Houses of Parliament. Lawmakers could barely breathe.",
+      "visual": "Palace of Westminster silhouette with the clock tower. Stink ribbons curl in through the windows. Inside, MPs in top hats cough and fan themselves."
+    },
+    {
+      "n": 6,
+      "caption": "They soaked the curtains in chemicals to block the smell. It didn't work.",
+      "tts": "They soaked the curtains in chemicals to block the smell. It didn't work.",
+      "visual": "Workers hang dripping curtains on the windows. The stink ribbons slip around the edges anyway. A \"FAILED\" stamp lands."
+    },
+    {
+      "n": 7,
+      "caption": "Some even talked about moving Parliament out of London.",
+      "tts": "Some even talked about moving Parliament out of London.",
+      "visual": "An MP gestures at a map, with a dotted arrow leading out of the city. Others nod hopefully, holding their noses."
+    },
+    {
+      "n": 8,
+      "caption": "Many feared the smell itself spread disease. The real danger was the dirty water.",
+      "tts": "Many feared the smell itself spread disease. The real danger was the dirty water.",
+      "visual": "A \"BAD AIR?\" tag crossed out, then a \"DIRTY WATER\" tag circled over a close-up of a murky water glass."
+    },
+    {
+      "n": 9,
+      "caption": "So, in just weeks, Parliament approved a massive new sewer system.",
+      "tts": "So, in just weeks, Parliament approved a massive new sewer system.",
+      "visual": "Parliament chamber: hands shoot up and a gavel bangs. An \"APPROVED\" stamp lands on a rolled plan."
+    },
+    {
+      "n": 10,
+      "caption": "Engineer Joseph Bazalgette built over a thousand miles of sewers under London.",
+      "tts": "Engineer Joseph Bazalgette built over a thousand miles of sewers under London.",
+      "visual": "Bazalgette (mutton-chop whiskers, top hat, plans) stands proudly. A grand cross-section of the city reveals brick tunnels branching beneath the streets, and a \"1,000+ MILES\" tag."
+    },
+    {
+      "n": 11,
+      "caption": "And they still work today. All thanks to a really bad smell.",
+      "tts": "And they still work today. All thanks to a really bad smell.",
+      "visual": "Modern London skyline above the old tunnels. A single tiny stink ribbon puffs up and pops. The gentleman from beat 1 lets go of his nose and smiles."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "pour",
+      "prompt": "murky water pouring from a pipe into a river",
+      "duration": 2.0
+    },
+    {
+      "name": "bubble",
+      "prompt": "thick liquid bubbling and gurgling",
+      "duration": 2.5
+    },
+    {
+      "name": "cough",
+      "prompt": "a few Victorian gentlemen coughing and spluttering",
+      "duration": 2.0
+    },
+    {
+      "name": "drip",
+      "prompt": "wet cloth dripping",
+      "duration": 1.5
+    },
+    {
+      "name": "dig",
+      "prompt": "pickaxes and shovels, construction ambience",
+      "duration": 2.5
+    },
+    {
+      "name": "pop",
+      "prompt": "small cartoon bubble pop",
+      "duration": 0.5
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1708,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1814, a London street was flooded. With beer.",
+      "vo": "ep07/vo/01.wav",
+      "voDurationSec": 4.615,
+      "startFrame": 0,
+      "durationInFrames": 154,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "ep07/sfx/slam.wav",
+          "atFrame": 2
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "At the Horse Shoe Brewery, giant wooden vats held thousands of barrels of dark porter.",
+      "vo": "ep07/vo/02.wav",
+      "voDurationSec": 5.65,
+      "startFrame": 154,
+      "durationInFrames": 176,
+      "voStartFrame": 154,
+      "sfx": [
+        {
+          "file": "ep07/sfx/stamp.wav",
+          "atFrame": 166
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "That afternoon, an iron hoop slipped off one of the vats.",
+      "vo": "ep07/vo/03.wav",
+      "voDurationSec": 3.942,
+      "startFrame": 330,
+      "durationInFrames": 125,
+      "voStartFrame": 330,
+      "sfx": [
+        {
+          "file": "ep07/sfx/creak.wav",
+          "atFrame": 339
+        },
+        {
+          "file": "ep07/sfx/hoop.wav",
+          "atFrame": 390
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "About an hour later, it burst. And it smashed open the vats beside it.",
+      "vo": "ep07/vo/04.wav",
+      "voDurationSec": 5.28,
+      "startFrame": 455,
+      "durationInFrames": 165,
+      "voStartFrame": 455,
+      "sfx": [
+        {
+          "file": "ep07/sfx/burst.wav",
+          "atFrame": 511
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "A wave of beer, maybe fifteen feet high, swept into the streets of St Giles.",
+      "vo": "ep07/vo/05.wav",
+      "voDurationSec": 5.581,
+      "startFrame": 620,
+      "durationInFrames": 174,
+      "voStartFrame": 620,
+      "sfx": [
+        {
+          "file": "ep07/sfx/rush.wav",
+          "atFrame": 718
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "It knocked down two houses, and crashed through the wall of a pub.",
+      "vo": "ep07/vo/06.wav",
+      "voDurationSec": 3.869,
+      "startFrame": 794,
+      "durationInFrames": 123,
+      "voStartFrame": 794,
+      "sfx": [
+        {
+          "file": "ep07/sfx/wall.wav",
+          "atFrame": 809
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "Eight people lost their lives.",
+      "vo": "ep07/vo/07.wav",
+      "voDurationSec": 1.924,
+      "startFrame": 917,
+      "durationInFrames": 88,
+      "voStartFrame": 917,
+      "sfx": []
+    },
+    {
+      "n": 8,
+      "caption": "Later stories claimed crowds drank from the gutters. Historians say there's little proof.",
+      "vo": "ep07/vo/08.wav",
+      "voDurationSec": 5.925,
+      "startFrame": 1005,
+      "durationInFrames": 184,
+      "voStartFrame": 1005,
+      "sfx": [
+        {
+          "file": "ep07/sfx/wind.wav",
+          "atFrame": 1005,
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "An inquest called it an act of God. Nobody was to blame.",
+      "vo": "ep07/vo/09.wav",
+      "voDurationSec": 4.281,
+      "startFrame": 1189,
+      "durationInFrames": 135,
+      "voStartFrame": 1189,
+      "sfx": [
+        {
+          "file": "ep07/sfx/gavel.wav",
+          "atFrame": 1253
+        },
+        {
+          "file": "ep07/sfx/stamp.wav",
+          "atFrame": 1264
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "And the brewery even got its beer tax refunded.",
+      "vo": "ep07/vo/10.wav",
+      "voDurationSec": 3.008,
+      "startFrame": 1324,
+      "durationInFrames": 97,
+      "voStartFrame": 1324,
+      "sfx": [
+        {
+          "file": "ep07/sfx/stamp.wav",
+          "atFrame": 1387
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "Today, a theatre stands where the brewery was. Few who pass by know what happened here.",
+      "vo": "ep07/vo/11.wav",
+      "voDurationSec": 5.959,
+      "startFrame": 1421,
+      "durationInFrames": 197,
+      "voStartFrame": 1421,
+      "sfx": []
+    }
+  ],
+  "endCard": {
+    "startFrame": 1618,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "ep07/sfx/ding.wav",
+        "atFrame": 1624
+      }
+    ]
+  }
+}

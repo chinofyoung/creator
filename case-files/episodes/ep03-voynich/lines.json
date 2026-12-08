@@ -1,0 +1,130 @@
+{
+  "voice": {
+    "id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "caption": "There's a 600-year-old book that nobody on Earth can read.",
+      "tts": "There's a six-hundred-year-old book that nobody on Earth can read.",
+      "visual": "Hook. Typed line STILL UNSOLVED · CASE 03. Stencil title THE BOOK NO ONE CAN READ thuds in. Open manuscript spread print slides in, UNSOLVED stamp lands."
+    },
+    {
+      "n": 2,
+      "caption": "It's called the Voynich Manuscript, after the book dealer who bought it in 1912.",
+      "tts": "It's called the Voynich Manuscript, after the book dealer who bought it in nineteen twelve.",
+      "visual": "Tab types CASE NO. MS 408 · VOYNICH. Index card ACQUIRED 1912 · W. VOYNICH, BOOK DEALER. Print of a closed, worn vellum book."
+    },
+    {
+      "n": 3,
+      "caption": "Its pages were made in the early 1400s.",
+      "tts": "Its pages were made in the early fourteen-hundreds.",
+      "visual": "Lab-report card RADIOCARBON · VELLUM · 1404–1438, stamped DATED."
+    },
+    {
+      "n": 4,
+      "caption": "It's full of writing in an alphabet no one recognizes.",
+      "tts": "It's full of writing in an alphabet no one recognizes.",
+      "visual": "Close-up print of looping invented glyphs. Red marker circles one word with ?. Keyword ALPHABET."
+    },
+    {
+      "n": 5,
+      "caption": "And drawings of plants that don't seem to exist. Star charts. Strange tubes and pools.",
+      "tts": "And drawings of plants that don't seem to exist. Star charts. Strange tubes and pools.",
+      "visual": "Three prints pinned one by one: odd plant with tangled roots, circular star chart, pipes and pools."
+    },
+    {
+      "n": 6,
+      "caption": "It's said an emperor once paid a fortune for it.",
+      "tts": "It's said an emperor once paid a fortune for it.",
+      "visual": "Old letter card …600 DUCATS… with small crown seal. Marker note LEGEND?."
+    },
+    {
+      "n": 7,
+      "caption": "Top codebreakers, including those who cracked secret codes in World War Two, tried to read it. They failed.",
+      "tts": "Top codebreakers, including those who cracked secret codes in World War Two, tried to read it. They failed.",
+      "visual": "Print of 1940s codebreaker's desk, lamp, stacked papers (no person). Index card W. FRIEDMAN · CODEBREAKER, then FAILED stamp."
+    },
+    {
+      "n": 8,
+      "caption": "The writing follows patterns, like a real language.",
+      "tts": "The writing follows patterns, like a real language.",
+      "visual": "Chart card with hand-drawn bar chart of glyph frequencies, red string from bars to glyph print."
+    },
+    {
+      "n": 9,
+      "caption": "So is it a secret code? A lost language? Or a brilliant hoax?",
+      "tts": "So is it a secret code? A lost language? Or a brilliant hoax?",
+      "visual": "Three theory cards: THEORY 1 · CIPHER, THEORY 2 · LOST LANGUAGE, THEORY 3 · HOAX. Each stamped UNPROVEN."
+    },
+    {
+      "n": 10,
+      "caption": "Every few years someone claims they've cracked it. None has convinced the experts.",
+      "tts": "Every few years someone claims they've cracked it. None has convinced the experts.",
+      "visual": "Clipped SOLVED! news slips pile up and get stamped REJECTED one after another."
+    },
+    {
+      "n": 11,
+      "caption": "It sits in a library at Yale today. And still, no one can read a single word.",
+      "tts": "It sits in a library at Yale today. And still, no one can read a single word.",
+      "visual": "Print of library vault shelf with box MS 408. Pull back to folder, strung together. Folder closes, CASE OPEN lands on the last word."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "shared/roomtone",
+      "prompt": "quiet rain on a window at night, distant, soft room tone",
+      "duration": 8.0
+    },
+    {
+      "name": "shared/typewriter",
+      "prompt": "old manual typewriter, a short burst of key strikes",
+      "duration": 1.5
+    },
+    {
+      "name": "shared/stamp",
+      "prompt": "rubber stamp thud on paper on a wooden desk",
+      "duration": 0.6
+    },
+    {
+      "name": "shared/paper",
+      "prompt": "photograph slid across a desk, paper whoosh",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/pin",
+      "prompt": "push pin pressed into cork, small click",
+      "duration": 0.5,
+      "trim": 0.4
+    },
+    {
+      "name": "shared/folder",
+      "prompt": "cardboard folder closing on a desk, soft slap",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/endsting",
+      "prompt": "single low soft piano note with a long reverb tail, mysterious",
+      "duration": 2.5
+    },
+    {
+      "name": "ep03/pages",
+      "prompt": "old vellum book pages turning slowly",
+      "duration": 2.0,
+      "gain_db": 12,
+      "lead": 0.15
+    },
+    {
+      "name": "ep03/scratch",
+      "prompt": "quill pen scratching on parchment",
+      "duration": 1.5,
+      "gain_db": 5
+    },
+    {
+      "name": "ep03/library",
+      "prompt": "steady continuous quiet library room tone, constant soft air, faint clock ticking, no pauses, no silence, even level throughout",
+      "duration": 5.0
+    }
+  ]
+}

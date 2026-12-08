@@ -1,0 +1,406 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1972,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1977, a radio telescope caught a signal from deep space. It has never been heard again.",
+      "vo": "ep06/vo/01.wav",
+      "voDurationSec": 7.085,
+      "startFrame": 0,
+      "durationInFrames": 235,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 3,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 24,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 67,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 224,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "It came from Big Ear, a radio telescope run by Ohio State University.",
+      "vo": "ep06/vo/02.wav",
+      "voDurationSec": 4.773,
+      "startFrame": 235,
+      "durationInFrames": 151,
+      "voStartFrame": 235,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 238,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 262,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 287,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "Days later, volunteer astronomer Jerry Ehman was checking the computer printouts.",
+      "vo": "ep06/vo/03.wav",
+      "voDurationSec": 5.049,
+      "startFrame": 386,
+      "durationInFrames": 159,
+      "voStartFrame": 386,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 386,
+          "volume": 0.8
+        },
+        {
+          "file": "ep06/sfx/printer.wav",
+          "atFrame": 390,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 420,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "He spotted a burst so strong, he circled it and wrote one word: Wow!",
+      "vo": "ep06/vo/04.wav",
+      "voDurationSec": 5.494,
+      "startFrame": 545,
+      "durationInFrames": 180,
+      "voStartFrame": 545,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 545,
+          "volume": 0.8
+        },
+        {
+          "file": "ep06/sfx/tone.wav",
+          "atFrame": 611,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 687,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "It lasted seventy-two seconds, exactly as long as Big Ear could watch one spot in the sky.",
+      "vo": "ep06/vo/05.wav",
+      "voDurationSec": 5.947,
+      "startFrame": 725,
+      "durationInFrames": 186,
+      "voStartFrame": 725,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 725,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 728,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 797,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 821,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "And it sat right at the frequency of hydrogen, a channel some scientists thought aliens might use.",
+      "vo": "ep06/vo/06.wav",
+      "voDurationSec": 5.706,
+      "startFrame": 911,
+      "durationInFrames": 179,
+      "voStartFrame": 911,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 911,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 914,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 997,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "It seemed to come from the direction of Sagittarius.",
+      "vo": "ep06/vo/07.wav",
+      "voDurationSec": 2.885,
+      "startFrame": 1090,
+      "durationInFrames": 95,
+      "voStartFrame": 1090,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1090,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1117,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1152,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "caption": "Astronomers listened to that spot again and again. It never came back.",
+      "vo": "ep06/vo/08.wav",
+      "voDurationSec": 4.851,
+      "startFrame": 1185,
+      "durationInFrames": 170,
+      "voStartFrame": 1185,
+      "sfx": [
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1188,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1209,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1230,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1332,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1338,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1344,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "Was it interference from Earth? Something natural in space? Or a message from someone out there?",
+      "vo": "ep06/vo/09.wav",
+      "voDurationSec": 6.079,
+      "startFrame": 1355,
+      "durationInFrames": 195,
+      "voStartFrame": 1355,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1355,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1405,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1418,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1465,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1477,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1539,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "One recent study suggests a flare from a hydrogen cloud. But no one has proven it.",
+      "vo": "ep06/vo/10.wav",
+      "voDurationSec": 5.376,
+      "startFrame": 1550,
+      "durationInFrames": 174,
+      "voStartFrame": 1550,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1550,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1562,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1713,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "Big Ear is gone now. But the Wow! signal has never been explained.",
+      "vo": "ep06/vo/11.wav",
+      "voDurationSec": 4.372,
+      "startFrame": 1724,
+      "durationInFrames": 158,
+      "voStartFrame": 1724,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1724,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1727,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1790,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/folder.wav",
+          "atFrame": 1856,
+          "volume": 0.9
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1861,
+          "volume": 1.0
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1882,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "shared/sfx/endsting.wav",
+        "atFrame": 1888,
+        "volume": 0.7
+      }
+    ]
+  },
+  "ambient": [
+    {
+      "file": "ep06/sfx/static.wav",
+      "startFrame": 0,
+      "durationInFrames": 235,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep06/sfx/static.wav",
+      "startFrame": 235,
+      "durationInFrames": 151,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep06/sfx/static.wav",
+      "startFrame": 725,
+      "durationInFrames": 186,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep06/sfx/static.wav",
+      "startFrame": 911,
+      "durationInFrames": 179,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep06/sfx/static.wav",
+      "startFrame": 1090,
+      "durationInFrames": 95,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep06/sfx/static.wav",
+      "startFrame": 1185,
+      "durationInFrames": 170,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep06/sfx/static.wav",
+      "startFrame": 1550,
+      "durationInFrames": 174,
+      "volume": 0.2,
+      "loop": true
+    }
+  ]
+}

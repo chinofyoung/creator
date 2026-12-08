@@ -1,0 +1,92 @@
+{
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1925, a man sold the Eiffel Tower. Then he sold it again.",
+      "tts": "In nineteen twenty-five, a man sold the Eiffel Tower. Then he sold it again.",
+      "visual": "Hook. Title card: ribbon \"HE SOLD THE EIFFEL TOWER...\" and giant \"TWICE\", navy sunburst behind the tower silhouette."
+    },
+    {
+      "n": 2,
+      "caption": "His name was Victor Lustig. He was a con man.",
+      "tts": "His name was Victor Lustig. He was a con man.",
+      "visual": "Tag \"1925 · PARIS\" stamps in. Lustig tips his hat with a wink in front of a Paris skyline."
+    },
+    {
+      "n": 3,
+      "caption": "He read in the paper that the tower was rusting, and cost a fortune to repair.",
+      "tts": "He read in the paper that the tower was rusting, and cost a fortune to repair.",
+      "visual": "Lustig behind a newspaper; headline \"TOWER IN NEED OF REPAIRS\"; tower drips rust flakes."
+    },
+    {
+      "n": 4,
+      "caption": "So he forged some government papers, and invited scrap metal dealers to a fancy hotel.",
+      "tts": "So he forged some government papers, and invited scrap metal dealers to a fancy hotel.",
+      "visual": "Letter gets wax seal and \"MINISTRY\" stamp. Hotel suite, 4-5 dealers in bowler hats."
+    },
+    {
+      "n": 5,
+      "caption": "\"Paris is selling the tower for scrap,\" he told them. \"Seven thousand tons of iron. Top secret.\"",
+      "tts": "\"Paris is selling the tower for scrap,\" he told them. \"Seven thousand tons of iron. Top secret.\"",
+      "visual": "Lustig finger to lips; blueprint stamped \"7,000 TONS\"; dealers lean in."
+    },
+    {
+      "n": 6,
+      "caption": "One dealer, André Poisson, wanted it badly. But his wife was suspicious.",
+      "tts": "One dealer, André Poisson, wanted it badly. But his wife was suspicious.",
+      "visual": "Poisson grins; wife arms crossed, one eyebrow raised."
+    },
+    {
+      "n": 7,
+      "caption": "So Lustig confessed he was a crooked official… and asked for a bribe. Now they believed him.",
+      "tts": "So Lustig confessed he was a crooked official... and asked for a bribe. Now they believed him.",
+      "visual": "Lustig whispers; envelope slides across; Poisson and wife nod."
+    },
+    {
+      "n": 8,
+      "caption": "Poisson paid for the tower, plus the bribe. And Lustig caught the next train out of town.",
+      "tts": "Poisson paid for the tower, plus the bribe. And Lustig caught the next train out of town.",
+      "visual": "Briefcase of banknotes snaps shut; steam train departs, tower recedes."
+    },
+    {
+      "n": 9,
+      "caption": "Poisson was too embarrassed to tell the police.",
+      "tts": "Poisson was too embarrassed to tell the police.",
+      "visual": "Poisson alone with crumbling \"SOLD\" deed; hides face under hat; blank police poster."
+    },
+    {
+      "n": 10,
+      "caption": "So Lustig came back, and tried to sell it again. This time, the police heard. He escaped anyway.",
+      "tts": "So Lustig came back, and tried to sell it again. This time, the police heard. He escaped anyway.",
+      "visual": "Second table, whistles, gendarmes burst in, chair empty and spinning, hat floats out window."
+    },
+    {
+      "n": 11,
+      "caption": "The Eiffel Tower? Still standing. Still not for sale.",
+      "tts": "The Eiffel Tower? Still standing. Still not for sale.",
+      "visual": "Tower heroic at sunset with sunburst; \"NOT FOR SALE\" sign at base."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "paper",
+      "prompt": "newspaper rustle and page snap",
+      "duration": 1.0
+    },
+    {
+      "name": "chime",
+      "prompt": "sparkly cash register cha-ching",
+      "duration": 1.2
+    },
+    {
+      "name": "train",
+      "prompt": "old steam train whistle and chugging departure",
+      "duration": 3.0
+    },
+    {
+      "name": "whistle",
+      "prompt": "french police whistle blasts, comedic",
+      "duration": 1.5
+    }
+  ]
+}

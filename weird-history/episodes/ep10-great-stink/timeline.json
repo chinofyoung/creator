@@ -1,0 +1,185 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1710,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1858, London smelled so bad, it changed history.",
+      "vo": "ep10/vo/01.wav",
+      "voDurationSec": 4.933,
+      "startFrame": 0,
+      "durationInFrames": 163,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "ep10/sfx/slam.wav",
+          "atFrame": 2
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "For years, the city's sewage had been flowing straight into the River Thames.",
+      "vo": "ep10/vo/02.wav",
+      "voDurationSec": 4.448,
+      "startFrame": 163,
+      "durationInFrames": 140,
+      "voStartFrame": 163,
+      "sfx": [
+        {
+          "file": "ep10/sfx/stamp.wav",
+          "atFrame": 175
+        },
+        {
+          "file": "ep10/sfx/pour.wav",
+          "atFrame": 250
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "Then came a scorching hot summer. And the river started to cook.",
+      "vo": "ep10/vo/03.wav",
+      "voDurationSec": 4.598,
+      "startFrame": 303,
+      "durationInFrames": 144,
+      "voStartFrame": 303,
+      "sfx": [
+        {
+          "file": "ep10/sfx/bubble.wav",
+          "atFrame": 408
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "People called it the Great Stink.",
+      "vo": "ep10/vo/04.wav",
+      "voDurationSec": 2.366,
+      "startFrame": 447,
+      "durationInFrames": 77,
+      "voStartFrame": 447,
+      "sfx": [
+        {
+          "file": "ep10/sfx/stamp.wav",
+          "atFrame": 497
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "Right beside the river sat the Houses of Parliament. Lawmakers could barely breathe.",
+      "vo": "ep10/vo/05.wav",
+      "voDurationSec": 5.443,
+      "startFrame": 524,
+      "durationInFrames": 170,
+      "voStartFrame": 524,
+      "sfx": [
+        {
+          "file": "ep10/sfx/cough.wav",
+          "atFrame": 657
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "They soaked the curtains in chemicals to block the smell. It didn't work.",
+      "vo": "ep10/vo/06.wav",
+      "voDurationSec": 4.517,
+      "startFrame": 694,
+      "durationInFrames": 154,
+      "voStartFrame": 694,
+      "sfx": [
+        {
+          "file": "ep10/sfx/drip.wav",
+          "atFrame": 702
+        },
+        {
+          "file": "ep10/sfx/stamp.wav",
+          "atFrame": 808
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "Some even talked about moving Parliament out of London.",
+      "vo": "ep10/vo/07.wav",
+      "voDurationSec": 3.252,
+      "startFrame": 848,
+      "durationInFrames": 104,
+      "voStartFrame": 848,
+      "sfx": []
+    },
+    {
+      "n": 8,
+      "caption": "Many feared the smell itself spread disease. The real danger was the dirty water.",
+      "vo": "ep10/vo/08.wav",
+      "voDurationSec": 5.742,
+      "startFrame": 952,
+      "durationInFrames": 179,
+      "voStartFrame": 952,
+      "sfx": []
+    },
+    {
+      "n": 9,
+      "caption": "So, in just weeks, Parliament approved a massive new sewer system.",
+      "vo": "ep10/vo/09.wav",
+      "voDurationSec": 4.756,
+      "startFrame": 1131,
+      "durationInFrames": 149,
+      "voStartFrame": 1131,
+      "sfx": [
+        {
+          "file": "ep10/sfx/gavel.wav",
+          "atFrame": 1206
+        },
+        {
+          "file": "ep10/sfx/stamp.wav",
+          "atFrame": 1215
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "Engineer Joseph Bazalgette built over a thousand miles of sewers under London.",
+      "vo": "ep10/vo/10.wav",
+      "voDurationSec": 5.122,
+      "startFrame": 1280,
+      "durationInFrames": 160,
+      "voStartFrame": 1280,
+      "sfx": [
+        {
+          "file": "ep10/sfx/dig.wav",
+          "atFrame": 1338
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "And they still work today. All thanks to a really bad smell.",
+      "vo": "ep10/vo/11.wav",
+      "voDurationSec": 4.578,
+      "startFrame": 1440,
+      "durationInFrames": 180,
+      "voStartFrame": 1440,
+      "sfx": [
+        {
+          "file": "ep10/sfx/pop.wav",
+          "atFrame": 1563
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1620,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "ep10/sfx/ding.wav",
+        "atFrame": 1626
+      }
+    ]
+  }
+}

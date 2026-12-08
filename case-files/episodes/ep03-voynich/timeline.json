@@ -1,0 +1,371 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1745,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "There's a 600-year-old book that nobody on Earth can read.",
+      "vo": "ep03/vo/01.wav",
+      "voDurationSec": 4.044,
+      "startFrame": 0,
+      "durationInFrames": 138,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 3,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 27,
+          "volume": 1.0
+        },
+        {
+          "file": "ep03/sfx/pages.wav",
+          "atFrame": 66,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 109,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "It's called the Voynich Manuscript, after the book dealer who bought it in 1912.",
+      "vo": "ep03/vo/02.wav",
+      "voDurationSec": 4.841,
+      "startFrame": 138,
+      "durationInFrames": 153,
+      "voStartFrame": 138,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 141,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 194,
+          "volume": 0.8
+        },
+        {
+          "file": "ep03/sfx/pages.wav",
+          "atFrame": 225,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "Its pages were made in the early 1400s.",
+      "vo": "ep03/vo/03.wav",
+      "voDurationSec": 2.872,
+      "startFrame": 291,
+      "durationInFrames": 94,
+      "voStartFrame": 291,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 294,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 318,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 360,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "It's full of writing in an alphabet no one recognizes.",
+      "vo": "ep03/vo/04.wav",
+      "voDurationSec": 3.458,
+      "startFrame": 385,
+      "durationInFrames": 112,
+      "voStartFrame": 385,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 385,
+          "volume": 0.8
+        },
+        {
+          "file": "ep03/sfx/scratch.wav",
+          "atFrame": 406,
+          "volume": 0.7
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 448,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "And drawings of plants that don't seem to exist. Star charts. Strange tubes and pools.",
+      "vo": "ep03/vo/05.wav",
+      "voDurationSec": 6.528,
+      "startFrame": 497,
+      "durationInFrames": 204,
+      "voStartFrame": 497,
+      "sfx": [
+        {
+          "file": "ep03/sfx/pages.wav",
+          "atFrame": 499,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 511,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 585,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 593,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 625,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 633,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "It's said an emperor once paid a fortune for it.",
+      "vo": "ep03/vo/06.wav",
+      "voDurationSec": 2.954,
+      "startFrame": 701,
+      "durationInFrames": 97,
+      "voStartFrame": 701,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 701,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 728,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 761,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "Top codebreakers, including those who cracked secret codes in World War Two, tried to read it. They failed.",
+      "vo": "ep03/vo/07.wav",
+      "voDurationSec": 6.542,
+      "startFrame": 798,
+      "durationInFrames": 204,
+      "voStartFrame": 798,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 798,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 840,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 981,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "caption": "The writing follows patterns, like a real language.",
+      "vo": "ep03/vo/08.wav",
+      "voDurationSec": 3.107,
+      "startFrame": 1002,
+      "durationInFrames": 101,
+      "voStartFrame": 1002,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1002,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1062,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "So is it a secret code? A lost language? Or a brilliant hoax?",
+      "vo": "ep03/vo/09.wav",
+      "voDurationSec": 5.204,
+      "startFrame": 1103,
+      "durationInFrames": 179,
+      "voStartFrame": 1103,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1103,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1159,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1169,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1199,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1211,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1253,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "Every few years someone claims they've cracked it. None has convinced the experts.",
+      "vo": "ep03/vo/10.wav",
+      "voDurationSec": 5.185,
+      "startFrame": 1282,
+      "durationInFrames": 164,
+      "voStartFrame": 1282,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1282,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1306,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1322,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1384,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1402,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1420,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "It sits in a library at Yale today. And still, no one can read a single word.",
+      "vo": "ep03/vo/11.wav",
+      "voDurationSec": 5.514,
+      "startFrame": 1446,
+      "durationInFrames": 209,
+      "voStartFrame": 1446,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1446,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1521,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/folder.wav",
+          "atFrame": 1545,
+          "volume": 0.9
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1613,
+          "volume": 1.0
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1655,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "shared/sfx/endsting.wav",
+        "atFrame": 1661,
+        "volume": 0.7
+      }
+    ]
+  },
+  "ambient": [
+    {
+      "file": "ep03/sfx/library.wav",
+      "startFrame": 138,
+      "durationInFrames": 153,
+      "volume": 0.2,
+      "loop": true
+    },
+    {
+      "file": "ep03/sfx/library.wav",
+      "startFrame": 1446,
+      "durationInFrames": 209,
+      "volume": 0.2,
+      "loop": true
+    }
+  ]
+}

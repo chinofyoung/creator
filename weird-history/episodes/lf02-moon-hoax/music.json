@@ -1,0 +1,82 @@
+[
+  {
+    "file": "lf02/music/bed-parlour.mp3",
+    "startFrame": 0,
+    "endFrame": 5181,
+    "loop": true,
+    "volume": 0.12,
+    "fadeInFrames": 30,
+    "fadeOutFrames": 60,
+    "note": "wry parlour: cold open to the telescope"
+  },
+  {
+    "file": "lf02/music/sting-short.mp3",
+    "startFrame": 1028,
+    "endFrame": 1115,
+    "loop": false,
+    "volume": 0.5,
+    "fadeInFrames": 0,
+    "fadeOutFrames": 0,
+    "note": "sting on T"
+  },
+  {
+    "file": "lf02/music/sting-short.mp3",
+    "startFrame": 1178,
+    "endFrame": 1265,
+    "loop": false,
+    "volume": 0.5,
+    "fadeInFrames": 0,
+    "fadeOutFrames": 0,
+    "note": "sting on ch1"
+  },
+  {
+    "file": "lf02/music/sting-short.mp3",
+    "startFrame": 3694,
+    "endFrame": 3781,
+    "loop": false,
+    "volume": 0.5,
+    "fadeInFrames": 0,
+    "fadeOutFrames": 0,
+    "note": "sting on ch2"
+  },
+  {
+    "file": "lf02/music/bed-wonder.mp3",
+    "startFrame": 5181,
+    "endFrame": 7659,
+    "loop": true,
+    "volume": 0.12,
+    "fadeInFrames": 60,
+    "fadeOutFrames": 60,
+    "note": "wonder: the Moon reveals, 2.5-2.16"
+  },
+  {
+    "file": "lf02/music/bed-parlour.mp3",
+    "startFrame": 7659,
+    "endFrame": 14437,
+    "loop": true,
+    "volume": 0.12,
+    "fadeInFrames": 60,
+    "fadeOutFrames": 90,
+    "note": "wry parlour: 2.17 to the end card"
+  },
+  {
+    "file": "lf02/music/sting-short.mp3",
+    "startFrame": 8278,
+    "endFrame": 8365,
+    "loop": false,
+    "volume": 0.5,
+    "fadeInFrames": 0,
+    "fadeOutFrames": 0,
+    "note": "sting on ch3"
+  },
+  {
+    "file": "lf02/music/sting-short.mp3",
+    "startFrame": 10663,
+    "endFrame": 10750,
+    "loop": false,
+    "volume": 0.5,
+    "fadeInFrames": 0,
+    "fadeOutFrames": 0,
+    "note": "sting on ch4"
+  }
+]

@@ -1,0 +1,197 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "beats": [
+    {
+      "n": 1,
+      "who": null,
+      "line": null,
+      "vo": null,
+      "voDurationSec": null,
+      "sfx": [
+        {
+          "file": "ep04/sfx/splash.wav",
+          "atSec": 0,
+          "volume": 0.912
+        },
+        {
+          "file": "ep04/sfx/drips.wav",
+          "atSec": 0.6,
+          "volume": 0.966
+        }
+      ],
+      "startFrame": 0,
+      "durationInFrames": 90,
+      "visual": "Cold open: Jess climbs out of the pool, dripping, towel over shoulders. SFX: splash, water drips."
+    },
+    {
+      "n": 2,
+      "who": "jess",
+      "line": "Ew! My fingers look like raisins!",
+      "vo": "ep04/vo/02-jess.wav",
+      "voDurationSec": 2.89,
+      "sfx": [],
+      "startFrame": 90,
+      "durationInFrames": 107,
+      "visual": "Close-up on Jess's wrinkly fingertips, then her grossed-out face."
+    },
+    {
+      "n": 3,
+      "who": "max",
+      "line": "Easy. Your fingers drank the pool. That's why they're all puffy and wrinkly.",
+      "vo": "ep04/vo/03-max.wav",
+      "voDurationSec": 4.63,
+      "sfx": [],
+      "startFrame": 197,
+      "durationInFrames": 156,
+      "visual": "Max on a lounge chair with a pool float around his waist, smug."
+    },
+    {
+      "n": 4,
+      "who": null,
+      "line": null,
+      "vo": null,
+      "voDurationSec": null,
+      "sfx": [
+        {
+          "file": "ep04/sfx/buzzer.wav",
+          "atSec": 0,
+          "volume": 0.219
+        }
+      ],
+      "startFrame": 353,
+      "durationInFrames": 27,
+      "visual": "SFX: wrong-answer buzzer. Fern wakes under the umbrella."
+    },
+    {
+      "n": 5,
+      "who": "fern",
+      "line": "Mmm... please don't drink the pool, Max.",
+      "vo": "ep04/vo/05-fern.wav",
+      "voDurationSec": 3.037,
+      "sfx": [],
+      "startFrame": 380,
+      "durationInFrames": 99,
+      "visual": "Fern yawns, unimpressed."
+    },
+    {
+      "n": 6,
+      "who": "fern",
+      "line": "Fingers wrinkle because of your nerves. After a while in water, they tell tiny blood vessels under your skin to squeeze.",
+      "vo": "ep04/vo/06-fern.wav",
+      "voDurationSec": 7.955,
+      "sfx": [
+        {
+          "file": "ep04/sfx/zap.wav",
+          "atSec": 3.58,
+          "volume": 0.376
+        }
+      ],
+      "startFrame": 479,
+      "durationInFrames": 262,
+      "visual": "Cutaway: fingertip cross-section; nerve signal zaps; blood vessels narrow. SFX: zap."
+    },
+    {
+      "n": 7,
+      "who": "fern",
+      "line": "Your fingertips shrink a little, and the skin on top bunches up into wrinkles.",
+      "vo": "ep04/vo/07-fern.wav",
+      "voDurationSec": 5.142,
+      "sfx": [],
+      "startFrame": 741,
+      "durationInFrames": 177,
+      "visual": "Fingertip shrinks, skin folds into ridges."
+    },
+    {
+      "n": 8,
+      "who": "jess",
+      "line": "Wait, my body does that on purpose?",
+      "vo": "ep04/vo/08-jess.wav",
+      "voDurationSec": 2.611,
+      "sfx": [],
+      "startFrame": 918,
+      "durationInFrames": 86,
+      "visual": "Jess amazed."
+    },
+    {
+      "n": 9,
+      "who": "fern",
+      "line": "It does. People with certain kinds of nerve damage don't get wrinkly fingers at all.",
+      "vo": "ep04/vo/09-fern.wav",
+      "voDurationSec": 5.327,
+      "sfx": [],
+      "startFrame": 1004,
+      "durationInFrames": 168,
+      "visual": ""
+    },
+    {
+      "n": 10,
+      "who": "jess",
+      "line": "But why would wrinkles help?",
+      "vo": "ep04/vo/10-jess.wav",
+      "voDurationSec": 2.013,
+      "sfx": [],
+      "startFrame": 1172,
+      "durationInFrames": 68,
+      "visual": ""
+    },
+    {
+      "n": 11,
+      "who": "fern",
+      "line": "Scientists think they work like tire treads, so you can grip wet things better.",
+      "vo": "ep04/vo/11-fern.wav",
+      "voDurationSec": 5.052,
+      "sfx": [],
+      "startFrame": 1240,
+      "durationInFrames": 172,
+      "visual": "Side by side: wrinkly fingertip next to a tire tread in the rain."
+    },
+    {
+      "n": 12,
+      "who": "max",
+      "line": "Grip... is... optional.",
+      "vo": "ep04/vo/12-max.wav",
+      "voDurationSec": 2.48,
+      "sfx": [
+        {
+          "file": "ep04/sfx/boing.wav",
+          "atSec": 2.58,
+          "volume": 0.432
+        }
+      ],
+      "startFrame": 1412,
+      "durationInFrames": 111,
+      "visual": "Max grabs a wet beach ball; it squirts out of his hands and bonks him. SFX: boing."
+    },
+    {
+      "n": 13,
+      "who": "fern",
+      "line": "...Clearly.",
+      "vo": "ep04/vo/13-fern.wav",
+      "voDurationSec": 0.698,
+      "sfx": [],
+      "startFrame": 1523,
+      "durationInFrames": 26,
+      "visual": "Fern deadpan."
+    },
+    {
+      "n": 14,
+      "who": "jess",
+      "line": "Got a question? Drop it in the comments!",
+      "vo": "ep04/vo/14-jess.wav",
+      "voDurationSec": 2.38,
+      "sfx": [
+        {
+          "file": "ep04/sfx/ding.wav",
+          "atSec": 2.48,
+          "volume": 1.0
+        }
+      ],
+      "startFrame": 1549,
+      "durationInFrames": 117,
+      "visual": "Jess points; end card. SFX: ding."
+    }
+  ],
+  "totalFrames": 1666
+}

@@ -1,0 +1,102 @@
+{
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1859, America and Britain almost went to war. Over a pig.",
+      "tts": "In eighteen fifty-nine, America and Britain almost went to war. Over a pig.",
+      "visual": "Hook. Title slams in: ribbon \"AMERICA VS BRITAIN, OVER...\" and giant \"A PIG\", over a sunburst split navy/brick. A smug pig sits in the middle."
+    },
+    {
+      "n": 2,
+      "caption": "On San Juan Island, between Canada and Washington, both countries claimed the land.",
+      "tts": "On San Juan Island, between Canada and Washington, both countries claimed the land.",
+      "visual": "Tag \"1859 · SAN JUAN ISLAND\". A poster map: the island between two coastlines, with a wobbly dotted border that keeps redrawing. A US flag pin and a British flag pin stab the island."
+    },
+    {
+      "n": 3,
+      "caption": "One day, an American farmer found a British pig eating his potatoes.",
+      "tts": "One day, an American farmer found a British pig eating his potatoes.",
+      "visual": "Farmer Cutlar (straw hat, suspenders) at his fence, glaring. In his potato patch a black pig happily munches, potatoes flying."
+    },
+    {
+      "n": 4,
+      "caption": "So he shot it.",
+      "tts": "So he shot it.",
+      "visual": "Silhouette of the raised rifle, then a big brick \"BANG!\" card, then the potato leaves rustle and a curly tail goes still. Gentle; no pig shown hurt."
+    },
+    {
+      "n": 5,
+      "caption": "He offered ten dollars. The pig's owner wanted a hundred.",
+      "tts": "He offered ten dollars. The pig's owner wanted a hundred.",
+      "visual": "Split: Cutlar holds out a \"$10\" note; Griffin (top hat, Hudson's Bay coat) crosses his arms. A \"$100\" stamp lands."
+    },
+    {
+      "n": 6,
+      "caption": "Soon, American soldiers landed on the island. The British sent warships.",
+      "tts": "Soon, American soldiers landed on the island. The British sent warships.",
+      "visual": "Left: US soldiers row ashore and plant a flag. Right: three British steam-and-sail warships glide in, cannons out."
+    },
+    {
+      "n": 7,
+      "caption": "Before long, hundreds of troops faced five warships and some two thousand men.",
+      "tts": "Before long, hundreds of troops faced five warships and some two thousand men.",
+      "visual": "Escalation montage. The US camp grows (tents, cannons). The British fleet multiplies to five ships. Tags tick upward: \"461 TROOPS?\" and \"~2,000 MEN?\"."
+    },
+    {
+      "n": 8,
+      "caption": "But the British admiral refused to fire. He wasn't starting a war over a pig.",
+      "tts": "But the British admiral refused to fire. He wasn't starting a war over a pig.",
+      "visual": "Admiral Baynes (bicorne, epaulettes) on deck, lowering his telescope and shaking his head. A gunner's lit match is gently blown out."
+    },
+    {
+      "n": 9,
+      "caption": "So both sides stayed… for twelve years. And mostly got along, sharing holidays and sports.",
+      "tts": "So both sides stayed... for twelve years. And mostly got along, sharing holidays and sports.",
+      "visual": "Calendar pages fly from 1860 to 1872. The US and British camps toast each other at a shared table; a cricket bat and a baseball bat lie crossed."
+    },
+    {
+      "n": 10,
+      "caption": "In the end, the German Kaiser settled it. The islands went to America.",
+      "tts": "In the end, the German Kaiser settled it. The islands went to America.",
+      "visual": "Kaiser Wilhelm I (white mutton-chop whiskers, spiked helmet) taps the map. The island turns navy and a \"SETTLED · 1872\" stamp lands."
+    },
+    {
+      "n": 11,
+      "caption": "Total casualties of the Pig War? One pig.",
+      "tts": "Total casualties of the Pig War? One pig.",
+      "visual": "A small framed portrait of the pig wearing a tiny laurel wreath, captioned \"THE ONLY CASUALTY\". A gentle salute."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "oink",
+      "prompt": "happy pig oinking and munching",
+      "duration": 1.5
+    },
+    {
+      "name": "bang",
+      "prompt": "single distant old rifle shot, echo",
+      "duration": 1.0
+    },
+    {
+      "name": "coins",
+      "prompt": "a few coins clinking",
+      "duration": 1.0
+    },
+    {
+      "name": "drums",
+      "prompt": "military drum roll and bugle call",
+      "duration": 3.0
+    },
+    {
+      "name": "ships",
+      "prompt": "creaking wooden warship, sails and a ship's bell",
+      "duration": 3.0
+    },
+    {
+      "name": "toast",
+      "prompt": "friendly crowd laughing and glasses clinking",
+      "duration": 2.5
+    }
+  ]
+}

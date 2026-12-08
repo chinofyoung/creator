@@ -1,0 +1,120 @@
+{
+  "voice": {
+    "id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "caption": "December 1872. A ship is found sailing across the Atlantic. With no one on board.",
+      "tts": "December, eighteen seventy-two. A ship is found sailing across the Atlantic. With no one on board.",
+      "visual": "Hook. Desk under the lamp. Typed line STILL UNSOLVED · CASE 01. Stencil title THE SHIP THAT SAILED ITSELF thuds onto the folder. Ghost-ship print slides in, UNSOLVED stamp lands."
+    },
+    {
+      "n": 2,
+      "caption": "She was the Mary Celeste, bound from New York to Genoa with a cargo of alcohol.",
+      "tts": "She was the Mary Celeste, bound from New York to Genoa with a cargo of alcohol.",
+      "visual": "Folder tab types CASE NO. 1872-12 · MARY CELESTE. Route card NEW YORK to GENOA, barrel icon stamped 1,701 BARRELS."
+    },
+    {
+      "n": 3,
+      "caption": "On board: Captain Benjamin Briggs, his wife, their two-year-old daughter, and seven crew.",
+      "tts": "On board: Captain Benjamin Briggs, his wife, their two-year-old daughter, and seven crew.",
+      "visual": "Typed crew manifest card; red 10 circled in marker. No portraits."
+    },
+    {
+      "n": 4,
+      "caption": "A passing ship, the Dei Gratia, found her drifting near the Azores.",
+      "tts": "A passing ship, the Dei Gratia, found her drifting near the Azores.",
+      "visual": "Print: two ships in fog. Label EXHIBIT A · 4 DEC 1872."
+    },
+    {
+      "n": 5,
+      "caption": "The ship was seaworthy. Six months of food and water. Belongings left behind.",
+      "tts": "The ship was seaworthy. Six months of food and water. Belongings left behind.",
+      "visual": "Three small prints typed in one by one: FOOD & WATER · 6 MONTHS, BELONGINGS · LEFT, SEAWORTHY."
+    },
+    {
+      "n": 6,
+      "caption": "But the lifeboat was gone. And so were all ten people.",
+      "tts": "But the lifeboat was gone. And so were all ten people.",
+      "visual": "Deck print with empty davits; red marker circles the rail gap. Keyword LIFEBOAT."
+    },
+    {
+      "n": 7,
+      "caption": "The last log entry was nine days earlier. Nothing unusual.",
+      "tts": "The last log entry was nine days earlier. Nothing unusual.",
+      "visual": "Log index card 25 NOV 1872 · 8 A.M. · 6 MILES OFF SANTA MARIA. LAST ENTRY stamp. Red string to empty-deck print. Marker note 9 DAYS."
+    },
+    {
+      "n": 8,
+      "caption": "Some think fumes from the alcohol made the captain fear an explosion, so everyone fled into the lifeboat.",
+      "tts": "Some think fumes from the alcohol made the captain fear an explosion, so everyone fled into the lifeboat.",
+      "visual": "Theory card 1 · FUMES. Barrel print, red dotted arrow to tiny lifeboat. Stamp UNPROVEN."
+    },
+    {
+      "n": 9,
+      "caption": "Others point to a broken pump and fear of sinking. Or a sudden waterspout.",
+      "tts": "Others point to a broken pump and fear of sinking. Or a sudden waterspout.",
+      "visual": "Theory cards 2 BROKEN PUMP and 3 WATERSPOUT slide in, both stamped UNPROVEN."
+    },
+    {
+      "n": 10,
+      "caption": "The lifeboat was never found.",
+      "tts": "The lifeboat was never found.",
+      "visual": "Quiet. Empty-sea print at dusk, tiny red ? on the horizon. Held pause."
+    },
+    {
+      "n": 11,
+      "caption": "To this day, no one knows what happened on the Mary Celeste.",
+      "tts": "To this day, no one knows what happened on the Mary Celeste.",
+      "visual": "Pull back to whole folder. Red string links exhibits. Folder closes, CASE OPEN stamp, lamp flickers once."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "shared/roomtone",
+      "prompt": "quiet rain on a window at night, distant, soft room tone",
+      "duration": 8.0
+    },
+    {
+      "name": "shared/typewriter",
+      "prompt": "old manual typewriter, a short burst of key strikes",
+      "duration": 1.5
+    },
+    {
+      "name": "shared/stamp",
+      "prompt": "rubber stamp thud on paper on a wooden desk",
+      "duration": 0.6
+    },
+    {
+      "name": "shared/paper",
+      "prompt": "photograph slid across a desk, paper whoosh",
+      "duration": 0.8,
+      "lead": 0.27,
+      "gain_db": 12
+    },
+    {
+      "name": "shared/pin",
+      "prompt": "push pin pressed into cork, small click",
+      "duration": 0.5,
+      "trim": 0.4
+    },
+    {
+      "name": "shared/folder",
+      "prompt": "cardboard folder closing on a desk, soft slap",
+      "duration": 0.8,
+      "lead": 0.32
+    },
+    {
+      "name": "shared/endsting",
+      "prompt": "single low soft piano note with a long reverb tail, mysterious",
+      "duration": 2.5
+    },
+    {
+      "name": "ep01/sea",
+      "prompt": "gentle open sea, waves and creaking wooden ship, distant",
+      "duration": 5.0
+    }
+  ]
+}

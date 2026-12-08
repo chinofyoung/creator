@@ -1,0 +1,102 @@
+{
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1919, a wave swept through Boston. A wave of molasses.",
+      "tts": "In nineteen nineteen, a wave swept through Boston. A wave of molasses.",
+      "visual": "Hook. The title card slams in: ribbon \"BOSTON, 1919: A WAVE OF...\" and giant \"MOLASSES\", over a brick sunburst. Below, a glossy dark wave curls in poster style over a row of brick tenements."
+    },
+    {
+      "n": 2,
+      "caption": "It was January, in the North End. A giant steel tank held over two million gallons of it.",
+      "tts": "It was January, in the North End. A giant steel tank held over two million gallons of it.",
+      "visual": "Tag \"JAN 15, 1919 · NORTH END\" stamps in. A huge riveted tank towers over the harbor-side street and the elevated railway. A gauge reads \"2,300,000 GAL\"."
+    },
+    {
+      "n": 3,
+      "caption": "The tank leaked so badly, the company painted it brown to hide the drips.",
+      "tts": "The tank leaked so badly, the company painted it brown to hide the drips.",
+      "visual": "Close on the tank wall, with dark drips oozing from seams. A painter's roller sweeps a brown coat over them. A \"LEAKS?\" tag gets painted over."
+    },
+    {
+      "n": 4,
+      "caption": "Just after noon, it burst.",
+      "tts": "Just after noon, it burst.",
+      "visual": "Rivets pop one by one along a seam (pop, pop, pop). The tank wall splits. A white flash."
+    },
+    {
+      "n": 5,
+      "caption": "A wall of molasses, maybe twenty-five feet high, rushed down the street faster than people could run.",
+      "tts": "A wall of molasses, maybe twenty-five feet high, rushed down the street faster than people could run.",
+      "visual": "The wave roars left to right down an empty cobbled street. Tiny distant figures run ahead, far away and never caught. Speed lines."
+    },
+    {
+      "n": 6,
+      "caption": "It crushed buildings and bent the steel of the elevated railway.",
+      "tts": "It crushed buildings and bent the steel of the elevated railway.",
+      "visual": "The wave slams a wooden building flat. Then a steel trestle girder buckles and bends. A stopped train car sits on the track above."
+    },
+    {
+      "n": 7,
+      "caption": "Twenty-one people died. About a hundred and fifty were hurt.",
+      "tts": "Twenty-one people died. About a hundred and fifty were hurt.",
+      "visual": "Quiet. The street is still, drowned in dark molasses up to the doorsteps. A plain paper card reads \"21 LIVES LOST · ~150 INJURED\". No stamp, no SFX, slow fade."
+    },
+    {
+      "n": 8,
+      "caption": "In the winter cold, the molasses turned thick as glue. Rescue took days.",
+      "tts": "In the winter cold, the molasses turned thick as glue. Rescue took days.",
+      "visual": "Frost on the edges and a thermometer near freezing. Firefighters and sailors in boots wade knee-deep with ropes and lanterns. A day counter ticks."
+    },
+    {
+      "n": 9,
+      "caption": "The company blamed anarchists. The court blamed the tank.",
+      "tts": "The company blamed anarchists. The court blamed the tank.",
+      "visual": "Courtroom. A company man (suit) points at a \"BOMB?\" poster. Then the judge's gavel falls, and a blueprint of the tank is stamped \"UNSAFE\"."
+    },
+    {
+      "n": 10,
+      "caption": "The case helped change the rules. Now engineers must sign off that structures are safe.",
+      "tts": "The case helped change the rules. Now engineers must sign off that structures are safe.",
+      "visual": "An engineer at a drafting table signs a blueprint. A stamp \"CERTIFIED ENGINEER\" lands. A new, sturdy tank outline is drawn."
+    },
+    {
+      "n": 11,
+      "caption": "And for decades, locals said, on hot summer days… the North End still smelled sweet.",
+      "tts": "And for decades, locals said, on hot summer days... the North End still smelled sweet.",
+      "visual": "The same street in summer: warm mustard sunset, people strolling, gentle wavy smell lines rising from the cobbles."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "drip",
+      "prompt": "slow thick liquid drips on metal",
+      "duration": 2.0
+    },
+    {
+      "name": "rivets",
+      "prompt": "metal rivets popping like rapid gunfire, then a deep metal groan",
+      "duration": 2.5
+    },
+    {
+      "name": "wave",
+      "prompt": "huge rushing roar of a thick liquid wave, low rumble",
+      "duration": 4.0
+    },
+    {
+      "name": "crash",
+      "prompt": "wooden building collapsing and steel girder bending, groaning",
+      "duration": 2.5
+    },
+    {
+      "name": "wind",
+      "prompt": "cold winter wind, quiet and bleak",
+      "duration": 4.0
+    },
+    {
+      "name": "gavel",
+      "prompt": "single courtroom gavel strike",
+      "duration": 1.0
+    }
+  ]
+}

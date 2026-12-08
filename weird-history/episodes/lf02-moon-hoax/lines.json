@@ -1,0 +1,508 @@
+{
+  "chapters": {
+    "C": null,
+    "1": "CHAPTER ONE · THE PENNY PAPER",
+    "2": "CHAPTER TWO · SIX ARTICLES",
+    "3": "CHAPTER THREE · EVERYONE BELIEVED IT",
+    "4": "CHAPTER FOUR · THE MAN BEHIND IT"
+  },
+  "lines": [
+    {
+      "id": "C.1",
+      "chapter": "C",
+      "caption": "In the summer of 1835, a New York newspaper announced the greatest scientific discovery in history.",
+      "tts": "In the summer of eighteen thirty-five, a New York newspaper announced the greatest scientific discovery in history.",
+      "visual": "Night; a newspaper drops onto cobbles. Masthead \"THE SUN\", date \"AUGUST 25, 1835\". Push in."
+    },
+    {
+      "id": "C.2",
+      "chapter": "C",
+      "caption": "A giant telescope had been pointed at the Moon. And on the Moon, there was life.",
+      "tts": "A giant telescope had been pointed at the Moon. And on the Moon, there was life.",
+      "visual": "Headline \"GREAT ASTRONOMICAL DISCOVERIES\" dissolves up into the Moon, which fills the frame."
+    },
+    {
+      "id": "C.3",
+      "chapter": "C",
+      "caption": "Forests. Seas. Herds of animals. Unicorns.",
+      "tts": "Forests. Seas. Herds of animals. Unicorns.",
+      "visual": "Quick poster cuts, one per word."
+    },
+    {
+      "id": "C.4",
+      "chapter": "C",
+      "caption": "And people. People with wings.",
+      "tts": "And people. People with wings.",
+      "visual": "The man-bat silhouette unfolds its wings against the Moon. Hold."
+    },
+    {
+      "id": "C.5",
+      "chapter": "C",
+      "caption": "Thousands of New Yorkers believed it.",
+      "tts": "Thousands of New Yorkers believed it.",
+      "visual": "Crowds of readers with papers under lamp-light."
+    },
+    {
+      "id": "C.6",
+      "chapter": "C",
+      "caption": "None of it was true. This is the story of the newspaper that found life on the Moon, and got away with it.",
+      "tts": "None of it was true. This is the story of the newspaper that found life on the Moon, and got away with it.",
+      "visual": "DocStamp \"HOAX\" slams onto the paper, then camera pulls back."
+    },
+    {
+      "id": "1.1",
+      "chapter": "1",
+      "caption": "In the 1830s, most newspapers cost around six cents. That was a lot of money, and the papers were written for merchants and politicians.",
+      "tts": "In the eighteen thirties, most newspapers cost around six cents. That was a lot of money, and the papers were written for merchants and politicians.",
+      "visual": "1830s New York street; a gentleman with a stiff broadsheet; price tag \"6¢\". Tag \"NEW YORK, 1833\"."
+    },
+    {
+      "id": "1.2",
+      "chapter": "1",
+      "caption": "Then, in 1833, a young printer named Benjamin Day started a paper that cost just one cent. He called it The Sun.",
+      "tts": "Then, in eighteen thirty-three, a young printer named Benjamin Day started a paper that cost just one cent. He called it The Sun.",
+      "visual": "Day in his print shop; the hand press; the first masthead; \"1¢\" card flips over \"6¢\"."
+    },
+    {
+      "id": "1.3",
+      "chapter": "1",
+      "caption": "The Sun was cheap, it was lively, and it was full of crime, gossip and strange stories.",
+      "tts": "The Sun was cheap, it was lively, and it was full of crime, gossip and strange stories.",
+      "visual": "A collage of headline strips (fake, period-style)."
+    },
+    {
+      "id": "1.4",
+      "chapter": "1",
+      "caption": "Instead of waiting for subscribers, Day had boys sell it on the street, shouting the headlines.",
+      "tts": "Instead of waiting for subscribers, Day had boys sell it on the street, shouting the headlines.",
+      "visual": "Newsboys running and shouting; papers flying."
+    },
+    {
+      "id": "1.4a",
+      "chapter": "1",
+      "caption": "Its slogan was \"It Shines for All.\"",
+      "tts": "Its slogan was \"It Shines for All.\"",
+      "visual": "The masthead with its slogan beneath, a ray of light across the street."
+    },
+    {
+      "id": "1.5",
+      "chapter": "1",
+      "caption": "It worked. Within two years, The Sun was one of the most-read papers in the city. But the competition was fierce, and Day always needed a bigger story.",
+      "tts": "It worked. Within two years, The Sun was one of the most-read papers in the city. But the competition was fierce, and Day always needed a bigger story.",
+      "visual": "A circulation line climbs; rival mastheads crowd in."
+    },
+    {
+      "id": "1.6",
+      "chapter": "1",
+      "caption": "Meanwhile, on the other side of the world, the most famous astronomer in Britain was at work.",
+      "tts": "Meanwhile, on the other side of the world, the most famous astronomer in Britain was at work.",
+      "visual": "Globe spins from New York to the tip of Africa."
+    },
+    {
+      "id": "1.7",
+      "chapter": "1",
+      "caption": "Sir John Herschel had sailed to the Cape of Good Hope, in South Africa, to map the stars of the southern sky.",
+      "tts": "Sir John Herschel had sailed to the Cape of Good Hope, in South Africa, to map the stars of the southern sky.",
+      "visual": "Herschel at his telescope under the southern stars, Table Mountain silhouette. Tag \"CAPE OF GOOD HOPE, 1834\"."
+    },
+    {
+      "id": "1.8",
+      "chapter": "1",
+      "caption": "He was real, he was respected, and he was very, very far away. News from South Africa took months to reach New York.",
+      "tts": "He was real, he was respected, and he was very, very far away. News from South Africa took months to reach New York.",
+      "visual": "A slow sailing ship crosses the map; calendar pages flip."
+    },
+    {
+      "id": "1.8a",
+      "chapter": "1",
+      "caption": "And he really was busy. He had set up a twenty-one-foot telescope near Cape Town, and he was not reading New York papers.",
+      "tts": "And he really was busy. He had set up a twenty-one-foot telescope near Cape Town, and he was not reading New York papers.",
+      "visual": "Herschel's telescope under the stars, a stack of unread mail at his feet."
+    },
+    {
+      "id": "1.9",
+      "chapter": "1",
+      "caption": "Which made him perfect.",
+      "tts": "Which made him perfect.",
+      "visual": "Hold on Herschel, then a tiny pencil appears over him."
+    },
+    {
+      "id": "2.1",
+      "chapter": "2",
+      "caption": "On August 25th, 1835, The Sun printed the first article.",
+      "tts": "On August twenty-fifth, eighteen thirty-five, The Sun printed the first article.",
+      "visual": "Page 1, dated."
+    },
+    {
+      "id": "2.1a",
+      "chapter": "2",
+      "caption": "Four days earlier, a small notice on page two had promised something remarkable from Scotland.",
+      "tts": "Four days earlier, a small notice on page two had promised something remarkable from Scotland.",
+      "visual": "Page 2 of Aug 21, a tiny teaser item circled in mustard."
+    },
+    {
+      "id": "2.2",
+      "chapter": "2",
+      "caption": "It said it was reprinted from a respected Scottish science journal, and written by Herschel's assistant, a Dr Andrew Grant.",
+      "tts": "It said it was reprinted from a respected Scottish science journal, and written by Herschel's assistant, a Doctor Andrew Grant.",
+      "visual": "Byline \"DR. ANDREW GRANT\"; \"EDINBURGH JOURNAL OF SCIENCE\" stamp."
+    },
+    {
+      "id": "2.3",
+      "chapter": "2",
+      "caption": "The journal had actually stopped publishing a few years before. And Dr Grant did not exist.",
+      "tts": "The journal had actually stopped publishing a few years before. And Dr Grant did not exist.",
+      "visual": "The journal cover fades out, and the Grant portrait is an empty silhouette with \"?\"."
+    },
+    {
+      "id": "2.4",
+      "chapter": "2",
+      "caption": "The first day was all about the telescope. Its main lens, the paper said, was twenty-four feet across and weighed nearly seven tons.",
+      "tts": "The first day was all about the telescope. Its main lens, the paper said, was twenty-four feet across and weighed nearly seven tons.",
+      "visual": "Telescope diagram, a giant lens with men for scale; tag \"24 FT\"."
+    },
+    {
+      "id": "2.4a",
+      "chapter": "2",
+      "caption": "All six articles together ran to about seventeen thousand words. That is a very long way to get a unicorn onto the front page.",
+      "tts": "All six articles together ran to about seventeen thousand words. That is a very long way to get a unicorn onto the front page.",
+      "visual": "Six page strips stacked, a word counter ticking up. Tag \"17,000 WORDS\"."
+    },
+    {
+      "id": "2.5",
+      "chapter": "2",
+      "caption": "It was so powerful it could see objects on the Moon not much more than eighteen inches wide.",
+      "tts": "It was so powerful it could see objects on the Moon not much more than eighteen inches wide.",
+      "visual": "Magnifying sweep into the lunar surface."
+    },
+    {
+      "id": "2.6",
+      "chapter": "2",
+      "caption": "On the second day, the discoveries began.",
+      "tts": "On the second day, the discoveries began.",
+      "visual": "Page 2, dated Aug 26."
+    },
+    {
+      "id": "2.7",
+      "chapter": "2",
+      "caption": "First, dark red flowers. Then forests, and an ocean with white waves breaking on a beach.",
+      "tts": "First, dark red flowers. Then forests, and an ocean with white waves breaking on a beach.",
+      "visual": "Moon landscape poster; waves animate."
+    },
+    {
+      "id": "2.8",
+      "chapter": "2",
+      "caption": "Then animals: brown, bison-like creatures, and a bluish, goat-sized creature with a single horn. A unicorn.",
+      "tts": "Then animals: brown, bison-like creatures, and a bluish, goat-sized creature with a single horn. A unicorn.",
+      "visual": "Moon bison and unicorn graze; the unicorn turns its head."
+    },
+    {
+      "id": "2.9",
+      "chapter": "2",
+      "caption": "On the third day, readers met beavers. Beavers that walked on two legs, carried their babies in their arms, and lived in huts with smoke coming out of the chimneys.",
+      "tts": "On the third day, readers met beavers. Beavers that walked on two legs, carried their babies in their arms, and lived in huts with smoke coming out of the chimneys.",
+      "visual": "Page 3, then the biped beaver village with chimney smoke."
+    },
+    {
+      "id": "2.10",
+      "chapter": "2",
+      "caption": "Which meant, the paper reasoned, that they had fire.",
+      "tts": "Which meant, the paper reasoned, that they had fire.",
+      "visual": "Zoom on a chimney; the smoke curls."
+    },
+    {
+      "id": "2.11",
+      "chapter": "2",
+      "caption": "And then, on the fourth day, came the big one.",
+      "tts": "And then, on the fourth day, came the big one.",
+      "visual": "Page 4; the type darkens and the headline is larger."
+    },
+    {
+      "id": "2.12",
+      "chapter": "2",
+      "caption": "Creatures about four feet tall, covered in short copper-coloured hair, with wings like a bat's.",
+      "tts": "Creatures about four feet tall, covered in short copper-coloured hair, with wings like a bat's.",
+      "visual": "Man-bat full reveal; the wings spread."
+    },
+    {
+      "id": "2.13",
+      "chapter": "2",
+      "caption": "They walked upright, they seemed to talk to each other, and they waved their hands as they spoke.",
+      "tts": "They walked upright, they seemed to talk to each other, and they waved their hands as they spoke.",
+      "visual": "Two man-bats \"conversing\" with gestures."
+    },
+    {
+      "id": "2.14",
+      "chapter": "2",
+      "caption": "The scientists, the paper said, gave them a Latin name: Vespertilio-homo. The man-bat.",
+      "tts": "The scientists, the paper said, gave them a Latin name: Vespertilio-homo. The man-bat.",
+      "visual": "A specimen-label card \"VESPERTILIO-HOMO\"; DocStamp \"MAN-BAT\"."
+    },
+    {
+      "id": "2.15",
+      "chapter": "2",
+      "caption": "On the fifth day, a temple. A great temple, apparently of polished sapphire, with a roof of yellow metal.",
+      "tts": "On the fifth day, a temple. A great temple, apparently of polished sapphire, with a roof of yellow metal.",
+      "visual": "Page 5; the sapphire temple glows."
+    },
+    {
+      "id": "2.16",
+      "chapter": "2",
+      "caption": "On the sixth and final day, the paper described an even finer race of man-bats living near the temple, peacefully eating fruit.",
+      "tts": "On the sixth and final day, the paper described an even finer race of man-bats living near the temple, peacefully eating fruit.",
+      "visual": "Page 6; man-bats in an orchard."
+    },
+    {
+      "id": "2.17",
+      "chapter": "2",
+      "caption": "And there was one more convenient detail.",
+      "tts": "And there was one more convenient detail.",
+      "visual": "Hold on the telescope."
+    },
+    {
+      "id": "2.18",
+      "chapter": "2",
+      "caption": "At one point, the paper said, the great lens had been left facing the Sun. It focused the sunlight, and burned a hole fifteen feet around in the observatory.",
+      "tts": "At one point, the paper said, the great lens had been left facing the Sun. It focused the sunlight, and burned a hole fifteen feet around in the observatory.",
+      "visual": "The sun ray focuses; a flame; a burned hole; smoke drifts across the telescope."
+    },
+    {
+      "id": "2.19",
+      "chapter": "2",
+      "caption": "Then the articles simply stopped. And from New York, there was no way to check any of it.",
+      "tts": "Then the articles simply stopped. And from New York, there was no way to check any of it.",
+      "visual": "The smoke clears; the last page is folded shut."
+    },
+    {
+      "id": "3.1",
+      "chapter": "3",
+      "caption": "New York went wild.",
+      "tts": "New York went wild.",
+      "visual": "Street crowds, newsboys swarmed."
+    },
+    {
+      "id": "3.2",
+      "chapter": "3",
+      "caption": "Crowds gathered outside The Sun's office for the latest edition. Other newspapers reprinted the story, and some praised it as a triumph of science.",
+      "tts": "Crowds gathered outside The Sun's office for the latest edition. Other newspapers reprinted the story, and some praised it as a triumph of science.",
+      "visual": "The Sun's office front, then rival papers printing \"MOON\" headlines."
+    },
+    {
+      "id": "3.3",
+      "chapter": "3",
+      "caption": "The Sun boasted that it now sold more copies than any newspaper in the world. It had been making that boast for weeks.",
+      "tts": "The Sun boasted that it now sold more copies than any newspaper in the world. It had been making that boast for weeks.",
+      "visual": "Circulation chart, the line roughly flat; Tag \"THE SUN CLAIMED\"."
+    },
+    {
+      "id": "3.4",
+      "chapter": "3",
+      "caption": "It printed the series as a pamphlet, which was said to have sold tens of thousands. Prints of the man-bats went on sale.",
+      "tts": "It printed the series as a pamphlet, which was said to have sold tens of thousands. Prints of the man-bats went on sale.",
+      "visual": "Pamphlet stack; a print shop window with man-bat lithographs."
+    },
+    {
+      "id": "3.5",
+      "chapter": "3",
+      "caption": "Why did so many people believe it? Partly because it sounded like real science. It was full of measurements, technical details and real scientists' names.",
+      "tts": "Why did so many people believe it? Partly because it sounded like real science. It was full of measurements, technical details and real scientists' names.",
+      "visual": "Page detail: dense columns, numbers highlighted."
+    },
+    {
+      "id": "3.6",
+      "chapter": "3",
+      "caption": "And partly because some respected writers of the time really did believe other worlds were inhabited. The Scottish author Thomas Dick, a bestseller on both sides of the Atlantic, argued that every planet was.",
+      "tts": "And partly because some respected writers of the time really did believe other worlds were inhabited. The Scottish author Thomas Dick, a bestseller on both sides of the Atlantic, argued that every planet was.",
+      "visual": "A book \"THE CHRISTIAN PHILOSOPHER\" (period-style) with lit planets, no number."
+    },
+    {
+      "id": "3.7",
+      "chapter": "3",
+      "caption": "The story goes that some professors from Yale came to New York to see the original Scottish journal, and were sent from office to office until they gave up. It's a great story, but historians doubt the details.",
+      "tts": "The story goes that some professors from Yale came to New York to see the original Scottish journal, and were sent from office to office until they gave up. It's a great story, but historians doubt the details.",
+      "visual": "Two professors bounced between doors; Tag \"THE STORY GOES\"."
+    },
+    {
+      "id": "3.8",
+      "chapter": "3",
+      "caption": "Not everyone was fooled. Rival editors smelled a rat, especially one newspaper that had just been started that year: the New York Herald.",
+      "tts": "Not everyone was fooled. Rival editors smelled a rat, especially one newspaper that had just been started that year: the New York Herald.",
+      "visual": "Herald masthead; its editor scowling at The Sun."
+    },
+    {
+      "id": "4.1",
+      "chapter": "4",
+      "caption": "The man who wrote it was a writer at The Sun named Richard Adams Locke.",
+      "tts": "The man who wrote it was a writer at The Sun named Richard Adams Locke.",
+      "visual": "Locke at his desk, quill, by lamplight."
+    },
+    {
+      "id": "4.2",
+      "chapter": "4",
+      "caption": "Locke was a well-educated Englishman, and he knew enough real astronomy to make it all sound convincing.",
+      "tts": "Locke was a well-educated Englishman, and he knew enough real astronomy to make it all sound convincing.",
+      "visual": "Locke with star charts and books."
+    },
+    {
+      "id": "4.3",
+      "chapter": "4",
+      "caption": "Within days, rival papers were calling it a hoax, and the Herald pointed the finger at Locke. The story goes that he later admitted it over drinks to a reporter from another paper.",
+      "tts": "Within days, rival papers were calling it a hoax, and the Herald pointed the finger at Locke. The story goes that he later admitted it over drinks to a reporter from another paper.",
+      "visual": "A tavern table; the rival reporter's notebook; \"HOAX!\" headline."
+    },
+    {
+      "id": "4.3a",
+      "chapter": "4",
+      "caption": "Locke himself only admitted it in public in eighteen forty, in a letter to a weekly paper.",
+      "tts": "Locke himself only admitted it in public in eighteen forty, in a letter to a weekly paper.",
+      "visual": "A letter slides across a desk, sealed, then opened."
+    },
+    {
+      "id": "4.3b",
+      "chapter": "4",
+      "caption": "He said it was meant as satire, aimed at the astronomers who loved to speculate about life on other worlds.",
+      "tts": "He said it was meant as satire, aimed at the astronomers who loved to speculate about life on other worlds.",
+      "visual": "Locke writing the letter, a telescope cartoon in the margin."
+    },
+    {
+      "id": "4.4",
+      "chapter": "4",
+      "caption": "And The Sun? It never retracted the story, and it never really apologised.",
+      "tts": "And The Sun? It never retracted the story, and it never really apologised.",
+      "visual": "The Sun page, a small item; the readers shrug and laugh."
+    },
+    {
+      "id": "4.5",
+      "chapter": "4",
+      "caption": "People were amused, and The Sun stayed one of the most popular papers in New York.",
+      "tts": "People were amused, and The Sun stayed one of the most popular papers in New York.",
+      "visual": "Circulation line roughly level."
+    },
+    {
+      "id": "4.6",
+      "chapter": "4",
+      "caption": "One person who did mind was a young writer named Edgar Allan Poe.",
+      "tts": "One person who did mind was a young writer named Edgar Allan Poe.",
+      "visual": "Poe at his desk, glowering."
+    },
+    {
+      "id": "4.7",
+      "chapter": "4",
+      "caption": "That summer, Poe had published his own story about a trip to the Moon. He later claimed Locke had stolen his idea.",
+      "tts": "That summer, Poe had published his own story about a trip to the Moon. He later claimed Locke had stolen his idea.",
+      "visual": "Poe's magazine story, a balloon to the Moon."
+    },
+    {
+      "id": "4.8",
+      "chapter": "4",
+      "caption": "Nine years later, Poe got his own hoax printed in the very same newspaper: a fake story about a balloon crossing the Atlantic in three days.",
+      "tts": "Nine years later, Poe got his own hoax printed in the very same newspaper: a fake story about a balloon crossing the Atlantic in three days.",
+      "visual": "The Sun page \"THE ATLANTIC CROSSED IN THREE DAYS!\"; a balloon. Tag \"1844\"."
+    },
+    {
+      "id": "4.8a",
+      "chapter": "4",
+      "caption": "The Sun printed a correction two days later. It said it was inclined to think the report was wrong.",
+      "tts": "The Sun printed a correction two days later. It said it was inclined to think the report was wrong.",
+      "visual": "A small correction notice beneath the balloon."
+    },
+    {
+      "id": "4.9",
+      "chapter": "4",
+      "caption": "And Herschel himself? When the news reached him in South Africa, he's said to have found it funny, at first.",
+      "tts": "And Herschel himself? When the news reached him in South Africa, he's said to have found it funny, at first.",
+      "visual": "Herschel reading the pamphlet at the Cape, smiling."
+    },
+    {
+      "id": "4.10",
+      "chapter": "4",
+      "caption": "Later, he got rather tired of people asking him about the man-bats.",
+      "tts": "Later, he got rather tired of people asking him about the man-bats.",
+      "visual": "Letters pile up on his desk; he sighs."
+    },
+    {
+      "id": "4.10a",
+      "chapter": "4",
+      "caption": "When Locke died in eighteen seventy-one, the paper's own obituary called the hoax one of the most successful scientific jokes ever published.",
+      "tts": "When Locke died in eighteen seventy-one, the paper's own obituary called the hoax one of the most successful scientific jokes ever published.",
+      "visual": "A black-bordered obituary column, the Moon in the corner."
+    },
+    {
+      "id": "4.11",
+      "chapter": "4",
+      "caption": "The Great Moon Hoax was one of the first big media hoaxes. A story that spread faster than anyone could check it, because it was exciting, and because it sounded official.",
+      "tts": "The Great Moon Hoax was one of the first big media hoaxes. A story that spread faster than anyone could check it, because it was exciting, and because it sounded official.",
+      "visual": "The masthead with the presses spinning; the paper multiplies across the frame."
+    },
+    {
+      "id": "4.12",
+      "chapter": "4",
+      "caption": "Nearly two hundred years later, that part hasn't changed at all.",
+      "tts": "Nearly two hundred years later, that part hasn't changed at all.",
+      "visual": "Final: the Moon rises over the city rooftops, quiet, no creatures. Camera rises."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "newsboys",
+      "prompt": "distant street crowd of newsboys shouting wordlessly, indistinct excited voices echoing on a cobbled 1830s city street, hurried footsteps, no intelligible words, no music",
+      "duration": 8
+    },
+    {
+      "name": "crank",
+      "prompt": "slow heavy brass telescope crank turning, geared mechanism ratcheting and creaking, wood and metal, steady",
+      "duration": 5
+    },
+    {
+      "name": "fire",
+      "prompt": "sudden whoosh of fire igniting and crackling, flames roaring up then settling into a crackle, a burning building",
+      "duration": 5
+    },
+    {
+      "name": "night",
+      "prompt": "quiet night ambience in a sleeping nineteenth-century city, crickets, a distant dog, soft breeze, no music",
+      "duration": 15
+    },
+    {
+      "name": "tavern",
+      "prompt": "low murmur of an old tavern, indistinct conversation, glasses and tankards clinking, a crackling fireplace, no intelligible words, no music",
+      "duration": 10
+    },
+    {
+      "name": "wonder",
+      "prompt": "soft magical celesta twinkle, a gentle rising glissando of tiny bells, wonder, one shimmering phrase that fades out",
+      "duration": 3
+    }
+  ],
+  "reusedSfx": {
+    "lf01": [
+      "stamp",
+      "whoosh",
+      "crowd",
+      "press",
+      "pages",
+      "quill",
+      "slam",
+      "ding",
+      "seawaves",
+      "ship"
+    ]
+  },
+  "music": [
+    {
+      "name": "bed-parlour",
+      "length_ms": 150000,
+      "prompt": "Instrumental only. Wry, light 1830s parlour chamber music: pianoforte, plucked strings and a small string ensemble, gently mischievous and deadpan, understated steady tempo, playful pizzicato, quiet documentary underscore, loopable, no vocals, no drums."
+    },
+    {
+      "name": "bed-wonder",
+      "length_ms": 90000,
+      "prompt": "Instrumental only. Dreamy sense of wonder: music box and celesta with soft sustained strings and harp, slow floating melody, shimmering and magical, gently mysterious like gazing at the Moon, loopable, no vocals, no drums."
+    },
+    {
+      "name": "sting-short",
+      "length_ms": 3000,
+      "prompt": "Instrumental only. Very short period orchestral sting, about two and a half seconds: a quick bright strings and brass flourish resolving to a soft chord that decays naturally to silence, historical documentary title card, no vocals."
+    }
+  ]
+}

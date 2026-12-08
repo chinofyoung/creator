@@ -1,0 +1,359 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1852,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In December 1900, three lighthouse keepers vanished from a tiny Scottish island.",
+      "vo": "ep04/vo/01.wav",
+      "voDurationSec": 5.457,
+      "startFrame": 0,
+      "durationInFrames": 181,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 3,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 27,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 67,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 141,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "The Flannan Isles lighthouse stood on a lonely rock off the west coast of Scotland.",
+      "vo": "ep04/vo/02.wav",
+      "voDurationSec": 4.753,
+      "startFrame": 181,
+      "durationInFrames": 151,
+      "voStartFrame": 181,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 184,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 211,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 241,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 271,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "Three men kept the light: James Ducat, Thomas Marshall, and Donald MacArthur.",
+      "vo": "ep04/vo/03.wav",
+      "voDurationSec": 5.406,
+      "startFrame": 332,
+      "durationInFrames": 170,
+      "voStartFrame": 332,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 332,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 341,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 389,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 424,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 457,
+          "volume": 0.6,
+          "endFrame": 498
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "On December 15th, a passing ship noticed the light was out.",
+      "vo": "ep04/vo/04.wav",
+      "voDurationSec": 3.7,
+      "startFrame": 502,
+      "durationInFrames": 119,
+      "voStartFrame": 502,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 502,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 544,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "Storms kept the relief boat away until December 26th.",
+      "vo": "ep04/vo/05.wav",
+      "voDurationSec": 3.661,
+      "startFrame": 621,
+      "durationInFrames": 118,
+      "voStartFrame": 621,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 621,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 675,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 681,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "The station was empty. The clock had stopped. The fire hadn't been lit for days.",
+      "vo": "ep04/vo/06.wav",
+      "voDurationSec": 5.512,
+      "startFrame": 739,
+      "durationInFrames": 173,
+      "voStartFrame": 739,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 739,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 748,
+          "volume": 0.6
+        },
+        {
+          "file": "ep04/sfx/clock.wav",
+          "atFrame": 783,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 796,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "Two sets of oilskins were gone. One was still hanging on its hook.",
+      "vo": "ep04/vo/07.wav",
+      "voDurationSec": 4.208,
+      "startFrame": 912,
+      "durationInFrames": 149,
+      "voStartFrame": 912,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 912,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 927,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1011,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "caption": "At the west landing, railings were bent, and a heavy box had been torn from high on the cliff.",
+      "vo": "ep04/vo/08.wav",
+      "voDurationSec": 5.536,
+      "startFrame": 1061,
+      "durationInFrames": 174,
+      "voStartFrame": 1061,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1061,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1100,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1185,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "No bodies were ever found.",
+      "vo": "ep04/vo/09.wav",
+      "voDurationSec": 1.894,
+      "startFrame": 1235,
+      "durationInFrames": 65,
+      "voStartFrame": 1235,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1235,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1241,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "The official report said a huge wave swept them away. Others think one man fell, and the others were lost trying to save him.",
+      "vo": "ep04/vo/10.wav",
+      "voDurationSec": 7.593,
+      "startFrame": 1300,
+      "durationInFrames": 248,
+      "voStartFrame": 1300,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1300,
+          "volume": 0.8
+        },
+        {
+          "file": "ep04/sfx/wave.wav",
+          "atFrame": 1357,
+          "volume": 0.5
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1397,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1417,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1529,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "The light still shines today. But no one knows what happened to the keepers of Flannan Isles.",
+      "vo": "ep04/vo/11.wav",
+      "voDurationSec": 5.654,
+      "startFrame": 1548,
+      "durationInFrames": 214,
+      "voStartFrame": 1548,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1548,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1623,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/folder.wav",
+          "atFrame": 1668,
+          "volume": 0.9
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1719,
+          "volume": 1.0
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1762,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "shared/sfx/endsting.wav",
+        "atFrame": 1768,
+        "volume": 0.7
+      }
+    ]
+  },
+  "ambient": [
+    {
+      "file": "ep04/sfx/storm.wav",
+      "startFrame": 0,
+      "durationInFrames": 181,
+      "volume": 0.25,
+      "loop": true
+    },
+    {
+      "file": "ep04/sfx/storm.wav",
+      "startFrame": 621,
+      "durationInFrames": 118,
+      "volume": 0.25,
+      "loop": true
+    },
+    {
+      "file": "ep04/sfx/storm.wav",
+      "startFrame": 1061,
+      "durationInFrames": 239,
+      "volume": 0.25,
+      "loop": true
+    }
+  ]
+}

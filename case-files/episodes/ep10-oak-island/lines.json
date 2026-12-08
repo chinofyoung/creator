@@ -1,0 +1,131 @@
+{
+  "voice": {
+    "id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "caption": "For over 150 years, people have dug for treasure on one small island. None has ever been found.",
+      "tts": "For over a hundred and fifty years, people have dug for treasure on one small island. None has ever been found.",
+      "visual": "Hook. Typed \"STILL UNSOLVED · CASE 10\". Stencil title \"THE MONEY PIT\" thuds in. A print of a wooded island in fog slides in, and the UNSOLVED stamp lands."
+    },
+    {
+      "n": 2,
+      "caption": "It's Oak Island, in Mahone Bay, Nova Scotia.",
+      "tts": "It's Oak Island, in Mahone Bay, Nova Scotia.",
+      "visual": "The tab types \"CASE NO. 1795 · OAK ISLAND\". A map print of Nova Scotia's south shore with a built-in ring on the island. Typed tag \"MAHONE BAY · NOVA SCOTIA\"."
+    },
+    {
+      "n": 3,
+      "caption": "The story goes that in 1795, a teenager found a strange hollow, and started digging.",
+      "tts": "The story goes that in seventeen ninety-five, a teenager found a strange hollow, and started digging.",
+      "visual": "A print of a lone oak above a shallow depression. Typed tag \"THE STORY · 1795\". Keyword \"STORY\"."
+    },
+    {
+      "n": 4,
+      "caption": "Legend says diggers hit logs every ten feet, and a stone carved with strange symbols.",
+      "tts": "Legend says diggers hit logs every ten feet, and a stone carved with strange symbols.",
+      "visual": "A cross-section print of a shaft with log layers at intervals, and a stone slab with abstract marks. Keyword \"LEGEND\"."
+    },
+    {
+      "n": 5,
+      "caption": "But the first written accounts came decades later, and that stone is long lost.",
+      "tts": "But the first written accounts came decades later, and that stone is long lost.",
+      "visual": "A typed slip \"FIRST PRINTED ACCOUNTS · 1850s–60s\". An UNVERIFIED stamp lands just after \"lost\". Keyword \"DECADES\"."
+    },
+    {
+      "n": 6,
+      "caption": "On record: from the mid-1800s, crew after crew dug into the Money Pit.",
+      "tts": "On record: from the mid eighteen hundreds, crew after crew dug into the Money Pit.",
+      "visual": "A print of a wooden headframe over a shaft, with spoil heaps. Typed tag \"1861 · 1866 · 1909 · …\". Keyword \"RECORD\"."
+    },
+    {
+      "n": 7,
+      "caption": "And again and again, seawater flooded in.",
+      "tts": "And again and again, seawater flooded in.",
+      "visual": "A shaft cross-section print with water rising. Red marker \"WHY?\". Keyword \"FLOODED\"."
+    },
+    {
+      "n": 8,
+      "caption": "Even a young Franklin Roosevelt joined a dig in 1909.",
+      "tts": "Even a young Franklin Roosevelt joined a dig in nineteen oh nine.",
+      "visual": "Typed card \"OLD GOLD SALVAGE GROUP · 1909 · F. D. ROOSEVELT\". Red string to the headframe print. No portrait."
+    },
+    {
+      "n": 9,
+      "caption": "Some believe something was buried below. Others suspect a natural sinkhole, fed by the tides.",
+      "tts": "Some believe something was buried below. Others suspect a natural sinkhole, fed by the tides.",
+      "visual": "Two theory cards: \"THEORY 1 · SOMETHING BURIED\" and \"THEORY 2 · A NATURAL SINKHOLE\" with a small cavity print. Each is stamped \"UNPROVEN\" just after its phrase."
+    },
+    {
+      "n": 10,
+      "caption": "A 1995 study suggested the flooding was natural, and found no sign of man-made tunnels.",
+      "tts": "A nineteen ninety-five study suggested the flooding was natural, and found no sign of man-made tunnels.",
+      "visual": "A typed slip \"1995 STUDY · WOODS HOLE\". A NO TUNNELS stamp lands just after \"tunnels\"."
+    },
+    {
+      "n": 11,
+      "caption": "The digging goes on. But no one knows what, if anything, lies at the bottom.",
+      "tts": "The digging goes on. But no one knows what, if anything, lies at the bottom.",
+      "visual": "Pull back to the folder with all exhibits strung together. The folder closes, and CASE OPEN lands just after \"bottom\"."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "shared/roomtone",
+      "prompt": "quiet rain on a window at night, distant, soft room tone",
+      "duration": 8.0
+    },
+    {
+      "name": "shared/typewriter",
+      "prompt": "old manual typewriter, a short burst of key strikes",
+      "duration": 1.5
+    },
+    {
+      "name": "shared/stamp",
+      "prompt": "rubber stamp thud on paper on a wooden desk",
+      "duration": 0.6
+    },
+    {
+      "name": "shared/paper",
+      "prompt": "photograph slid across a desk, paper whoosh",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/pin",
+      "prompt": "push pin pressed into cork, small click",
+      "duration": 0.5,
+      "trim": 0.4
+    },
+    {
+      "name": "shared/folder",
+      "prompt": "cardboard folder closing on a desk, soft slap",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/endsting",
+      "prompt": "single low soft piano note with a long reverb tail, mysterious",
+      "duration": 2.5
+    },
+    {
+      "name": "ep10/surf",
+      "prompt": "gentle Atlantic surf on a wooded island shore, light wind in trees, steady, continuous, loopable",
+      "duration": 5.0
+    },
+    {
+      "name": "ep10/shovel",
+      "prompt": "a few strokes of a spade digging into earth and gravel",
+      "duration": 2.0,
+      "lead": 0,
+      "gain_db": -7.2
+    },
+    {
+      "name": "ep10/flood",
+      "prompt": "water gushing and rushing into a deep stone shaft",
+      "duration": 2.0,
+      "lead": 0,
+      "gain_db": -14
+    }
+  ]
+}

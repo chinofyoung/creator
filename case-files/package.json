@@ -1,0 +1,53 @@
+{
+  "name": "case-files",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Case Files (working name): real unsolved mysteries, noir case-file style test",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "still:hook": "remotion still src/index.ts NoirHook docs/screenshots/noir-style-hook.png",
+    "still:beat": "remotion still src/index.ts NoirBeat docs/screenshots/noir-style-beat.png",
+    "still:kit": "remotion still src/index.ts KitSheet docs/screenshots/kit-sheet.png",
+    "still:kit02": "remotion still src/index.ts KitSheetEp02 docs/screenshots/kit-sheet-ep02.png",
+    "still:kit03": "remotion still src/index.ts KitSheetEp03 docs/screenshots/kit-sheet-ep03.png",
+    "still:kit04": "remotion still src/index.ts KitSheetEp04 docs/screenshots/kit-sheet-ep04.png",
+    "still:kit05": "remotion still src/index.ts KitSheetEp05 docs/screenshots/kit-sheet-ep05.png",
+    "still:kit06": "remotion still src/index.ts KitSheetEp06 docs/screenshots/kit-sheet-ep06.png",
+    "still:kit07": "remotion still src/index.ts KitSheetEp07 docs/screenshots/kit-sheet-ep07.png",
+    "still:kit08": "remotion still src/index.ts KitSheetEp08 docs/screenshots/kit-sheet-ep08.png",
+    "still:kit09": "remotion still src/index.ts KitSheetEp09 docs/screenshots/kit-sheet-ep09.png",
+    "still:kit10": "remotion still src/index.ts KitSheetEp10 docs/screenshots/kit-sheet-ep10.png",
+    "stills:ep01": "node scripts/render_beat_stills.mjs ep01",
+    "stills:ep02": "node scripts/render_beat_stills.mjs ep02",
+    "stills:ep03": "node scripts/render_beat_stills.mjs ep03",
+    "stills:ep04": "node scripts/render_beat_stills.mjs ep04",
+    "stills:ep05": "node scripts/render_beat_stills.mjs ep05",
+    "stills:ep06": "node scripts/render_beat_stills.mjs ep06",
+    "stills:ep07": "node scripts/render_beat_stills.mjs ep07",
+    "stills:ep08": "node scripts/render_beat_stills.mjs ep08",
+    "stills:ep09": "node scripts/render_beat_stills.mjs ep09",
+    "stills:ep10": "node scripts/render_beat_stills.mjs ep10",
+    "render:ep01": "remotion render src/index.ts Ep01 out/ep01-mary-celeste.mp4 --codec=h264",
+    "render:ep02": "remotion render src/index.ts Ep02 out/ep02-roanoke.mp4 --codec=h264",
+    "render:ep03": "remotion render src/index.ts Ep03 out/ep03-voynich.mp4 --codec=h264",
+    "render:ep04": "remotion render src/index.ts Ep04 out/ep04-flannan-isles.mp4 --codec=h264",
+    "render:ep05": "remotion render src/index.ts Ep05 out/ep05-db-cooper.mp4 --codec=h264",
+    "render:ep06": "remotion render src/index.ts Ep06 out/ep06-wow-signal.mp4 --codec=h264",
+    "render:ep07": "remotion render src/index.ts Ep07 out/ep07-amelia-earhart.mp4 --codec=h264",
+    "render:ep08": "remotion render src/index.ts Ep08 out/ep08-max-headroom.mp4 --codec=h264",
+    "render:ep09": "remotion render src/index.ts Ep09 out/ep09-kryptos.mp4 --codec=h264",
+    "render:ep10": "remotion render src/index.ts Ep10 out/ep10-oak-island.mp4 --codec=h264"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "5.9.3"
+  }
+}

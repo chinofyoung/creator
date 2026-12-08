@@ -1,0 +1,183 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1779,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1859, America and Britain almost went to war. Over a pig.",
+      "vo": "ep08/vo/01.wav",
+      "voDurationSec": 5.825,
+      "startFrame": 0,
+      "durationInFrames": 190,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "ep08/sfx/slam.wav",
+          "atFrame": 2
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "On San Juan Island, between Canada and Washington, both countries claimed the land.",
+      "vo": "ep08/vo/02.wav",
+      "voDurationSec": 5.388,
+      "startFrame": 190,
+      "durationInFrames": 168,
+      "voStartFrame": 190,
+      "sfx": [
+        {
+          "file": "ep08/sfx/stamp.wav",
+          "atFrame": 202
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "One day, an American farmer found a British pig eating his potatoes.",
+      "vo": "ep08/vo/03.wav",
+      "voDurationSec": 4.659,
+      "startFrame": 358,
+      "durationInFrames": 146,
+      "voStartFrame": 358,
+      "sfx": [
+        {
+          "file": "ep08/sfx/oink.wav",
+          "atFrame": 454
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "So he shot it.",
+      "vo": "ep08/vo/04.wav",
+      "voDurationSec": 1.263,
+      "startFrame": 504,
+      "durationInFrames": 59,
+      "voStartFrame": 504,
+      "sfx": [
+        {
+          "file": "ep08/sfx/bang.wav",
+          "atFrame": 520
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "He offered ten dollars. The pig's owner wanted a hundred.",
+      "vo": "ep08/vo/05.wav",
+      "voDurationSec": 3.739,
+      "startFrame": 563,
+      "durationInFrames": 119,
+      "voStartFrame": 563,
+      "sfx": [
+        {
+          "file": "ep08/sfx/coins.wav",
+          "atFrame": 581
+        },
+        {
+          "file": "ep08/sfx/stamp.wav",
+          "atFrame": 649
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "Soon, American soldiers landed on the island. The British sent warships.",
+      "vo": "ep08/vo/06.wav",
+      "voDurationSec": 5.08,
+      "startFrame": 682,
+      "durationInFrames": 159,
+      "voStartFrame": 682,
+      "sfx": [
+        {
+          "file": "ep08/sfx/drums.wav",
+          "atFrame": 727
+        },
+        {
+          "file": "ep08/sfx/ships.wav",
+          "atFrame": 811,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "Before long, hundreds of troops faced five warships and some two thousand men.",
+      "vo": "ep08/vo/07.wav",
+      "voDurationSec": 5.436,
+      "startFrame": 841,
+      "durationInFrames": 170,
+      "voStartFrame": 841,
+      "sfx": []
+    },
+    {
+      "n": 8,
+      "caption": "But the British admiral refused to fire. He wasn't starting a war over a pig.",
+      "vo": "ep08/vo/08.wav",
+      "voDurationSec": 5.303,
+      "startFrame": 1011,
+      "durationInFrames": 166,
+      "voStartFrame": 1011,
+      "sfx": []
+    },
+    {
+      "n": 9,
+      "caption": "So both sides stayed… for twelve years. And mostly got along, sharing holidays and sports.",
+      "vo": "ep08/vo/09.wav",
+      "voDurationSec": 7.288,
+      "startFrame": 1177,
+      "durationInFrames": 225,
+      "voStartFrame": 1177,
+      "sfx": [
+        {
+          "file": "ep08/sfx/toast.wav",
+          "atFrame": 1312
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "In the end, the German Kaiser settled it. The islands went to America.",
+      "vo": "ep08/vo/10.wav",
+      "voDurationSec": 4.703,
+      "startFrame": 1402,
+      "durationInFrames": 148,
+      "voStartFrame": 1402,
+      "sfx": [
+        {
+          "file": "ep08/sfx/stamp.wav",
+          "atFrame": 1513
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "Total casualties of the Pig War? One pig.",
+      "vo": "ep08/vo/11.wav",
+      "voDurationSec": 3.211,
+      "startFrame": 1550,
+      "durationInFrames": 139,
+      "voStartFrame": 1550,
+      "sfx": [
+        {
+          "file": "ep08/sfx/ding.wav",
+          "atFrame": 1648,
+          "volume": 0.5
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1689,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "ep08/sfx/ding.wav",
+        "atFrame": 1695
+      }
+    ]
+  }
+}

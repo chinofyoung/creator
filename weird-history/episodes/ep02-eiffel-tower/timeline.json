@@ -1,0 +1,171 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1936,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1925, a man sold the Eiffel Tower. Then he sold it again.",
+      "vo": "ep02/vo/01.wav",
+      "voDurationSec": 5.857,
+      "startFrame": 0,
+      "durationInFrames": 191,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "ep02/sfx/slam.wav",
+          "atFrame": 2
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "His name was Victor Lustig. He was a con man.",
+      "vo": "ep02/vo/02.wav",
+      "voDurationSec": 3.536,
+      "startFrame": 191,
+      "durationInFrames": 113,
+      "voStartFrame": 191,
+      "sfx": [
+        {
+          "file": "ep02/sfx/stamp.wav",
+          "atFrame": 203
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "He read in the paper that the tower was rusting, and cost a fortune to repair.",
+      "vo": "ep02/vo/03.wav",
+      "voDurationSec": 4.726,
+      "startFrame": 304,
+      "durationInFrames": 148,
+      "voStartFrame": 304,
+      "sfx": [
+        {
+          "file": "ep02/sfx/paper.wav",
+          "atFrame": 310
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "So he forged some government papers, and invited scrap metal dealers to a fancy hotel.",
+      "vo": "ep02/vo/04.wav",
+      "voDurationSec": 5.559,
+      "startFrame": 452,
+      "durationInFrames": 173,
+      "voStartFrame": 452,
+      "sfx": [
+        {
+          "file": "ep02/sfx/stamp.wav",
+          "atFrame": 504
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "\"Paris is selling the tower for scrap,\" he told them. \"Seven thousand tons of iron. Top secret.\"",
+      "vo": "ep02/vo/05.wav",
+      "voDurationSec": 6.841,
+      "startFrame": 625,
+      "durationInFrames": 212,
+      "voStartFrame": 625,
+      "sfx": [
+        {
+          "file": "ep02/sfx/stamp.wav",
+          "atFrame": 731
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "One dealer, André Poisson, wanted it badly. But his wife was suspicious.",
+      "vo": "ep02/vo/06.wav",
+      "voDurationSec": 5.555,
+      "startFrame": 837,
+      "durationInFrames": 173,
+      "voStartFrame": 837,
+      "sfx": []
+    },
+    {
+      "n": 7,
+      "caption": "So Lustig confessed he was a crooked official… and asked for a bribe. Now they believed him.",
+      "vo": "ep02/vo/07.wav",
+      "voDurationSec": 6.336,
+      "startFrame": 1010,
+      "durationInFrames": 197,
+      "voStartFrame": 1010,
+      "sfx": []
+    },
+    {
+      "n": 8,
+      "caption": "Poisson paid for the tower, plus the bribe. And Lustig caught the next train out of town.",
+      "vo": "ep02/vo/08.wav",
+      "voDurationSec": 5.908,
+      "startFrame": 1207,
+      "durationInFrames": 184,
+      "voStartFrame": 1207,
+      "sfx": [
+        {
+          "file": "ep02/sfx/chime.wav",
+          "atFrame": 1262
+        },
+        {
+          "file": "ep02/sfx/train.wav",
+          "atFrame": 1299
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "Poisson was too embarrassed to tell the police.",
+      "vo": "ep02/vo/09.wav",
+      "voDurationSec": 2.933,
+      "startFrame": 1391,
+      "durationInFrames": 94,
+      "voStartFrame": 1391,
+      "sfx": []
+    },
+    {
+      "n": 10,
+      "caption": "So Lustig came back, and tried to sell it again. This time, the police heard. He escaped anyway.",
+      "vo": "ep02/vo/10.wav",
+      "voDurationSec": 7.074,
+      "startFrame": 1485,
+      "durationInFrames": 219,
+      "voStartFrame": 1485,
+      "sfx": [
+        {
+          "file": "ep02/sfx/whistle.wav",
+          "atFrame": 1595
+        },
+        {
+          "file": "ep02/sfx/whoosh.wav",
+          "atFrame": 1660
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "The Eiffel Tower? Still standing. Still not for sale.",
+      "vo": "ep02/vo/11.wav",
+      "voDurationSec": 4.132,
+      "startFrame": 1704,
+      "durationInFrames": 142,
+      "voStartFrame": 1704,
+      "sfx": []
+    }
+  ],
+  "endCard": {
+    "startFrame": 1846,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "ep02/sfx/ding.wav",
+        "atFrame": 1852
+      }
+    ]
+  }
+}

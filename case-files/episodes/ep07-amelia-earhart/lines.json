@@ -1,0 +1,131 @@
+{
+  "voice": {
+    "id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1937, Amelia Earhart vanished over the Pacific. She was never found.",
+      "tts": "In nineteen thirty-seven, Amelia Earhart vanished over the Pacific. She was never found.",
+      "visual": "Hook. Typed \"STILL UNSOLVED · CASE 07\". Stencil title \"LOST OVER THE PACIFIC\" thuds in. A print of a twin-engine Electra silhouette over open ocean slides in, and the UNSOLVED stamp lands."
+    },
+    {
+      "n": 2,
+      "caption": "She was trying to become the first woman to fly around the world.",
+      "tts": "She was trying to become the first woman to fly around the world.",
+      "visual": "The tab types \"CASE NO. 1937-07 · EARHART\". A world route map print with a red dashed route around the equator. Keyword \"AROUND THE WORLD\"."
+    },
+    {
+      "n": 3,
+      "caption": "With navigator Fred Noonan, she had seven thousand miles to go.",
+      "tts": "With navigator Fred Noonan, she had seven thousand miles to go.",
+      "visual": "Typed crew card \"PILOT: A. EARHART · NAVIGATOR: F. NOONAN\". The red route line stops in New Guinea; tag \"7,000 MI TO GO\". No portraits."
+    },
+    {
+      "n": 4,
+      "caption": "On July 2nd, they took off for Howland Island, a tiny speck in the Pacific.",
+      "tts": "On July second, they took off for Howland Island, a tiny speck in the Pacific.",
+      "visual": "A print of a tiny flat island seen from above in a vast sea. Typed tag \"HOWLAND ISLAND · 2 JUL 1937\". Keyword \"SPECK\"."
+    },
+    {
+      "n": 5,
+      "caption": "A Coast Guard ship waited there, listening by radio.",
+      "tts": "A Coast Guard ship waited there, listening by radio.",
+      "visual": "A print of the cutter Itasca offshore, radio masts against the dawn. Typed tag \"USCGC ITASCA\"."
+    },
+    {
+      "n": 6,
+      "caption": "Her voice came through: \"We must be on you, but cannot see you. Gas is running low.\"",
+      "tts": "Her voice came through: We must be on you, but cannot see you. Gas is running low.",
+      "visual": "A print of a 1930s radio set with headphones. A typed log slip \"7:42 AM · WE MUST BE ON YOU BUT CANNOT SEE YOU\". Red marker underlines \"CANNOT SEE YOU\" with \"?\". Keyword \"CANNOT SEE\"."
+    },
+    {
+      "n": 7,
+      "caption": "About an hour later, she radioed one last position. Then the ship heard nothing.",
+      "tts": "About an hour later, she radioed one last position. Then the ship heard nothing.",
+      "visual": "Typed log slip \"8:43 AM · LINE 157 337\". The radio print dims. Keyword \"NOTHING\"."
+    },
+    {
+      "n": 8,
+      "caption": "The Navy and Coast Guard searched for over two weeks. They found nothing.",
+      "tts": "The Navy and Coast Guard searched for over two weeks. They found nothing.",
+      "visual": "A print of a search seaplane over empty ocean. Typed tag \"SEARCH ENDS 19 JUL 1937\". A NO TRACE stamp lands just after \"nothing\"."
+    },
+    {
+      "n": 9,
+      "caption": "Most experts think they ran out of fuel and sank. Others think they died as castaways on a remote island.",
+      "tts": "Most experts think they ran out of fuel and sank. Others think they died as castaways on a remote island.",
+      "visual": "Two theory cards: \"THEORY 1 · OUT OF FUEL, SANK\" and \"THEORY 2 · CASTAWAYS ON NIKUMARORO\" with a small atoll print. Each is stamped \"UNPROVEN\" just after its phrase."
+    },
+    {
+      "n": 10,
+      "caption": "In 2024, a sonar image looked like her plane. It turned out to be rocks.",
+      "tts": "In twenty twenty-four, a sonar image looked like her plane. It turned out to be rocks.",
+      "visual": "A sonar strip print with a plane-shaped blob. Typed tag \"2024 SONAR TARGET\". A RULED OUT stamp lands just after \"rocks\"."
+    },
+    {
+      "n": 11,
+      "caption": "Nearly ninety years later, no one knows exactly what happened to Amelia Earhart.",
+      "tts": "Nearly ninety years later, no one knows exactly what happened to Amelia Earhart.",
+      "visual": "Pull back to the folder with all exhibits strung together. The folder closes, and CASE OPEN lands just after \"Earhart\"."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "shared/roomtone",
+      "prompt": "quiet rain on a window at night, distant, soft room tone",
+      "duration": 8.0
+    },
+    {
+      "name": "shared/typewriter",
+      "prompt": "old manual typewriter, a short burst of key strikes",
+      "duration": 1.5
+    },
+    {
+      "name": "shared/stamp",
+      "prompt": "rubber stamp thud on paper on a wooden desk",
+      "duration": 0.6
+    },
+    {
+      "name": "shared/paper",
+      "prompt": "photograph slid across a desk, paper whoosh",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/pin",
+      "prompt": "push pin pressed into cork, small click",
+      "duration": 0.5,
+      "trim": 0.4
+    },
+    {
+      "name": "shared/folder",
+      "prompt": "cardboard folder closing on a desk, soft slap",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/endsting",
+      "prompt": "single low soft piano note with a long reverb tail, mysterious",
+      "duration": 2.5
+    },
+    {
+      "name": "ep07/ocean",
+      "prompt": "open Pacific ocean swell and soft wind, no birds, steady, continuous, loopable",
+      "duration": 5.0
+    },
+    {
+      "name": "ep07/engine",
+      "prompt": "1930s twin-engine propeller plane droning past in the distance",
+      "duration": 2.5,
+      "lead": 0,
+      "gain_db": -8
+    },
+    {
+      "name": "ep07/radio",
+      "prompt": "crackly 1930s shortwave radio static burst with faint tuning whine",
+      "duration": 2.0,
+      "lead": 0,
+      "gain_db": 8
+    }
+  ]
+}

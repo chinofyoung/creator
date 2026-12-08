@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Does That Happen? Season 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a curious kid's question notebook; bright, playful, quick to scan.
+   IDEA: each episode is a page of a dotted science notebook with a big question.
+   PICTURE: the episode list itself: question cards with copy-ready fields.
+   COLOUR and TYPE: sky blue ground, sunshine yellow accent, deep ink; Baloo 2 titles, Inter body.
+   LAYOUT: modest masthead, platform tabs + search, episode jump row, stacked question cards. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#d9eefc,#0b1d2e);--paper:light-dark(#ffffff,#12293f);--ink:light-dark(#0d2a44,#eaf4fc);
+  --muted:light-dark(#4f6478,#a7bccf);--line:light-dark(#b9d9ef,#22405c);--dot:light-dark(rgba(13,42,68,.10),rgba(255,255,255,.06));
+  --sun:#ffc531;--sunInk:#0d2a44;--ok:light-dark(#1f7a4d,#7fd6a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
+header{padding:28px 0 8px}
+h1{font:800 clamp(34px,6vw,52px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0;text-wrap:balance}
+h1 span{background:var(--sun);color:var(--sunInk);border-radius:12px;padding:0 10px}
+.sub{margin:8px 0 0;color:var(--muted);max-width:66ch}
+.cast{margin:6px 0 0;color:var(--muted);font-size:14px;max-width:66ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.tabs button{border:0;background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;padding:0 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.jump{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+.jump a{flex:none;text-decoration:none;color:var(--ink);font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 12px}
+.jump a.done{border-color:var(--ok);color:var(--ok)}
+input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);flex:1 1 200px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{padding:18px 0 60px;display:grid;gap:22px}
+.ep{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--line);overflow:hidden;scroll-margin-top:130px}
+.eh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px dashed var(--line)}
+.eh h2{font:800 28px/1.1 "Baloo 2",system-ui,sans-serif;margin:0;text-wrap:balance}
+.eh h2 span{color:var(--muted);font-weight:600}
+.tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font:600 13px Inter,sans-serif;border-radius:999px;padding:4px 10px;background:var(--bg);color:var(--muted)}
+.pill.r{background:var(--ok);color:var(--paper)}
+label.posted{display:inline-flex;gap:6px;align-items:center;font:600 14px Inter,sans-serif;min-height:44px;cursor:pointer}
+label.posted input{width:20px;height:20px;accent-color:var(--sun)}
+.beat{padding:12px 18px 0;display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.beat b{color:var(--ink);font-weight:600}
+.fields{padding:12px 18px 18px;display:grid;gap:12px}
+.f{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-bottom:1px solid var(--line)}
+.fh b{font:600 13px Inter,sans-serif;color:var(--muted)}
+.fh small{color:var(--muted);font-size:13px;margin-left:6px;font-weight:400}
+.f pre{margin:0;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Inter,sans-serif}
+.cp{border:0;background:var(--sun);color:var(--sunInk);font:800 14px Inter,sans-serif;border-radius:10px;padding:0 14px;min-height:40px;cursor:pointer;flex:none}
+.cp.ok{background:var(--ok);color:var(--paper)}
+.ep.col .beat,.ep.col .fields{display:none}
+.ep.col .eh{border-bottom:0}
+.ep.col{opacity:.78}
+.tg{border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;border-radius:10px;padding:0 12px;min-height:40px;cursor:pointer}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;padding-bottom:40px;max-width:70ch}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;transition:transform .2s}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){.eh h2{font-size:24px}.fh{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Why Does That Happen? <span>Season 1</span></h1>
+  <p class="sub">Ten planned Shorts, each answering one everyday science question. Pick a platform tab, then hit Copy on each box. Tick "Posted" to track what's out.</p>
+  <p class="cast">Each episode gets its own setting that matches the topic; Fern comes along every time. Cast: Jess, the curious kid who asks; Max, the confident friend who answers first and gets it wrong; and Fern, a sleepy houseplant who knows the real science.</p>
+</header>
+<div class="bar">
+  <div class="row">
+    <div class="tabs" role="tablist" aria-label="Platform">
+      <button role="tab" id="pYT" aria-selected="true" aria-controls="list">YouTube Shorts</button>
+      <button role="tab" id="pFB" aria-selected="false" aria-controls="list">Facebook Reels</button>
+    </div>
+    <input type="search" id="q" placeholder="Search episodes (e.g. cat, sky)" aria-label="Search episodes">
+  </div>
+  <nav class="jump" id="jump" aria-label="Jump to episode"></nav>
+</div>
+<main id="list" role="tabpanel"></main>
+<footer>Captions are short teasers on purpose: they set up the question and the joke without giving away the answer. Where the science isn't settled, the episode itself says "scientists think". All episodes are planned; none are posted yet.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const E=[
+{n:1,t:"Onions",st:"Planned",set:"Kitchen counter, Fern on the windowsill (done).",title:"Why Do Onions Make You Cry? 🧅😭",hook:"It's not sadness. It's chemistry. 🧅",cap:"Your onion has a secret weapon, and it's aimed right at your eyes. Max has a theory. Max is wrong.",wrong:"Max: \"Onions are sad, and it's contagious.\"",real:"Cut cells mix enzymes that make an irritating gas; tears wash it away. Chilling and sharp knives mean less gas.",yt:"#shorts #science #onions #kitchenhacks #WhyDoesThatHappen",fb:"#ScienceFacts #DidYouKnow #KitchenHacks #FunFacts #WhyDoesThatHappen"},
+{n:2,t:"Your recorded voice",st:"Planned",set:"Jess's bedroom: she's filming a video for her friends on her phone; ring light, posters, Fern on the desk.",title:"Why Does Your Voice Sound Weird on Recordings? 🎙️",hook:"That's really what you sound like. Sorry. 🎙️",cap:"You've heard your own voice your whole life. Turns out you've been listening to the director's cut.",wrong:"Max: \"Phones add a cringe filter.\"",real:"Bone conduction adds low tones only you hear; recordings capture air-only sound, the way others hear you.",yt:"#shorts #science #voice #funfacts #WhyDoesThatHappen",fb:"#ScienceFacts #DidYouKnow #FunFacts #Relatable #WhyDoesThatHappen"},
+{n:3,t:"Brain freeze",st:"Planned",set:"Ice cream truck at the park on a hot day; Fern rides along in Jess's wagon.",title:"Why Does Ice Cream Give You Brain Freeze? 🍦🧠",hook:"Your brain isn't actually freezing. 🥶",cap:"Max chugs a milkshake to prove brain freeze is fake. Brain freeze would like a word.",wrong:"Max: \"Your brain is literally turning into a popsicle.\"",real:"Cold makes blood vessels in the palate tighten then widen; the nerve refers pain to the forehead. Warm the palate to stop it.",yt:"#shorts #science #brainfreeze #icecream #WhyDoesThatHappen",fb:"#ScienceFacts #DidYouKnow #IceCream #FunFacts #WhyDoesThatHappen"},
+{n:4,t:"Wrinkly fingers",st:"Planned",set:"Community swimming pool: Jess climbs out after a long swim; Fern in the shade on a poolside table.",title:"Why Do Your Fingers Wrinkle in Water? 🛁",hook:"Your fingers aren't soggy. They're doing it on purpose. 🖐️",cap:"Raisin fingers aren't a bath-time glitch. They might be a feature.",wrong:"Max: \"Your fingers drank the bathwater.\"",real:"Nerves trigger blood vessels to tighten, so the skin puckers. Scientists think it may improve wet grip.",yt:"#shorts #science #humanbody #funfacts #WhyDoesThatHappen",fb:"#ScienceFacts #DidYouKnow #HumanBody #FunFacts #WhyDoesThatHappen"},
+{n:5,t:"Cats knocking things over",st:"Planned",set:"Living room with a new character, a cat, on the coffee table next to Jess's cup; Fern on a bookshelf.",title:"Why Do Cats Knock Things Off Tables? 🐈",hook:"Your cat isn't evil. Probably. 🐈",cap:"It looked you dead in the eye. It pushed the cup anyway. Revenge? Max says yes. Max is not a scientist.",wrong:"Max: \"It's revenge. It remembers everything.\"",real:"Scientists think it's hunting instinct (testing objects), play, and attention-seeking.",yt:"#shorts #cats #catbehavior #funfacts #WhyDoesThatHappen",fb:"#CatsOfFacebook #CatBehavior #DidYouKnow #FunnyCats #WhyDoesThatHappen"},
+{n:6,t:"Contagious yawns",st:"Planned",set:"Sleepover at night: blanket fort, flashlights, pajamas; Fern in a nightcap.",title:"Why Are Yawns Contagious? 🥱",hook:"Try watching this without yawning. 🥱",cap:"This episode is about yawning. You've probably yawned already. Sorry about that.",wrong:"Max: \"Yawning is your lungs buffering.\"",real:"Still debated; leading ideas include brain cooling and alertness. Contagious yawning seems linked to empathy.",yt:"#shorts #science #yawning #funfacts #WhyDoesThatHappen",fb:"#ScienceFacts #DidYouKnow #FunFacts #TryNotToYawn #WhyDoesThatHappen"},
+{n:7,t:"Popcorn",st:"Planned",set:"Movie night: microwave in the kitchen, then the couch with a popcorn bowl; close-up inside a kernel.",title:"Why Does Popcorn Pop? 🍿",hook:"Every kernel is a tiny pressure cooker. 🍿",cap:"Every kernel is a tiny pressure cooker with a very short fuse. Movie night just got scientific.",wrong:"Max: \"The kernels panic.\"",real:"Water inside turns to steam; pressure builds in the hard hull until it bursts and the starch puffs out.",yt:"#shorts #science #popcorn #kitchenscience #WhyDoesThatHappen",fb:"#ScienceFacts #DidYouKnow #KitchenScience #MovieNight #WhyDoesThatHappen"},
+{n:8,t:"Blue sky",st:"Planned",set:"Beach on a sunny day, ending at sunset (a bonus visual for why sunsets are red); Fern under a little umbrella.",title:"Why Is the Sky Blue? (And Why Not Purple?) 🌤️",hook:"Sunlight has every color. So why blue? 🌈",cap:"Max says the sky is blue because it's copying the ocean. Fern has notes. Lots of notes.",wrong:"Max: \"It's a reflection of the ocean.\"",real:"Air scatters short wavelengths most (Rayleigh scattering); less violet in sunlight plus our eyes' sensitivity means we see blue.",yt:"#shorts #science #sky #physics #WhyDoesThatHappen",fb:"#ScienceFacts #DidYouKnow #Physics #NatureFacts #WhyDoesThatHappen"},
+{n:9,t:"Ear popping",st:"Planned",set:"Airplane cabin during takeoff: Jess at the window seat, Max in the middle, Fern buckled into her own seat.",title:"Why Do Your Ears Pop on a Plane? ✈️👂",hook:"That pop is your ears balancing the air. ✈️",cap:"Your ears aren't broken. They're just balancing the books at 30,000 feet.",wrong:"Max: \"Your ears are full of plane noise.\"",real:"Pressure difference across the eardrum; the Eustachian tube opens to equalize it. Swallow, yawn or chew.",yt:"#shorts #science #travel #flyinghacks #WhyDoesThatHappen",fb:"#TravelTips #ScienceFacts #DidYouKnow #FlyingHacks #WhyDoesThatHappen"},
+{n:10,t:"Brown apples (finale)",st:"Planned",set:"Picnic in the park for the season finale: blanket, basket, apple slices; Fern in the picnic basket.",title:"Why Do Apples Turn Brown After You Cut Them? 🍎",hook:"Your apple isn't rotting. It's reacting. 🍎",cap:"Season finale: the apple slices are browning, Max suspects rust, and Fern's patience is running low.",wrong:"Max: \"Apples are made of iron. It's rust.\"",real:"Oxygen meets the enzyme polyphenol oxidase and browning compounds form; lemon juice's acid and vitamin C slow it.",yt:"#shorts #science #food #kitchenhacks #WhyDoesThatHappen",fb:"#ScienceFacts #DidYouKnow #KitchenHacks #FoodScience #WhyDoesThatHappen"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fbPost=e=>e.hook+"\n\n"+e.cap+"\n\n"+e.fb;
+const ytDesc=e=>e.cap+"\n\n"+e.yt;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+let plat=store.get("wdth-plat","yt"),posted=store.get("wdth-posted",{}),q="";const open=new Set();
+const fields=e=>plat==="yt"
+ ?[["Title","",e.title],["Description","caption + hashtags",ytDesc(e)],["Hashtags only","",e.yt]]
+ :[["Post text","hook + caption + hashtags",fbPost(e)],["Hashtags only","",e.fb]];
+const key=e=>plat+"-"+e.n;
+function render(){
+  document.getElementById("pYT").setAttribute("aria-selected",plat==="yt");
+  document.getElementById("pFB").setAttribute("aria-selected",plat==="fb");
+  const term=q.toLowerCase(),vis=E.filter(e=>!term||[e.t,e.title,e.cap,e.real,e.hook,e.set].join(" ").toLowerCase().includes(term));
+  document.getElementById("jump").innerHTML=vis.map(e=>`<a href="#ep-${e.n}" class="${posted[key(e)]?"done":""}">Ep ${e.n}${posted[key(e)]?" ✓":""}</a>`).join("");
+  document.getElementById("list").innerHTML=vis.length?vis.map(e=>`
+  <article class="ep ${posted[key(e)]&&!open.has(key(e))?"col":""}" id="ep-${e.n}">
+    <div class="eh"><h2><span>Ep ${e.n}:</span> ${esc(e.t)}</h2>
+      <div class="tags"><span class="pill ${e.st==="Rendered"?"r":""}">${e.st}</span>
+      ${posted[key(e)]?`<button class="tg" data-o="${key(e)}" aria-expanded="${open.has(key(e))}">${open.has(key(e))?"Hide":"Show"}</button>`:""}
+      <label class="posted"><input type="checkbox" data-k="${key(e)}" ${posted[key(e)]?"checked":""}> Posted on ${plat==="yt"?"YouTube":"Facebook"}</label></div></div>
+    <div class="beat"><div><b>Setting:</b> ${esc(e.set)}</div><div><b>Wrong answer:</b> ${esc(e.wrong)}</div><div><b>Real answer:</b> ${esc(e.real)}</div></div>
+    <div class="fields">${fields(e).map(([n,h,v],i)=>`
+      <div class="f"><div class="fh"><b>${n}${h?`<small>${h}</small>`:""}${n==="Title"?`<small>${[...v].length}/100</small>`:""}</b>
+      <button class="cp" data-n="${e.n}" data-i="${i}">Copy</button></div><pre>${esc(v)}</pre></div>`).join("")}
+    </div></article>`).join(""):`<div class="empty">No episode matches “${esc(q)}”.</div>`;
+}
+const toast=document.getElementById("toast");let tt;
+function say(m){toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1600)}
+document.getElementById("list").addEventListener("click",async ev=>{
+  const t=ev.target.closest(".tg");if(t){const k=t.dataset.o;open.has(k)?open.delete(k):open.add(k);render();return}
+  const b=ev.target.closest(".cp");if(!b)return;
+  const e=E.find(x=>x.n===+b.dataset.n),[n,,v]=fields(e)[+b.dataset.i];
+  try{await navigator.clipboard.writeText(v);b.textContent="Copied";b.classList.add("ok");say(`Ep ${e.n} ${n.toLowerCase()} copied`);setTimeout(()=>{b.textContent="Copy";b.classList.remove("ok")},1400)}
+  catch(_){const r=document.createRange();r.selectNodeContents(b.closest(".f").querySelector("pre"));const s=getSelection();s.removeAllRanges();s.addRange(r);say("Selected: press Ctrl+C / ⌘C")}
+});
+document.getElementById("list").addEventListener("change",ev=>{const c=ev.target.closest("input[data-k]");if(!c)return;posted[c.dataset.k]=c.checked;open.delete(c.dataset.k);store.set("wdth-posted",posted);render()});
+const tabs=[document.getElementById("pYT"),document.getElementById("pFB")];
+tabs[0].onclick=()=>{plat="yt";store.set("wdth-plat",plat);render()};
+tabs[1].onclick=()=>{plat="fb";store.set("wdth-plat",plat);render()};
+document.querySelector(".tabs").addEventListener("keydown",ev=>{if(ev.key!=="ArrowLeft"&&ev.key!=="ArrowRight")return;const i=plat==="yt"?1:0;tabs[i].click();tabs[i].focus()});
+document.getElementById("q").addEventListener("input",ev=>{q=ev.target.value;render()});
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1936,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1971, a man hijacked a plane, collected a fortune, and jumped into the night.",
+      "vo": "ep05/vo/01.wav",
+      "voDurationSec": 6.275,
+      "startFrame": 0,
+      "durationInFrames": 205,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 3,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 27,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 66,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 186,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "He bought his ticket under the name Dan Cooper, for a short flight from Portland to Seattle.",
+      "vo": "ep05/vo/02.wav",
+      "voDurationSec": 5.295,
+      "startFrame": 205,
+      "durationInFrames": 167,
+      "voStartFrame": 205,
+      "sfx": [
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 208,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 265,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 295,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "Mid-flight, he handed a flight attendant a note. It said he had a bomb.",
+      "vo": "ep05/vo/03.wav",
+      "voDurationSec": 4.441,
+      "startFrame": 372,
+      "durationInFrames": 141,
+      "voStartFrame": 372,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 372,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 402,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 465,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "He demanded $200,000 and four parachutes.",
+      "vo": "ep05/vo/04.wav",
+      "voDurationSec": 3.808,
+      "startFrame": 513,
+      "durationInFrames": 122,
+      "voStartFrame": 513,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 513,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 558,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "In Seattle, he let the passengers go, took the money, and ordered the plane back into the sky.",
+      "vo": "ep05/vo/05.wav",
+      "voDurationSec": 5.806,
+      "startFrame": 635,
+      "durationInFrames": 182,
+      "voStartFrame": 635,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 635,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 695,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "Somewhere over the forests of Washington, he lowered the rear stairs and jumped.",
+      "vo": "ep05/vo/06.wav",
+      "voDurationSec": 4.918,
+      "startFrame": 817,
+      "durationInFrames": 174,
+      "voStartFrame": 817,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 817,
+          "volume": 0.8
+        },
+        {
+          "file": "ep05/sfx/windrush.wav",
+          "atFrame": 910,
+          "volume": 0.5
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 949,
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "Despite a huge search, no trace of him was found.",
+      "vo": "ep05/vo/07.wav",
+      "voDurationSec": 3.43,
+      "startFrame": 991,
+      "durationInFrames": 111,
+      "voStartFrame": 991,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 991,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1009,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1071,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "caption": "Then, in 1980, a boy found $5,800 of the ransom money by the Columbia River.",
+      "vo": "ep05/vo/08.wav",
+      "voDurationSec": 6.288,
+      "startFrame": 1102,
+      "durationInFrames": 197,
+      "voStartFrame": 1102,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1102,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1165,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "But how did it get there? And where was the rest?",
+      "vo": "ep05/vo/09.wav",
+      "voDurationSec": 3.18,
+      "startFrame": 1299,
+      "durationInFrames": 103,
+      "voStartFrame": 1299,
+      "sfx": [
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1308,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1356,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "Some think he died in the jump. Others think he survived and simply disappeared.",
+      "vo": "ep05/vo/10.wav",
+      "voDurationSec": 5.138,
+      "startFrame": 1402,
+      "durationInFrames": 173,
+      "voStartFrame": 1402,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1402,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1452,
+          "volume": 1.0
+        },
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1471,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1555,
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "The FBI stopped actively investigating in 2016. To this day, no one knows who D.B. Cooper really was.",
+      "vo": "ep05/vo/11.wav",
+      "voDurationSec": 7.555,
+      "startFrame": 1575,
+      "durationInFrames": 271,
+      "voStartFrame": 1575,
+      "sfx": [
+        {
+          "file": "shared/sfx/paper.wav",
+          "atFrame": 1575,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/typewriter.wav",
+          "atFrame": 1593,
+          "volume": 0.6
+        },
+        {
+          "file": "shared/sfx/pin.wav",
+          "atFrame": 1698,
+          "volume": 0.8
+        },
+        {
+          "file": "shared/sfx/folder.wav",
+          "atFrame": 1755,
+          "volume": 0.9
+        },
+        {
+          "file": "shared/sfx/stamp.wav",
+          "atFrame": 1803,
+          "volume": 1.0
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "startFrame": 1846,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "shared/sfx/endsting.wav",
+        "atFrame": 1852,
+        "volume": 0.7
+      }
+    ]
+  },
+  "ambient": [
+    {
+      "file": "ep05/sfx/cabin.wav",
+      "startFrame": 0,
+      "durationInFrames": 635,
+      "volume": 0.22,
+      "loop": true
+    },
+    {
+      "file": "ep05/sfx/cabin.wav",
+      "startFrame": 817,
+      "durationInFrames": 174,
+      "volume": 0.22,
+      "loop": true
+    },
+    {
+      "file": "ep05/sfx/rain.wav",
+      "startFrame": 817,
+      "durationInFrames": 285,
+      "volume": 0.2,
+      "loop": true
+    }
+  ]
+}

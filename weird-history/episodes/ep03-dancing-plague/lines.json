@@ -1,0 +1,97 @@
+{
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1518, a whole town started dancing. And couldn't stop.",
+      "tts": "In fifteen eighteen, a whole town started dancing. And couldn't stop.",
+      "visual": "Hook. The title card slams in: ribbon \"A WHOLE TOWN COULDN'T STOP...\" and giant \"DANCING\", over a mustard sunburst. Below, dancing silhouettes against a half-timbered skyline with the cathedral's single spire."
+    },
+    {
+      "n": 2,
+      "caption": "It began in Strasbourg, when a woman named Frau Troffea stepped outside… and began to dance.",
+      "tts": "It began in Strasbourg, when a woman named Frau Troffea stepped outside... and began to dance.",
+      "visual": "Tag \"1518 · STRASBOURG\" stamps in. A door opens in a half-timbered house, and Troffea (headscarf, apron) steps into the cobbled street and starts a stiff little jig."
+    },
+    {
+      "n": 3,
+      "caption": "She danced for days. She didn't rest. And she didn't look like she was having fun.",
+      "tts": "She danced for days. She didn't rest. And she didn't look like she was having fun.",
+      "visual": "Troffea dancing. Behind her, a sun and moon swing across the sky as a tag counts \"DAY 1 → DAY 2 → DAY 3\". Her face is weary, with sweat drops."
+    },
+    {
+      "n": 4,
+      "caption": "Within a week, dozens had joined her. By August, some say hundreds.",
+      "tts": "Within a week, dozens had joined her. By August, some say hundreds.",
+      "visual": "The square fills, as dancers pop in row by row. The stamp \"DOZENS\" is crossed out by \"HUNDREDS?\" (the question mark is the hedge)."
+    },
+    {
+      "n": 5,
+      "caption": "Local doctors made a diagnosis: \"hot blood.\" The cure? More dancing.",
+      "tts": "Local doctors made a diagnosis: \"hot blood.\" The cure? More dancing.",
+      "visual": "Two doctors in long robes and scholar caps study a scroll. The stamp \"DIAGNOSIS: HOT BLOOD\" lands, then \"CURE: MORE DANCING\"."
+    },
+    {
+      "n": 6,
+      "caption": "So the town built a stage, hired musicians, and paid strong men to keep the dancers on their feet.",
+      "tts": "So the town built a stage, hired musicians, and paid strong men to keep the dancers on their feet.",
+      "visual": "A wooden stage with a drummer, a fife player and a bagpiper. Burly men hold weary dancers upright under the arms."
+    },
+    {
+      "n": 7,
+      "caption": "It did not help.",
+      "tts": "It did not help.",
+      "visual": "Comic beat. Everything freezes, then a big brick \"DID NOT HELP\" stamp slams down. The fife lets out a sour note."
+    },
+    {
+      "n": 8,
+      "caption": "So they banned the music, and sent the dancers to a mountain shrine. In red shoes.",
+      "tts": "So they banned the music, and sent the dancers to a mountain shrine. In red shoes.",
+      "visual": "A crossed-out lute sign reading \"NO MUSIC\". Then a line of dancers in bright brick-red shoes trudges up a hill toward a small chapel."
+    },
+    {
+      "n": 9,
+      "caption": "By September, the dancing finally stopped.",
+      "tts": "By September, the dancing finally stopped.",
+      "visual": "A calendar flips to SEPTEMBER. The last dancer slows, sits on a step and exhales. The street is quiet."
+    },
+    {
+      "n": 10,
+      "caption": "What caused it? Historians still argue. Famine, fear… maybe a kind of mass hysteria.",
+      "tts": "What caused it? Historians still argue. Famine, fear... maybe a kind of mass hysteria.",
+      "visual": "Three cards flip up in turn: \"FAMINE?\", \"FEAR?\", \"MASS HYSTERIA?\". Two scholars scratch their heads over open books."
+    },
+    {
+      "n": 11,
+      "caption": "Five hundred years later, nobody can explain it. Some parties, you just can't leave.",
+      "tts": "Five hundred years later, nobody can explain it. Some parties, you just can't leave.",
+      "visual": "Dusk in the empty square. A single red shoe sits on the cobbles. It taps once by itself."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "jig",
+      "prompt": "lively medieval drum and fife jig, short loop",
+      "duration": 4.0
+    },
+    {
+      "name": "stomp",
+      "prompt": "crowd of feet stomping on cobblestones, rhythmic",
+      "duration": 3.0
+    },
+    {
+      "name": "sour",
+      "prompt": "comedic sour off-key fife note",
+      "duration": 1.2
+    },
+    {
+      "name": "bell",
+      "prompt": "single distant church bell toll",
+      "duration": 2.5
+    },
+    {
+      "name": "tap",
+      "prompt": "single wooden shoe tap on stone",
+      "duration": 0.6
+    }
+  ]
+}

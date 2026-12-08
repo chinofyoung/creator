@@ -1,0 +1,177 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1873,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1919, a wave swept through Boston. A wave of molasses.",
+      "vo": "ep04/vo/01.wav",
+      "voDurationSec": 5.631,
+      "startFrame": 0,
+      "durationInFrames": 184,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "ep04/sfx/slam.wav",
+          "atFrame": 2
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "It was January, in the North End. A giant steel tank held over two million gallons of it.",
+      "vo": "ep04/vo/02.wav",
+      "voDurationSec": 6.598,
+      "startFrame": 184,
+      "durationInFrames": 204,
+      "voStartFrame": 184,
+      "sfx": [
+        {
+          "file": "ep04/sfx/stamp.wav",
+          "atFrame": 196
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "The tank leaked so badly, the company painted it brown to hide the drips.",
+      "vo": "ep04/vo/03.wav",
+      "voDurationSec": 4.672,
+      "startFrame": 388,
+      "durationInFrames": 147,
+      "voStartFrame": 388,
+      "sfx": [
+        {
+          "file": "ep04/sfx/drip.wav",
+          "atFrame": 394
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "Just after noon, it burst.",
+      "vo": "ep04/vo/04.wav",
+      "voDurationSec": 2.319,
+      "startFrame": 535,
+      "durationInFrames": 76,
+      "voStartFrame": 535,
+      "sfx": [
+        {
+          "file": "ep04/sfx/rivets.wav",
+          "atFrame": 537
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "A wall of molasses, maybe twenty-five feet high, rushed down the street faster than people could run.",
+      "vo": "ep04/vo/05.wav",
+      "voDurationSec": 6.523,
+      "startFrame": 611,
+      "durationInFrames": 202,
+      "voStartFrame": 611,
+      "sfx": [
+        {
+          "file": "ep04/sfx/wave.wav",
+          "atFrame": 617
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "It crushed buildings and bent the steel of the elevated railway.",
+      "vo": "ep04/vo/06.wav",
+      "voDurationSec": 4.074,
+      "startFrame": 813,
+      "durationInFrames": 129,
+      "voStartFrame": 813,
+      "sfx": [
+        {
+          "file": "ep04/sfx/crash.wav",
+          "atFrame": 825
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "caption": "Twenty-one people died. About a hundred and fifty were hurt.",
+      "vo": "ep04/vo/07.wav",
+      "voDurationSec": 4.127,
+      "startFrame": 942,
+      "durationInFrames": 148,
+      "voStartFrame": 942,
+      "sfx": []
+    },
+    {
+      "n": 8,
+      "caption": "In the winter cold, the molasses turned thick as glue. Rescue took days.",
+      "vo": "ep04/vo/08.wav",
+      "voDurationSec": 5.627,
+      "startFrame": 1090,
+      "durationInFrames": 175,
+      "voStartFrame": 1090,
+      "sfx": [
+        {
+          "file": "ep04/sfx/wind.wav",
+          "atFrame": 1090
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "caption": "The company blamed anarchists. The court blamed the tank.",
+      "vo": "ep04/vo/09.wav",
+      "voDurationSec": 4.013,
+      "startFrame": 1265,
+      "durationInFrames": 127,
+      "voStartFrame": 1265,
+      "sfx": [
+        {
+          "file": "ep04/sfx/gavel.wav",
+          "atFrame": 1329
+        },
+        {
+          "file": "ep04/sfx/stamp.wav",
+          "atFrame": 1344
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "The case helped change the rules. Now engineers must sign off that structures are safe.",
+      "vo": "ep04/vo/10.wav",
+      "voDurationSec": 5.946,
+      "startFrame": 1392,
+      "durationInFrames": 185,
+      "voStartFrame": 1392,
+      "sfx": [
+        {
+          "file": "ep04/sfx/stamp.wav",
+          "atFrame": 1522
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "And for decades, locals said, on hot summer days… the North End still smelled sweet.",
+      "vo": "ep04/vo/11.wav",
+      "voDurationSec": 6.256,
+      "startFrame": 1577,
+      "durationInFrames": 206,
+      "voStartFrame": 1577,
+      "sfx": []
+    }
+  ],
+  "endCard": {
+    "startFrame": 1783,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "ep04/sfx/ding.wav",
+        "atFrame": 1789
+      }
+    ]
+  }
+}

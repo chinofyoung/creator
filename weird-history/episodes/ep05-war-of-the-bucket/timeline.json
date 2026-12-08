@@ -1,0 +1,180 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1708,
+  "beats": [
+    {
+      "n": 1,
+      "caption": "In 1325, two Italian cities went to war. Over a bucket.",
+      "vo": "ep05/vo/01.wav",
+      "voDurationSec": 5.663,
+      "startFrame": 0,
+      "durationInFrames": 185,
+      "voStartFrame": 9,
+      "sfx": [
+        {
+          "file": "ep05/sfx/slam.wav",
+          "atFrame": 2
+        },
+        {
+          "file": "ep05/sfx/creak.wav",
+          "atFrame": 102
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "caption": "Modena and Bologna were neighbors. And they could not stand each other.",
+      "vo": "ep05/vo/02.wav",
+      "voDurationSec": 4.488,
+      "startFrame": 185,
+      "durationInFrames": 141,
+      "voStartFrame": 185,
+      "sfx": [
+        {
+          "file": "ep05/sfx/stamp.wav",
+          "atFrame": 197
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "caption": "One night, soldiers from Modena snuck into Bologna… and stole a wooden bucket from the town well.",
+      "vo": "ep05/vo/03.wav",
+      "voDurationSec": 6.602,
+      "startFrame": 326,
+      "durationInFrames": 205,
+      "voStartFrame": 326,
+      "sfx": [
+        {
+          "file": "ep05/sfx/creak.wav",
+          "atFrame": 474
+        },
+        {
+          "file": "ep05/sfx/tiptoe.wav",
+          "atFrame": 351
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "caption": "The story goes, Bologna demanded it back. Modena said no.",
+      "vo": "ep05/vo/04.wav",
+      "voDurationSec": 4.826,
+      "startFrame": 531,
+      "durationInFrames": 151,
+      "voStartFrame": 531,
+      "sfx": [
+        {
+          "file": "ep05/sfx/stamp.wav",
+          "atFrame": 658
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "caption": "So Bologna marched out with a huge army. Some say thirty thousand men.",
+      "vo": "ep05/vo/05.wav",
+      "voDurationSec": 5.725,
+      "startFrame": 682,
+      "durationInFrames": 178,
+      "voStartFrame": 682,
+      "sfx": [
+        {
+          "file": "ep05/sfx/army.wav",
+          "atFrame": 688
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "caption": "Modena had only a few thousand.",
+      "vo": "ep05/vo/06.wav",
+      "voDurationSec": 2.218,
+      "startFrame": 860,
+      "durationInFrames": 73,
+      "voStartFrame": 860,
+      "sfx": []
+    },
+    {
+      "n": 7,
+      "caption": "They met at Zappolino. And somehow… Modena won.",
+      "vo": "ep05/vo/07.wav",
+      "voDurationSec": 4.391,
+      "startFrame": 933,
+      "durationInFrames": 138,
+      "voStartFrame": 933,
+      "sfx": [
+        {
+          "file": "ep05/sfx/clash.wav",
+          "atFrame": 950
+        },
+        {
+          "file": "ep05/sfx/cheer.wav",
+          "atFrame": 1057
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "caption": "Historians say the war was really about popes, emperors and power.",
+      "vo": "ep05/vo/08.wav",
+      "voDurationSec": 4.647,
+      "startFrame": 1071,
+      "durationInFrames": 146,
+      "voStartFrame": 1071,
+      "sfx": []
+    },
+    {
+      "n": 9,
+      "caption": "But the bucket got all the fame. A poet even wrote an epic about it.",
+      "vo": "ep05/vo/09.wav",
+      "voDurationSec": 4.674,
+      "startFrame": 1217,
+      "durationInFrames": 147,
+      "voStartFrame": 1217,
+      "sfx": [
+        {
+          "file": "ep05/sfx/quill.wav",
+          "atFrame": 1283
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "caption": "And Modena kept it. The bucket is still there today, seven hundred years later.",
+      "vo": "ep05/vo/10.wav",
+      "voDurationSec": 5.34,
+      "startFrame": 1364,
+      "durationInFrames": 167,
+      "voStartFrame": 1364,
+      "sfx": [
+        {
+          "file": "ep05/sfx/ding.wav",
+          "atFrame": 1422
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "caption": "Bologna is still waiting.",
+      "vo": "ep05/vo/11.wav",
+      "voDurationSec": 1.878,
+      "startFrame": 1531,
+      "durationInFrames": 87,
+      "voStartFrame": 1531,
+      "sfx": []
+    }
+  ],
+  "endCard": {
+    "startFrame": 1618,
+    "durationInFrames": 90,
+    "sfx": [
+      {
+        "file": "ep05/sfx/ding.wav",
+        "atFrame": 1624
+      }
+    ]
+  }
+}

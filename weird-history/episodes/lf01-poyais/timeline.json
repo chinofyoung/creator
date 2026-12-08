@@ -1,0 +1,1131 @@
+[
+  {
+    "id": "C.1",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 0,
+    "durationFrames": 112,
+    "audio": "lf01/vo/C.1.wav",
+    "voStartFrame": 9,
+    "voDurationSec": 2.928,
+    "sfx": [
+      {
+        "file": "lf01/sfx/whoosh.wav",
+        "atFrame": 3
+      }
+    ],
+    "caption": "This is a banknote from the country of Poyais."
+  },
+  {
+    "id": "C.2",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 112,
+    "durationFrames": 191,
+    "audio": "lf01/vo/C.2.wav",
+    "voStartFrame": 112,
+    "voDurationSec": 5.835,
+    "sfx": [],
+    "caption": "It's beautifully printed. It was really issued, in Britain, about two hundred years ago."
+  },
+  {
+    "id": "C.3",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 303,
+    "durationFrames": 200,
+    "audio": "lf01/vo/C.3.wav",
+    "voStartFrame": 303,
+    "voDurationSec": 6.148,
+    "sfx": [],
+    "caption": "People traded their savings for notes like this. Some sold everything they owned to go and live there."
+  },
+  {
+    "id": "C.4",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 503,
+    "durationFrames": 96,
+    "audio": "lf01/vo/C.4.wav",
+    "voStartFrame": 503,
+    "voDurationSec": 1.869,
+    "sfx": [],
+    "caption": "There was just one problem."
+  },
+  {
+    "id": "C.5",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 599,
+    "durationFrames": 86,
+    "audio": "lf01/vo/C.5.wav",
+    "voStartFrame": 599,
+    "voDurationSec": 1.747,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 632
+      }
+    ],
+    "caption": "Poyais did not exist."
+  },
+  {
+    "id": "C.6",
+    "kind": "vo",
+    "chapter": "C",
+    "startFrame": 685,
+    "durationFrames": 254,
+    "audio": "lf01/vo/C.6.wav",
+    "voStartFrame": 685,
+    "voDurationSec": 7.555,
+    "sfx": [],
+    "caption": "This is the story of the man who invented a country, sold it to thousands of people, and then did it all over again."
+  },
+  {
+    "id": "T",
+    "kind": "title",
+    "startFrame": 939,
+    "durationFrames": 150,
+    "sfx": [
+      {
+        "file": "lf01/sfx/slam.wav",
+        "atFrame": 943
+      }
+    ]
+  },
+  {
+    "id": "ch1",
+    "kind": "chapter",
+    "chapter": "1",
+    "startFrame": 1089,
+    "durationFrames": 120,
+    "sfx": [
+      {
+        "file": "lf01/sfx/whoosh.wav",
+        "atFrame": 1091,
+        "volume": 0.6
+      }
+    ],
+    "label": "CHAPTER ONE · THE SOLDIER"
+  },
+  {
+    "id": "1.1",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 1209,
+    "durationFrames": 251,
+    "audio": "lf01/vo/1.1.wav",
+    "voStartFrame": 1209,
+    "voDurationSec": 7.85,
+    "sfx": [],
+    "caption": "His name was Gregor MacGregor. He was born in Scotland in 1786, and joined the British Army as a teenager."
+  },
+  {
+    "id": "1.2",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 1460,
+    "durationFrames": 270,
+    "audio": "lf01/vo/1.2.wav",
+    "voStartFrame": 1460,
+    "voDurationSec": 8.481,
+    "sfx": [],
+    "caption": "He served in Portugal during the war against Napoleon, and he loved the uniform, the medals and the titles even more than the fighting."
+  },
+  {
+    "id": "1.3",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 1730,
+    "durationFrames": 197,
+    "audio": "lf01/vo/1.3.wav",
+    "voStartFrame": 1730,
+    "voDurationSec": 6.035,
+    "sfx": [
+      {
+        "file": "lf01/sfx/ship.wav",
+        "atFrame": 1730,
+        "volume": 0.4,
+        "durationFrames": 197
+      }
+    ],
+    "caption": "In 1812 he sailed to South America, where Spain's colonies were fighting for their independence."
+  },
+  {
+    "id": "1.4",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 1927,
+    "durationFrames": 241,
+    "audio": "lf01/vo/1.4.wav",
+    "voStartFrame": 1927,
+    "voDurationSec": 7.528,
+    "sfx": [],
+    "caption": "And to be fair to him, he really did fight. He served with Simón Bolívar's forces, and rose to the rank of general."
+  },
+  {
+    "id": "1.5",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 2168,
+    "durationFrames": 133,
+    "audio": "lf01/vo/1.5.wav",
+    "voStartFrame": 2168,
+    "voDurationSec": 3.917,
+    "sfx": [
+      {
+        "file": "lf01/sfx/quill.wav",
+        "atFrame": 2185,
+        "volume": 0.5
+      }
+    ],
+    "caption": "He even married a woman said to be a cousin of Bolívar himself."
+  },
+  {
+    "id": "1.6",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 2301,
+    "durationFrames": 346,
+    "audio": "lf01/vo/1.6.wav",
+    "voStartFrame": 2301,
+    "voDurationSec": 11.017,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 2543
+      }
+    ],
+    "caption": "But his later adventures went badly. In 1817 he seized an island off Florida from Spain, and declared a new republic. It lasted about two months."
+  },
+  {
+    "id": "1.7",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 2647,
+    "durationFrames": 416,
+    "audio": "lf01/vo/1.7.wav",
+    "voStartFrame": 2647,
+    "voDurationSec": 13.346,
+    "sfx": [
+      {
+        "file": "lf01/sfx/splash.wav",
+        "atFrame": 2943
+      }
+    ],
+    "caption": "Then he led raids on Spanish ports in Panama and Colombia. They ended in disaster. At Porto Bello, the story goes, he escaped by jumping out of a window and paddling out to his ship on a log."
+  },
+  {
+    "id": "1.8",
+    "kind": "vo",
+    "chapter": "1",
+    "startFrame": 3063,
+    "durationFrames": 231,
+    "audio": "lf01/vo/1.8.wav",
+    "voStartFrame": 3063,
+    "voDurationSec": 7.18,
+    "sfx": [
+      {
+        "file": "lf01/sfx/seawaves.wav",
+        "atFrame": 3063,
+        "volume": 0.3,
+        "durationFrames": 231
+      }
+    ],
+    "caption": "By 1820, his reputation in South America was in ruins. So he went looking for somewhere new."
+  },
+  {
+    "id": "ch2",
+    "kind": "chapter",
+    "chapter": "2",
+    "startFrame": 3294,
+    "durationFrames": 120,
+    "sfx": [
+      {
+        "file": "lf01/sfx/whoosh.wav",
+        "atFrame": 3296,
+        "volume": 0.6
+      }
+    ],
+    "label": "CHAPTER TWO · INVENTING A COUNTRY"
+  },
+  {
+    "id": "2.1",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 3414,
+    "durationFrames": 266,
+    "audio": "lf01/vo/2.1.wav",
+    "voStartFrame": 3414,
+    "voDurationSec": 8.364,
+    "sfx": [],
+    "caption": "On the Mosquito Coast of Central America, in what is now Honduras and Nicaragua, lived a ruler the British called the Mosquito King."
+  },
+  {
+    "id": "2.2",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 3680,
+    "durationFrames": 241,
+    "audio": "lf01/vo/2.2.wav",
+    "voStartFrame": 3680,
+    "voDurationSec": 7.519,
+    "sfx": [
+      {
+        "file": "lf01/sfx/quill.wav",
+        "atFrame": 3795
+      }
+    ],
+    "caption": "In 1820, MacGregor met him and came away with a land grant of around eight million acres, near the Black River."
+  },
+  {
+    "id": "2.3",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 3921,
+    "durationFrames": 120,
+    "audio": "lf01/vo/2.3.wav",
+    "voStartFrame": 3921,
+    "voDurationSec": 3.499,
+    "sfx": [
+      {
+        "file": "lf01/sfx/coins.wav",
+        "atFrame": 4010,
+        "volume": 0.6
+      }
+    ],
+    "caption": "The price, it's said, was mostly rum and jewellery."
+  },
+  {
+    "id": "2.4",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4041,
+    "durationFrames": 218,
+    "audio": "lf01/vo/2.4.wav",
+    "voStartFrame": 4041,
+    "voDurationSec": 6.766,
+    "sfx": [
+      {
+        "file": "lf01/sfx/jungle.wav",
+        "atFrame": 4041,
+        "volume": 0.35,
+        "durationFrames": 218
+      }
+    ],
+    "caption": "The land was real. But it was swamp and jungle, with a few huts and the ruins of an abandoned settlement."
+  },
+  {
+    "id": "2.5",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4259,
+    "durationFrames": 318,
+    "audio": "lf01/vo/2.5.wav",
+    "voStartFrame": 4259,
+    "voDurationSec": 10.07,
+    "sfx": [
+      {
+        "file": "lf01/sfx/carriage.wav",
+        "atFrame": 4342,
+        "volume": 0.6
+      }
+    ],
+    "caption": "In 1821, MacGregor arrived in London with a very different story. He was now Gregor the First, Cazique of Poyais. A prince."
+  },
+  {
+    "id": "2.6",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4577,
+    "durationFrames": 244,
+    "audio": "lf01/vo/2.6.wav",
+    "voStartFrame": 4577,
+    "voDurationSec": 7.632,
+    "sfx": [
+      {
+        "file": "lf01/sfx/crowd.wav",
+        "atFrame": 4577,
+        "volume": 0.4,
+        "durationFrames": 244
+      }
+    ],
+    "caption": "London loved him. He was invited to grand dinners, and the Lord Mayor of London held an official reception in his honour."
+  },
+  {
+    "id": "2.7",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4821,
+    "durationFrames": 108,
+    "audio": "lf01/vo/2.7.wav",
+    "voStartFrame": 4821,
+    "voDurationSec": 3.095,
+    "sfx": [],
+    "caption": "And everywhere he went, he described his country."
+  },
+  {
+    "id": "2.8",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 4929,
+    "durationFrames": 243,
+    "audio": "lf01/vo/2.8.wav",
+    "voStartFrame": 4929,
+    "voDurationSec": 7.597,
+    "sfx": [],
+    "caption": "Poyais, he said, had a capital, St Joseph, with broad streets, a cathedral, a bank and an opera house."
+  },
+  {
+    "id": "2.9",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 5172,
+    "durationFrames": 310,
+    "audio": "lf01/vo/2.9.wav",
+    "voStartFrame": 5172,
+    "voDurationSec": 9.815,
+    "sfx": [],
+    "caption": "The soil was so rich it gave three harvests of corn a year. The rivers were full of gold, he said, lying on the riverbed for anyone to pick up."
+  },
+  {
+    "id": "2.10",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 5482,
+    "durationFrames": 148,
+    "audio": "lf01/vo/2.10.wav",
+    "voStartFrame": 5482,
+    "voDurationSec": 4.418,
+    "sfx": [],
+    "caption": "It had a government, an army, its own flag and its own money."
+  },
+  {
+    "id": "2.10a",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 5630,
+    "durationFrames": 181,
+    "audio": "lf01/vo/2.10a.wav",
+    "voStartFrame": 5630,
+    "voDurationSec": 5.524,
+    "sfx": [
+      {
+        "file": "lf01/sfx/quill.wav",
+        "atFrame": 5656,
+        "volume": 0.5
+      }
+    ],
+    "caption": "He even sold commissions in the Poyais army, and handed out grand titles to his friends."
+  },
+  {
+    "id": "2.10b",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 5811,
+    "durationFrames": 236,
+    "audio": "lf01/vo/2.10b.wav",
+    "voStartFrame": 5811,
+    "voDurationSec": 7.341,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 5948
+      }
+    ],
+    "caption": "And there was paperwork for everything: maps, proclamations and a coat of arms, all printed to look official."
+  },
+  {
+    "id": "2.11",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6047,
+    "durationFrames": 262,
+    "audio": "lf01/vo/2.11.wav",
+    "voStartFrame": 6047,
+    "voDurationSec": 8.219,
+    "sfx": [
+      {
+        "file": "lf01/sfx/pages.wav",
+        "atFrame": 6080
+      }
+    ],
+    "caption": "To back it up, a guidebook appeared: more than three hundred pages on the wonders of Poyais, by a Captain Thomas Strangeways."
+  },
+  {
+    "id": "2.12",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6309,
+    "durationFrames": 211,
+    "audio": "lf01/vo/2.12.wav",
+    "voStartFrame": 6309,
+    "voDurationSec": 6.507,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 6484
+      }
+    ],
+    "caption": "Historians think MacGregor wrote much of it himself. It's not even clear that Captain Strangeways existed."
+  },
+  {
+    "id": "2.13",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6520,
+    "durationFrames": 244,
+    "audio": "lf01/vo/2.13.wav",
+    "voStartFrame": 6520,
+    "voDurationSec": 7.6,
+    "sfx": [
+      {
+        "file": "lf01/sfx/coins.wav",
+        "atFrame": 6714,
+        "volume": 0.6
+      }
+    ],
+    "caption": "Then came the selling. Poyais offices opened in London and Edinburgh, offering land for just a few shillings an acre."
+  },
+  {
+    "id": "2.14",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 6764,
+    "durationFrames": 266,
+    "audio": "lf01/vo/2.14.wav",
+    "voStartFrame": 6764,
+    "voDurationSec": 8.348,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 6881
+      }
+    ],
+    "caption": "In 1822, a London bank issued a Poyais government loan worth two hundred thousand pounds, a fortune at the time."
+  },
+  {
+    "id": "2.15",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 7030,
+    "durationFrames": 262,
+    "audio": "lf01/vo/2.15.wav",
+    "voStartFrame": 7030,
+    "voDurationSec": 8.216,
+    "sfx": [],
+    "caption": "Loans to the new Latin American nations were the hottest investment in London. To many investors, Poyais looked just like the rest."
+  },
+  {
+    "id": "2.16",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 7292,
+    "durationFrames": 265,
+    "audio": "lf01/vo/2.16.wav",
+    "voStartFrame": 7292,
+    "voDurationSec": 8.315,
+    "sfx": [
+      {
+        "file": "lf01/sfx/press.wav",
+        "atFrame": 7409
+      }
+    ],
+    "caption": "For the settlers, there was money too. A respected Edinburgh printer produced Poyais banknotes that looked as good as any real ones."
+  },
+  {
+    "id": "2.17",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 7557,
+    "durationFrames": 350,
+    "audio": "lf01/vo/2.17.wav",
+    "voStartFrame": 7557,
+    "voDurationSec": 11.144,
+    "sfx": [
+      {
+        "file": "lf01/sfx/coins.wav",
+        "atFrame": 7693,
+        "volume": 0.6
+      }
+    ],
+    "caption": "Hundreds of people, farmers, clerks and craftsmen, swapped their savings for Poyais dollars. One shoemaker was even appointed official shoemaker to the Princess of Poyais."
+  },
+  {
+    "id": "2.18",
+    "kind": "vo",
+    "chapter": "2",
+    "startFrame": 7907,
+    "durationFrames": 219,
+    "audio": "lf01/vo/2.18.wav",
+    "voStartFrame": 7907,
+    "voDurationSec": 6.767,
+    "sfx": [],
+    "caption": "They were promised land, houses and work. A whole new life, waiting for them across the sea."
+  },
+  {
+    "id": "ch3",
+    "kind": "chapter",
+    "chapter": "3",
+    "startFrame": 8126,
+    "durationFrames": 120,
+    "sfx": [
+      {
+        "file": "lf01/sfx/whoosh.wav",
+        "atFrame": 8128,
+        "volume": 0.6
+      }
+    ],
+    "label": "CHAPTER THREE · THE VOYAGE"
+  },
+  {
+    "id": "3.1",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8246,
+    "durationFrames": 229,
+    "audio": "lf01/vo/3.1.wav",
+    "voStartFrame": 8246,
+    "voDurationSec": 7.126,
+    "sfx": [
+      {
+        "file": "lf01/sfx/ship.wav",
+        "atFrame": 8246,
+        "volume": 0.45,
+        "durationFrames": 300
+      }
+    ],
+    "caption": "In September 1822, the first ship, the Honduras Packet, left London with about seventy settlers."
+  },
+  {
+    "id": "3.2",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8475,
+    "durationFrames": 240,
+    "audio": "lf01/vo/3.2.wav",
+    "voStartFrame": 8475,
+    "voDurationSec": 7.476,
+    "sfx": [],
+    "caption": "A few months later, a second ship, the Kennersley Castle, sailed from Leith in Scotland with around two hundred more."
+  },
+  {
+    "id": "3.2a",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8715,
+    "durationFrames": 120,
+    "audio": "lf01/vo/3.2a.wav",
+    "voStartFrame": 8715,
+    "voDurationSec": 3.477,
+    "sfx": [],
+    "caption": "They packed tools, seeds and everything they owned."
+  },
+  {
+    "id": "3.3",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8835,
+    "durationFrames": 145,
+    "audio": "lf01/vo/3.3.wav",
+    "voStartFrame": 8835,
+    "voDurationSec": 4.333,
+    "sfx": [
+      {
+        "file": "lf01/sfx/seawaves.wav",
+        "atFrame": 8835,
+        "volume": 0.35,
+        "durationFrames": 145
+      }
+    ],
+    "caption": "When the first settlers reached the coast of Poyais, they looked for the capital."
+  },
+  {
+    "id": "3.4",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 8980,
+    "durationFrames": 180,
+    "audio": "lf01/vo/3.4.wav",
+    "voStartFrame": 8980,
+    "voDurationSec": 5.49,
+    "sfx": [
+      {
+        "file": "lf01/sfx/whoosh.wav",
+        "atFrame": 8996,
+        "volume": 0.5
+      },
+      {
+        "file": "lf01/sfx/whoosh.wav",
+        "atFrame": 9044,
+        "volume": 0.5
+      },
+      {
+        "file": "lf01/sfx/whoosh.wav",
+        "atFrame": 9080,
+        "volume": 0.5
+      },
+      {
+        "file": "lf01/sfx/whoosh.wav",
+        "atFrame": 9121,
+        "volume": 0.5
+      }
+    ],
+    "caption": "There was no St Joseph. No cathedral. No opera house. No harbour."
+  },
+  {
+    "id": "3.5",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 9160,
+    "durationFrames": 133,
+    "audio": "lf01/vo/3.5.wav",
+    "voStartFrame": 9160,
+    "voDurationSec": 3.92,
+    "sfx": [
+      {
+        "file": "lf01/sfx/jungle.wav",
+        "atFrame": 9160,
+        "volume": 0.35,
+        "durationFrames": 450
+      }
+    ],
+    "caption": "Just jungle, a few ruined huts, and the Black River."
+  },
+  {
+    "id": "3.6",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 9293,
+    "durationFrames": 248,
+    "audio": "lf01/vo/3.6.wav",
+    "voStartFrame": 9293,
+    "voDurationSec": 7.741,
+    "sfx": [],
+    "caption": "At first, many refused to believe they'd been tricked. Surely there had been a mistake. Surely the Cazique would put it right."
+  },
+  {
+    "id": "3.6a",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 9541,
+    "durationFrames": 143,
+    "audio": "lf01/vo/3.6a.wav",
+    "voStartFrame": 9541,
+    "voDurationSec": 4.254,
+    "sfx": [],
+    "caption": "They built rough shelters from leaves and branches, and waited for help."
+  },
+  {
+    "id": "3.6b",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 9684,
+    "durationFrames": 280,
+    "audio": "lf01/vo/3.6b.wav",
+    "voStartFrame": 9684,
+    "voDurationSec": 8.817,
+    "sfx": [
+      {
+        "file": "lf01/sfx/ship.wav",
+        "atFrame": 9684,
+        "volume": 0.3,
+        "durationFrames": 280
+      }
+    ],
+    "caption": "When the second ship arrived, its passengers expected a thriving colony. Instead, they found the first settlers in rough shelters on the beach."
+  },
+  {
+    "id": "3.7",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 9964,
+    "durationFrames": 157,
+    "audio": "lf01/vo/3.7.wav",
+    "voStartFrame": 9964,
+    "voDurationSec": 4.707,
+    "sfx": [
+      {
+        "file": "lf01/sfx/rain.wav",
+        "atFrame": 9964,
+        "volume": 0.45,
+        "durationFrames": 450
+      }
+    ],
+    "caption": "Then the rainy season came, and with it, malaria and yellow fever."
+  },
+  {
+    "id": "3.8",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 10121,
+    "durationFrames": 181,
+    "audio": "lf01/vo/3.8.wav",
+    "voStartFrame": 10121,
+    "voDurationSec": 5.518,
+    "sfx": [],
+    "caption": "Their Poyais dollars were worthless. There was nothing to buy, and no one to buy it from."
+  },
+  {
+    "id": "3.8a",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 10302,
+    "durationFrames": 257,
+    "audio": "lf01/vo/3.8a.wav",
+    "voStartFrame": 10302,
+    "voDurationSec": 8.057,
+    "sfx": [],
+    "caption": "Then came worse news. The Mosquito King said he had never made MacGregor a prince, and that the settlers were on his land illegally."
+  },
+  {
+    "id": "3.9",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 10559,
+    "durationFrames": 299,
+    "audio": "lf01/vo/3.9.wav",
+    "voStartFrame": 10559,
+    "voDurationSec": 9.44,
+    "sfx": [
+      {
+        "file": "lf01/sfx/seawaves.wav",
+        "atFrame": 10559,
+        "volume": 0.2,
+        "durationFrames": 450
+      }
+    ],
+    "caption": "Help finally came from Belize, the British settlement up the coast. Ships carried the survivors there, but many were already too sick to recover."
+  },
+  {
+    "id": "3.9a",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 10858,
+    "durationFrames": 249,
+    "audio": "lf01/vo/3.9a.wav",
+    "voStartFrame": 10858,
+    "voDurationSec": 7.772,
+    "sfx": [],
+    "caption": "In Belize, the British superintendent warned London, and the Royal Navy stopped five more emigrant ships before they could land."
+  },
+  {
+    "id": "3.10",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 11107,
+    "durationFrames": 277,
+    "audio": "lf01/vo/3.10.wav",
+    "voStartFrame": 11107,
+    "voDurationSec": 7.225,
+    "sfx": [],
+    "caption": "Of roughly two hundred and fifty people who sailed for Poyais, historians estimate that around one hundred and eighty died."
+  },
+  {
+    "id": "3.11",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 11384,
+    "durationFrames": 123,
+    "audio": "lf01/vo/3.11.wav",
+    "voStartFrame": 11384,
+    "voDurationSec": 2.568,
+    "sfx": [
+      {
+        "file": "lf01/sfx/seawaves.wav",
+        "atFrame": 11384,
+        "volume": 0.15,
+        "durationFrames": 123
+      }
+    ],
+    "caption": "Fewer than fifty ever made it home."
+  },
+  {
+    "id": "3.12",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 11507,
+    "durationFrames": 302,
+    "audio": "lf01/vo/3.12.wav",
+    "voStartFrame": 11507,
+    "voDurationSec": 9.557,
+    "sfx": [
+      {
+        "file": "lf01/sfx/pages.wav",
+        "atFrame": 11569,
+        "volume": 0.6
+      }
+    ],
+    "caption": "When the survivors reached London, the newspapers finally took notice. Remarkably, some of them still defended MacGregor, and blamed the men around him."
+  },
+  {
+    "id": "3.13",
+    "kind": "vo",
+    "chapter": "3",
+    "startFrame": 11809,
+    "durationFrames": 193,
+    "audio": "lf01/vo/3.13.wav",
+    "voStartFrame": 11809,
+    "voDurationSec": 5.917,
+    "sfx": [
+      {
+        "file": "lf01/sfx/carriage.wav",
+        "atFrame": 11910,
+        "volume": 0.6
+      }
+    ],
+    "caption": "But MacGregor wasn't there to answer questions. He had slipped away to Paris just before they arrived."
+  },
+  {
+    "id": "ch4",
+    "kind": "chapter",
+    "chapter": "4",
+    "startFrame": 12002,
+    "durationFrames": 120,
+    "sfx": [
+      {
+        "file": "lf01/sfx/whoosh.wav",
+        "atFrame": 12004,
+        "volume": 0.6
+      }
+    ],
+    "label": "CHAPTER FOUR · AGAIN"
+  },
+  {
+    "id": "4.1",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 12122,
+    "durationFrames": 252,
+    "audio": "lf01/vo/4.1.wav",
+    "voStartFrame": 12122,
+    "voDurationSec": 7.886,
+    "sfx": [
+      {
+        "file": "lf01/sfx/quill.wav",
+        "atFrame": 12247,
+        "volume": 0.6
+      }
+    ],
+    "caption": "In France, he started over. With new partners, he set up a company to sell Poyais land and bonds to French investors."
+  },
+  {
+    "id": "4.2",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 12374,
+    "durationFrames": 130,
+    "audio": "lf01/vo/4.2.wav",
+    "voStartFrame": 12374,
+    "voDurationSec": 3.829,
+    "sfx": [],
+    "caption": "Same country. Same promises. New customers."
+  },
+  {
+    "id": "4.3",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 12504,
+    "durationFrames": 296,
+    "audio": "lf01/vo/4.3.wav",
+    "voStartFrame": 12504,
+    "voDurationSec": 9.336,
+    "sfx": [
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 12643,
+        "volume": 0.7
+      }
+    ],
+    "caption": "But this time, something gave the game away. Dozens of people applied for passports to travel to Poyais, a country French officials had never heard of."
+  },
+  {
+    "id": "4.4",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 12800,
+    "durationFrames": 217,
+    "audio": "lf01/vo/4.4.wav",
+    "voStartFrame": 12800,
+    "voDurationSec": 6.704,
+    "sfx": [
+      {
+        "file": "lf01/sfx/gavel.wav",
+        "atFrame": 12971
+      }
+    ],
+    "caption": "In 1825, MacGregor was arrested, and in 1826 he stood trial in Paris."
+  },
+  {
+    "id": "4.5",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 13017,
+    "durationFrames": 193,
+    "audio": "lf01/vo/4.5.wav",
+    "voStartFrame": 13017,
+    "voDurationSec": 5.921,
+    "sfx": [
+      {
+        "file": "lf01/sfx/gavel.wav",
+        "atFrame": 13038
+      },
+      {
+        "file": "lf01/sfx/stamp.wav",
+        "atFrame": 13050
+      }
+    ],
+    "caption": "And he was acquitted. His French partner was convicted instead, and MacGregor walked free."
+  },
+  {
+    "id": "4.5a",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 13210,
+    "durationFrames": 269,
+    "audio": "lf01/vo/4.5a.wav",
+    "voStartFrame": 13210,
+    "voDurationSec": 8.452,
+    "sfx": [
+      {
+        "file": "lf01/sfx/pages.wav",
+        "atFrame": 13310,
+        "volume": 0.6
+      }
+    ],
+    "caption": "By then the Poyais bonds were worthless, and in the crash of 1825 many real Latin American investments went down too."
+  },
+  {
+    "id": "4.6",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 13479,
+    "durationFrames": 258,
+    "audio": "lf01/vo/4.6.wav",
+    "voStartFrame": 13479,
+    "voDurationSec": 8.083,
+    "sfx": [],
+    "caption": "Back in Britain, believe it or not, he kept trying to sell Poyais, in smaller and smaller schemes, for about another ten years."
+  },
+  {
+    "id": "4.6a",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 13737,
+    "durationFrames": 172,
+    "audio": "lf01/vo/4.6a.wav",
+    "voStartFrame": 13737,
+    "voDurationSec": 5.201,
+    "sfx": [],
+    "caption": "As late as 1837, he was still trying to sell Poyais land certificates."
+  },
+  {
+    "id": "4.7",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 13909,
+    "durationFrames": 320,
+    "audio": "lf01/vo/4.7.wav",
+    "voStartFrame": 13909,
+    "voDurationSec": 10.144,
+    "sfx": [],
+    "caption": "In 1838, he moved to Venezuela, where his old war service was remembered. He was given citizenship, his general's rank, and a partial pension."
+  },
+  {
+    "id": "4.7a",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 14229,
+    "durationFrames": 129,
+    "audio": "lf01/vo/4.7a.wav",
+    "voStartFrame": 14229,
+    "voDurationSec": 3.796,
+    "sfx": [],
+    "caption": "His wife Josefa had died that May, just before he left."
+  },
+  {
+    "id": "4.8",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 14358,
+    "durationFrames": 264,
+    "audio": "lf01/vo/4.8.wav",
+    "voStartFrame": 14358,
+    "voDurationSec": 8.277,
+    "sfx": [],
+    "caption": "Gregor MacGregor died in Caracas in 1845, and was buried with full military honours, as a hero of independence."
+  },
+  {
+    "id": "4.9",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 14622,
+    "durationFrames": 104,
+    "audio": "lf01/vo/4.9.wav",
+    "voStartFrame": 14622,
+    "voDurationSec": 2.16,
+    "sfx": [],
+    "caption": "He was never punished for Poyais."
+  },
+  {
+    "id": "4.9a",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 14726,
+    "durationFrames": 404,
+    "audio": "lf01/vo/4.9a.wav",
+    "voStartFrame": 14726,
+    "voDurationSec": 12.96,
+    "sfx": [],
+    "caption": "Why did so many people believe him? Partly because the world really was changing that fast. New nations were appearing in South America every few years, so one more didn't sound so strange."
+  },
+  {
+    "id": "4.10",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 15130,
+    "durationFrames": 277,
+    "audio": "lf01/vo/4.10.wav",
+    "voStartFrame": 15130,
+    "voDurationSec": 8.717,
+    "sfx": [],
+    "caption": "He didn't just sell people a fake product. He sold them a whole country: its money, its maps, its government, and its future."
+  },
+  {
+    "id": "4.11",
+    "kind": "vo",
+    "chapter": "4",
+    "startFrame": 15407,
+    "durationFrames": 284,
+    "audio": "lf01/vo/4.11.wav",
+    "voStartFrame": 15407,
+    "voDurationSec": 8.546,
+    "sfx": [
+      {
+        "file": "lf01/sfx/seawaves.wav",
+        "atFrame": 15407,
+        "volume": 0.35,
+        "durationFrames": 284
+      },
+      {
+        "file": "lf01/sfx/jungle.wav",
+        "atFrame": 15407,
+        "volume": 0.2,
+        "durationFrames": 284
+      }
+    ],
+    "caption": "And the land itself? It's still there, on the coast of Honduras. Jungle, river and sea, exactly as it always was."
+  },
+  {
+    "id": "E",
+    "kind": "end",
+    "startFrame": 15691,
+    "durationFrames": 180,
+    "sfx": [
+      {
+        "file": "lf01/sfx/ding.wav",
+        "atFrame": 15697
+      }
+    ]
+  }
+]

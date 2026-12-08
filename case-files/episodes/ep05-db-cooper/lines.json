@@ -1,0 +1,129 @@
+{
+  "voice": {
+    "id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian"
+  },
+  "lines": [
+    {
+      "n": 1,
+      "caption": "In 1971, a man hijacked a plane, collected a fortune, and jumped into the night.",
+      "tts": "In nineteen seventy-one, a man hijacked a plane, collected a fortune, and jumped into the night.",
+      "visual": "Hook: typed \"STILL UNSOLVED · CASE 05\". The stencil title \"THE MAN WHO JUMPED\" thuds in. A print of a 727 silhouette in the night rain with its rear stairs lowered slides in, and the UNSOLVED stamp lands."
+    },
+    {
+      "n": 2,
+      "caption": "He bought his ticket under the name Dan Cooper, for a short flight from Portland to Seattle.",
+      "tts": "He bought his ticket under the name Dan Cooper, for a short flight from Portland to Seattle.",
+      "visual": "The tab types \"CASE NO. 1971-11 · NORJAK\". A ticket card is typed \"PASSENGER: DAN COOPER · PORTLAND → SEATTLE\"."
+    },
+    {
+      "n": 3,
+      "caption": "Mid-flight, he handed a flight attendant a note. It said he had a bomb.",
+      "tts": "Mid-flight, he handed a flight attendant a note. It said he had a bomb.",
+      "visual": "A print of a closed briefcase on an airline seat. A folded note slip typed \"…BOMB IN MY BRIEFCASE…\". Keyword \"BOMB\"."
+    },
+    {
+      "n": 4,
+      "caption": "He demanded $200,000 and four parachutes.",
+      "tts": "He demanded two hundred thousand dollars and four parachutes.",
+      "visual": "A print of a money bag and four parachute packs. A typed tag \"$200,000 · 4 PARACHUTES\"."
+    },
+    {
+      "n": 5,
+      "caption": "In Seattle, he let the passengers go, took the money, and ordered the plane back into the sky.",
+      "tts": "In Seattle, he let the passengers go, took the money, and ordered the plane back into the sky.",
+      "visual": "A print of the 727 on a night tarmac with a fuel truck. A typed tag \"SEATTLE · 36 PASSENGERS RELEASED\"."
+    },
+    {
+      "n": 6,
+      "caption": "Somewhere over the forests of Washington, he lowered the rear stairs and jumped.",
+      "tts": "Somewhere over the forests of Washington, he lowered the rear stairs and jumped.",
+      "visual": "A print of the open rear airstair above a dark forest in the rain, with a tiny faceless silhouette or none. Keyword \"JUMPED\"."
+    },
+    {
+      "n": 7,
+      "caption": "Despite a huge search, no trace of him was found.",
+      "tts": "Despite a huge search, no trace of him was found.",
+      "visual": "A map print of southwest Washington with a red-marked search area. A typed \"SEARCH AREA\" label, then a \"NO TRACE\" stamp."
+    },
+    {
+      "n": 8,
+      "caption": "Then, in 1980, a boy found $5,800 of the ransom money by the Columbia River.",
+      "tts": "Then, in nineteen eighty, a boy found fifty-eight hundred dollars of the ransom money by the Columbia River.",
+      "visual": "A print of a riverbank with decaying bills in the sand. A typed tag \"1980 · $5,800 · SERIAL NUMBERS MATCH\". Keyword \"RANSOM\"."
+    },
+    {
+      "n": 9,
+      "caption": "But how did it get there? And where was the rest?",
+      "tts": "But how did it get there? And where was the rest?",
+      "visual": "Red string runs from the cash print to the search-area map. A marker \"?\" sits between them."
+    },
+    {
+      "n": 10,
+      "caption": "Some think he died in the jump. Others think he survived and simply disappeared.",
+      "tts": "Some think he died in the jump. Others think he survived and simply disappeared.",
+      "visual": "Two theory cards: \"THEORY 1 · DIED IN THE JUMP\" and \"THEORY 2 · SURVIVED AND VANISHED\". Each is stamped \"UNPROVEN\"."
+    },
+    {
+      "n": 11,
+      "caption": "The FBI stopped actively investigating in 2016. To this day, no one knows who D.B. Cooper really was.",
+      "tts": "The F.B.I. stopped actively investigating in twenty sixteen. To this day, no one knows who D.B. Cooper really was.",
+      "visual": "A typed memo slip \"FBI · NORJAK · 2016\". Pull back to the folder with all exhibits strung together. The folder closes, and CASE OPEN lands just after the last word."
+    }
+  ],
+  "sfx": [
+    {
+      "name": "shared/roomtone",
+      "prompt": "quiet rain on a window at night, distant, soft room tone",
+      "duration": 8.0
+    },
+    {
+      "name": "shared/typewriter",
+      "prompt": "old manual typewriter, a short burst of key strikes",
+      "duration": 1.5
+    },
+    {
+      "name": "shared/stamp",
+      "prompt": "rubber stamp thud on paper on a wooden desk",
+      "duration": 0.6
+    },
+    {
+      "name": "shared/paper",
+      "prompt": "photograph slid across a desk, paper whoosh",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/pin",
+      "prompt": "push pin pressed into cork, small click",
+      "duration": 0.5,
+      "trim": 0.4
+    },
+    {
+      "name": "shared/folder",
+      "prompt": "cardboard folder closing on a desk, soft slap",
+      "duration": 0.8
+    },
+    {
+      "name": "shared/endsting",
+      "prompt": "single low soft piano note with a long reverb tail, mysterious",
+      "duration": 2.5
+    },
+    {
+      "name": "ep05/cabin",
+      "prompt": "1970s jet airliner cabin hum, steady, continuous, loopable",
+      "duration": 5.0
+    },
+    {
+      "name": "ep05/windrush",
+      "prompt": "rush of wind and engine roar as an aircraft door opens in flight",
+      "duration": 2.0,
+      "gain_db": -13,
+      "lead": 0
+    },
+    {
+      "name": "ep05/rain",
+      "prompt": "steady night rain on a forest, loopable",
+      "duration": 5.0
+    }
+  ]
+}
