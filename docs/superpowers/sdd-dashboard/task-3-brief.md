@@ -77,11 +77,11 @@
 ```ts
 test('lists niches in config order, ignores Channel Art and Cast and Voices', async () => {
   const lib = await buildLibrary(ctx, { probe });
-  expect(lib.niches.map(n => n.slug)).toEqual(['still-unsolved','weird-history','why-does-that-happen']);
+  expect(lib.niches.map(n => n.slug)).toEqual(['still-unsolved','weird-history','fern']);
   expect(JSON.stringify(lib)).not.toMatch(/Channel Art|Cast and Voices/);
 });
 test('defaultSeason is the highest season with episodes; empty Season 2 listed', ...); // still-unsolved: seasons ['s1','s2'], defaultSeason 's1'
-test('longform id and copy', ...); // 'got-everything-covered/weird-history/longform/01', copy.ok, thumbnail 'Thumbnail.png'
+test('longform id and copy', ...); // 'weird-history/longform/01', copy.ok, thumbnail 'Thumbnail.png'
 test('ignores AppleDouble and junk files', ...); // Ep01 video.name === 'Ep01 - The Mary Celeste.mp4'; files excludes '._…' and '.DS_Store'
 test('several MP4s: newest wins, others listed', ...); // utimes old.mp4 older → video 'Ep02 - …mp4', otherVideos ['old.mp4']
 test('statuses', async () => {

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "project": "dashboard/fixtures/e2e/fixture-project",
+  "episodes": [
+    {
+      "id": "fixture-niche/s1/01",
+      "niche": "fixture-niche",
+      "season": 1,
+      "number": 1,
+      "title": "Test Tone",
+      "composition": "TestTone",
+      "entry": "src/index.ts",
+      "rawOutput": "out/ep01-test-tone.mp4",
+      "previewOutput": "out/ep01-preview-small.mp4",
+      "deliveredFolder": "dashboard/fixtures/e2e/Content/Fixture Niche/Season 1/Ep01 - Test Tone",
+      "timeline": "episodes/ep01/timeline.json"
+    }
+  ]
+}

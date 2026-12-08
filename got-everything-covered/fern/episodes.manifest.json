@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "project": "got-everything-covered/fern",
+  "episodes": [
+    {
+      "id": "fern/s1/01",
+      "niche": "fern",
+      "season": 1,
+      "number": 1,
+      "title": "Why Do Onions Make You Cry",
+      "composition": "Ep01Onions",
+      "entry": "src/index.ts",
+      "rawOutput": "out/ep01-onions.mp4",
+      "deliveredFolder": "output/Got Everything Covered/Fern/Season 1/Ep01 - Why Do Onions Make You Cry",
+      "deliveredFile": "Ep01 - Why Do Onions Make You Cry.mp4",
+      "timeline": "episodes/ep01-onions/timeline.json",
+      "previewOutput": "out/ep01-preview-small.mp4"
+    },
+    {
+      "id": "fern/s1/02",
+      "niche": "fern",
+      "season": 1,
+      "number": 2,
+      "title": "Why Does Your Voice Sound Weird on Recordings",
+      "composition": "Ep02RecordedVoice",
+      "entry": "src/index.ts",
+      "rawOutput": "out/ep02-recorded-voice.mp4",
+      "deliveredFolder": "output/Got Everything Covered/Fern/Season 1/Ep02 - Why Does Your Voice Sound Weird on Recordings",
+      "deliveredFile": "Ep02 - Why Does Your Voice Sound Weird on Recordings.mp4",
+      "timeline": "episodes/ep02-recorded-voice/timeline.json",
+      "previewOutput": "out/ep02-preview-small.mp4"
+    },
+    {
+      "id": "fern/s1/03",
+      "niche": "fern",
+      "season": 1,
+      "number": 3,
+      "title": "Why Does Ice Cream Give You Brain Freeze",
+      "composition": "Ep03BrainFreeze",
+      "entry": "src/index.ts",
+      "rawOutput": "out/ep03-brain-freeze.mp4",
+      "deliveredFolder": "output/Got Everything Covered/Fern/Season 1/Ep03 - Why Does Ice Cream Give You Brain Freeze",
+      "deliveredFile": "Ep03 - Why Does Ice Cream Give You Brain Freeze.mp4",
+      "timeline": "episodes/ep03-brain-freeze/timeline.json",
+      "previewOutput": "out/ep03-preview-small.mp4"
+    },
+    {
+      "id": "fern/s1/04",
+      "niche": "fern",
+      "season": 1,
+      "number": 4,
+      "title": "Why Do Your Fingers Wrinkle in Water",
+      "composition": "Ep04WrinklyFingers",
+      "entry": "src/index.ts",
+      "rawOutput": "out/ep04-wrinkly-fingers.mp4",
+      "deliveredFolder": "output/Got Everything Covered/Fern/Season 1/Ep04 - Why Do Your Fingers Wrinkle in Water",
+      "deliveredFile": "Ep04 - Why Do Your Fingers Wrinkle in Water.mp4",
+      "timeline": "episodes/ep04-wrinkly-fingers/timeline.json",
+      "previewOutput": "out/ep04-preview-small.mp4"
+    },
+    {
+      "id": "fern/s1/05",
+      "niche": "fern",
+      "season": 1,
+      "number": 5,
+      "title": "Why Do Cats Knock Things Off Tables",
+      "composition": "Ep05Cats",
+      "entry": "src/index.ts",
+      "rawOutput": "out/ep05-cats.mp4",
+      "deliveredFolder": "output/Got Everything Covered/Fern/Season 1/Ep05 - Why Do Cats Knock Things Off Tables",
+      "deliveredFile": "Ep05 - Why Do Cats Knock Things Off Tables.mp4",
+      "timeline": "episodes/ep05-cats/timeline.json",
+      "previewOutput": "out/ep05-preview-small.mp4"
+    }
+  ]
+}

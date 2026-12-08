@@ -1,0 +1,51 @@
+Bundling 6%
+Bundling 17%
+Bundling 35%
+Bundling 62%
+Bundling 69%
+Bundling 74%
+Bundling 80%
+Bundling 85%
+Bundling 90%
+Bundling 95%
+Bundling 100%
+Getting composition
+[90mComposition          Ep01[39m
+[90mCodec                h264[39m
+[90mOutput               /private/tmp/claude-501/s/041328240169/scratchpad/p.mp4[39m
+[90mConcurrency          4x[39m
+Rendered 0/31
+Rendered 1/31, time remaining: 1m 35s
+Rendered 2/31, time remaining: 46s
+Rendered 3/31, time remaining: 32s
+Rendered 4/31, time remaining: 23s
+Rendered 5/31, time remaining: 23s
+Rendered 6/31, time remaining: 21s
+Rendered 7/31, time remaining: 17s
+Rendered 8/31, time remaining: 14s
+Rendered 9/31, time remaining: 16s
+Rendered 10/31, time remaining: 13s
+Rendered 11/31, time remaining: 12s
+Rendered 12/31, time remaining: 10s
+Rendered 13/31, time remaining: 11s
+Rendered 14/31, time remaining: 9s
+Rendered 15/31, time remaining: 8s
+Rendered 16/31, time remaining: 7s
+Rendered 17/31, time remaining: 7s
+Rendered 18/31, time remaining: 7s
+Rendered 19/31, time remaining: 6s
+Rendered 20/31, time remaining: 5s
+Rendered 21/31, time remaining: 5s
+Rendered 22/31, time remaining: 4s
+Rendered 23/31, time remaining: 3s
+Rendered 24/31, time remaining: 3s
+Rendered 25/31, time remaining: 3s
+Rendered 26/31, time remaining: 2s
+Rendered 27/31, time remaining: 1s
+Rendered 28/31, time remaining: 1s
+Rendered 29/31, time remaining: 1s
+Rendered 30/31, time remaining: 0s
+Rendered 31/31
+Encoded 25/31
+Encoded 31/31
+[34m+                    /private/tmp/claude-501/s/041328240169/scratchpad/p.mp4[39m [90m631.8 kB[39m

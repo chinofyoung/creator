@@ -1,0 +1,34 @@
+LF01 - X (Weird History, longform)
+
+=== YOUTUBE ===
+Title:
+The Longform Example Title
+
+Alternate titles:
+1. First Alternate Title
+2. Second Alternate Title
+
+Description:
+Paragraph one of the longform description.
+
+Paragraph two of the longform description.
+
+Paragraph three of the longform description.
+
+Chapters:
+0:00 Intro
+1:30 The Story
+5:00 The End
+
+Sources: Example Book, 1999.
+Subscribe for more weird history.
+#WeirdHistory #History #Documentary
+
+Tags:
+weird history, history, example, documentary
+
+=== FACEBOOK ===
+Post text:
+A longform story is live on YouTube now.
+
+#WeirdHistory #History

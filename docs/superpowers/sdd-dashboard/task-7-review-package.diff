@@ -1,0 +1,898 @@
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/library/route.ts dashboard/app/api/library/route.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/library/route.ts	1970-01-01 08:00:00
++++ dashboard/app/api/library/route.ts	2026-12-08 19:25:31
+@@ -0,0 +1,10 @@
++import { guarded, json } from '@/lib/api/guard';
++import { getCtx } from '@/lib/ctx';
++import { buildLibrary } from '@/lib/library';
++
++export const runtime = 'nodejs';
++export const dynamic = 'force-dynamic';
++
++export function GET(req: Request) {
++  return guarded(req, async () => json(await buildLibrary(getCtx())));
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/media/route.ts dashboard/app/api/media/route.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/media/route.ts	1970-01-01 08:00:00
++++ dashboard/app/api/media/route.ts	2026-12-08 19:25:31
+@@ -0,0 +1,32 @@
++import { createReadStream } from 'node:fs';
++import fs from 'node:fs/promises';
++import { Readable } from 'node:stream';
++import { resolveEpisodeFile } from '@/lib/api/files';
++import { guarded } from '@/lib/api/guard';
++import { parseRange } from '@/lib/api/range';
++import { getCtx } from '@/lib/ctx';
++
++export const runtime = 'nodejs';
++export const dynamic = 'force-dynamic';
++
++export function GET(req: Request) {
++  return guarded(req, async () => {
++    const u = new URL(req.url);
++    const abs = await resolveEpisodeFile(getCtx(), u.searchParams.get('id') ?? '', u.searchParams.get('name') ?? '', ['.mp4', '.png']);
++    const size = (await fs.stat(abs)).size;
++    const type = abs.toLowerCase().endsWith('.png') ? 'image/png' : 'video/mp4';
++    const base = { 'content-type': type, 'accept-ranges': 'bytes', 'x-content-type-options': 'nosniff', 'cache-control': 'no-store' };
++    const range = parseRange(req.headers.get('range'), size);
++    if (range === 'unsatisfiable') {
++      return new Response(null, { status: 416, headers: { ...base, 'content-range': `bytes */${size}` } });
++    }
++    if (size === 0) return new Response(null, { status: 200, headers: { ...base, 'content-length': '0' } });
++    const { start, end } = range ?? { start: 0, end: size - 1 };
++    // Streamed from disk; the file is never buffered, and a client abort destroys the read stream.
++    const body = Readable.toWeb(createReadStream(abs, { start, end })) as unknown as ReadableStream;
++    return new Response(body, {
++      status: range ? 206 : 200,
++      headers: { ...base, 'content-length': String(end - start + 1), ...(range ? { 'content-range': `bytes ${start}-${end}/${size}` } : {}) },
++    });
++  });
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/open/route.ts dashboard/app/api/open/route.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/open/route.ts	1970-01-01 08:00:00
++++ dashboard/app/api/open/route.ts	2026-12-08 19:25:31
+@@ -0,0 +1,14 @@
++import { openEpisodeFolder } from '@/lib/api/actions';
++import { guarded, json, readJson } from '@/lib/api/guard';
++import { getCtx } from '@/lib/ctx';
++
++export const runtime = 'nodejs';
++export const dynamic = 'force-dynamic';
++
++export function POST(req: Request) {
++  return guarded(req, async () => {
++    const b = await readJson(req);
++    await openEpisodeFolder(getCtx(), b.id as string);
++    return json({ ok: true });
++  });
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/renders/cancel/route.ts dashboard/app/api/renders/cancel/route.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/renders/cancel/route.ts	1970-01-01 08:00:00
++++ dashboard/app/api/renders/cancel/route.ts	2026-12-08 19:25:31
+@@ -0,0 +1,16 @@
++import { cancelRender } from '@/lib/api/actions';
++import { validateId } from '@/lib/api/files';
++import { guarded, json, readJson } from '@/lib/api/guard';
++import { getCtx } from '@/lib/ctx';
++
++export const runtime = 'nodejs';
++export const dynamic = 'force-dynamic';
++
++export function POST(req: Request) {
++  return guarded(req, async () => {
++    const b = await readJson(req);
++    validateId(b.id);
++    const r = await cancelRender(getCtx(), b.id as string);
++    return r.ok ? json({ ok: true }) : json({ error: r.error }, r.status);
++  });
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/renders/resume/route.ts dashboard/app/api/renders/resume/route.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/renders/resume/route.ts	1970-01-01 08:00:00
++++ dashboard/app/api/renders/resume/route.ts	2026-12-08 19:25:31
+@@ -0,0 +1,10 @@
++import { guarded, json } from '@/lib/api/guard';
++import { getCtx } from '@/lib/ctx';
++import { ensureWorker } from '@/lib/render/worker';
++
++export const runtime = 'nodejs';
++export const dynamic = 'force-dynamic';
++
++export function POST(req: Request) {
++  return guarded(req, async () => json({ started: ensureWorker(getCtx()).started }));
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/renders/route.ts dashboard/app/api/renders/route.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/renders/route.ts	1970-01-01 08:00:00
++++ dashboard/app/api/renders/route.ts	2026-12-08 19:25:31
+@@ -0,0 +1,28 @@
++import { enqueueRender } from '@/lib/api/actions';
++import { validateId } from '@/lib/api/files';
++import { guarded, json, readJson } from '@/lib/api/guard';
++import { getCtx } from '@/lib/ctx';
++import { rendersView } from '@/lib/render/queue';
++import { ensureWorker } from '@/lib/render/worker';
++
++export const runtime = 'nodejs';
++export const dynamic = 'force-dynamic';
++
++// Polled every second by the UI: rendersView only does cheap pid checks, and the heartbeat-stale identity
++// probe (a sync `ps`/powershell call) is cached for 30 s inside lockHolderAlive. Nothing here forces one.
++export function GET(req: Request) {
++  return guarded(req, async () => json(await rendersView(getCtx().root)));
++}
++
++export function POST(req: Request) {
++  return guarded(req, async () => {
++    const b = await readJson(req);
++    validateId(b.id);
++    const ctx = getCtx();
++    const r = await enqueueRender(ctx, b.id as string, b.overwrite === true);
++    if ('error' in r) return json(r, 400);
++    if ('needsConfirm' in r) return json(r, 409);
++    ensureWorker(ctx);
++    return json(r);
++  });
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/text/route.ts dashboard/app/api/text/route.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/text/route.ts	1970-01-01 08:00:00
++++ dashboard/app/api/text/route.ts	2026-12-08 19:25:31
+@@ -0,0 +1,19 @@
++import fs from 'node:fs/promises';
++import { resolveEpisodeFile } from '@/lib/api/files';
++import { guarded, TooLarge } from '@/lib/api/guard';
++import { getCtx } from '@/lib/ctx';
++
++export const runtime = 'nodejs';
++export const dynamic = 'force-dynamic';
++
++export function GET(req: Request) {
++  return guarded(req, async () => {
++    const u = new URL(req.url);
++    const abs = await resolveEpisodeFile(getCtx(), u.searchParams.get('id') ?? '', u.searchParams.get('name') ?? '', ['.md', '.txt']);
++    if ((await fs.stat(abs)).size > 1_048_576) throw new TooLarge('File is larger than 1 MB');
++    const text = await fs.readFile(abs, 'utf8');
++    return new Response(text, {
++      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' },
++    });
++  });
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/trash/route.ts dashboard/app/api/trash/route.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/trash/route.ts	1970-01-01 08:00:00
++++ dashboard/app/api/trash/route.ts	2026-12-08 19:25:31
+@@ -0,0 +1,26 @@
++import { trashEpisode, TrashFollowUpError, type TrashFn } from '@/lib/api/actions';
++import { BadRequest, guarded, json, readJson } from '@/lib/api/guard';
++import { getCtx } from '@/lib/ctx';
++
++export const runtime = 'nodejs';
++export const dynamic = 'force-dynamic';
++
++// The real Trash is loaded here, only when a confirmed request reaches it.
++const realTrash: TrashFn = async (paths) => {
++  const { default: trash } = await import('trash');
++  await trash(paths, { glob: false });
++};
++
++export function POST(req: Request) {
++  return guarded(req, async () => {
++    const b = await readJson(req);
++    if (b.confirm !== true) throw new BadRequest('confirm: true is required');
++    const name = b.name === undefined || b.name === null ? null : (b.name as string);
++    try {
++      return json(await trashEpisode(getCtx(), b.id as string, name, realTrash));
++    } catch (err) {
++      if (err instanceof TrashFollowUpError) return json({ error: err.message, trashed: err.trashed }, 500);
++      throw err;
++    }
++  });
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/upload/route.ts dashboard/app/api/upload/route.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/app/api/upload/route.ts	1970-01-01 08:00:00
++++ dashboard/app/api/upload/route.ts	2026-12-08 19:25:31
+@@ -0,0 +1,20 @@
++import { locateEpisode, validateId } from '@/lib/api/files';
++import { BadRequest, guarded, json, readJson } from '@/lib/api/guard';
++import { getCtx } from '@/lib/ctx';
++import { setUploaded } from '@/lib/statusStore';
++
++export const runtime = 'nodejs';
++export const dynamic = 'force-dynamic';
++
++export function POST(req: Request) {
++  return guarded(req, async () => {
++    const b = await readJson(req);
++    validateId(b.id);
++    if (b.platform !== 'youtube' && b.platform !== 'facebook') throw new BadRequest('platform must be "youtube" or "facebook"');
++    if (typeof b.value !== 'boolean') throw new BadRequest('value must be true or false');
++    const ctx = getCtx();
++    const loc = await locateEpisode(ctx, b.id as string);
++    if (!loc.entry && !loc.folderAbs) throw new BadRequest('Unknown episode');
++    return json(await setUploaded(ctx.root, b.id as string, b.platform, b.value));
++  });
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/lib/api/actions.ts dashboard/lib/api/actions.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/lib/api/actions.ts	1970-01-01 08:00:00
++++ dashboard/lib/api/actions.ts	2026-12-08 19:25:14
+@@ -0,0 +1,126 @@
++import { spawn } from 'node:child_process';
++import fs from 'node:fs/promises';
++import { enqueue, readQueue, removeQueued, requestCancel } from '../render/queue';
++import type { TrashFn } from '../render/pipeline';
++import { resolveJob } from '../render/pipeline';
++import { isAlive } from '../render/proc';
++import { ACTIVE_STATES, effectiveState, readStatusFile } from '../render/status';
++import { readStatus, removeStatus } from '../statusStore';
++import { isInside, toRel } from '../paths';
++import type { Ctx } from '../types';
++import { resolveEpisode, resolveEpisodeFile } from './files';
++import { BadRequest, Conflict } from './guard';
++
++export type { TrashFn };
++
++/** True while the id is running in the worker (cheap checks only: queue state and a plain pid probe). */
++async function renderIsRunning(ctx: Ctx, id: string): Promise<boolean> {
++  if ((await readQueue(ctx.root)).items.some((i) => i.id === id && i.state === 'running')) return true;
++  const s = await readStatusFile(ctx.root, id);
++  if (!s) return false;
++  const eff = effectiveState(s, Date.now(), isAlive);
++  return eff !== 'stale' && ACTIVE_STATES.has(eff) && eff !== 'queued';
++}
++
++export class TrashFollowUpError extends Error {
++  constructor(message: string, readonly trashed: string[]) {
++    super(message);
++    this.name = 'TrashFollowUpError';
++  }
++}
++
++/**
++ * Moves the episode folder (or one file in it) to the Trash. The target is resolved from the library or
++ * manifest by id, never from a client path, and must lie inside the niche's content folder.
++ */
++export async function trashEpisode(ctx: Ctx, id: string, name: string | null, trash: TrashFn): Promise<{ trashed: string[] }> {
++  if (name !== null && typeof name !== 'string') throw new BadRequest('Invalid file name');
++  if (await renderIsRunning(ctx, id)) throw new Conflict('This episode is rendering; cancel the render first');
++  if (name !== null) {
++    const abs = await resolveEpisodeFile(ctx, id, name, []);
++    if ((await fs.lstat(abs)).isSymbolicLink()) throw new BadRequest('Refusing to trash a symlink');
++    await trash([abs]);
++    return { trashed: [toRel(ctx, abs)] };
++  }
++  const { folderAbs, nicheRootAbs } = await resolveEpisode(ctx, id);
++  if (!isInside(nicheRootAbs, folderAbs)) throw new BadRequest('Episode folder is outside the content folder');
++  // A corrupt status.json must surface before anything is trashed (and is never overwritten).
++  await readStatus(ctx.root);
++  await trash([folderAbs]);
++  const trashed = [toRel(ctx, folderAbs)];
++  try {
++    await removeStatus(ctx.root, id);
++  } catch (err) {
++    throw new TrashFollowUpError(
++      `The folder was moved to the Trash, but its status.json entry could not be removed: ${(err as Error).message}`,
++      trashed,
++    );
++  }
++  return { trashed };
++}
++
++export function openFolderCommand(platform: NodeJS.Platform, abs: string): [string, string[]] {
++  if (platform === 'darwin') return ['open', [abs]];
++  if (platform === 'win32') return ['explorer', [abs]];
++  return ['xdg-open', [abs]];
++}
++
++export async function openEpisodeFolder(
++  ctx: Ctx,
++  id: string,
++  deps: { spawn?: typeof spawn; platform?: NodeJS.Platform } = {},
++): Promise<void> {
++  const { folderAbs } = await resolveEpisode(ctx, id);
++  const [cmd, args] = openFolderCommand(deps.platform ?? process.platform, folderAbs);
++  const child = (deps.spawn ?? spawn)(cmd, args, { detached: true, stdio: 'ignore', windowsHide: false });
++  child.on('error', () => {});
++  child.unref();
++}
++
++export type EnqueueResult =
++  | { queued: true; position: number }
++  | { needsConfirm: true; deliveredFile: string; uploaded: { youtube: boolean; facebook: boolean } }
++  | { error: string };
++
++export async function enqueueRender(ctx: Ctx, id: string, overwrite: boolean): Promise<EnqueueResult> {
++  const r = await resolveJob(ctx, id);
++  if (!r.ok) return { error: r.error };
++  if (!r.renderable) return { error: 'This episode is not renderable (its composition or timeline is missing)' };
++  const exists = await fs.stat(r.job.deliveredAbs).then((s) => s.isFile(), () => false);
++  if (exists && !overwrite) {
++    const st = await readStatus(ctx.root);
++    const e = Object.prototype.hasOwnProperty.call(st, id) ? st[id] : undefined;
++    return {
++      needsConfirm: true,
++      deliveredFile: toRel(ctx, r.job.deliveredAbs),
++      uploaded: { youtube: e?.youtube === true, facebook: e?.facebook === true },
++    };
++  }
++  const { position } = await enqueue(ctx.root, id, { overwrite });
++  return { queued: true, position };
++}
++
++export type CancelResult = { ok: true } | { ok: false; status: 404 | 409; error: string };
++
++/**
++ * Removes a waiting item, or flags and kills a running one. While the pipeline is delivering (the
++ * copy/trash/rename swap) nothing is touched and the caller gets 409.
++ */
++export async function cancelRender(
++  ctx: Ctx,
++  id: string,
++  deps: { kill?: (pid: number) => Promise<unknown>; alive?: (pid: number) => boolean } = {},
++): Promise<CancelResult> {
++  const alive = deps.alive ?? isAlive;
++  const [q, s] = await Promise.all([readQueue(ctx.root), readStatusFile(ctx.root, id)]);
++  const item = q.items.find((i) => i.id === id);
++  const eff = s ? effectiveState(s, Date.now(), alive) : null;
++  if (eff === 'delivering') {
++    return { ok: false, status: 409, error: "Finishing delivery, can't cancel. The episode will be delivered in a moment." };
++  }
++  if (item?.state === 'queued' && (await removeQueued(ctx.root, id))) return { ok: true };
++  const active = !!item || (eff !== null && eff !== 'stale' && ACTIVE_STATES.has(eff));
++  if (!active) return { ok: false, status: 404, error: 'Nothing to cancel for this episode' };
++  await requestCancel(ctx.root, id, { alive, kill: deps.kill });
++  return { ok: true };
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/lib/api/files.ts dashboard/lib/api/files.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/lib/api/files.ts	1970-01-01 08:00:00
++++ dashboard/lib/api/files.ts	2026-12-08 19:25:14
+@@ -0,0 +1,79 @@
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import { loadManifest } from '../manifest';
++import { episodeId, parseEpisodeId } from '../parse/names';
++import { isInside, toAbs } from '../paths';
++import { scanNiche, isJunk } from '../scan';
++import type { Ctx, ManifestEntry, NicheConfig } from '../types';
++import { BadRequest } from './guard';
++
++/** Parses an id and requires it to round-trip, because parseEpisodeId accepts forms like `a/s01/01`. */
++export function validateId(id: unknown): { niche: string; season: number | 'longform'; number: number } {
++  if (typeof id !== 'string') throw new BadRequest('Invalid episode id');
++  const p = parseEpisodeId(id);
++  if (!p || episodeId(p.niche, p.season, p.number) !== id) throw new BadRequest('Invalid episode id');
++  return p;
++}
++
++export interface Located {
++  niche: NicheConfig;
++  entry: ManifestEntry | null;
++  /** Absolute folder found by scanning, or the manifest's deliveredFolder; never client-supplied. */
++  folderAbs: string | null;
++}
++
++/** Looks the id up in the library scan and the manifest. Throws BadRequest for unknown niches only. */
++export async function locateEpisode(ctx: Ctx, id: string): Promise<Located> {
++  const p = validateId(id);
++  const niche = ctx.config.niches.find((n) => n.slug === p.niche);
++  if (!niche) throw new BadRequest('Unknown episode');
++  const scan = await scanNiche(ctx, niche);
++  const hit = scan.episodes.find((e) => e.season === p.season && e.number === p.number);
++  let entry: ManifestEntry | null = null;
++  try {
++    entry = (await loadManifest(ctx, niche)).entries.find((e) => e.id === id) ?? null;
++  } catch {
++    entry = null;
++  }
++  const folderAbs = hit ? hit.folderAbs : entry ? toAbs(ctx, entry.deliveredFolder) : null;
++  return { niche, entry, folderAbs };
++}
++
++export async function resolveEpisode(ctx: Ctx, id: string): Promise<{ folderAbs: string; nicheRootAbs: string }> {
++  const { niche, folderAbs } = await locateEpisode(ctx, id);
++  if (!folderAbs) throw new BadRequest('Episode folder not found');
++  const nicheRootAbs = toAbs(ctx, niche.contentFolder);
++  let st;
++  try {
++    st = await fs.stat(folderAbs);
++  } catch {
++    throw new BadRequest('Episode folder not found');
++  }
++  if (!st.isDirectory()) throw new BadRequest('Episode folder not found');
++  if (!isInside(nicheRootAbs, folderAbs)) throw new BadRequest('Episode folder is outside the content folder');
++  return { folderAbs, nicheRootAbs };
++}
++
++/**
++ * A plain file name inside the episode folder. Rejects separators, leading dots, wrong extensions, and any
++ * entry whose realpath leaves the folder (symlink escape). An empty allowExt accepts any extension.
++ */
++export async function resolveEpisodeFile(ctx: Ctx, id: string, name: string, allowExt: string[]): Promise<string> {
++  const { folderAbs } = await resolveEpisode(ctx, id);
++  if (
++    typeof name !== 'string' || name === '' || name !== path.basename(name) || name.includes('\\') || name.includes('\0') ||
++    name.startsWith('.') || isJunk(name)
++  ) throw new BadRequest('Invalid file name');
++  if (allowExt.length && !allowExt.some((e) => name.toLowerCase().endsWith(e.toLowerCase()))) throw new BadRequest('File type not allowed');
++  const abs = path.join(folderAbs, name);
++  let real: string;
++  try {
++    real = await fs.realpath(abs);
++  } catch {
++    throw new BadRequest('File not found');
++  }
++  const folderReal = await fs.realpath(folderAbs);
++  if (!isInside(folderReal, real)) throw new BadRequest('File is outside the episode folder');
++  if (!(await fs.stat(real)).isFile()) throw new BadRequest('Not a file');
++  return abs;
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/lib/api/guard.ts dashboard/lib/api/guard.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/lib/api/guard.ts	1970-01-01 08:00:00
++++ dashboard/lib/api/guard.ts	2026-12-08 19:25:14
+@@ -0,0 +1,71 @@
++import { StatusFileCorruptError } from '../statusStore';
++
++export const DEFAULT_ALLOWED = ['127.0.0.1:3333', 'localhost:3333'];
++
++export class BadRequest extends Error {
++  readonly status = 400;
++}
++export class Conflict extends Error {
++  readonly status = 409;
++}
++export class TooLarge extends Error {
++  readonly status = 413;
++}
++
++export type GuardResult = { ok: true } | { ok: false; status: 403; error: string };
++
++/**
++ * Every request must carry an allowed Host (DNS-rebinding guard). Anything but GET/HEAD must also carry an
++ * Origin of `http://` plus an allowed host (cross-site POST guard).
++ */
++export function checkRequest(req: { method: string; headers: Headers }, allowed: string[] = DEFAULT_ALLOWED): GuardResult {
++  const ok = allowed.map((a) => a.toLowerCase());
++  const host = req.headers.get('host')?.toLowerCase();
++  if (!host || !ok.includes(host)) return { ok: false, status: 403, error: 'Forbidden: unexpected Host header' };
++  const m = req.method.toUpperCase();
++  if (m !== 'GET' && m !== 'HEAD') {
++    const origin = req.headers.get('origin')?.toLowerCase();
++    if (!origin || !ok.some((a) => origin === `http://${a}`)) return { ok: false, status: 403, error: 'Forbidden: unexpected Origin header' };
++  }
++  return { ok: true };
++}
++
++export function json(body: unknown, status = 200, headers: Record<string, string> = {}): Response {
++  return new Response(JSON.stringify(body), {
++    status,
++    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers },
++  });
++}
++
++export function errorResponse(err: unknown): Response {
++  if (err instanceof StatusFileCorruptError) return json({ error: `status.json is corrupt: ${err.message}` }, 409);
++  const status = (err as { status?: number })?.status;
++  if (status === 400 || status === 409 || status === 413) return json({ error: (err as Error).message }, status);
++  const code = (err as NodeJS.ErrnoException)?.code;
++  return json({ error: `${(err as Error)?.message ?? 'Internal error'}${code ? ` (${code})` : ''}` }, 500);
++}
++
++/** Runs the Origin/Host check first, then the handler; maps thrown errors to JSON responses. */
++export async function guarded(req: Request, fn: () => Promise<Response>): Promise<Response> {
++  const g = checkRequest(req);
++  if (!g.ok) return json({ error: g.error }, g.status);
++  try {
++    return await fn();
++  } catch (err) {
++    return errorResponse(err);
++  }
++}
++
++/** Small JSON body reader: object only, capped at 64 KB. */
++export async function readJson(req: Request): Promise<Record<string, unknown>> {
++  const text = await req.text();
++  if (text.length > 65_536) throw new BadRequest('Request body too large');
++  let v: unknown;
++  try {
++    v = text ? JSON.parse(text) : {};
++  } catch {
++    throw new BadRequest('Request body is not valid JSON');
++  }
++  if (!v || typeof v !== 'object' || Array.isArray(v)) throw new BadRequest('Request body must be a JSON object');
++  return v as Record<string, unknown>;
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/lib/api/range.ts dashboard/lib/api/range.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/lib/api/range.ts	1970-01-01 08:00:00
++++ dashboard/lib/api/range.ts	2026-12-08 19:25:14
+@@ -0,0 +1,22 @@
++/**
++ * Parses a single `Range: bytes=…` header against a file of `size` bytes.
++ * null: no (or non-byte) range, serve the whole file. 'unsatisfiable': answer 416
++ * (malformed, multi-range, start past the end, empty suffix, or an empty file).
++ */
++export function parseRange(header: string | null, size: number): { start: number; end: number } | 'unsatisfiable' | null {
++  if (header === null || header === undefined) return null;
++  const h = header.trim();
++  if (!/^bytes\s*=/i.test(h)) return null;
++  const m = /^bytes\s*=\s*(\d{0,15})\s*-\s*(\d{0,15})$/i.exec(h);
++  if (!m || (m[1] === '' && m[2] === '')) return 'unsatisfiable';
++  if (size <= 0) return 'unsatisfiable';
++  if (m[1] === '') {
++    const n = Number(m[2]);
++    if (n === 0) return 'unsatisfiable';
++    return { start: Math.max(0, size - n), end: size - 1 };
++  }
++  const start = Number(m[1]);
++  const end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
++  if (start >= size || start > end) return 'unsatisfiable';
++  return { start, end };
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/test/api.test.ts dashboard/test/api.test.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base7/dashboard/test/api.test.ts	1970-01-01 08:00:00
++++ dashboard/test/api.test.ts	2026-12-08 19:27:10
+@@ -0,0 +1,369 @@
++import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'vitest';
++import fsp from 'node:fs/promises';
++import os from 'node:os';
++import path from 'node:path';
++import { cancelRender, enqueueRender, openEpisodeFolder, openFolderCommand, trashEpisode, TrashFollowUpError } from '@/lib/api/actions';
++import { resolveEpisode, resolveEpisodeFile, validateId } from '@/lib/api/files';
++import { checkRequest } from '@/lib/api/guard';
++import { parseRange } from '@/lib/api/range';
++import { enqueue, readQueue } from '@/lib/render/queue';
++import { blankStatus, statusPath, writeJsonAtomic } from '@/lib/render/status';
++import { setUploaded } from '@/lib/statusStore';
++import { EP01_FOLDER, makeRenderRoot } from './helpers/renderFixture';
++import type { Ctx } from '@/lib/types';
++
++const ID = 'still-unsolved/s1/01';
++const MP4 = 'Ep01 - The Mary Celeste.mp4';
++let root: string;
++let ctx: Ctx;
++let epDir: string;
++const trashed: string[][] = [];
++const fakeTrash = async (p: string[]) => { trashed.push(p); };
++
++beforeEach(async () => {
++  trashed.length = 0;
++  ({ root, ctx } = await makeRenderRoot());
++  epDir = path.join(root, EP01_FOLDER);
++});
++afterEach(() => fsp.rm(root, { recursive: true, force: true }));
++
++const req = (method: string, h: Record<string, string>) => ({ method, headers: new Headers(h) });
++
++describe('parseRange', () => {
++  test('cases', () => {
++    expect(parseRange('bytes=0-99', 1000)).toEqual({ start: 0, end: 99 });
++    expect(parseRange('bytes=500-', 1000)).toEqual({ start: 500, end: 999 });
++    expect(parseRange('bytes=-100', 1000)).toEqual({ start: 900, end: 999 });
++    expect(parseRange('bytes=-5000', 1000)).toEqual({ start: 0, end: 999 });
++    expect(parseRange('bytes=0-5000', 1000)).toEqual({ start: 0, end: 999 });
++    expect(parseRange('bytes=2000-', 1000)).toBe('unsatisfiable');
++    expect(parseRange('bytes=1000-', 1000)).toBe('unsatisfiable');
++    expect(parseRange('bytes=50-10', 1000)).toBe('unsatisfiable');
++    expect(parseRange('bytes=-0', 1000)).toBe('unsatisfiable');
++    expect(parseRange('bytes=-', 1000)).toBe('unsatisfiable');
++    expect(parseRange('bytes=0-1,5-6', 1000)).toBe('unsatisfiable');
++    expect(parseRange('bytes=abc', 1000)).toBe('unsatisfiable');
++    expect(parseRange('bytes=0-', 0)).toBe('unsatisfiable');
++    expect(parseRange('items=0-5', 1000)).toBeNull();
++    expect(parseRange(null, 1000)).toBeNull();
++  });
++});
++
++describe('checkRequest', () => {
++  test('Origin and Host', () => {
++    expect(checkRequest(req('POST', { host: '127.0.0.1:3333' })).ok).toBe(false); // no Origin
++    expect(checkRequest(req('POST', { host: '127.0.0.1:3333', origin: 'http://evil.com' })).ok).toBe(false);
++    expect(checkRequest(req('POST', { host: '127.0.0.1:3333', origin: 'http://127.0.0.1:3334' })).ok).toBe(false);
++    expect(checkRequest(req('GET', { host: 'evil.com:3333' })).ok).toBe(false); // rebinding
++    expect(checkRequest(req('GET', {})).ok).toBe(false); // no Host
++    expect(checkRequest(req('POST', { host: 'evil.com', origin: 'http://localhost:3333' })).ok).toBe(false);
++    expect(checkRequest(req('POST', { host: 'localhost:3333', origin: 'http://localhost:3333' })).ok).toBe(true);
++    expect(checkRequest(req('GET', { host: '127.0.0.1:3333' })).ok).toBe(true);
++    expect(checkRequest(req('GET', { host: 'x:1' }), ['x:1']).ok).toBe(true);
++  });
++});
++
++describe('ids and files', () => {
++  test('validateId requires canonical form', () => {
++    expect(validateId(ID).number).toBe(1);
++    for (const bad of ['still-unsolved/s01/01', 'still-unsolved/s1/001', '../../x/s1/01', 'still-unsolved/s1/../../01', '', 5, null, 'a/s1/01\n'])
++      expect(() => validateId(bad)).toThrow();
++  });
++
++  test('resolveEpisode rejects ids that do not parse, point outside, or are unknown', async () => {
++    for (const bad of ['../../x/s1/01', 'still-unsolved/s1/../../01', 'still-unsolved/s01/01', 'nope/s1/01', 'still-unsolved/s1/99'])
++      await expect(resolveEpisode(ctx, bad)).rejects.toThrow();
++    const r = await resolveEpisode(ctx, ID);
++    expect(r.folderAbs).toBe(epDir);
++  });
++
++  test('resolveEpisode rejects a folder that is a symlink out of the content root', async () => {
++    const outside = path.join(root, 'outside');
++    await fsp.mkdir(outside);
++    const link = path.join(path.dirname(epDir), 'Ep09 - Linked');
++    await fsp.symlink(outside, link);
++    await expect(resolveEpisode(ctx, 'still-unsolved/s1/09')).rejects.toThrow(/outside/);
++  });
++
++  test('resolveEpisodeFile rejects traversal and symlink escape', async () => {
++    for (const n of ['../Script.md', '/etc/passwd', 'a/b.txt', '.DS_Store', '', 'a\\b.txt', '._x.txt'])
++      await expect(resolveEpisodeFile(ctx, ID, n, ['.md', '.txt'])).rejects.toThrow();
++    await fsp.writeFile(path.join(root, 'status.json'), '{}');
++    await fsp.symlink(path.join(root, 'status.json'), path.join(epDir, 'evil.txt'));
++    await expect(resolveEpisodeFile(ctx, ID, 'evil.txt', ['.txt'])).rejects.toThrow(/outside/);
++    await expect(resolveEpisodeFile(ctx, ID, MP4, ['.txt'])).rejects.toThrow(/type/);
++    expect(await resolveEpisodeFile(ctx, ID, 'Script.md', ['.md'])).toBe(path.join(epDir, 'Script.md'));
++    expect(await resolveEpisodeFile(ctx, ID, 'SCRIPT.MD'.replace('SCRIPT', 'Script'), ['.md'])).toBeTruthy();
++  });
++});
++
++describe('trashEpisode', () => {
++  test('folder: trashes exactly the folder and removes the status entry', async () => {
++    await setUploaded(root, ID, 'youtube', true);
++    await setUploaded(root, 'still-unsolved/s1/02', 'youtube', true);
++    const r = await trashEpisode(ctx, ID, null, fakeTrash);
++    expect(trashed).toEqual([[epDir]]);
++    expect(r.trashed).toEqual([EP01_FOLDER]);
++    const st = JSON.parse(await fsp.readFile(path.join(root, 'status.json'), 'utf8'));
++    expect(Object.keys(st)).toEqual(['still-unsolved/s1/02']);
++  });
++
++  test('file: trashes only that file, status kept', async () => {
++    await setUploaded(root, ID, 'facebook', true);
++    const r = await trashEpisode(ctx, ID, 'Script.md', fakeTrash);
++    expect(trashed).toEqual([[path.join(epDir, 'Script.md')]]);
++    expect(r.trashed).toEqual([`${EP01_FOLDER}/Script.md`]);
++    expect(Object.keys(JSON.parse(await fsp.readFile(path.join(root, 'status.json'), 'utf8')))).toEqual([ID]);
++  });
++
++  test('file: refuses traversal, junk and symlinks', async () => {
++    await fsp.symlink(path.join(epDir, 'Script.md'), path.join(epDir, 'link.md'));
++    for (const n of ['../Script.md', '.DS_Store', 'link.md', '/etc/hosts'])
++      await expect(trashEpisode(ctx, ID, n, fakeTrash)).rejects.toThrow();
++    expect(trashed).toEqual([]);
++  });
++
++  test('refuses while rendering (running queue item, or a live active status)', async () => {
++    await enqueue(root, ID, { overwrite: false });
++    await trashEpisode(ctx, ID, null, fakeTrash); // only waiting: allowed
++    expect(trashed).toHaveLength(1);
++    trashed.length = 0;
++    const q = path.join(root, '.render-status', 'queue.json');
++    const j = JSON.parse(await fsp.readFile(q, 'utf8'));
++    j.items[0].state = 'running';
++    await fsp.writeFile(q, JSON.stringify(j));
++    await expect(trashEpisode(ctx, ID, null, fakeTrash)).rejects.toThrow(/rendering/);
++    await expect(trashEpisode(ctx, ID, 'Script.md', fakeTrash)).rejects.toThrow(/rendering/);
++    expect(trashed).toEqual([]);
++  });
++
++  test('a corrupt status.json blocks the folder trash and is left untouched', async () => {
++    const bad = '<<<<<<< HEAD\n{}\n';
++    await fsp.writeFile(path.join(root, 'status.json'), bad);
++    await expect(trashEpisode(ctx, ID, null, fakeTrash)).rejects.toThrow(/status\.json/);
++    expect(trashed).toEqual([]);
++    expect(await fsp.readFile(path.join(root, 'status.json'), 'utf8')).toBe(bad);
++  });
++
++  test('a failing status write is reported with what was trashed', async () => {
++    await setUploaded(root, ID, 'youtube', true);
++    // make the atomic write fail: a directory where the tmp file would go
++    await fsp.mkdir(path.join(root, `status.json.tmp-${process.pid}`));
++    const p = trashEpisode(ctx, ID, null, fakeTrash);
++    await expect(p).rejects.toBeInstanceOf(TrashFollowUpError);
++    await p.catch((e: TrashFollowUpError) => expect(e.trashed).toEqual([EP01_FOLDER]));
++    expect(trashed).toHaveLength(1);
++  });
++});
++
++describe('open folder', () => {
++  test('openFolderCommand per platform', () => {
++    expect(openFolderCommand('darwin', '/a b')).toEqual(['open', ['/a b']]);
++    expect(openFolderCommand('win32', 'C:\\a')).toEqual(['explorer', ['C:\\a']]);
++    expect(openFolderCommand('linux', '/a')).toEqual(['xdg-open', ['/a']]);
++  });
++  test('resolves the folder from the id and spawns an argument array', async () => {
++    const calls: unknown[][] = [];
++    const spawn = ((cmd: string, args: string[], opts: unknown) => {
++      calls.push([cmd, args, opts]);
++      return { on() {}, unref() {} };
++    }) as never;
++    await openEpisodeFolder(ctx, ID, { spawn, platform: 'darwin' });
++    expect(calls).toEqual([['open', [epDir], { detached: true, stdio: 'ignore', windowsHide: false }]]);
++    await expect(openEpisodeFolder(ctx, '../../etc/s1/01', { spawn })).rejects.toThrow();
++    expect(calls).toHaveLength(1);
++  });
++});
++
++describe('enqueueRender', () => {
++  test('asks to confirm when delivered exists, reporting uploaded flags', async () => {
++    await setUploaded(root, ID, 'youtube', true);
++    const r = await enqueueRender(ctx, ID, false);
++    expect(r).toEqual({ needsConfirm: true, deliveredFile: `${EP01_FOLDER}/${MP4}`, uploaded: { youtube: true, facebook: false } });
++    expect((await readQueue(root)).items).toEqual([]);
++    expect(await enqueueRender(ctx, ID, true)).toEqual({ queued: true, position: 1 });
++    expect((await readQueue(root)).items[0].overwrite).toBe(true);
++  });
++  test('queues a not-yet-delivered renderable episode', async () => {
++    expect(await enqueueRender(ctx, 'still-unsolved/s1/04', false)).toEqual({ queued: true, position: 1 });
++  });
++  test('rejects non-renderable and unknown ids', async () => {
++    for (const id of ['still-unsolved/s1/05', 'still-unsolved/s1/06', 'still-unsolved/s1/77', 'fern/s1/01', 'x/s1/01']) {
++      expect(await enqueueRender(ctx, id, true)).toHaveProperty('error');
++    }
++    expect((await readQueue(root)).items).toEqual([]);
++  });
++  test('a corrupt status.json surfaces instead of being treated as unset', async () => {
++    await fsp.writeFile(path.join(root, 'status.json'), 'nope');
++    await expect(enqueueRender(ctx, ID, false)).rejects.toThrow();
++  });
++});
++
++describe('cancelRender', () => {
++  const live = (id: string, status: string) =>
++    writeJsonAtomic(statusPath(root, id), { ...blankStatus(id), status, pid: process.pid, childPid: 4242 });
++  test('removes a waiting item', async () => {
++    await enqueue(root, ID, { overwrite: false });
++    expect(await cancelRender(ctx, ID)).toEqual({ ok: true });
++    expect((await readQueue(root)).items).toEqual([]);
++  });
++  test('flags and kills a running item', async () => {
++    await enqueue(root, ID, { overwrite: false });
++    const q = path.join(root, '.render-status', 'queue.json');
++    const j = JSON.parse(await fsp.readFile(q, 'utf8'));
++    j.items[0].state = 'running';
++    await fsp.writeFile(q, JSON.stringify(j));
++    await live(ID, 'rendering');
++    const killed: number[] = [];
++    expect(await cancelRender(ctx, ID, { kill: async (p) => { killed.push(p); }, alive: () => true })).toEqual({ ok: true });
++    expect(killed).toEqual([4242]);
++    expect((await readQueue(root)).items[0].cancelRequested).toBe(true);
++  });
++  test('delivering: 409 "can\'t cancel", nothing flagged or killed', async () => {
++    await enqueue(root, ID, { overwrite: false });
++    await live(ID, 'delivering');
++    const killed: number[] = [];
++    const r = await cancelRender(ctx, ID, { kill: async (p) => { killed.push(p); }, alive: () => true });
++    expect(r).toMatchObject({ ok: false, status: 409 });
++    expect((r as { error: string }).error).toMatch(/can't cancel/i);
++    expect(killed).toEqual([]);
++    expect((await readQueue(root)).items[0].cancelRequested).toBeUndefined();
++  });
++  test('nothing to cancel: 404; stale status alone: 404', async () => {
++    expect(await cancelRender(ctx, ID)).toMatchObject({ ok: false, status: 404 });
++    await live(ID, 'rendering');
++    expect(await cancelRender(ctx, ID, { alive: () => false })).toMatchObject({ ok: false, status: 404 });
++  });
++});
++
++// ---- route handlers, against a temp repo, with no real trash/open/spawn reached ----
++describe('route handlers', () => {
++  let rroot: string;
++  const H = { host: '127.0.0.1:3333' };
++  const P = { host: '127.0.0.1:3333', origin: 'http://127.0.0.1:3333', 'content-type': 'application/json' };
++  const url = (p: string) => `http://127.0.0.1:3333${p}`;
++  const q = (id: string, name: string) => `?id=${encodeURIComponent(id)}&name=${encodeURIComponent(name)}`;
++  const BIG = 'Ep01 - The Mary Celeste.mp4';
++  const saved = { r: process.env.CREATOR_ROOT, c: process.env.CREATOR_CONFIG };
++
++  beforeAll(async () => {
++    ({ root: rroot } = await makeRenderRoot());
++    process.env.CREATOR_ROOT = rroot;
++    process.env.CREATOR_CONFIG = 'creator.config.json';
++    const f = path.join(rroot, EP01_FOLDER, BIG);
++    await fsp.writeFile(f, Buffer.from(Array.from({ length: 1000 }, (_, i) => i % 256)));
++    await fsp.writeFile(path.join(rroot, EP01_FOLDER, 'Big.txt'), 'x'.repeat(1_048_577));
++  });
++  afterAll(async () => {
++    process.env.CREATOR_ROOT = saved.r;
++    process.env.CREATOR_CONFIG = saved.c;
++    if (saved.r === undefined) delete process.env.CREATOR_ROOT;
++    if (saved.c === undefined) delete process.env.CREATOR_CONFIG;
++    await fsp.rm(rroot, { recursive: true, force: true });
++  });
++
++  test('media: 200, 206 slice, open-ended, suffix, 416', async () => {
++    const { GET } = await import('@/app/api/media/route');
++    const get = (range?: string, id = ID, name = BIG) =>
++      GET(new Request(url(`/api/media${q(id, name)}`), { headers: { ...H, ...(range ? { range } : {}) } }));
++    let r = await get();
++    expect(r.status).toBe(200);
++    expect(r.headers.get('accept-ranges')).toBe('bytes');
++    expect(r.headers.get('content-type')).toBe('video/mp4');
++    expect((await r.arrayBuffer()).byteLength).toBe(1000);
++    r = await get('bytes=10-19');
++    expect(r.status).toBe(206);
++    expect(r.headers.get('content-range')).toBe('bytes 10-19/1000');
++    expect([...new Uint8Array(await r.arrayBuffer())]).toEqual([10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
++    r = await get('bytes=990-');
++    expect(r.headers.get('content-range')).toBe('bytes 990-999/1000');
++    expect((await r.arrayBuffer()).byteLength).toBe(10);
++    r = await get('bytes=-4');
++    expect(r.status).toBe(206);
++    expect([...new Uint8Array(await r.arrayBuffer())]).toEqual([(996) % 256, (997) % 256, (998) % 256, (999) % 256]);
++    r = await get('bytes=1000-');
++    expect(r.status).toBe(416);
++    expect(r.headers.get('content-range')).toBe('bytes */1000');
++    expect((await get('bytes=zzz')).status).toBe(416);
++  });
++
++  test('media and text: bad ids, names, hosts', async () => {
++    const m = await import('@/app/api/media/route');
++    const t = await import('@/app/api/text/route');
++    expect((await m.GET(new Request(url(`/api/media${q(ID, BIG)}`), { headers: { host: 'evil.com:3333' } }))).status).toBe(403);
++    expect((await m.GET(new Request(url(`/api/media${q('../../x/s1/01', BIG)}`), { headers: H }))).status).toBe(400);
++    expect((await m.GET(new Request(url(`/api/media${q(ID, '../status.json')}`), { headers: H }))).status).toBe(400);
++    expect((await m.GET(new Request(url(`/api/media${q(ID, 'Script.md')}`), { headers: H }))).status).toBe(400);
++    const ok = await t.GET(new Request(url(`/api/text${q(ID, 'Script.md')}`), { headers: H }));
++    expect(ok.status).toBe(200);
++    expect(ok.headers.get('content-type')).toBe('text/plain; charset=utf-8');
++    expect((await t.GET(new Request(url(`/api/text${q(ID, 'Big.txt')}`), { headers: H }))).status).toBe(413);
++    expect((await t.GET(new Request(url(`/api/text${q(ID, BIG)}`), { headers: H }))).status).toBe(400);
++    expect((await t.GET(new Request(url(`/api/text${q(ID, '.DS_Store')}`), { headers: H }))).status).toBe(400);
++  });
++
++  test('every route rejects a bad Origin/Host before doing anything', async () => {
++    const mods = {
++      library: await import('@/app/api/library/route'),
++      upload: await import('@/app/api/upload/route'),
++      open: await import('@/app/api/open/route'),
++      trash: await import('@/app/api/trash/route'),
++      renders: await import('@/app/api/renders/route'),
++      cancel: await import('@/app/api/renders/cancel/route'),
++      resume: await import('@/app/api/renders/resume/route'),
++    };
++    const body = JSON.stringify({ id: ID, confirm: true, platform: 'youtube', value: true });
++    const post = (p: string, h: Record<string, string>) => new Request(url(p), { method: 'POST', headers: h, body });
++    const bads: Record<string, string>[] = [{ host: '127.0.0.1:3333' }, { host: '127.0.0.1:3333', origin: 'http://evil.com' }, { host: 'evil.com', origin: 'http://127.0.0.1:3333' }];
++    for (const h of bads) {
++      expect((await mods.upload.POST(post('/api/upload', h))).status).toBe(403);
++      expect((await mods.open.POST(post('/api/open', h))).status).toBe(403);
++      expect((await mods.trash.POST(post('/api/trash', h))).status).toBe(403);
++      expect((await mods.renders.POST(post('/api/renders', h))).status).toBe(403);
++      expect((await mods.cancel.POST(post('/api/renders/cancel', h))).status).toBe(403);
++      expect((await mods.resume.POST(post('/api/renders/resume', h))).status).toBe(403);
++    }
++    expect((await mods.library.GET(new Request(url('/api/library'), { headers: { host: 'evil.com:3333' } }))).status).toBe(403);
++    expect((await mods.renders.GET(new Request(url('/api/renders'), { headers: { host: 'evil.com:3333' } }))).status).toBe(403);
++    // trash needs confirm: true even from a good origin (and never reaches the real Trash here)
++    const noConfirm = new Request(url('/api/trash'), { method: 'POST', headers: P, body: JSON.stringify({ id: ID }) });
++    expect((await mods.trash.POST(noConfirm)).status).toBe(400);
++    await fsp.access(path.join(rroot, EP01_FOLDER));
++  });
++
++  test('upload: toggles, validates, and 409s on a corrupt status.json', async () => {
++    const { POST } = await import('@/app/api/upload/route');
++    const call = (b: unknown) => POST(new Request(url('/api/upload'), { method: 'POST', headers: P, body: JSON.stringify(b) }));
++    const ok = await call({ id: ID, platform: 'youtube', value: true });
++    expect(ok.status).toBe(200);
++    expect(await ok.json()).toMatchObject({ youtube: true, facebook: false });
++    expect((await call({ id: ID, platform: 'tiktok', value: true })).status).toBe(400);
++    expect((await call({ id: ID, platform: 'youtube', value: 'yes' })).status).toBe(400);
++    expect((await call({ id: 'still-unsolved/s01/01', platform: 'youtube', value: true })).status).toBe(400);
++    expect((await call({ id: 'still-unsolved/s1/99', platform: 'youtube', value: true })).status).toBe(400);
++    const bad = '<<<<<<< HEAD\n';
++    await fsp.writeFile(path.join(rroot, 'status.json'), bad);
++    const r = await call({ id: ID, platform: 'youtube', value: false });
++    expect(r.status).toBe(409);
++    expect((await r.json()).error).toMatch(/status\.json is corrupt/);
++    expect(await fsp.readFile(path.join(rroot, 'status.json'), 'utf8')).toBe(bad);
++    await fsp.rm(path.join(rroot, 'status.json'));
++  });
++
++  test('library, renders status and POST renders (needsConfirm / not renderable)', async () => {
++    const lib = await import('@/app/api/library/route');
++    const rn = await import('@/app/api/renders/route');
++    const l = await lib.GET(new Request(url('/api/library'), { headers: H }));
++    expect(l.status).toBe(200);
++    expect(Object.keys(await l.json())).toContain('niches');
++    const s = await rn.GET(new Request(url('/api/renders'), { headers: H }));
++    expect(await s.json()).toMatchObject({ workerAlive: false, paused: false, queue: [], statuses: [] });
++    const post = (b: unknown) => rn.POST(new Request(url('/api/renders'), { method: 'POST', headers: P, body: JSON.stringify(b) }));
++    const c = await post({ id: ID });
++    expect(c.status).toBe(409);
++    expect(await c.json()).toMatchObject({ needsConfirm: true });
++    expect((await post({ id: 'still-unsolved/s1/05' })).status).toBe(400);
++    expect((await post({ id: '../x/s1/01' })).status).toBe(400);
++    expect((await post('not an object' as never)).status).toBe(400);
++  });
++});

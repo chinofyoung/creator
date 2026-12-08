@@ -1,0 +1,458 @@
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/e2e.config.json dashboard/fixtures/e2e/e2e.config.json
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/e2e.config.json	1970-01-01 08:00:00
++++ dashboard/fixtures/e2e/e2e.config.json	2026-12-08 19:57:31
+@@ -0,0 +1,40 @@
++{
++  "niches": [
++    {
++      "slug": "still-unsolved",
++      "name": "Still Unsolved",
++      "channel": "Got Everything Covered",
++      "tagline": "Got Everything Covered · noir case-file Shorts",
++      "glyph": "🗂",
++      "contentFolder": "output/Got Everything Covered/Still Unsolved",
++      "project": "got-everything-covered/still-unsolved"
++    },
++    {
++      "slug": "weird-history",
++      "name": "Weird History",
++      "channel": "Got Everything Covered",
++      "tagline": "Got Everything Covered · vintage poster Shorts",
++      "glyph": "📜",
++      "contentFolder": "output/Got Everything Covered/Weird History",
++      "project": "got-everything-covered/weird-history"
++    },
++    {
++      "slug": "fern",
++      "name": "Fern",
++      "channel": "Got Everything Covered",
++      "tagline": "Got Everything Covered · everyday science explainers",
++      "glyph": "🧪",
++      "contentFolder": "output/Got Everything Covered/Fern",
++      "project": "got-everything-covered/fern"
++    },
++    {
++      "slug": "fixture-niche",
++      "name": "Fixture Niche",
++      "channel": "Got Everything Covered",
++      "tagline": "E2E fixture",
++      "glyph": "🧪",
++      "contentFolder": "dashboard/fixtures/e2e/Content/Fixture Niche",
++      "project": "dashboard/fixtures/e2e/fixture-project"
++    }
++  ]
++}
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/episodes/ep01/timeline.json dashboard/fixtures/e2e/fixture-project/episodes/ep01/timeline.json
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/episodes/ep01/timeline.json	1970-01-01 08:00:00
++++ dashboard/fixtures/e2e/fixture-project/episodes/ep01/timeline.json	2026-12-08 20:10:47
+@@ -0,0 +1 @@
++{"fps":30,"width":1080,"height":1920,"totalFrames":180}
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/episodes.manifest.json dashboard/fixtures/e2e/fixture-project/episodes.manifest.json
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/episodes.manifest.json	1970-01-01 08:00:00
++++ dashboard/fixtures/e2e/fixture-project/episodes.manifest.json	2026-12-08 19:57:15
+@@ -0,0 +1,19 @@
++{
++  "version": 1,
++  "project": "dashboard/fixtures/e2e/fixture-project",
++  "episodes": [
++    {
++      "id": "fixture-niche/s1/01",
++      "niche": "fixture-niche",
++      "season": 1,
++      "number": 1,
++      "title": "Test Tone",
++      "composition": "TestTone",
++      "entry": "src/index.ts",
++      "rawOutput": "out/ep01-test-tone.mp4",
++      "previewOutput": "out/ep01-preview-small.mp4",
++      "deliveredFolder": "dashboard/fixtures/e2e/Content/Fixture Niche/Season 1/Ep01 - Test Tone",
++      "timeline": "episodes/ep01/timeline.json"
++    }
++  ]
++}
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/package.json dashboard/fixtures/e2e/fixture-project/package.json
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/package.json	1970-01-01 08:00:00
++++ dashboard/fixtures/e2e/fixture-project/package.json	2026-12-08 19:57:15
+@@ -0,0 +1 @@
++{"name":"fixture-project","private":true}
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/remotion.config.ts dashboard/fixtures/e2e/fixture-project/remotion.config.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/remotion.config.ts	1970-01-01 08:00:00
++++ dashboard/fixtures/e2e/fixture-project/remotion.config.ts	2026-12-08 19:57:15
+@@ -0,0 +1,20 @@
++import { Config } from "@remotion/cli/config";
++
++Config.setVideoImageFormat("jpeg");
++Config.setOverwriteOutput(true);
++Config.setCodec("h264");
++
++// Remotion's bundled chrome-headless-shell 158 crashes on this machine
++// (GPU subprocess: "icudtl.dat not found"). Fall back to the Puppeteer-cached
++// headless shell when present.
++import fs from "node:fs";
++import os from "node:os";
++import path from "node:path";
++
++const localChrome = path.join(
++  os.homedir(),
++  ".cache/puppeteer/chrome-headless-shell/mac_arm-136.0.7103.92/chrome-headless-shell-mac-arm64/chrome-headless-shell",
++);
++if (fs.existsSync(localChrome)) {
++  Config.setBrowserExecutable(localChrome);
++}
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/src/Root.tsx dashboard/fixtures/e2e/fixture-project/src/Root.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/src/Root.tsx	1970-01-01 08:00:00
++++ dashboard/fixtures/e2e/fixture-project/src/Root.tsx	2026-12-08 20:10:47
+@@ -0,0 +1,15 @@
++import React from 'react';
++import { AbsoluteFill, Audio, Composition, staticFile } from 'remotion';
++
++const TestTone: React.FC = () => (
++  <AbsoluteFill style={{ backgroundColor: '#111', alignItems: 'center', justifyContent: 'center' }}>
++    <div style={{ padding: '80px 120px', borderRadius: 32, backgroundColor: '#222', color: '#eee', fontSize: 140, fontFamily: 'sans-serif', fontWeight: 700 }}>
++      FIXTURE
++    </div>
++    <Audio src={staticFile('noise.wav')} />
++  </AbsoluteFill>
++);
++
++export const RemotionRoot: React.FC = () => (
++  <Composition id="TestTone" component={TestTone} durationInFrames={180} fps={30} width={1080} height={1920} />
++);
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/src/index.ts dashboard/fixtures/e2e/fixture-project/src/index.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/src/index.ts	1970-01-01 08:00:00
++++ dashboard/fixtures/e2e/fixture-project/src/index.ts	2026-12-08 19:57:15
+@@ -0,0 +1,4 @@
++import { registerRoot } from 'remotion';
++import { RemotionRoot } from './Root';
++
++registerRoot(RemotionRoot);
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/tsconfig.json dashboard/fixtures/e2e/fixture-project/tsconfig.json
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/fixture-project/tsconfig.json	1970-01-01 08:00:00
++++ dashboard/fixtures/e2e/fixture-project/tsconfig.json	2026-12-08 20:00:09
+@@ -0,0 +1,15 @@
++{
++  "compilerOptions": {
++    "target": "ES2020",
++    "module": "ESNext",
++    "moduleResolution": "bundler",
++    "jsx": "react-jsx",
++    "strict": true,
++    "esModuleInterop": true,
++    "skipLibCheck": true,
++    "resolveJsonModule": true,
++    "noEmit": true,
++    "lib": ["DOM", "ES2020"]
++  },
++  "include": ["src"]
++}
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/template/Season 1/Ep01 - Test Tone/Post copy.txt dashboard/fixtures/e2e/template/Season 1/Ep01 - Test Tone/Post copy.txt
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/template/Season 1/Ep01 - Test Tone/Post copy.txt	1970-01-01 08:00:00
++++ dashboard/fixtures/e2e/template/Season 1/Ep01 - Test Tone/Post copy.txt	2026-12-08 19:57:15
+@@ -0,0 +1,13 @@
++=== YOUTUBE SHORTS ===
++Title:
++Fixture: Test Tone
++
++Description:
++E2E fixture description for Test Tone.
++
++#Shorts #Fixture
++
++=== FACEBOOK REELS ===
++E2E fixture Facebook text for Test Tone.
++
++#Fixture #Reels
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/template/Season 1/Ep01 - Test Tone/Script.md dashboard/fixtures/e2e/template/Season 1/Ep01 - Test Tone/Script.md
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/template/Season 1/Ep01 - Test Tone/Script.md	1970-01-01 08:00:00
++++ dashboard/fixtures/e2e/template/Season 1/Ep01 - Test Tone/Script.md	2026-12-08 19:57:15
+@@ -0,0 +1,3 @@
++# Test Tone
++
++Fixture script for the dashboard end-to-end check.
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/template/Season 1/Ep02 - Throwaway/Post copy.txt dashboard/fixtures/e2e/template/Season 1/Ep02 - Throwaway/Post copy.txt
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/template/Season 1/Ep02 - Throwaway/Post copy.txt	1970-01-01 08:00:00
++++ dashboard/fixtures/e2e/template/Season 1/Ep02 - Throwaway/Post copy.txt	2026-12-08 19:57:15
+@@ -0,0 +1,13 @@
++=== YOUTUBE SHORTS ===
++Title:
++Fixture: Throwaway
++
++Description:
++E2E fixture description for Throwaway.
++
++#Shorts #Fixture
++
++=== FACEBOOK REELS ===
++E2E fixture Facebook text for Throwaway.
++
++#Fixture #Reels
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/template/Season 1/Ep02 - Throwaway/Script.md dashboard/fixtures/e2e/template/Season 1/Ep02 - Throwaway/Script.md
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/template/Season 1/Ep02 - Throwaway/Script.md	1970-01-01 08:00:00
++++ dashboard/fixtures/e2e/template/Season 1/Ep02 - Throwaway/Script.md	2026-12-08 19:57:15
+@@ -0,0 +1,3 @@
++# Throwaway
++
++Fixture script for the dashboard end-to-end check.
+Binary files /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/fixtures/e2e/template/Season 1/Ep02 - Throwaway/throwaway.mp4 and dashboard/fixtures/e2e/template/Season 1/Ep02 - Throwaway/throwaway.mp4 differ
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/lib/api/actions.ts dashboard/lib/api/actions.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/lib/api/actions.ts	2026-12-08 19:44:38
++++ dashboard/lib/api/actions.ts	2026-12-08 20:05:21
+@@ -1,7 +1,7 @@
+ import { spawn } from 'node:child_process';
+ import { createReadStream, type ReadStream } from 'node:fs';
+ import fs from 'node:fs/promises';
+-import { enqueue, readQueue, removeQueued, requestCancel } from '../render/queue';
++import { enqueue, readQueue, removeOrphaned, removeQueued, requestCancel } from '../render/queue';
+ import type { TrashFn } from '../render/pipeline';
+ import { resolveJob } from '../render/pipeline';
+ import { isAlive } from '../render/proc';
+@@ -120,6 +120,8 @@
+     return { ok: false, status: 409, error: "Finishing delivery, can't cancel. The episode will be delivered in a moment." };
+   }
+   if (item?.state === 'queued' && (await removeQueued(ctx.root, id))) return { ok: true };
++  // A running item whose worker died is never finished by anyone: drop it.
++  if (item?.state === 'running' && (await removeOrphaned(ctx.root, id, alive))) return { ok: true };
+   const active = !!item || (eff !== null && eff !== 'stale' && ACTIVE_STATES.has(eff));
+   if (!active) return { ok: false, status: 404, error: 'Nothing to cancel for this episode' };
+   await requestCancel(ctx.root, id, { alive, kill: deps.kill });
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/lib/render/queue.ts dashboard/lib/render/queue.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/lib/render/queue.ts	2026-12-08 19:19:05
++++ dashboard/lib/render/queue.ts	2026-12-08 20:05:21
+@@ -161,6 +161,23 @@
+ }
+ 
+ /**
++ * Removes a `running` item left behind by a worker that died (kill -9, crash, reboot): with no live
++ * worker holding worker.lock nothing will ever finish it, so Remove must drop it outright. Checked under
++ * the queue lock, which a starting worker also takes to acquire worker.lock, so a live run is never dropped.
++ */
++export async function removeOrphaned(root: string, id: string, alive: (pid: number) => boolean = isAlive): Promise<boolean> {
++  return withQueueLock(root, async () => {
++    if (workerAlive(root, alive)) return false;
++    const q = await readQueue(root);
++    const item = q.items.find((x) => x.id === id);
++    if (!item) return false;
++    q.items = q.items.filter((x) => x !== item);
++    await writeQueue(root, q);
++    return true;
++  });
++}
++
++/**
+  * Flags the item as cancelled and kills the current child process, if the status file shows a live
+  * worker on an active job (a dead worker's childPid may since have been reused by another process).
+  */
+@@ -343,6 +360,28 @@
+   return !!l && lockHolderAlive(l, now, alive, probe);
+ }
+ 
++export const workerSpawnPath = (root: string) => path.join(renderStatusDir(root), 'worker.spawn');
++/** How long a just-spawned worker counts as starting before it must hold worker.lock. */
++export const SPAWN_GRACE_MS = 20_000;
++
++/**
++ * True while a worker that ensureWorker spawned moments ago is still booting (tsx start-up takes a
++ * second or more) and has not taken worker.lock yet. Without this, a freshly queued item reads as
++ * "paused" in that window and the UI drops to its slow poll.
++ */
++export function workerStarting(root: string, alive: (pid: number) => boolean = isAlive, now = Date.now()): boolean {
++  try {
++    const j = JSON.parse(fsSync.readFileSync(workerSpawnPath(root), 'utf8')) as Record<string, unknown>;
++    const pid = j.pid;
++    const at = j.at;
++    if (typeof pid !== 'number' || !Number.isInteger(pid) || pid <= 1 || typeof at !== 'number') return false;
++    const age = now - at;
++    return age >= 0 && age <= SPAWN_GRACE_MS && alive(pid);
++  } catch {
++    return false;
++  }
++}
++
+ export interface RendersView {
+   workerAlive: boolean;
+   paused: boolean;
+@@ -352,7 +391,7 @@
+ 
+ export async function rendersView(root: string, now = Date.now()): Promise<RendersView> {
+   const [q, statuses] = await Promise.all([readQueue(root), readAllStatuses(root)]);
+-  const wa = workerAlive(root, isAlive, now);
++  const wa = workerAlive(root, isAlive, now) || workerStarting(root, isAlive, now);
+   return {
+     workerAlive: wa,
+     paused: q.items.length > 0 && !wa,
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/lib/render/status.ts dashboard/lib/render/status.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/lib/render/status.ts	2026-12-08 19:07:11
++++ dashboard/lib/render/status.ts	2026-12-08 20:02:59
+@@ -41,7 +41,7 @@
+ const ALL_STATES: ReadonlySet<string> = new Set([...ACTIVE_STATES, ...TERMINAL_STATES]);
+ 
+ /** Files and folders at the top of .render-status/ that are not status files. */
+-const RESERVED = new Set(['queue.json', 'worker.lock', 'queue.lock', 'worker.log']);
++const RESERVED = new Set(['queue.json', 'worker.lock', 'queue.lock', 'worker.log', 'worker.spawn']);
+ 
+ export const renderStatusDir = (root: string) => path.join(root, '.render-status');
+ 
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/lib/render/worker.ts dashboard/lib/render/worker.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/lib/render/worker.ts	2026-12-08 19:18:44
++++ dashboard/lib/render/worker.ts	2026-12-08 20:03:10
+@@ -8,6 +8,7 @@
+ import { isAlive, killTree, runProcess, type Runner } from './proc';
+ import {
+   claimNext, currentBootTime, finishItem, ownStartTime, readQueue, readWorkerLock, resetRunning, withQueueLock, workerAlive, workerLockPath,
++  workerSpawnPath, workerStarting,
+ } from './queue';
+ import { readStatusFile, renderStatusDir, statusPath, TERMINAL_STATES, writeJsonAtomic, type RenderStep } from './status';
+ 
+@@ -296,7 +297,7 @@
+ 
+ /** Starts the detached worker unless one is alive. Its output is appended to .render-status/worker.log. */
+ export function ensureWorker(ctx: Ctx, deps: { spawn?: typeof spawn; dashboardDir?: string } = {}): { started: boolean } {
+-  if (workerAlive(ctx.root, isAlive)) return { started: false };
++  if (workerAlive(ctx.root, isAlive) || workerStarting(ctx.root, isAlive)) return { started: false };
+   const dir = deps.dashboardDir ?? dashboardDir();
+   fsSync.mkdirSync(renderStatusDir(ctx.root), { recursive: true });
+   const fd = fsSync.openSync(path.join(renderStatusDir(ctx.root), 'worker.log'), 'a');
+@@ -310,6 +311,12 @@
+     });
+     child.on('error', () => {});
+     child.unref();
++    // Lets the UI tell "worker still booting" from "paused" until the child takes worker.lock.
++    if (typeof child.pid === 'number') {
++      try {
++        fsSync.writeFileSync(workerSpawnPath(ctx.root), JSON.stringify({ pid: child.pid, at: Date.now() }) + '\n');
++      } catch { /* cosmetic only: the worker still runs */ }
++    }
+   } finally {
+     fsSync.closeSync(fd);
+   }
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/scripts/e2e-reset.ts dashboard/scripts/e2e-reset.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/scripts/e2e-reset.ts	1970-01-01 08:00:00
++++ dashboard/scripts/e2e-reset.ts	2026-12-08 19:57:42
+@@ -0,0 +1,46 @@
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import { isInside } from '../lib/paths';
++import { dashboardDir, resolveRoot } from '../lib/root';
++import { readStatus, removeStatus } from '../lib/statusStore';
++
++// Resets the Task 9 end-to-end fixture: recreates fixtures/e2e/Content/Fixture Niche from template/,
++// clears .render-status/fixture-niche/ and drops fixture-niche/* keys from status.json.
++// fs.rm is only ever called on paths inside fixtures/e2e/Content (or .render-status/fixture-niche).
++
++const NICHE = 'fixture-niche';
++
++async function main(): Promise<void> {
++  const dash = dashboardDir();
++  const root = resolveRoot();
++  const e2e = path.join(dash, 'fixtures', 'e2e');
++  const contentRoot = path.join(e2e, 'Content');
++  const target = path.join(contentRoot, 'Fixture Niche');
++  const template = path.join(e2e, 'template');
++
++  if (!isInside(contentRoot, target)) throw new Error(`Refusing to touch ${target}: not inside ${contentRoot}`);
++  await fs.rm(target, { recursive: true, force: true });
++  await fs.mkdir(contentRoot, { recursive: true });
++  await fs.cp(template, target, { recursive: true });
++  console.log(`[e2e-reset] recreated ${path.relative(root, target)} from template/`);
++
++  const statusDir = path.join(root, '.render-status');
++  const fixtureStatus = path.join(statusDir, NICHE);
++  if (!isInside(statusDir, fixtureStatus)) throw new Error(`Refusing to touch ${fixtureStatus}`);
++  await fs.rm(fixtureStatus, { recursive: true, force: true });
++  console.log(`[e2e-reset] removed .render-status/${NICHE}/`);
++
++  let keys: string[] = [];
++  try {
++    keys = Object.keys(await readStatus(root)).filter((k) => k.startsWith(`${NICHE}/`));
++  } catch (e) {
++    console.warn(`[e2e-reset] status.json not touched: ${(e as Error).message}`);
++  }
++  for (const k of keys) await removeStatus(root, k);
++  console.log(`[e2e-reset] removed ${keys.length} ${NICHE} key(s) from status.json`);
++}
++
++main().catch((err: unknown) => {
++  console.error(`[e2e-reset] failed: ${(err as Error).stack ?? String(err)}`);
++  process.exit(1);
++});
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/test/api.test.ts dashboard/test/api.test.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/test/api.test.ts	2026-12-08 19:44:38
++++ dashboard/test/api.test.ts	2026-12-08 20:05:21
+@@ -214,10 +214,24 @@
+     j.items[0].state = 'running';
+     await fsp.writeFile(q, JSON.stringify(j));
+     await live(ID, 'rendering');
++    await fsp.writeFile(path.join(root, '.render-status', 'worker.lock'), JSON.stringify({ pid: process.pid, updatedAt: new Date().toISOString() }));
+     const killed: number[] = [];
+     expect(await cancelRender(ctx, ID, { kill: async (p) => { killed.push(p); }, alive: () => true })).toEqual({ ok: true });
+     expect(killed).toEqual([4242]);
+     expect((await readQueue(root)).items[0].cancelRequested).toBe(true);
++  });
++  test('Remove on a running item whose worker died (kill -9) drops it from the queue', async () => {
++    await enqueue(root, ID, { overwrite: false });
++    const q = path.join(root, '.render-status', 'queue.json');
++    const j = JSON.parse(await fsp.readFile(q, 'utf8'));
++    j.items[0].state = 'running';
++    await fsp.writeFile(q, JSON.stringify(j));
++    await writeJsonAtomic(statusPath(root, ID), { ...blankStatus(ID), status: 'rendering', pid: 999_999_9, childPid: 4242 });
++    await fsp.writeFile(path.join(root, '.render-status', 'worker.lock'), JSON.stringify({ pid: 999_999_9, updatedAt: new Date().toISOString() }));
++    const killed: number[] = [];
++    expect(await cancelRender(ctx, ID, { kill: async (p) => { killed.push(p); } })).toEqual({ ok: true });
++    expect((await readQueue(root)).items).toEqual([]);
++    expect(killed).toEqual([]);
+   });
+   test('delivering: 409 "can\'t cancel", nothing flagged or killed', async () => {
+     await enqueue(root, ID, { overwrite: false });
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/test/queue.test.ts dashboard/test/queue.test.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/test/queue.test.ts	2026-12-08 19:19:41
++++ dashboard/test/queue.test.ts	2026-12-08 20:03:14
+@@ -5,7 +5,7 @@
+ import path from 'node:path';
+ import {
+   claimNext, enqueue, finishItem, readQueue, removeQueued, renderOverlay, rendersView, requestCancel, resetRunning,
+-  lockHolderAlive, ownStartTime, processIdentity, withQueueLock, workerAlive,
++  lockHolderAlive, ownStartTime, processIdentity, withQueueLock, workerAlive, workerStarting, SPAWN_GRACE_MS,
+ } from '@/lib/render/queue';
+ import { blankStatus, statusPath, writeJsonAtomic } from '@/lib/render/status';
+ 
+@@ -178,6 +178,24 @@
+     expect(workerAlive(tmp)).toBe(false);
+     await fsp.writeFile(lockFile(), JSON.stringify({ pid: 1, updatedAt: new Date().toISOString() }));
+     expect(workerAlive(tmp)).toBe(false);
++  });
++
++  test('a just-spawned worker that has not taken the lock yet is "starting", not paused', async () => {
++    await enqueue(tmp, 'x/s1/01', { overwrite: false });
++    const spawnFile = path.join(tmp, '.render-status', 'worker.spawn');
++    const now = Date.now();
++    await fsp.writeFile(spawnFile, JSON.stringify({ pid: process.pid, at: now - 1000 }));
++    expect(workerStarting(tmp, () => true, now)).toBe(true);
++    expect(await rendersView(tmp, now)).toMatchObject({ workerAlive: true, paused: false });
++    // Too old, a dead pid, or an invalid pid: back to paused.
++    expect(workerStarting(tmp, () => true, now + SPAWN_GRACE_MS + 1500)).toBe(false);
++    expect(workerStarting(tmp, () => false, now)).toBe(false);
++    await fsp.writeFile(spawnFile, JSON.stringify({ pid: 999_999_9, at: now }));
++    expect((await rendersView(tmp, now)).paused).toBe(true);
++    await fsp.writeFile(spawnFile, JSON.stringify({ pid: 1, at: now }));
++    expect(workerStarting(tmp, () => true, now)).toBe(false);
++    await fsp.writeFile(spawnFile, 'not json');
++    expect(workerStarting(tmp, () => true, now)).toBe(false);
+   });
+ 
+   describe('lock liveness (pid + process identity, not the heartbeat)', () => {
+diff -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x Content -x out -x *.wav -x .render-status /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/test/worker.test.ts dashboard/test/worker.test.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base9/dashboard/test/worker.test.ts	2026-12-08 19:19:54
++++ dashboard/test/worker.test.ts	2026-12-08 20:03:10
+@@ -195,9 +195,11 @@
+     const spawned: { cmd: string; args: string[]; opts: Record<string, unknown> }[] = [];
+     const fakeSpawn = ((cmd: string, args: string[], opts: Record<string, unknown>) => {
+       spawned.push({ cmd, args, opts });
+-      return { on: () => {}, unref: () => {} };
++      return { on: () => {}, unref: () => {}, pid: 999_999_9 };
+     }) as unknown as typeof import('node:child_process').spawn;
+     expect(ensureWorker(ctx, { spawn: fakeSpawn, dashboardDir: '/dash' })).toEqual({ started: true });
++    // The spawn marker records the child so the UI shows it as starting, not paused.
++    expect(JSON.parse(fs.readFileSync(path.join(root, '.render-status', 'worker.spawn'), 'utf8'))).toMatchObject({ pid: 999_999_9 });
+     expect(spawned[0].cmd).toBe(process.execPath);
+     expect(spawned[0].args).toEqual(['--import', 'tsx', path.join('/dash', 'scripts', 'worker.ts')]);
+     expect(spawned[0].opts).toMatchObject({ cwd: '/dash', detached: true });

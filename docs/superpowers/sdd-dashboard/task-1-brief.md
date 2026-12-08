@@ -40,8 +40,8 @@
 | slug | name | tagline | glyph | contentFolder | project |
 |---|---|---|---|---|---|
 | `still-unsolved` | Still Unsolved | Got Everything Covered · noir case-file Shorts | 🗂 | `output/Got Everything Covered/Still Unsolved` | `got-everything-covered/still-unsolved` |
-| `got-everything-covered/weird-history` | Weird History | Got Everything Covered · vintage poster Shorts | 📜 | `output/Got Everything Covered/Weird History` | `got-everything-covered/weird-history` |
-| `got-everything-covered/fern` | Fern | Everyday science explainers | 🧪 | `Fern` | `got-everything-covered/fern` |
+| `weird-history` | Weird History | Got Everything Covered · vintage poster Shorts | 📜 | `output/Got Everything Covered/Weird History` | `got-everything-covered/weird-history` |
+| `fern` | Fern | Got Everything Covered · everyday science explainers | 🧪 | `output/Got Everything Covered/Fern` | `got-everything-covered/fern` |
 
 - [ ] **Step 1: Install.** Run `cd dashboard && npm install` (needs network). Expected: `dashboard/node_modules` exists, and `ls -la ../case-files/node_modules` still shows the same symlink.
 - [ ] **Step 2: Write the failing tests**
@@ -49,7 +49,7 @@
 ```ts
 // test/config.test.ts
 test('default config has exactly the three niches in order', () => {
-  expect(loadConfig().niches.map(n => n.slug)).toEqual(['still-unsolved','weird-history','why-does-that-happen']);
+  expect(loadConfig().niches.map(n => n.slug)).toEqual(['still-unsolved','weird-history','fern']);
 });
 test('rejects absolute, drive-letter and parent-escaping contentFolder', () => {
   for (const bad of ['/Users/x', 'C:\\x', '../x', 'a/../../x'])

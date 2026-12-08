@@ -1,0 +1,4 @@
+node_modules/
+.next/
+fixtures/e2e/Content/
+next-env.d.ts

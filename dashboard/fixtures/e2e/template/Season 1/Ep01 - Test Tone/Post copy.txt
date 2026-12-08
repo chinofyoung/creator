@@ -1,0 +1,13 @@
+=== YOUTUBE SHORTS ===
+Title:
+Fixture: Test Tone
+
+Description:
+E2E fixture description for Test Tone.
+
+#Shorts #Fixture
+
+=== FACEBOOK REELS ===
+E2E fixture Facebook text for Test Tone.
+
+#Fixture #Reels

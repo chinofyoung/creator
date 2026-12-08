@@ -1,0 +1,2028 @@
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/app/globals.css dashboard/app/globals.css
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/app/globals.css	1970-01-01 08:00:00
++++ dashboard/app/globals.css	2026-12-08 19:41:53
+@@ -0,0 +1,209 @@
++/* Ported from docs/mockups/dashboard.html (the approved mockup). Plain CSS, no framework. */
++:root {
++  --bg: #0f1114;
++  --panel: #171a1f;
++  --panel2: #1d2127;
++  --line: #2a2f37;
++  --text: #e7e9ec;
++  --mute: #8b93a0;
++  --accent: #e2b04a;
++  --red: #e5534b;
++  --green: #3fb950;
++  --blue: #58a6ff;
++  --yt: #ff4e45;
++  --fb: #4f8cff;
++  --focus: #f0c96f;
++}
++* { box-sizing: border-box; }
++html { color-scheme: dark; }
++body {
++  margin: 0;
++  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
++  background: var(--bg);
++  color: var(--text);
++}
++button { font: inherit; }
++:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
++.app { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
++
++/* sidebar */
++aside.sidebar { background: var(--panel); border-right: 1px solid var(--line); padding: 18px 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
++.brand { font-weight: 700; letter-spacing: .3px; padding: 0 8px 16px; display: flex; gap: 8px; align-items: center; }
++.brand b { color: var(--accent); }
++.navlabel { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--mute); padding: 10px 8px 6px; }
++.niche { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; color: var(--text); text-decoration: none; margin-bottom: 2px; background: transparent; border: 0; text-align: left; cursor: pointer; }
++.niche:hover { background: var(--panel2); }
++.niche.active { background: #262b33; box-shadow: inset 3px 0 0 var(--accent); }
++.niche small { color: var(--mute); white-space: nowrap; }
++.niche small.paused { color: var(--accent); }
++.sidebar .resume { margin: 4px 10px 0; }
++
++/* main */
++main.main { padding: 22px 28px 60px; max-width: 1240px; min-width: 0; }
++header.nh { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
++h1 { margin: 0; font-size: 24px; }
++.sub { color: var(--mute); margin-top: 2px; }
++.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
++.tab { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--mute); cursor: pointer; background: transparent; }
++.tab:hover { color: var(--text); }
++.tab.active { background: var(--text); color: #111; border-color: var(--text); font-weight: 600; }
++
++/* banners */
++.banners { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
++.banner { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 9px 12px; border-radius: 10px; border: 1px solid #4d3f17; background: #221d10; color: #f0d79a; font-size: 13px; }
++.banner.error { border-color: #6b2a27; background: #2a1514; color: #ffb4ae; }
++.banner.info { border-color: #22406b; background: #121e30; color: #b9d4ff; }
++.banner ul { margin: 0; padding-left: 18px; }
++.banner .x { background: transparent; border: 0; color: inherit; cursor: pointer; opacity: .7; padding: 0 4px; font-size: 15px; line-height: 1; }
++.banner .x:hover { opacity: 1; }
++
++/* stats */
++.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
++.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
++.stat .n { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
++.stat .l { color: var(--mute); font-size: 12px; }
++
++/* render panel */
++.render { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; scroll-margin-top: 16px; }
++.render h2 { font-size: 13px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--mute); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
++.render h2 .wstate { text-transform: none; letter-spacing: 0; font-weight: 500; display: flex; gap: 8px; align-items: center; }
++.render h2 .wstate.paused { color: var(--accent); }
++.render .empty { color: var(--mute); font-size: 13px; padding: 2px 0 2px; }
++.job { display: grid; grid-template-columns: 260px 1fr 170px 80px; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
++.job:first-of-type { border-top: 0; }
++.job .jt { min-width: 0; }
++.job .jt b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
++.job .jt .jn { color: var(--mute); font-weight: 500; font-size: 12px; }
++.job.faded { opacity: .7; }
++.steps { display: flex; gap: 6px; font-size: 11px; color: var(--mute); margin-top: 4px; flex-wrap: wrap; }
++.steps span.done { color: var(--green); }
++.steps span.now { color: var(--accent); font-weight: 600; }
++.steps span.fail { color: var(--red); font-weight: 600; }
++.bar { height: 8px; background: #0b0d10; border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
++.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #f0c96f); transition: width .6s ease; }
++.bar.live i { background-image: linear-gradient(90deg, var(--accent), #f0c96f), linear-gradient(90deg, transparent, #fff3, transparent); background-size: 100% 100%, 40% 100%; background-repeat: no-repeat; animation: sweep 1.6s linear infinite; }
++.bar.ok i { background: var(--green); }
++.bar.bad i { background: var(--red); }
++@keyframes sweep { from { background-position: 0 0, -40% 0; } to { background-position: 0 0, 140% 0; } }
++.eta { color: var(--mute); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
++.eta b { color: var(--text); }
++.eta .nw { white-space: nowrap; }
++.eta.okc { color: var(--green); }
++.joberr { grid-column: 1 / -1; color: var(--red); font-size: 12px; margin-top: -4px; white-space: pre-wrap; word-break: break-word; }
++.jobwarn { grid-column: 1 / -1; color: var(--accent); font-size: 12px; margin-top: -4px; }
++
++/* buttons */
++.btn { background: var(--panel2); border: 1px solid var(--line); color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; white-space: nowrap; }
++.btn:hover:not(:disabled) { border-color: #3a414c; }
++.btn:disabled { opacity: .5; cursor: default; }
++.btn.primary { background: var(--accent); color: #1a1405; border-color: var(--accent); font-weight: 700; }
++.btn.primary:hover:not(:disabled) { border-color: #f0c96f; background: #ebbd5c; }
++.btn.danger { color: var(--red); }
++.btn.danger.solid { border-color: var(--red); }
++.btn.ghost { background: transparent; }
++.btn.big { padding: 12px; }
++.btn.flash { color: var(--green); border-color: #1f4a2c; }
++
++/* toolbar */
++.toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
++.toolbar input { flex: 1; min-width: 200px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; color: var(--text); font: inherit; }
++.toolbar input::placeholder { color: var(--mute); }
++.chipf { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); color: var(--mute); font-size: 12px; background: transparent; cursor: pointer; }
++.chipf:hover { color: var(--text); }
++.chipf.on { color: var(--text); border-color: var(--accent); }
++.chipf .c { color: var(--mute); margin-left: 4px; font-variant-numeric: tabular-nums; }
++
++/* episodes */
++.eps { display: flex; flex-direction: column; gap: 10px; }
++.eps .none { color: var(--mute); padding: 24px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; }
++.ep { display: grid; grid-template-columns: 96px 1fr 250px; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
++.ep.open { border-color: #3a414c; }
++.ep > .body { min-width: 0; }
++.thumb { width: 96px; height: 170px; border-radius: 8px; background: linear-gradient(160deg, #2b2418, #0e0d0b); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #d9c08a; font-size: 28px; }
++.thumb.t-ready { background: linear-gradient(160deg, #16243a, #0b0f16); color: #8db7ff; }
++.thumb.t-prod { background: linear-gradient(160deg, #2a2414, #0e0d0b); color: var(--accent); }
++.thumb .dur { position: absolute; bottom: 6px; right: 6px; font-size: 11px; background: #000a; color: #fff; padding: 1px 5px; border-radius: 4px; font-variant-numeric: tabular-nums; }
++.eptitle { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
++.eptitle h3 { margin: 0; font-size: 16px; }
++.num { color: var(--mute); font-weight: 600; }
++.pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
++.p-del { background: #13291a; color: var(--green); border-color: #1f4a2c; }
++.p-ready { background: #14233a; color: var(--blue); border-color: #22406b; }
++.p-prod { background: #2a2414; color: var(--accent); border-color: #4d3f17; }
++.p-run { background: #2a2414; color: var(--accent); border-color: var(--accent); font-variant-numeric: tabular-nums; }
++.p-fail { background: #2a1514; color: var(--red); border-color: #6b2a27; }
++.yttitle { margin: 8px 0 4px; font-weight: 600; }
++.desc { color: #c3c8cf; font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
++button.desc { background: transparent; border: 0; padding: 0; text-align: left; cursor: pointer; width: 100%; font: inherit; font-size: 13px; }
++.ep.expanded .desc { -webkit-line-clamp: unset; }
++.meta { color: var(--mute); font-size: 12px; margin-top: 6px; overflow-wrap: anywhere; }
++.copyrow { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
++.side { display: flex; flex-direction: column; gap: 8px; border-left: 1px solid var(--line); padding-left: 16px; }
++.toggle { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); color: var(--text); cursor: pointer; width: 100%; }
++.toggle:disabled { opacity: .45; cursor: default; }
++.toggle.busy { opacity: .75; }
++.toggle .lbl { display: flex; gap: 8px; align-items: center; font-weight: 600; }
++.dot { width: 10px; height: 10px; border-radius: 3px; }
++.sw { width: 34px; height: 20px; border-radius: 99px; background: #333a44; position: relative; flex: none; }
++.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #aab1bb; transition: .2s; }
++.sw.on { background: var(--green); }
++.sw.on::after { left: 17px; background: #fff; }
++.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto; }
++.ledger { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--mute); background: #0b0d10; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin-top: 8px; overflow-wrap: anywhere; }
++.warn { font-size: 12px; color: var(--accent); }
++.warnchip { display: inline-block; margin-top: 6px; font-size: 12px; color: var(--accent); background: #221d10; border: 1px solid #4d3f17; border-radius: 6px; padding: 2px 8px; overflow-wrap: anywhere; }
++.rawcopy { margin-top: 8px; }
++.rawcopy .lbl { font-size: 12px; color: var(--accent); }
++.rawcopy pre, .viewer pre { margin: 4px 0 0; font: 12px/1.5 ui-monospace, Menlo, monospace; color: #c3c8cf; background: #0b0d10; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; white-space: pre-wrap; word-break: break-word; }
++.rawcopy pre { max-height: 140px; overflow: auto; }
++.preview { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 12px; display: flex; justify-content: center; }
++.preview video { display: block; max-width: 100%; max-height: 560px; border-radius: 8px; background: #000; }
++.preview.wide video { width: 100%; max-height: none; max-width: 860px; }
++
++/* modal */
++.modal-wrap { position: fixed; inset: 0; background: #0009; display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
++.modal { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; width: 440px; max-width: 100%; max-height: calc(100vh - 32px); overflow-y: auto; }
++.modal h4 { margin: 0 0 8px; font-size: 17px; overflow-wrap: anywhere; }
++.modal ul { color: var(--mute); font-size: 13px; padding-left: 18px; overflow-wrap: anywhere; }
++.modal ul ul { margin: 4px 0 0; }
++.modal .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
++.modal .flagged { color: var(--accent); }
++.modal .danger-note { color: var(--red); font-size: 13px; margin: 8px 0 0; }
++.modal .err { margin-top: 12px; padding: 8px 10px; border-radius: 8px; border: 1px solid #6b2a27; background: #2a1514; color: #ffb4ae; font-size: 13px; overflow-wrap: anywhere; }
++.modal.viewer { width: 760px; }
++.viewer .vhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
++.viewer .vtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
++.viewer pre { max-height: 52vh; overflow: auto; font-size: 12.5px; }
++.viewer .files { list-style: none; padding: 0; margin: 12px 0 0; border-top: 1px solid var(--line); }
++.viewer .files li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--text); font-size: 13px; }
++.viewer .files li span { overflow-wrap: anywhere; }
++.viewer .files .icon { background: transparent; border: 1px solid transparent; border-radius: 6px; color: var(--mute); cursor: pointer; padding: 2px 6px; }
++.viewer .files .icon:hover { color: var(--red); border-color: var(--line); }
++.viewer .loading { color: var(--mute); font-size: 13px; padding: 8px 0; }
++
++/* toast */
++.toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #000d; border: 1px solid var(--line); color: var(--text); font-size: 13px; padding: 8px 14px; border-radius: 8px; z-index: 60; }
++
++/* loading skeleton */
++.loadingpage { color: var(--mute); padding: 40px 0; }
++
++/* responsive */
++@media (max-width: 1100px) {
++  .job { grid-template-columns: 1fr 150px 80px; }
++  .job .bar { grid-column: 1 / -1; grid-row: 2; }
++  .ep { grid-template-columns: 96px 1fr; }
++  .ep .side { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 10px; }
++}
++@media (max-width: 760px) {
++  .app { grid-template-columns: 1fr; }
++  aside.sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
++  main.main { padding: 16px 14px 48px; }
++  .stats { grid-template-columns: repeat(2, 1fr); }
++  .job { grid-template-columns: 1fr 80px; }
++  .job .eta { grid-column: 1 / -1; text-align: left; }
++  .ep { grid-template-columns: 64px 1fr; gap: 12px; }
++  .thumb { width: 64px; height: 114px; font-size: 22px; }
++}
++@media (prefers-reduced-motion: reduce) {
++  *, *::before, *::after { animation: none !important; transition: none !important; }
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/app/layout.tsx dashboard/app/layout.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/app/layout.tsx	2026-12-08 18:27:24
++++ dashboard/app/layout.tsx	2026-12-08 19:39:44
+@@ -1,4 +1,5 @@
+ import type { ReactNode } from 'react';
++import './globals.css';
+ 
+ export const metadata = { title: 'Creator Dashboard' };
+ 
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/app/page.tsx dashboard/app/page.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/app/page.tsx	2026-12-08 18:27:24
++++ dashboard/app/page.tsx	2026-12-08 19:39:44
+@@ -1,3 +1,362 @@
++'use client';
++
++import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
++import { Banners, type BannerItem } from '@/components/Banners';
++import { ConfirmDialog } from '@/components/ConfirmDialog';
++import { EpisodeCard, type CardActions } from '@/components/EpisodeCard';
++import { FilterChips } from '@/components/FilterChips';
++import { api, useLibrary, useNow, useRenders } from '@/components/hooks';
++import { NicheHeader } from '@/components/NicheHeader';
++import { RenderQueuePanel, type EpisodeRef } from '@/components/RenderQueuePanel';
++import { Sidebar } from '@/components/Sidebar';
++import { StatsRow } from '@/components/StatsRow';
++import { TextViewer } from '@/components/TextViewer';
++import type { Episode, Library, SeasonKey } from '@/lib/types';
++import {
++  FILTERS, epLabel, filterEpisodes, searchEpisodes, seasonStats, uploadedOn, type Filter, type RenderRow,
++} from '@/lib/view';
++
++type Dialog =
++  | { kind: 'trash'; ep: Episode; file: string | null }
++  | { kind: 'overwrite'; ep: Episode; deliveredFile: string; uploaded: { youtube: boolean; facebook: boolean } };
++
++type Busy = { render?: boolean; youtube?: boolean; facebook?: boolean };
++const NO_BUSY: Busy = {};
++const ACTIVE = new Set(['queued', 'rendering', 'encoding', 'mastering', 'previewing', 'delivering']);
++
++function patchEpisode(lib: Library | null, id: string, fn: (e: Episode) => Episode): Library | null {
++  if (!lib) return lib;
++  return {
++    ...lib,
++    niches: lib.niches.map((n) => ({
++      ...n,
++      seasons: n.seasons.map((s) => (s.episodes.some((e) => e.id === id) ? { ...s, episodes: s.episodes.map((e) => (e.id === id ? fn(e) : e)) } : s)),
++    })),
++  };
++}
++
++const readHash = () => (typeof window === 'undefined' ? '' : decodeURIComponent(window.location.hash.slice(1)));
++
+ export default function Page() {
+-  return <main>Creator Dashboard</main>;
++  const { library, setLibrary, error: libError, refresh: refreshLib } = useLibrary();
++  const { renders, error: rendersError, refresh: refreshRenders } = useRenders(refreshLib);
++  const [nicheSlug, setNicheSlug] = useState<string | null>(null);
++  const [seasonBy, setSeasonBy] = useState<Record<string, SeasonKey>>({});
++  const [filter, setFilter] = useState<Filter>('all');
++  const [search, setSearch] = useState('');
++  const [banners, setBanners] = useState<BannerItem[]>([]);
++  const [dismissedWarnings, setDismissedWarnings] = useState<string | null>(null);
++  const [dialog, setDialog] = useState<Dialog | null>(null);
++  const [viewerId, setViewerId] = useState<string | null>(null);
++  const [busy, setBusy] = useState<Record<string, Busy>>({});
++  const [busyIds, setBusyIds] = useState<Set<string>>(new Set());
++  const [resuming, setResuming] = useState(false);
++  const [toast, setToast] = useState<string | null>(null);
++  const bannerSeq = useRef(0);
++  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
++  const now = useNow(true);
++
++  // ----- feedback -----
++  const addBanner = useCallback((kind: BannerItem['kind'], text: string) => {
++    const id = `b${++bannerSeq.current}`;
++    setBanners((b) => [...b.filter((x) => x.text !== text), { id, kind, text }]);
++  }, []);
++  const showToast = useCallback((text: string) => {
++    setToast(text);
++    if (toastTimer.current) clearTimeout(toastTimer.current);
++    toastTimer.current = setTimeout(() => setToast(null), 2600);
++  }, []);
++  const setEpBusy = useCallback((id: string, key: keyof Busy, on: boolean) => {
++    setBusy((b) => {
++      const next = { ...b, [id]: { ...b[id], [key]: on } };
++      if (!next[id].render && !next[id].youtube && !next[id].facebook) delete next[id];
++      return next;
++    });
++  }, []);
++  const setIdBusy = useCallback((id: string, on: boolean) => {
++    setBusyIds((s) => {
++      const n = new Set(s);
++      if (on) n.add(id);
++      else n.delete(id);
++      return n;
++    });
++  }, []);
++
++  // ----- niche selection (kept in the URL hash) -----
++  useEffect(() => {
++    const sync = () => setNicheSlug(readHash() || null);
++    sync();
++    window.addEventListener('hashchange', sync);
++    return () => window.removeEventListener('hashchange', sync);
++  }, []);
++  const selectNiche = useCallback((slug: string) => {
++    setNicheSlug(slug);
++    setFilter('all');
++    setSearch('');
++    window.history.replaceState(null, '', `#${slug}`);
++  }, []);
++
++  const niche = library ? library.niches.find((n) => n.slug === nicheSlug) ?? library.niches[0] ?? null : null;
++  const seasonKey: SeasonKey | null = niche
++    ? (seasonBy[niche.slug] && niche.seasons.some((s) => s.key === seasonBy[niche.slug]) ? seasonBy[niche.slug] : niche.defaultSeason ?? niche.seasons[0]?.key ?? null)
++    : null;
++  const season = niche?.seasons.find((s) => s.key === seasonKey) ?? null;
++  const seasonEps = useMemo(() => season?.episodes ?? [], [season]);
++
++  const episodesById = useMemo(() => {
++    const m = new Map<string, EpisodeRef>();
++    for (const n of library?.niches ?? []) for (const s of n.seasons) for (const e of s.episodes) m.set(e.id, { ep: e, nicheName: n.name, nicheSlug: n.slug });
++    return m;
++  }, [library]);
++
++  const { rowById, positionById } = useMemo(() => {
++    const rows = new Map<string, RenderRow>();
++    const pos = new Map<string, number>();
++    for (const s of renders?.statuses ?? []) if (ACTIVE.has(s.effective)) rows.set(s.id, s);
++    let i = 0;
++    for (const q of renders?.queue ?? []) if (q.state === 'queued') pos.set(q.id, ++i);
++    return { rowById: rows, positionById: pos };
++  }, [renders]);
++
++  const stats = seasonStats(seasonEps, renders);
++  const counts = useMemo(() => {
++    const searched = searchEpisodes(seasonEps, search);
++    return Object.fromEntries(FILTERS.map((f) => [f.key, filterEpisodes(searched, f.key).length])) as Record<Filter, number>;
++  }, [seasonEps, search]);
++  const shown = useMemo(() => searchEpisodes(filterEpisodes(seasonEps, filter), search), [seasonEps, filter, search]);
++
++  // ----- actions -----
++  const queueRender = useCallback(
++    async (ep: Episode, overwrite: boolean): Promise<string | null> => {
++      const label = `${epLabel(ep)} · ${ep.title}`;
++      setEpBusy(ep.id, 'render', true);
++      const r = await api<{ queued?: boolean; position?: number; needsConfirm?: boolean; deliveredFile?: string; uploaded?: { youtube: boolean; facebook: boolean } }>(
++        '/api/renders',
++        { id: ep.id, overwrite },
++      );
++      setEpBusy(ep.id, 'render', false);
++      if (r.status === 409 && r.data.needsConfirm) {
++        setDialog({ kind: 'overwrite', ep, deliveredFile: r.data.deliveredFile ?? '', uploaded: r.data.uploaded ?? ep.uploaded });
++        return null;
++      }
++      if (!r.ok) return `Couldn't queue ${label}: ${r.data.error}`;
++      showToast(`Queued ${label}${r.data.position ? ` · #${r.data.position}` : ''}`);
++      void refreshRenders();
++      void refreshLib();
++      return null;
++    },
++    [refreshLib, refreshRenders, setEpBusy, showToast],
++  );
++
++  const actions: CardActions = useMemo(
++    () => ({
++      onRender: (ep) => {
++        void queueRender(ep, false).then((err) => err && addBanner('error', err));
++      },
++      onToggle: async (ep, platform, value) => {
++        setEpBusy(ep.id, platform, true);
++        setLibrary((l) => patchEpisode(l, ep.id, (e) => ({ ...e, uploaded: { ...e.uploaded, [platform]: value } })));
++        const r = await api('/api/upload', { id: ep.id, platform, value });
++        setEpBusy(ep.id, platform, false);
++        if (!r.ok) {
++          setLibrary((l) => patchEpisode(l, ep.id, (e) => ({ ...e, uploaded: { ...e.uploaded, [platform]: !value } })));
++          const where = platform === 'youtube' ? 'YouTube' : 'Facebook';
++          addBanner('error', `The ${where} flag for ${epLabel(ep)} · ${ep.title} was not saved: ${r.data.error}`);
++        }
++      },
++      onOpen: async (ep) => {
++        const r = await api('/api/open', { id: ep.id });
++        if (!r.ok) addBanner('error', `Couldn't open the folder for ${epLabel(ep)} · ${ep.title}: ${r.data.error}`);
++      },
++      onTrash: (ep) => setDialog({ kind: 'trash', ep, file: null }),
++      onScript: (ep) => setViewerId(ep.id),
++    }),
++    [addBanner, queueRender, setEpBusy, setLibrary],
++  );
++
++  const cancelOrRemove = useCallback(
++    async (id: string, verb: 'cancel' | 'remove') => {
++      setIdBusy(id, true);
++      const r = await api('/api/renders/cancel', { id });
++      setIdBusy(id, false);
++      const ref = episodesById.get(id);
++      const label = ref ? `${epLabel(ref.ep)} · ${ref.ep.title}` : id;
++      if (!r.ok) {
++        // 409 is "finishing delivery, can't cancel": a notice, not a failure.
++        if (r.status === 409) addBanner('info', `${label}: ${r.data.error}`);
++        else addBanner('error', `Couldn't ${verb} ${label}: ${r.data.error}`);
++      } else {
++        showToast(verb === 'cancel' ? `Cancelling ${label}` : `Removed ${label} from the queue`);
++      }
++      void refreshRenders();
++      void refreshLib();
++    },
++    [addBanner, episodesById, refreshLib, refreshRenders, setIdBusy, showToast],
++  );
++  const onCancel = useCallback((id: string) => void cancelOrRemove(id, 'cancel'), [cancelOrRemove]);
++  const onRemove = useCallback((id: string) => void cancelOrRemove(id, 'remove'), [cancelOrRemove]);
++
++  const onResume = useCallback(async () => {
++    setResuming(true);
++    const r = await api<{ started?: boolean }>('/api/renders/resume', {});
++    setResuming(false);
++    if (!r.ok) addBanner('error', `Couldn't resume the queue: ${r.data.error}`);
++    else showToast(r.data.started ? 'Resumed the render queue' : 'The render worker is already running');
++    void refreshRenders();
++  }, [addBanner, refreshRenders, showToast]);
++
++  const confirmTrash = useCallback(
++    async (ep: Episode, file: string | null): Promise<string | null> => {
++      const r = await api<{ trashed?: string[] }>('/api/trash', { id: ep.id, name: file, confirm: true });
++      if (!r.ok) {
++        // A 500 with `trashed` means the move happened but a follow-up step failed: refresh, show the message.
++        if (r.data.trashed?.length) void refreshLib();
++        return r.data.error ?? `HTTP ${r.status}`;
++      }
++      setDialog(null);
++      if (!file && viewerId === ep.id) setViewerId(null);
++      showToast(`Moved ${file ?? `${epLabel(ep)} · ${ep.title}`} to the Trash`);
++      void refreshLib();
++      return null;
++    },
++    [refreshLib, showToast, viewerId],
++  );
++
++  const closeDialog = useCallback(() => setDialog(null), []);
++  const closeViewer = useCallback(() => setViewerId(null), []);
++  const viewerEp = viewerId ? episodesById.get(viewerId)?.ep ?? null : null;
++  const onTrashFile = useCallback((name: string) => viewerEp && setDialog({ kind: 'trash', ep: viewerEp, file: name }), [viewerEp]);
++
++  // ----- banners: library warnings (dismissible until they change), load errors, action errors -----
++  const warnSig = library?.warnings.join('\n') ?? '';
++  const allBanners: BannerItem[] = [
++    ...(libError ? [{ id: 'lib-error', kind: 'error' as const, text: library ? `${libError}. Showing the last loaded data.` : libError }] : []),
++    ...(library && library.warnings.length > 0 && dismissedWarnings !== warnSig
++      ? [{ id: 'lib-warnings', kind: 'warn' as const, text: library.warnings.length === 1 ? 'The library loaded with a warning:' : `The library loaded with ${library.warnings.length} warnings:`, list: library.warnings }]
++      : []),
++    ...banners,
++  ];
++  const dismiss = (id: string) => {
++    if (id === 'lib-warnings') setDismissedWarnings(warnSig);
++    else if (id !== 'lib-error') setBanners((b) => b.filter((x) => x.id !== id));
++    else void refreshLib();
++  };
++
++  return (
++    <div className="app">
++      <Sidebar
++        niches={library?.niches ?? []}
++        active={niche?.slug ?? null}
++        onSelect={selectNiche}
++        renders={renders}
++        onQueue={() => document.getElementById('render-queue')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
++        onResume={onResume}
++        resuming={resuming}
++      />
++      <main className="main">
++        {niche ? (
++          <NicheHeader niche={niche} season={seasonKey} onSeason={(k) => setSeasonBy((m) => ({ ...m, [niche.slug]: k }))} />
++        ) : (
++          <header className="nh"><div><h1>Creator Dashboard</h1><div className="sub">{library ? 'No niches are configured.' : 'Loading the library…'}</div></div></header>
++        )}
++
++        <Banners items={allBanners} onDismiss={dismiss} />
++
++        {niche && <StatsRow stats={stats} />}
++
++        <RenderQueuePanel
++          renders={renders}
++          error={rendersError}
++          episodes={episodesById}
++          currentNiche={niche?.slug ?? null}
++          now={now}
++          busyIds={busyIds}
++          onCancel={onCancel}
++          onRemove={onRemove}
++          onResume={onResume}
++          resuming={resuming}
++        />
++
++        {niche && (
++          <>
++            <FilterChips filter={filter} onFilter={setFilter} search={search} onSearch={setSearch} counts={counts} />
++            <div className="eps">
++              {shown.length === 0 ? (
++                <div className="none">
++                  {seasonEps.length === 0 ? 'No episodes in this season yet.' : 'No episodes match this filter.'}
++                </div>
++              ) : (
++                shown.map((ep) => (
++                  <EpisodeCard
++                    key={ep.id}
++                    ep={ep}
++                    glyph={niche.glyph}
++                    row={rowById.get(ep.id)}
++                    position={positionById.get(ep.id) ?? null}
++                    busy={busy[ep.id] ?? NO_BUSY}
++                    actions={actions}
++                  />
++                ))
++              )}
++            </div>
++          </>
++        )}
++        {!library && !libError && <div className="loadingpage">Loading the library…</div>}
++      </main>
++
++      {viewerEp && <TextViewer ep={viewerEp} onClose={closeViewer} onTrashFile={onTrashFile} suspended={dialog !== null} />}
++
++      {dialog?.kind === 'trash' && (() => {
++        const { ep, file } = dialog;
++        const files = file ? [file] : ep.files;
++        const flagged = uploadedOn(ep.uploaded);
++        const showFlag = flagged && (!file || file === ep.video?.name);
++        return (
++          <ConfirmDialog
++            title={`Move “${file ?? `${epLabel(ep)} · ${ep.title}`}” to the Trash?`}
++            confirmLabel="Move to Trash"
++            busyLabel="Moving…"
++            onConfirm={() => confirmTrash(ep, file)}
++            onCancel={closeDialog}
++          >
++            <ul>
++              <li>Folder: {ep.folder ?? '(no folder)'}/</li>
++              <li>
++                {files.length} {files.length === 1 ? 'file' : 'files'}:
++                <ul>{files.map((f) => <li key={f}>{f}</li>)}</ul>
++              </li>
++              {showFlag && <li className="flagged">Marked as uploaded on {flagged}. Deleting it here doesn&apos;t remove the online video.</li>}
++            </ul>
++            <div className="sub">You can restore it from the Trash.</div>
++          </ConfirmDialog>
++        );
++      })()}
++
++      {dialog?.kind === 'overwrite' && (() => {
++        const { ep, deliveredFile, uploaded } = dialog;
++        const flagged = uploadedOn(uploaded);
++        return (
++          <ConfirmDialog
++            title="Replace the delivered MP4?"
++            confirmLabel="Replace and render"
++            busyLabel="Queuing…"
++            onConfirm={async () => {
++              const err = await queueRender(ep, true);
++              if (!err) setDialog(null);
++              return err;
++            }}
++            onCancel={closeDialog}
++          >
++            <div className="sub">The old file goes to the Trash.</div>
++            {deliveredFile && <ul><li>{deliveredFile}</li></ul>}
++            {flagged && (
++              <p className="danger-note">This episode is marked uploaded on {flagged}. Replacing the file won&apos;t update the online video.</p>
++            )}
++          </ConfirmDialog>
++        );
++      })()}
++
++      {toast && <div className="toast" role="status">{toast}</div>}
++    </div>
++  );
+ }
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/Banners.tsx dashboard/components/Banners.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/Banners.tsx	1970-01-01 08:00:00
++++ dashboard/components/Banners.tsx	2026-12-08 19:36:33
+@@ -0,0 +1,27 @@
++'use client';
++
++export interface BannerItem {
++  id: string;
++  kind: 'warn' | 'error' | 'info';
++  text: string;
++  list?: string[];
++}
++
++export function Banners({ items, onDismiss }: { items: BannerItem[]; onDismiss: (id: string) => void }) {
++  if (items.length === 0) return null;
++  return (
++    <div className="banners" role="status" aria-live="polite">
++      {items.map((b) => (
++        <div key={b.id} className={`banner ${b.kind}`}>
++          <div>
++            {b.text}
++            {b.list && b.list.length > 0 && (
++              <ul>{b.list.map((l, i) => <li key={i}>{l}</li>)}</ul>
++            )}
++          </div>
++          <button type="button" className="x" aria-label="Dismiss" onClick={() => onDismiss(b.id)}>×</button>
++        </div>
++      ))}
++    </div>
++  );
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/ConfirmDialog.tsx dashboard/components/ConfirmDialog.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/ConfirmDialog.tsx	1970-01-01 08:00:00
++++ dashboard/components/ConfirmDialog.tsx	2026-12-08 19:36:44
+@@ -0,0 +1,71 @@
++'use client';
++
++import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
++
++/**
++ * A modal confirmation. `onConfirm` returns null on success (the dialog closes) or an error message, which
++ * is shown inside the dialog so a refusal (for example "cancel the render first") is never lost.
++ */
++export function ConfirmDialog(props: {
++  title: string;
++  children?: ReactNode;
++  confirmLabel: string;
++  busyLabel?: string;
++  tone?: 'danger' | 'primary';
++  onConfirm: () => Promise<string | null>;
++  onCancel: () => void;
++  className?: string;
++}) {
++  const { title, children, confirmLabel, busyLabel, tone = 'danger', onConfirm, onCancel, className } = props;
++  const [busy, setBusy] = useState(false);
++  const [error, setError] = useState<string | null>(null);
++  const cancelRef = useRef<HTMLButtonElement>(null);
++  const boxRef = useRef<HTMLDivElement>(null);
++  const titleId = useId();
++
++  useEffect(() => {
++    const prev = document.activeElement as HTMLElement | null;
++    cancelRef.current?.focus();
++    return () => prev?.focus?.();
++  }, []);
++
++  useEffect(() => {
++    const onKey = (e: KeyboardEvent) => {
++      if (e.key === 'Escape' && !busy) onCancel();
++      if (e.key === 'Tab' && boxRef.current) {
++        const f = boxRef.current.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input, [tabindex]:not([tabindex="-1"])');
++        if (f.length === 0) return;
++        const first = f[0];
++        const last = f[f.length - 1];
++        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
++        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
++      }
++    };
++    window.addEventListener('keydown', onKey);
++    return () => window.removeEventListener('keydown', onKey);
++  }, [busy, onCancel]);
++
++  const confirm = async () => {
++    setBusy(true);
++    setError(null);
++    const err = await onConfirm();
++    setBusy(false);
++    if (err) setError(err);
++  };
++
++  return (
++    <div className="modal-wrap" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onCancel(); }}>
++      <div className={`modal${className ? ` ${className}` : ''}`} role="alertdialog" aria-modal="true" aria-labelledby={titleId} ref={boxRef}>
++        <h4 id={titleId}>{title}</h4>
++        {children}
++        {error && <div className="err" role="alert">{error}</div>}
++        <div className="row">
++          <button type="button" className="btn ghost" ref={cancelRef} onClick={onCancel} disabled={busy}>Cancel</button>
++          <button type="button" className={tone === 'danger' ? 'btn danger solid' : 'btn primary'} onClick={confirm} disabled={busy}>
++            {busy ? busyLabel ?? 'Working…' : confirmLabel}
++          </button>
++        </div>
++      </div>
++    </div>
++  );
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/CopyButtons.tsx dashboard/components/CopyButtons.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/CopyButtons.tsx	1970-01-01 08:00:00
++++ dashboard/components/CopyButtons.tsx	2026-12-08 19:36:33
+@@ -0,0 +1,36 @@
++'use client';
++
++import { useEffect, useRef, useState } from 'react';
++import type { ParsedCopy } from '@/lib/types';
++
++function CopyButton({ label, text }: { label: string; text: string }) {
++  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
++  const t = useRef<ReturnType<typeof setTimeout> | null>(null);
++  useEffect(() => () => { if (t.current) clearTimeout(t.current); }, []);
++  const copy = async () => {
++    try {
++      await navigator.clipboard.writeText(text);
++      setState('copied');
++    } catch {
++      setState('failed');
++    }
++    if (t.current) clearTimeout(t.current);
++    t.current = setTimeout(() => setState('idle'), 1400);
++  };
++  return (
++    <button type="button" className={`btn${state === 'copied' ? ' flash' : ''}`} onClick={copy} aria-live="polite">
++      {state === 'copied' ? '✓ Copied' : state === 'failed' ? 'Copy failed' : `⧉ ${label}`}
++    </button>
++  );
++}
++
++export function CopyButtons({ copy }: { copy: ParsedCopy | null }) {
++  if (!copy || !copy.ok) return null;
++  return (
++    <>
++      {copy.youtubeTitle && <CopyButton label="YT title" text={copy.youtubeTitle} />}
++      {copy.youtubeDescription && <CopyButton label="YT description" text={copy.youtubeDescription} />}
++      {copy.facebookText && <CopyButton label="FB text" text={copy.facebookText} />}
++    </>
++  );
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/EpisodeCard.tsx dashboard/components/EpisodeCard.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/EpisodeCard.tsx	1970-01-01 08:00:00
++++ dashboard/components/EpisodeCard.tsx	2026-12-08 19:41:06
+@@ -0,0 +1,170 @@
++'use client';
++
++import { memo, useState } from 'react';
++import type { Episode } from '@/lib/types';
++import { epLabel, formatDuration, formatLoudness, formatMB, renderPct, type RenderRow } from '@/lib/view';
++import { CopyButtons } from './CopyButtons';
++import { UploadToggle } from './UploadToggle';
++import { VideoPreview } from './VideoPreview';
++
++export interface CardActions {
++  onRender: (ep: Episode) => void;
++  onToggle: (ep: Episode, platform: 'youtube' | 'facebook', value: boolean) => void;
++  onOpen: (ep: Episode) => void;
++  onTrash: (ep: Episode) => void;
++  onScript: (ep: Episode) => void;
++}
++
++const PREPARED =
++  'Prepared by Claude: script, voice-over, art and timeline are done. Press Render to make the video, master the loudness, and drop it into its folder.';
++const REPLACING = 'Replacing the delivered file — the old MP4 goes to the Trash when this finishes.';
++
++function pillFor(ep: Episode, row: RenderRow | undefined, position: number | null): { cls: string; text: string } {
++  if (ep.status === 'rendering' || (row && ep.status !== 'queued')) {
++    if (row && ['mastering', 'previewing', 'delivering'].includes(row.effective)) {
++      const word = row.effective === 'mastering' ? 'Mastering' : row.effective === 'previewing' ? 'Making preview' : 'Delivering';
++      return { cls: 'p-run', text: `${word}…` };
++    }
++    return { cls: 'p-run', text: `Rendering ${row ? renderPct(row) : 0}%` };
++  }
++  if (ep.status === 'queued') return { cls: 'p-run', text: position ? `Queued · #${position}` : 'Queued' };
++  if (ep.status === 'delivered') return { cls: 'p-del', text: 'Delivered' };
++  if (ep.status === 'ready') return { cls: 'p-ready', text: 'Ready to render' };
++  return { cls: 'p-prod', text: 'In production' };
++}
++
++const hasText = (ep: Episode) => ep.files.some((f) => /\.(md|txt)$/i.test(f));
++
++function EpisodeCardImpl(props: {
++  ep: Episode;
++  glyph: string;
++  row: RenderRow | undefined;
++  position: number | null;
++  busy: { render?: boolean; youtube?: boolean; facebook?: boolean };
++  actions: CardActions;
++}) {
++  const { ep, glyph, row, position, busy, actions } = props;
++  const [open, setOpen] = useState(false);
++  const [preview, setPreview] = useState(false);
++  const active = ep.status === 'queued' || ep.status === 'rendering' || !!row;
++  const delivered = ep.video !== null;
++  const kind: 'delivered' | 'ready' | 'prod' = delivered ? 'delivered' : ep.manifest && ep.renderable ? 'ready' : 'prod';
++  const pill = pillFor(ep, row, position);
++  const replacing = active && (row ? row.replacing : delivered);
++  const copyOk = ep.copy?.ok ? ep.copy : null;
++  const label = epLabel(ep);
++
++  const toggles = (dim: boolean) => (
++    <>
++      <UploadToggle platform="youtube" on={ep.uploaded.youtube} disabled={dim} busy={busy.youtube} onChange={(v) => actions.onToggle(ep, 'youtube', v)} />
++      <UploadToggle platform="facebook" on={ep.uploaded.facebook} disabled={dim} busy={busy.facebook} onChange={(v) => actions.onToggle(ep, 'facebook', v)} />
++    </>
++  );
++  const scriptBtn = hasText(ep) ? (
++    <button type="button" className="btn ghost" onClick={() => actions.onScript(ep)}>Script</button>
++  ) : null;
++
++  return (
++    <article className={`ep${open || preview ? ' open' : ''}${open ? ' expanded' : ''}`} aria-label={`${label} ${ep.title}`}>
++      <div className={`thumb${kind === 'ready' ? ' t-ready' : kind === 'prod' ? ' t-prod' : ''}`} aria-hidden="true">
++        {glyph}
++        <span className="dur">{formatDuration(ep.video?.durationSec ?? null)}</span>
++      </div>
++
++      <div className="body">
++        <div className="eptitle">
++          <span className="num">{label}</span>
++          <h3>{ep.title || 'Untitled'}</h3>
++          <span className={`pill ${pill.cls}`}>{pill.text}</span>
++        </div>
++
++        {kind === 'prod' ? (
++          <>
++            <div className="desc" style={{ marginTop: 8 }}>Claude is still preparing this one.</div>
++            {ep.ledgerNote && <div className="ledger">ledger › {ep.ledgerNote}</div>}
++          </>
++        ) : (
++          <>
++            {copyOk?.youtubeTitle && <div className="yttitle">{copyOk.youtubeTitle}</div>}
++            {kind === 'ready' ? (
++              <div className="desc" style={copyOk?.youtubeTitle ? undefined : { marginTop: 8 }}>{PREPARED}</div>
++            ) : copyOk ? (
++              copyOk.youtubeDescription ? (
++                <button type="button" className="desc" aria-expanded={open} onClick={() => setOpen((o) => !o)} title={open ? 'Show less' : 'Show the full description'}>
++                  {copyOk.youtubeDescription}
++                </button>
++              ) : (
++                <div className="meta">No YouTube description in the post copy.</div>
++              )
++            ) : ep.copy ? (
++              <div className="rawcopy">
++                <div className="lbl">Couldn't parse — raw copy</div>
++                <pre>{ep.copy.raw}</pre>
++              </div>
++            ) : (
++              <div className="meta" style={{ marginTop: 8 }}>No post copy in this folder yet.</div>
++            )}
++            {replacing && <div className="meta warn">{REPLACING}</div>}
++            {delivered && ep.video && (
++              <div className="meta">
++                {ep.video.name} · {formatMB(ep.video.sizeBytes)}
++                {ep.loudness && <> · {formatLoudness(ep.loudness)}</>}
++              </div>
++            )}
++            {ep.otherVideos.length > 0 && (
++              <div className="warnchip">⚠ Other videos in this folder: {ep.otherVideos.join(', ')}</div>
++            )}
++            {kind === 'ready' && ep.ledgerNote && <div className="ledger">ledger › {ep.ledgerNote}</div>}
++            {kind === 'delivered' && (copyOk || scriptBtn) && (
++              <div className="copyrow">
++                <CopyButtons copy={ep.copy} />
++                {scriptBtn}
++              </div>
++            )}
++          </>
++        )}
++      </div>
++
++      <div className="side">
++        {kind === 'delivered' && (
++          <>
++            {toggles(false)}
++            <div className="actions">
++              <button type="button" className="btn" aria-expanded={preview} onClick={() => setPreview((p) => !p)}>
++                {preview ? '■ Close preview' : '▶ Preview'}
++              </button>
++              <button type="button" className="btn" onClick={() => actions.onOpen(ep)} disabled={!ep.folder}>📂 Folder</button>
++              {ep.renderable ? (
++                <button type="button" className="btn" onClick={() => actions.onRender(ep)} disabled={active || busy.render}>
++                  {ep.status === 'queued' ? '↻ Queued…' : active ? '↻ Rendering…' : busy.render ? '↻ Queuing…' : '↻ Re-render'}
++                </button>
++              ) : null}
++              <button type="button" className="btn danger" onClick={() => actions.onTrash(ep)} style={ep.renderable ? undefined : { gridColumn: '1 / -1' }}>🗑 Delete</button>
++            </div>
++          </>
++        )}
++        {kind === 'ready' && (
++          <>
++            <button type="button" className="btn primary big" onClick={() => actions.onRender(ep)} disabled={active || busy.render}>
++              {ep.status === 'queued' ? 'Queued…' : active ? 'Rendering…' : busy.render ? 'Queuing…' : '▶ Render'}
++            </button>
++            {toggles(true)}
++            {(ep.folder || scriptBtn) && (
++              <div className="actions">
++                {ep.folder && <button type="button" className="btn" onClick={() => actions.onOpen(ep)}>📂 Folder</button>}
++                {scriptBtn}
++              </div>
++            )}
++          </>
++        )}
++        {kind === 'prod' && (
++          <button type="button" className="btn big" disabled>Not ready yet</button>
++        )}
++      </div>
++
++      {preview && delivered && <VideoPreview ep={ep} />}
++    </article>
++  );
++}
++
++export const EpisodeCard = memo(EpisodeCardImpl);
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/FilterChips.tsx dashboard/components/FilterChips.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/FilterChips.tsx	1970-01-01 08:00:00
++++ dashboard/components/FilterChips.tsx	2026-12-08 19:36:33
+@@ -0,0 +1,38 @@
++'use client';
++
++import { FILTERS, type Filter } from '@/lib/view';
++
++export function FilterChips(props: {
++  filter: Filter;
++  onFilter: (f: Filter) => void;
++  search: string;
++  onSearch: (q: string) => void;
++  counts: Record<Filter, number>;
++}) {
++  const { filter, onFilter, search, onSearch, counts } = props;
++  return (
++    <div className="toolbar">
++      <input
++        type="search"
++        placeholder="Search titles, descriptions…"
++        aria-label="Search titles and descriptions"
++        value={search}
++        onChange={(e) => onSearch(e.target.value)}
++      />
++      <div role="group" aria-label="Filter episodes" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
++        {FILTERS.map((f) => (
++          <button
++            key={f.key}
++            type="button"
++            className={`chipf${filter === f.key ? ' on' : ''}`}
++            aria-pressed={filter === f.key}
++            onClick={() => onFilter(f.key)}
++          >
++            {f.label}
++            {f.key !== 'all' && <span className="c">{counts[f.key]}</span>}
++          </button>
++        ))}
++      </div>
++    </div>
++  );
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/NicheHeader.tsx dashboard/components/NicheHeader.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/NicheHeader.tsx	1970-01-01 08:00:00
++++ dashboard/components/NicheHeader.tsx	2026-12-08 19:36:33
+@@ -0,0 +1,16 @@
++'use client';
++
++import type { NicheView, SeasonKey } from '@/lib/types';
++import { SeasonTabs } from './SeasonTabs';
++
++export function NicheHeader({ niche, season, onSeason }: { niche: NicheView; season: SeasonKey | null; onSeason: (k: SeasonKey) => void }) {
++  return (
++    <header className="nh">
++      <div>
++        <h1>{niche.name}</h1>
++        <div className="sub">{niche.tagline}</div>
++      </div>
++      <SeasonTabs seasons={niche.seasons} value={season} onChange={onSeason} />
++    </header>
++  );
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/RenderQueuePanel.tsx dashboard/components/RenderQueuePanel.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/RenderQueuePanel.tsx	1970-01-01 08:00:00
++++ dashboard/components/RenderQueuePanel.tsx	2026-12-08 19:37:36
+@@ -0,0 +1,166 @@
++'use client';
++
++import type { ReactNode } from 'react';
++import type { RendersView } from '@/lib/render/queue';
++import type { Episode } from '@/lib/types';
++import {
++  epLabel, formatCount, formatEta, formatLoudness, panelJobs, renderPct, stepTrail, type PanelJob, type RenderRow,
++} from '@/lib/view';
++
++export interface EpisodeRef {
++  ep: Episode;
++  nicheName: string;
++  nicheSlug: string;
++}
++
++function elapsedMs(s: RenderRow, now: number): number | null {
++  const start = Date.parse(s.startedAt);
++  if (!Number.isFinite(start)) return null;
++  const end = s.finishedAt ? Date.parse(s.finishedAt) : s.effective === 'stale' ? Date.parse(s.updatedAt) : now;
++  return Math.max(0, (Number.isFinite(end) ? end : now) - start);
++}
++
++function Eta({ job, now }: { job: PanelJob; now: number }): ReactNode {
++  const s = job.status;
++  if (job.kind === 'waiting') return 'waiting';
++  if (job.kind === 'paused' && (!s || s.effective === 'queued')) return 'paused';
++  if (!s) return 'starting…';
++  const el = elapsedMs(s, now);
++  const elapsed = el === null ? null : `${formatEta(el)} elapsed`;
++  switch (s.effective) {
++    case 'queued':
++      return 'preparing…';
++    case 'rendering':
++      return (
++        <>
++          <span className="nw">{formatCount(s.framesRendered)} / {formatCount(s.totalFrames)} frames</span>
++          <br />
++          {s.etaMs !== null ? <b>{formatEta(s.etaMs)} left</b> : <b>estimating…</b>}
++          {elapsed && <> · {elapsed}</>}
++        </>
++      );
++    case 'encoding':
++      return (
++        <>
++          <span className="nw">encoding {formatCount(s.encodedFrames)} / {formatCount(s.totalFrames)}</span>
++          <br />{elapsed}
++        </>
++      );
++    case 'mastering':
++      return <><b>mastering loudness</b><br />{elapsed}</>;
++    case 'previewing':
++      return <><b>making the preview</b><br />{elapsed}</>;
++    case 'delivering':
++      return <><b>delivering</b><br />{elapsed}</>;
++    case 'done':
++      return s.loudness ? <span className="nw">{formatLoudness(s.loudness)}</span> : 'done';
++    case 'failed':
++      return <span style={{ color: 'var(--red)' }}>failed{elapsed ? ` after ${formatEta(el)}` : ''}</span>;
++    case 'stale':
++      return <span style={{ color: 'var(--red)' }}>stopped responding</span>;
++    case 'cancelled':
++      return 'cancelled';
++    default:
++      return null;
++  }
++}
++
++function JobRow(props: { job: PanelJob; ref_: EpisodeRef | undefined; currentNiche: string | null; now: number; busy: boolean; onCancel: (id: string) => void; onRemove: (id: string) => void }) {
++  const { job, ref_, currentNiche, now, busy, onCancel, onRemove } = props;
++  const s = job.status;
++  const title = ref_ ? `${epLabel(ref_.ep)} · ${ref_.ep.title}` : job.id;
++  const otherNiche = ref_ && ref_.nicheSlug !== currentNiche ? ref_.nicheName : null;
++  const showTrail = s && job.kind !== 'waiting' && !(job.kind === 'paused' && s.effective === 'queued');
++  const pct = !s ? 0 : ['done', 'mastering', 'previewing', 'delivering'].includes(s.effective) ? 100 : renderPct(s);
++  const barClass = job.kind === 'running' ? 'bar live' : job.kind === 'done' ? 'bar ok' : job.kind === 'failed' || job.kind === 'stale' ? 'bar bad' : 'bar';
++  const isQueued = job.position !== null;
++  const errText =
++    job.kind === 'failed' ? s?.error ?? 'The render failed.' :
++    job.kind === 'stale' ? s?.error ?? 'The render stopped responding: its worker exited, or the machine slept or restarted. The delivered file was not touched.' :
++    null;
++  return (
++    <div className={`job${job.kind === 'done' || job.kind === 'cancelled' ? ' faded' : ''}`}>
++      <div className="jt">
++        <b title={title}>{title}{otherNiche && <span className="jn"> · {otherNiche}</span>}</b>
++        {showTrail && s ? (
++          <div className="steps">
++            {stepTrail(s).map((st, i) => (
++              <span key={i} style={{ display: 'contents' }}>
++                {i > 0 && '› '}
++                <span className={st.state === 'todo' ? undefined : st.state}>{st.state === 'done' ? '✓ ' : st.state === 'fail' ? '✕ ' : ''}{st.label}</span>
++              </span>
++            ))}
++          </div>
++        ) : (
++          <div className="steps">{job.kind === 'paused' ? 'Paused' : 'Queued'}{job.position !== null ? ` · #${job.position}` : ''}</div>
++        )}
++      </div>
++      <div className={barClass} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={`${title} progress`}>
++        <i style={{ width: `${pct}%` }} />
++      </div>
++      <div className={`eta${job.kind === 'done' ? ' okc' : ''}`}><Eta job={job} now={now} /></div>
++      <div>
++        {job.kind === 'running' && !isQueued && (
++          <button type="button" className="btn danger" onClick={() => onCancel(job.id)} disabled={busy}>
++            {busy ? 'Cancelling…' : 'Cancel'}
++          </button>
++        )}
++        {isQueued && (
++          <button type="button" className="btn ghost" onClick={() => onRemove(job.id)} disabled={busy}>
++            {busy ? 'Removing…' : 'Remove'}
++          </button>
++        )}
++      </div>
++      {errText && <div className="joberr">{errText}</div>}
++      {job.kind === 'done' && s && s.warnings.length > 0 && <div className="jobwarn">⚠ {s.warnings.join(' · ')}</div>}
++    </div>
++  );
++}
++
++export function RenderQueuePanel(props: {
++  renders: RendersView | null;
++  error: string | null;
++  episodes: Map<string, EpisodeRef>;
++  currentNiche: string | null;
++  now: number;
++  busyIds: Set<string>;
++  onCancel: (id: string) => void;
++  onRemove: (id: string) => void;
++  onResume: () => void;
++  resuming: boolean;
++}) {
++  const { renders, error, episodes, currentNiche, now, busyIds, onCancel, onRemove, onResume, resuming } = props;
++  const jobs = panelJobs(renders, now);
++  return (
++    <section className="render" id="render-queue" aria-label="Render queue">
++      <h2>
++        <span>Render queue — one at a time</span>
++        {renders?.paused ? (
++          <span className="wstate paused">
++            Paused: leftover jobs wait for Resume
++            <button type="button" className="btn primary" onClick={onResume} disabled={resuming}>{resuming ? 'Resuming…' : '▶ Resume'}</button>
++          </span>
++        ) : (
++          <span className="wstate">{renders ? (renders.workerAlive ? 'Worker running' : 'Idle') : '…'}</span>
++        )}
++      </h2>
++      {error && <div className="joberr" style={{ marginBottom: 6 }}>{error}</div>}
++      {jobs.length === 0 ? (
++        <div className="empty">Nothing rendering. Press Render on a ready episode to queue it.</div>
++      ) : (
++        jobs.map((j) => (
++          <JobRow
++            key={j.id}
++            job={j}
++            ref_={episodes.get(j.id)}
++            currentNiche={currentNiche}
++            now={now}
++            busy={busyIds.has(j.id)}
++            onCancel={onCancel}
++            onRemove={onRemove}
++          />
++        ))
++      )}
++    </section>
++  );
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/SeasonTabs.tsx dashboard/components/SeasonTabs.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/SeasonTabs.tsx	1970-01-01 08:00:00
++++ dashboard/components/SeasonTabs.tsx	2026-12-08 19:36:33
+@@ -0,0 +1,23 @@
++'use client';
++
++import type { SeasonKey, SeasonView } from '@/lib/types';
++
++export function SeasonTabs({ seasons, value, onChange }: { seasons: SeasonView[]; value: SeasonKey | null; onChange: (k: SeasonKey) => void }) {
++  if (seasons.length === 0) return null;
++  return (
++    <div className="tabs" role="tablist" aria-label="Seasons">
++      {seasons.map((s) => (
++        <button
++          key={s.key}
++          type="button"
++          role="tab"
++          aria-selected={s.key === value}
++          className={`tab${s.key === value ? ' active' : ''}`}
++          onClick={() => onChange(s.key)}
++        >
++          {s.label}
++        </button>
++      ))}
++    </div>
++  );
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/Sidebar.tsx dashboard/components/Sidebar.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/Sidebar.tsx	1970-01-01 08:00:00
++++ dashboard/components/Sidebar.tsx	2026-12-08 19:36:33
+@@ -0,0 +1,49 @@
++'use client';
++
++import type { RendersView } from '@/lib/render/queue';
++import type { NicheView } from '@/lib/types';
++import { queueSummary, sidebarSummary } from '@/lib/view';
++
++export function Sidebar(props: {
++  niches: NicheView[];
++  active: string | null;
++  onSelect: (slug: string) => void;
++  renders: RendersView | null;
++  onQueue: () => void;
++  onResume: () => void;
++  resuming: boolean;
++}) {
++  const { niches, active, onSelect, renders, onQueue, onResume, resuming } = props;
++  const summary = queueSummary(renders);
++  return (
++    <aside className="sidebar">
++      <div className="brand">🎬 <span><b>Creator</b> Dashboard</span></div>
++      <div className="navlabel">Niches</div>
++      <nav aria-label="Niches">
++        {niches.map((n) => (
++          <a
++            key={n.slug}
++            href={`#${n.slug}`}
++            className={`niche${n.slug === active ? ' active' : ''}`}
++            aria-current={n.slug === active ? 'page' : undefined}
++            onClick={(e) => {
++              e.preventDefault();
++              onSelect(n.slug);
++            }}
++          >
++            {n.name} <small>{sidebarSummary(n)}</small>
++          </a>
++        ))}
++      </nav>
++      <div className="navlabel" style={{ marginTop: 14 }}>Renders</div>
++      <button type="button" className="niche" onClick={onQueue}>
++        Queue <small className={renders?.paused ? 'paused' : undefined}>{summary}</small>
++      </button>
++      {renders?.paused && (
++        <button type="button" className="btn primary resume" onClick={onResume} disabled={resuming}>
++          {resuming ? 'Resuming…' : '▶ Resume'}
++        </button>
++      )}
++    </aside>
++  );
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/StatsRow.tsx dashboard/components/StatsRow.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/StatsRow.tsx	1970-01-01 08:00:00
++++ dashboard/components/StatsRow.tsx	2026-12-08 19:36:33
+@@ -0,0 +1,23 @@
++'use client';
++
++import type { seasonStats } from '@/lib/view';
++
++export function StatsRow({ stats }: { stats: ReturnType<typeof seasonStats> }) {
++  const cells: [string, string][] = [
++    [String(stats.episodes), 'Episodes'],
++    [String(stats.delivered), 'Delivered'],
++    [String(stats.active), 'Rendering / queued'],
++    [`${stats.youtube} / ${stats.delivered}`, 'On YouTube'],
++    [`${stats.facebook} / ${stats.delivered}`, 'On Facebook'],
++  ];
++  return (
++    <div className="stats">
++      {cells.map(([n, l]) => (
++        <div className="stat" key={l}>
++          <div className="n">{n}</div>
++          <div className="l">{l}</div>
++        </div>
++      ))}
++    </div>
++  );
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/TextViewer.tsx dashboard/components/TextViewer.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/TextViewer.tsx	1970-01-01 08:00:00
++++ dashboard/components/TextViewer.tsx	2026-12-08 19:37:00
+@@ -0,0 +1,96 @@
++'use client';
++
++import { useEffect, useId, useRef, useState } from 'react';
++import type { Episode } from '@/lib/types';
++import { epLabel } from '@/lib/view';
++import { textUrl } from './hooks';
++
++const isText = (n: string) => /\.(md|txt)$/i.test(n);
++
++/** Script, post copy and other text files of one episode, plus its file list with per-file Trash. */
++export function TextViewer(props: { ep: Episode; onClose: () => void; onTrashFile: (name: string) => void; suspended: boolean }) {
++  const { ep, onClose, onTrashFile, suspended } = props;
++  const texts = ep.files.filter(isText);
++  const first = ep.scriptFile && texts.includes(ep.scriptFile) ? ep.scriptFile : ep.copyFile && texts.includes(ep.copyFile) ? ep.copyFile : texts[0] ?? null;
++  const [current, setCurrent] = useState<string | null>(first);
++  const [text, setText] = useState<string | null>(null);
++  const [error, setError] = useState<string | null>(null);
++  const closeRef = useRef<HTMLButtonElement>(null);
++  const titleId = useId();
++
++  useEffect(() => {
++    const prev = document.activeElement as HTMLElement | null;
++    closeRef.current?.focus();
++    return () => prev?.focus?.();
++  }, []);
++
++  useEffect(() => {
++    if (suspended) return;
++    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
++    window.addEventListener('keydown', onKey);
++    return () => window.removeEventListener('keydown', onKey);
++  }, [onClose, suspended]);
++
++  useEffect(() => {
++    if (!current) return;
++    let live = true;
++    setText(null);
++    setError(null);
++    fetch(textUrl(ep.id, current), { cache: 'no-store' })
++      .then(async (r) => {
++        const body = await r.text();
++        if (!live) return;
++        if (r.ok) setText(body);
++        else {
++          let msg = body;
++          try { msg = (JSON.parse(body) as { error?: string }).error ?? body; } catch { /* plain text */ }
++          setError(`Couldn't open ${current}: ${msg}`);
++        }
++      })
++      .catch((e: Error) => live && setError(`Couldn't open ${current}: ${e.message}`));
++    return () => { live = false; };
++  }, [ep.id, current]);
++
++  // Keep the selection valid when a file is trashed and the library refreshes.
++  useEffect(() => {
++    if (current && !ep.files.includes(current)) setCurrent(texts[0] ?? null);
++  }, [ep.files, current, texts]);
++
++  return (
++    <div className="modal-wrap" onMouseDown={(e) => { if (e.target === e.currentTarget && !suspended) onClose(); }}>
++      <div className="modal viewer" role="dialog" aria-modal="true" aria-labelledby={titleId}>
++        <div className="vhead">
++          <div>
++            <h4 id={titleId}>{epLabel(ep)} · {ep.title}</h4>
++            {ep.folder && <div className="sub" style={{ fontSize: 12 }}>{ep.folder}/</div>}
++          </div>
++          <button type="button" className="btn ghost" ref={closeRef} onClick={onClose}>Close</button>
++        </div>
++        {texts.length > 0 ? (
++          <>
++            <div className="vtabs" role="tablist" aria-label="Text files">
++              {texts.map((n) => (
++                <button key={n} type="button" role="tab" aria-selected={n === current} className={`tab${n === current ? ' active' : ''}`} onClick={() => setCurrent(n)}>
++                  {n}
++                </button>
++              ))}
++            </div>
++            {error ? <div className="err" role="alert" style={{ color: 'var(--red)', fontSize: 13 }}>{error}</div> : text === null ? <div className="loading">Loading…</div> : <pre>{text}</pre>}
++          </>
++        ) : (
++          <div className="loading">No script or text files in this folder.</div>
++        )}
++        {ep.files.length > 0 && (
++          <ul className="files" aria-label="Files in this folder">
++            {ep.files.map((n) => (
++              <li key={n}>
++                <span>{n}</span>
++                <button type="button" className="icon" aria-label={`Move ${n} to the Trash`} title="Move to Trash" onClick={() => onTrashFile(n)}>🗑</button>
++              </li>
++            ))}
++          </ul>
++        )}
++      </div>
++    </div>
++  );
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/UploadToggle.tsx dashboard/components/UploadToggle.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/UploadToggle.tsx	1970-01-01 08:00:00
++++ dashboard/components/UploadToggle.tsx	2026-12-08 19:36:33
+@@ -0,0 +1,32 @@
++'use client';
++
++const META = {
++  youtube: { label: 'YouTube', color: 'var(--yt)' },
++  facebook: { label: 'Facebook', color: 'var(--fb)' },
++} as const;
++
++export function UploadToggle(props: {
++  platform: 'youtube' | 'facebook';
++  on: boolean;
++  disabled?: boolean;
++  busy?: boolean;
++  onChange: (value: boolean) => void;
++}) {
++  const { platform, on, disabled, busy, onChange } = props;
++  const m = META[platform];
++  return (
++    <button
++      type="button"
++      role="switch"
++      aria-checked={on}
++      aria-label={`Uploaded to ${m.label}`}
++      className={`toggle${busy ? ' busy' : ''}`}
++      disabled={disabled}
++      onClick={() => !busy && onChange(!on)}
++      title={disabled ? 'Available once the episode is delivered' : on ? `Marked as uploaded on ${m.label}` : `Mark as uploaded on ${m.label}`}
++    >
++      <span className="lbl"><span className="dot" style={{ background: m.color }} />{m.label}</span>
++      <span className={`sw${on ? ' on' : ''}`} aria-hidden="true" />
++    </button>
++  );
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/VideoPreview.tsx dashboard/components/VideoPreview.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/VideoPreview.tsx	1970-01-01 08:00:00
++++ dashboard/components/VideoPreview.tsx	2026-12-08 19:36:33
+@@ -0,0 +1,16 @@
++'use client';
++
++import type { Episode } from '@/lib/types';
++import { mediaUrl } from './hooks';
++
++/** Native player over /api/media, which answers Range requests, so seeking never loads the whole file. */
++export function VideoPreview({ ep }: { ep: Episode }) {
++  if (!ep.video) return null;
++  const wide = ep.season === 'longform';
++  const poster = wide && ep.thumbnail ? mediaUrl(ep.id, ep.thumbnail) : undefined;
++  return (
++    <div className={`preview${wide ? ' wide' : ''}`}>
++      <video controls preload="metadata" src={mediaUrl(ep.id, ep.video.name)} poster={poster} aria-label={`Preview of ${ep.title}`} />
++    </div>
++  );
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/hooks.ts dashboard/components/hooks.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/components/hooks.ts	1970-01-01 08:00:00
++++ dashboard/components/hooks.ts	2026-12-08 19:35:09
+@@ -0,0 +1,136 @@
++'use client';
++
++import { useCallback, useEffect, useRef, useState } from 'react';
++import type { RendersView } from '@/lib/render/queue';
++import type { Library } from '@/lib/types';
++import { newlyDone, pollInterval, queueSignature } from '@/lib/view';
++
++export type ApiResult<T = Record<string, unknown>> = { ok: boolean; status: number; data: T & { error?: string } };
++
++/** JSON fetch that never throws: network failures come back as status 0 with an error message. */
++export async function api<T = Record<string, unknown>>(path: string, body?: unknown): Promise<ApiResult<T>> {
++  try {
++    const res = await fetch(path, {
++      method: body === undefined ? 'GET' : 'POST',
++      headers: body === undefined ? undefined : { 'content-type': 'application/json' },
++      body: body === undefined ? undefined : JSON.stringify(body),
++      cache: 'no-store',
++    });
++    const text = await res.text();
++    let data: T & { error?: string };
++    try {
++      data = (text ? JSON.parse(text) : {}) as T & { error?: string };
++    } catch {
++      data = { error: text.slice(0, 300) || `HTTP ${res.status}` } as T & { error?: string };
++    }
++    if (!res.ok && !data.error) data.error = `HTTP ${res.status}`;
++    return { ok: res.ok, status: res.status, data };
++  } catch (err) {
++    return { ok: false, status: 0, data: { error: `Can't reach the dashboard server (${(err as Error).message})` } as T & { error?: string } };
++  }
++}
++
++/**
++ * Runs `fn` with no overlap: a call made while one is in flight is coalesced into a single follow-up run.
++ */
++function useSerial(fn: () => Promise<void>) {
++  const busy = useRef(false);
++  const again = useRef(false);
++  const fnRef = useRef(fn);
++  fnRef.current = fn;
++  return useCallback(async () => {
++    if (busy.current) {
++      again.current = true;
++      return;
++    }
++    busy.current = true;
++    try {
++      do {
++        again.current = false;
++        await fnRef.current();
++      } while (again.current);
++    } finally {
++      busy.current = false;
++    }
++  }, []);
++}
++
++export function useLibrary() {
++  const [library, setLibrary] = useState<Library | null>(null);
++  const [error, setError] = useState<string | null>(null);
++  const refresh = useSerial(async () => {
++    const r = await api<Library>('/api/library');
++    if (r.ok && Array.isArray(r.data.niches)) {
++      setLibrary(r.data);
++      setError(null);
++    } else {
++      setError(`The library could not be loaded: ${r.data.error ?? `HTTP ${r.status}`}`);
++    }
++  });
++  useEffect(() => {
++    void refresh();
++  }, [refresh]);
++  return { library, setLibrary, error, refresh };
++}
++
++/**
++ * Polls /api/renders: every 1 s while anything is queued or active, every 5 s when idle. Polls are chained
++ * (the next is scheduled after the previous returns), so a slow status call never stacks requests.
++ * `onChange` fires when a render turns done or queue membership changes, so the library can refetch.
++ */
++export function useRenders(onChange?: () => void) {
++  const [renders, setRenders] = useState<RendersView | null>(null);
++  const [error, setError] = useState<string | null>(null);
++  const prev = useRef<RendersView | null>(null);
++  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
++  const stopped = useRef(false);
++  const onChangeRef = useRef(onChange);
++  onChangeRef.current = onChange;
++
++  const poll = useSerial(async () => {
++    const r = await api<RendersView>('/api/renders');
++    let next = prev.current;
++    if (r.ok && Array.isArray(r.data.queue)) {
++      next = r.data;
++      const before = prev.current;
++      const changed = before !== null && (newlyDone(before, next).length > 0 || queueSignature(before) !== queueSignature(next));
++      prev.current = next;
++      setRenders(next);
++      setError(null);
++      if (changed) onChangeRef.current?.();
++    } else {
++      setError(`Render status could not be read: ${r.data.error ?? `HTTP ${r.status}`}`);
++    }
++    if (stopped.current) return;
++    if (timer.current) clearTimeout(timer.current);
++    timer.current = setTimeout(() => void poll(), r.ok ? pollInterval(next) : 5000);
++  });
++
++  useEffect(() => {
++    stopped.current = false;
++    void poll();
++    return () => {
++      stopped.current = true;
++      if (timer.current) clearTimeout(timer.current);
++    };
++  }, [poll]);
++
++  return { renders, error, refresh: poll };
++}
++
++/** A clock that ticks once a second while `active`, for elapsed times between polls. */
++export function useNow(active: boolean): number {
++  const [now, setNow] = useState(() => Date.now());
++  useEffect(() => {
++    setNow(Date.now());
++    if (!active) return;
++    const t = setInterval(() => setNow(Date.now()), 1000);
++    return () => clearInterval(t);
++  }, [active]);
++  return now;
++}
++
++export const mediaUrl = (id: string, name: string) =>
++  `/api/media?id=${encodeURIComponent(id)}&name=${encodeURIComponent(name)}`;
++export const textUrl = (id: string, name: string) =>
++  `/api/text?id=${encodeURIComponent(id)}&name=${encodeURIComponent(name)}`;
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/lib/view.ts dashboard/lib/view.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/lib/view.ts	1970-01-01 08:00:00
++++ dashboard/lib/view.ts	2026-12-08 19:37:44
+@@ -0,0 +1,270 @@
++// Pure, client-safe helpers for the dashboard UI. Type-only imports: nothing here touches Node.
++import type { RendersView } from './render/queue';
++import type { RenderState, RenderStatusFile } from './render/status';
++import type { Episode, NicheView, SeasonKey } from './types';
++
++export type Filter = 'all' | 'not-youtube' | 'not-facebook' | 'ready';
++export type RenderRow = RendersView['statuses'][number];
++export type Effective = RenderState | 'stale';
++
++export const FILTERS: { key: Filter; label: string }[] = [
++  { key: 'all', label: 'All' },
++  { key: 'not-youtube', label: 'Not on YouTube' },
++  { key: 'not-facebook', label: 'Not on Facebook' },
++  { key: 'ready', label: 'Ready to render' },
++];
++
++/** Delivered means a playable MP4 is in the delivered folder (a re-render in progress keeps it delivered). */
++export const isDelivered = (e: Episode) => e.video !== null;
++
++export function filterEpisodes(eps: Episode[], f: Filter): Episode[] {
++  switch (f) {
++    case 'not-youtube':
++      return eps.filter((e) => isDelivered(e) && !e.uploaded.youtube);
++    case 'not-facebook':
++      return eps.filter((e) => isDelivered(e) && !e.uploaded.facebook);
++    case 'ready':
++      return eps.filter((e) => e.status === 'ready');
++    default:
++      return eps;
++  }
++}
++
++/** Case-insensitive match on the episode title, YouTube title, description and Facebook text. */
++export function searchEpisodes(eps: Episode[], q: string): Episode[] {
++  const needle = q.trim().toLowerCase();
++  if (!needle) return eps;
++  return eps.filter((e) => {
++    const parts = [e.title, epLabel(e)];
++    if (e.copy?.ok) parts.push(e.copy.youtubeTitle, e.copy.youtubeDescription, e.copy.facebookText ?? '');
++    else if (e.copy) parts.push(e.copy.raw);
++    return parts.some((p) => p.toLowerCase().includes(needle));
++  });
++}
++
++const ACTIVE: ReadonlySet<string> = new Set(['queued', 'rendering', 'encoding', 'mastering', 'previewing', 'delivering']);
++
++/** Ids that are in the queue or have a live (not stale) active status file. */
++export function activeIds(renders: RendersView | null): Set<string> {
++  const out = new Set<string>();
++  if (!renders) return out;
++  for (const q of renders.queue) out.add(q.id);
++  for (const s of renders.statuses) if (ACTIVE.has(s.effective)) out.add(s.id);
++  return out;
++}
++
++export function seasonStats(
++  eps: Episode[],
++  renders: RendersView | null,
++): { episodes: number; delivered: number; active: number; youtube: number; facebook: number } {
++  const act = activeIds(renders);
++  let delivered = 0;
++  let active = 0;
++  let youtube = 0;
++  let facebook = 0;
++  for (const e of eps) {
++    if (isDelivered(e)) {
++      delivered++;
++      if (e.uploaded.youtube) youtube++;
++      if (e.uploaded.facebook) facebook++;
++    }
++    if (act.has(e.id) || e.status === 'queued' || e.status === 'rendering') active++;
++  }
++  return { episodes: eps.length, delivered, active, youtube, facebook };
++}
++
++/** `'S1 · 10 · LF 2'`: episode counts per numbered season, then longform. Empty seasons are skipped. */
++export function sidebarSummary(n: NicheView): string {
++  const parts: string[] = [];
++  for (const s of n.seasons) {
++    if (s.key === 'longform' || s.episodes.length === 0) continue;
++    parts.push(`${s.key.toUpperCase()} · ${s.episodes.length}`);
++  }
++  const lf = n.seasons.find((s) => s.key === 'longform');
++  if (lf && lf.episodes.length > 0) parts.push(`LF ${lf.episodes.length}`);
++  return parts.length ? parts.join(' · ') : 'no episodes';
++}
++
++function clock(totalSec: number): string {
++  const s = Math.max(0, totalSec);
++  const h = Math.floor(s / 3600);
++  const m = Math.floor((s % 3600) / 60);
++  const sec = s % 60;
++  const ss = String(sec).padStart(2, '0');
++  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
++}
++
++/** Video length, truncated to whole seconds: 59.4 → `0:59`, 529.03 → `8:49`, null → `—`. */
++export function formatDuration(sec: number | null): string {
++  if (sec === null || !Number.isFinite(sec)) return '—';
++  return clock(Math.floor(sec));
++}
++
++/** Milliseconds as `M:SS` (rounded to the second): 108 000 → `1:48`. */
++export function formatEta(ms: number | null): string {
++  if (ms === null || !Number.isFinite(ms)) return '—';
++  return clock(Math.round(ms / 1000));
++}
++
++/** `1262` → `1 262` (a space as the thousands separator). */
++export function formatCount(n: number): string {
++  return String(Math.max(0, Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
++}
++
++export function formatMB(bytes: number): string {
++  return `${Math.round(bytes / 1_000_000)} MB`;
++}
++
++const minus = (n: number) => (n < 0 ? `−${Math.abs(n).toFixed(1)}` : n.toFixed(1));
++
++/** `−13.6 LUFS · −1.2 dBTP` with a true minus sign. */
++export function formatLoudness(l: { lufs: number; dbtp: number }): string {
++  return `${minus(l.lufs)} LUFS · ${minus(l.dbtp)} dBTP`;
++}
++
++/** `Ep07`, `S2 · Ep01` for later seasons, `LF01` for longform. */
++export function epLabel(e: { season: SeasonKey; number: number }): string {
++  const nn = String(e.number).padStart(2, '0');
++  if (e.season === 'longform') return `LF${nn}`;
++  return e.season === 's1' ? `Ep${nn}` : `${e.season.toUpperCase()} · Ep${nn}`;
++}
++
++/** `YouTube`, `Facebook`, `YouTube/Facebook` or null. */
++export function uploadedOn(u: { youtube: boolean; facebook: boolean }): string | null {
++  if (u.youtube && u.facebook) return 'YouTube/Facebook';
++  if (u.youtube) return 'YouTube';
++  if (u.facebook) return 'Facebook';
++  return null;
++}
++
++// ---------- render queue panel ----------
++
++export type StepState = 'done' | 'now' | 'todo' | 'fail';
++export interface StepView {
++  label: string;
++  state: StepState;
++}
++
++/** Percentage of the render step: frames rendered (then encoded) over the total. */
++export function renderPct(s: Pick<RenderStatusFile, 'status' | 'framesRendered' | 'encodedFrames' | 'totalFrames' | 'step'>): number {
++  if (!(s.totalFrames > 0)) return 0;
++  if (s.status === 'done') return 100;
++  const frames = s.status === 'encoding' ? s.encodedFrames : s.framesRendered;
++  return Math.max(0, Math.min(100, Math.floor((frames / s.totalFrames) * 100)));
++}
++
++const STEP_INDEX: Record<string, number> = { render: 1, master: 2, preview: 3, deliver: 4 };
++const STATE_INDEX: Partial<Record<Effective, number>> = {
++  queued: 0, rendering: 1, encoding: 1, mastering: 2, previewing: 3, delivering: 4,
++};
++
++/** The trail `Prepare › Render NN% › Master › Preview › Deliver` for one status file. */
++export function stepTrail(s: RenderRow): StepView[] {
++  const pct = renderPct(s);
++  const labels = ['Prepare', `Render ${pct}%`, 'Master', 'Preview', 'Deliver'];
++  let at: number;
++  let failed = false;
++  if (s.effective === 'done') at = 5;
++  else if (s.effective in STATE_INDEX) at = STATE_INDEX[s.effective]!;
++  else {
++    // failed, cancelled or stale: the step it stopped on.
++    at = s.step ? STEP_INDEX[s.step] ?? 0 : 0;
++    failed = s.effective !== 'cancelled';
++  }
++  return labels.map((label, i) => ({
++    label: i === 1 && s.effective === 'done' ? 'Render' : label,
++    state: i < at ? 'done' : i === at ? (s.effective === 'done' ? 'done' : failed ? 'fail' : s.effective === 'cancelled' ? 'todo' : 'now') : 'todo',
++  }));
++}
++
++export type JobKind = 'running' | 'waiting' | 'paused' | 'done' | 'failed' | 'stale' | 'cancelled';
++
++export interface PanelJob {
++  id: string;
++  kind: JobKind;
++  /** 1-based position among waiting items. */
++  position: number | null;
++  status: RenderRow | null;
++}
++
++export const FADE_MS = 10 * 60_000;
++
++/**
++ * Rows for the render panel: running first, then waiting in queue order, then finished runs. Done, failed
++ * and cancelled runs fade 10 minutes after `finishedAt`; stale runs 10 minutes after their last update
++ * (unless still in the queue, where they show as paused until Resume).
++ */
++export function panelJobs(renders: RendersView | null, now: number): PanelJob[] {
++  if (!renders) return [];
++  const byId = new Map(renders.statuses.map((s) => [s.id, s]));
++  const out: PanelJob[] = [];
++  const seen = new Set<string>();
++  let pos = 0;
++  for (const q of renders.queue) {
++    seen.add(q.id);
++    const s = byId.get(q.id) ?? null;
++    if (q.state === 'running') {
++      // A finished file from an earlier run is ignored: the worker may not have written the new one yet.
++      if (s?.effective === 'stale') out.push({ id: q.id, kind: 'stale', position: null, status: s });
++      else {
++        const live = s && ACTIVE.has(s.effective) ? s : null;
++        out.push({ id: q.id, kind: renders.paused ? 'paused' : 'running', position: null, status: live });
++      }
++    } else {
++      pos++;
++      out.push({ id: q.id, kind: renders.paused ? 'paused' : 'waiting', position: pos, status: s && ACTIVE.has(s.effective) ? s : null });
++    }
++  }
++  // A live status file with no queue entry (e.g. a terminal `npm run deliver`).
++  for (const s of renders.statuses) {
++    if (seen.has(s.id)) continue;
++    if (ACTIVE.has(s.effective)) {
++      out.unshift({ id: s.id, kind: 'running', position: null, status: s });
++      continue;
++    }
++    const kind: JobKind | null =
++      s.effective === 'done' ? 'done' : s.effective === 'failed' ? 'failed' : s.effective === 'cancelled' ? 'cancelled' : s.effective === 'stale' ? 'stale' : null;
++    if (!kind) continue;
++    const ref = Date.parse(kind === 'stale' ? s.updatedAt : s.finishedAt ?? s.updatedAt);
++    if (!Number.isFinite(ref) || now - ref > FADE_MS) continue;
++    out.push({ id: s.id, kind, position: null, status: s });
++  }
++  const order: Record<JobKind, number> = { running: 0, stale: 1, paused: 2, waiting: 3, failed: 4, done: 5, cancelled: 6 };
++  return out
++    .map((j, i) => ({ j, i }))
++    .sort((a, b) => order[a.j.kind] - order[b.j.kind] || a.i - b.i)
++    .map(({ j }) => j);
++}
++
++/** Header line for the sidebar: `1 running · 2 queued`, `paused`, or `idle`. */
++export function queueSummary(renders: RendersView | null): string {
++  if (!renders) return '—';
++  if (renders.paused) return 'paused';
++  const running = renders.queue.filter((q) => q.state === 'running').length;
++  const queued = renders.queue.filter((q) => q.state === 'queued').length;
++  if (!running && !queued) return 'idle';
++  return `${running} running · ${queued} queued`;
++}
++
++/** 1 s while anything is queued or active, 5 s when idle. */
++export function pollInterval(renders: RendersView | null): number {
++  return renders && activeIds(renders).size > 0 ? 1000 : 5000;
++}
++
++/** Ids whose status turned `done` between two polls (by `finishedAt`, so a re-render counts again). */
++export function newlyDone(prev: RendersView | null, next: RendersView): string[] {
++  if (!prev) return [];
++  const before = new Map(prev.statuses.map((s) => [s.id, s]));
++  return next.statuses
++    .filter((s) => s.effective === 'done')
++    .filter((s) => {
++      const p = before.get(s.id);
++      return !p || p.effective !== 'done' || p.finishedAt !== s.finishedAt;
++    })
++    .map((s) => s.id);
++}
++
++/** A cheap signature of queue membership, so the library refetches when items join or leave. */
++export function queueSignature(r: RendersView | null): string {
++  return r ? r.queue.map((q) => `${q.id}:${q.state}`).join('|') : '';
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/test/view.test.ts dashboard/test/view.test.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/base8/dashboard/test/view.test.ts	1970-01-01 08:00:00
++++ dashboard/test/view.test.ts	2026-12-08 19:34:52
+@@ -0,0 +1,206 @@
++import { describe, expect, test } from 'vitest';
++import type { RendersView } from '../lib/render/queue';
++import type { Episode, NicheView, SeasonKey } from '../lib/types';
++import {
++  epLabel, filterEpisodes, formatCount, formatDuration, formatEta, formatLoudness, formatMB, newlyDone, panelJobs,
++  pollInterval, queueSignature, queueSummary, renderPct, searchEpisodes, seasonStats, sidebarSummary, stepTrail,
++  uploadedOn, type RenderRow,
++} from '../lib/view';
++
++function ep(over: Partial<Episode> & { number: number }): Episode {
++  return {
++    id: `still-unsolved/s1/${String(over.number).padStart(2, '0')}`,
++    niche: 'still-unsolved',
++    season: 's1',
++    title: `Episode ${over.number}`,
++    folder: null,
++    files: [],
++    video: null,
++    otherVideos: [],
++    copy: null,
++    copyFile: null,
++    scriptFile: null,
++    thumbnail: null,
++    status: 'in-production',
++    uploaded: { youtube: false, facebook: false },
++    manifest: null,
++    renderable: false,
++    ledgerNote: null,
++    loudness: null,
++    ...over,
++  };
++}
++const video = { name: 'a.mp4', sizeBytes: 74_000_000, mtimeMs: 0, durationSec: 59 };
++
++function nicheWith(counts: Record<string, number>): NicheView {
++  return {
++    slug: 'x', name: 'X', channel: 'C', tagline: 't', glyph: 'g', defaultSeason: null,
++    seasons: Object.entries(counts).map(([key, n]) => ({
++      key: key as SeasonKey, label: key, episodes: Array.from({ length: n }, (_, i) => ep({ number: i + 1 })),
++    })),
++  };
++}
++
++const NOW = Date.parse('2026-12-08T12:00:00Z');
++const iso = (msAgo: number) => new Date(NOW - msAgo).toISOString();
++
++function row(over: Partial<RenderRow>): RenderRow {
++  return {
++    id: 'still-unsolved/s1/02', status: 'rendering', effective: 'rendering', step: 'render', framesRendered: 1262,
++    totalFrames: 2004, encodedFrames: 0, startedAt: iso(186_000), updatedAt: iso(500), finishedAt: null, outputPath: 'out/x.mp4',
++    pid: 123, childPid: 124, replacing: false, loudness: null, warnings: [], error: null, etaMs: 108_000, ...over,
++  };
++}
++function renders(over: Partial<RendersView>): RendersView {
++  return { workerAlive: true, paused: false, queue: [], statuses: [], ...over };
++}
++
++describe('view helpers', () => {
++  test('filterEpisodes not-youtube excludes undelivered and flagged', () => {
++    const eps = [
++      ep({ number: 1, video, status: 'delivered' }),
++      ep({ number: 2, video, status: 'delivered', uploaded: { youtube: true, facebook: false } }),
++      ep({ number: 3, status: 'ready', renderable: true }),
++      ep({ number: 4 }),
++    ];
++    expect(filterEpisodes(eps, 'not-youtube').map((e) => e.number)).toEqual([1]);
++    expect(filterEpisodes(eps, 'not-facebook').map((e) => e.number)).toEqual([1, 2]);
++    expect(filterEpisodes(eps, 'ready').map((e) => e.number)).toEqual([3]);
++    expect(filterEpisodes(eps, 'all')).toHaveLength(4);
++  });
++
++  test('searchEpisodes matches title and parsed copy', () => {
++    const eps = [
++      ep({ number: 1, title: 'The Mary Celeste' }),
++      ep({ number: 2, copy: { ok: true, youtubeTitle: 'Ship found', youtubeDescription: 'Croatoan carved', facebookText: null, alternateTitles: [], tags: null, raw: '' } }),
++    ];
++    expect(searchEpisodes(eps, 'mary').map((e) => e.number)).toEqual([1]);
++    expect(searchEpisodes(eps, 'CROATOAN').map((e) => e.number)).toEqual([2]);
++    expect(searchEpisodes(eps, '  ')).toHaveLength(2);
++  });
++
++  test('seasonStats counts', () => {
++    const eps = [
++      ep({ number: 1, video, status: 'delivered', uploaded: { youtube: true, facebook: false } }),
++      ep({ number: 2, video, status: 'rendering' }),
++      ep({ number: 3, status: 'ready', renderable: true }),
++      ep({ number: 4 }),
++    ];
++    const r = renders({ queue: [{ id: 'still-unsolved/s1/03', enqueuedAt: iso(0), overwrite: false, state: 'queued' }] });
++    expect(seasonStats(eps, r)).toEqual({ episodes: 4, delivered: 2, active: 2, youtube: 1, facebook: 0 });
++    expect(seasonStats([], null)).toEqual({ episodes: 0, delivered: 0, active: 0, youtube: 0, facebook: 0 });
++  });
++
++  test('sidebarSummary', () => {
++    expect(sidebarSummary(nicheWith({ s1: 10, longform: 2 }))).toBe('S1 · 10 · LF 2');
++    expect(sidebarSummary(nicheWith({ s1: 5 }))).toBe('S1 · 5');
++    expect(sidebarSummary(nicheWith({ s1: 10, s2: 3 }))).toBe('S1 · 10 · S2 · 3');
++    expect(sidebarSummary(nicheWith({}))).toBe('no episodes');
++  });
++
++  test('formatDuration / formatEta', () => {
++    expect(formatDuration(59.4)).toBe('0:59');
++    expect(formatDuration(529.03)).toBe('8:49');
++    expect(formatDuration(null)).toBe('—');
++    expect(formatDuration(3725)).toBe('1:02:05');
++    expect(formatEta(108_000)).toBe('1:48');
++    expect(formatEta(null)).toBe('—');
++  });
++
++  test('number, size, loudness and label formatting', () => {
++    expect(formatCount(1262)).toBe('1 262');
++    expect(formatCount(2004)).toBe('2 004');
++    expect(formatCount(999)).toBe('999');
++    expect(formatCount(1234567)).toBe('1 234 567');
++    expect(formatMB(74_200_000)).toBe('74 MB');
++    expect(formatLoudness({ lufs: -13.62, dbtp: -1.2 })).toBe('−13.6 LUFS · −1.2 dBTP');
++    expect(epLabel({ season: 's1', number: 7 })).toBe('Ep07');
++    expect(epLabel({ season: 's2', number: 1 })).toBe('S2 · Ep01');
++    expect(epLabel({ season: 'longform', number: 2 })).toBe('LF02');
++    expect(uploadedOn({ youtube: true, facebook: true })).toBe('YouTube/Facebook');
++    expect(uploadedOn({ youtube: false, facebook: true })).toBe('Facebook');
++    expect(uploadedOn({ youtube: false, facebook: false })).toBeNull();
++  });
++
++  test('renderPct and stepTrail', () => {
++    expect(renderPct(row({}))).toBe(62);
++    expect(renderPct(row({ status: 'encoding', effective: 'encoding', encodedFrames: 1002 }))).toBe(50);
++    expect(renderPct(row({ totalFrames: 0 }))).toBe(0);
++    const t = stepTrail(row({ framesRendered: 1263 }));
++    expect(t.map((s) => s.label)).toEqual(['Prepare', 'Render 63%', 'Master', 'Preview', 'Deliver']);
++    expect(t.map((s) => s.state)).toEqual(['done', 'now', 'todo', 'todo', 'todo']);
++    const m = stepTrail(row({ status: 'mastering', effective: 'mastering', step: 'master' }));
++    expect(m.map((s) => s.state)).toEqual(['done', 'done', 'now', 'todo', 'todo']);
++    const f = stepTrail(row({ status: 'failed', effective: 'failed', step: 'master', error: 'boom' }));
++    expect(f.map((s) => s.state)).toEqual(['done', 'done', 'fail', 'todo', 'todo']);
++    const stale = stepTrail(row({ effective: 'stale' }));
++    expect(stale[1].state).toBe('fail');
++    const done = stepTrail(row({ status: 'done', effective: 'done', step: null }));
++    expect(done.every((s) => s.state === 'done')).toBe(true);
++  });
++
++  test('panelJobs orders running, waiting, finished and fades old entries', () => {
++    const r = renders({
++      queue: [
++        { id: 'still-unsolved/s1/02', enqueuedAt: iso(0), overwrite: false, state: 'running' },
++        { id: 'still-unsolved/s1/03', enqueuedAt: iso(0), overwrite: false, state: 'queued' },
++        { id: 'still-unsolved/s1/04', enqueuedAt: iso(0), overwrite: false, state: 'queued' },
++      ],
++      statuses: [
++        row({}),
++        row({ id: 'still-unsolved/s1/05', status: 'done', effective: 'done', finishedAt: iso(60_000) }),
++        row({ id: 'still-unsolved/s1/06', status: 'failed', effective: 'failed', finishedAt: iso(11 * 60_000), error: 'x' }),
++        row({ id: 'still-unsolved/s1/07', effective: 'stale', updatedAt: iso(2 * 60_000) }),
++      ],
++    });
++    const jobs = panelJobs(r, NOW);
++    expect(jobs.map((j) => [j.id.slice(-2), j.kind, j.position])).toEqual([
++      ['02', 'running', null],
++      ['07', 'stale', null],
++      ['03', 'waiting', 1],
++      ['04', 'waiting', 2],
++      ['05', 'done', null],
++    ]);
++    expect(panelJobs(null, NOW)).toEqual([]);
++  });
++
++  test('panelJobs shows leftover queue items as paused', () => {
++    const r = renders({
++      workerAlive: false,
++      paused: true,
++      queue: [
++        { id: 'still-unsolved/s1/02', enqueuedAt: iso(0), overwrite: false, state: 'running' },
++        { id: 'still-unsolved/s1/03', enqueuedAt: iso(0), overwrite: false, state: 'queued' },
++      ],
++      statuses: [row({ effective: 'stale' })],
++    });
++    expect(panelJobs(r, NOW).map((j) => j.kind)).toEqual(['stale', 'paused']);
++    expect(queueSummary(r)).toBe('paused');
++  });
++
++  test('queueSummary and pollInterval', () => {
++    const busy = renders({
++      queue: [
++        { id: 'a/s1/01', enqueuedAt: iso(0), overwrite: false, state: 'running' },
++        { id: 'a/s1/02', enqueuedAt: iso(0), overwrite: false, state: 'queued' },
++        { id: 'a/s1/03', enqueuedAt: iso(0), overwrite: false, state: 'queued' },
++      ],
++    });
++    expect(queueSummary(busy)).toBe('1 running · 2 queued');
++    expect(pollInterval(busy)).toBe(1000);
++    const idle = renders({ statuses: [row({ status: 'done', effective: 'done' })] });
++    expect(queueSummary(idle)).toBe('idle');
++    expect(pollInterval(idle)).toBe(5000);
++    expect(pollInterval(renders({ statuses: [row({ effective: 'stale' })] }))).toBe(5000);
++    expect(pollInterval(null)).toBe(5000);
++  });
++
++  test('newlyDone and queueSignature', () => {
++    const before = renders({ statuses: [row({})] });
++    const after = renders({ statuses: [row({ status: 'done', effective: 'done', finishedAt: iso(0) })] });
++    expect(newlyDone(null, after)).toEqual([]);
++    expect(newlyDone(before, after)).toEqual(['still-unsolved/s1/02']);
++    expect(newlyDone(after, after)).toEqual([]);
++    expect(queueSignature(renders({ queue: [{ id: 'a/s1/01', enqueuedAt: '', overwrite: false, state: 'queued' }] }))).toBe('a/s1/01:queued');
++  });
++});

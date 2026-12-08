@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "project": "still-unsolved",
+  "episodes": [
+    {"id":"still-unsolved/s1/01","niche":"still-unsolved","season":1,"number":1,"title":"The Mary Celeste","composition":"Ep01","entry":"src/index.ts","rawOutput":"out/ep01.mp4","deliveredFolder":"output/Got Everything Covered/Still Unsolved/Season 1/Ep01 - The Mary Celeste"},
+    {"id":"still-unsolved/s1/02","niche":"still-unsolved","season":1,"number":2,"title":"The Lost Colony of Roanoke","composition":"Ep02","entry":"src/index.ts","rawOutput":"out/ep02.mp4","deliveredFolder":"output/Got Everything Covered/Still Unsolved/Season 1/Ep02 - The Lost Colony of Roanoke"},
+    {"id":"still-unsolved/s1/04","niche":"still-unsolved","season":1,"number":4,"title":"Manifest Title Four","composition":"Ep04","entry":"src/index.ts","rawOutput":"out/ep04.mp4","deliveredFolder":"output/Got Everything Covered/Still Unsolved/Season 1/Ep04 - Manifest Title Four","timeline":"episodes/ep04/timeline.json"},
+    {"id":"still-unsolved/s1/05","niche":"still-unsolved","season":1,"number":5,"title":"Not Yet Built","composition":"Ep05","entry":"src/index.ts","rawOutput":"out/ep05.mp4","deliveredFolder":"output/Got Everything Covered/Still Unsolved/Season 1/Ep05 - Not Yet Built","ledger":"docs/superpowers/sdd-ep05/progress.md"},
+    {"id":"still-unsolved/s1/06","niche":"still-unsolved","season":1,"number":6,"title":"Missing Composition","entry":"src/index.ts","rawOutput":"out/ep06.mp4","deliveredFolder":"x"}
+  ]
+}

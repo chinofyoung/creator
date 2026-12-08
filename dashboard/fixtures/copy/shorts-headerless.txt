@@ -1,0 +1,13 @@
+=== YOUTUBE SHORTS ===
+Title:
+Headerless Title
+
+Description:
+Headerless description.
+
+#Shorts #Fern
+
+=== FACEBOOK REELS ===
+Headerless Facebook body, no label.
+
+#Fern #Reels

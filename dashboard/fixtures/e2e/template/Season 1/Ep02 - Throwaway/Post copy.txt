@@ -1,0 +1,13 @@
+=== YOUTUBE SHORTS ===
+Title:
+Fixture: Throwaway
+
+Description:
+E2E fixture description for Throwaway.
+
+#Shorts #Fixture
+
+=== FACEBOOK REELS ===
+E2E fixture Facebook text for Throwaway.
+
+#Fixture #Reels

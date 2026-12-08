@@ -158,8 +158,8 @@ dashboard/
 | slug | name | tagline | glyph | contentFolder | project |
 |---|---|---|---|---|---|
 | `still-unsolved` | Still Unsolved | Got Everything Covered · noir case-file Shorts | 🗂 | `output/Got Everything Covered/Still Unsolved` | `got-everything-covered/still-unsolved` |
-| `got-everything-covered/weird-history` | Weird History | Got Everything Covered · vintage poster Shorts | 📜 | `output/Got Everything Covered/Weird History` | `got-everything-covered/weird-history` |
-| `got-everything-covered/fern` | Fern | Everyday science explainers | 🧪 | `Fern` | `got-everything-covered/fern` |
+| `weird-history` | Weird History | Got Everything Covered · vintage poster Shorts | 📜 | `output/Got Everything Covered/Weird History` | `got-everything-covered/weird-history` |
+| `fern` | Fern | Got Everything Covered · everyday science explainers | 🧪 | `output/Got Everything Covered/Fern` | `got-everything-covered/fern` |
 
 - [ ] **Step 1: Install.** Run `cd dashboard && npm install` (needs network). Expected: `dashboard/node_modules` exists, and `ls -la ../case-files/node_modules` still shows the same symlink.
 - [ ] **Step 2: Write the failing tests**
@@ -167,7 +167,7 @@ dashboard/
 ```ts
 // test/config.test.ts
 test('default config has exactly the three niches in order', () => {
-  expect(loadConfig().niches.map(n => n.slug)).toEqual(['still-unsolved','weird-history','why-does-that-happen']);
+  expect(loadConfig().niches.map(n => n.slug)).toEqual(['still-unsolved','weird-history','fern']);
 });
 test('rejects absolute, drive-letter and parent-escaping contentFolder', () => {
   for (const bad of ['/Users/x', 'C:\\x', '../x', 'a/../../x'])
@@ -273,7 +273,7 @@ test('episode folders', () => {
 });
 test('ids round-trip', () => {
   expect(episodeId('still-unsolved', 1, 7)).toBe('still-unsolved/s1/07');
-  expect(episodeId('weird-history', 'longform', 2)).toBe('got-everything-covered/weird-history/longform/02');
+  expect(episodeId('weird-history', 'longform', 2)).toBe('weird-history/longform/02');
   expect(parseEpisodeId('still-unsolved/s1/07')).toEqual({ niche:'still-unsolved', season:1, number:7 });
   for (const bad of ['../x/s1/01', 'a/s1', 'a/s1/1/2', 'A/s1/01']) expect(parseEpisodeId(bad)).toBeNull();
 });
@@ -369,11 +369,11 @@ test('ledger delivered marker', () => { expect(isLedgerDelivered('x\nTask 5: DON
 ```ts
 test('lists niches in config order, ignores Channel Art and Cast and Voices', async () => {
   const lib = await buildLibrary(ctx, { probe });
-  expect(lib.niches.map(n => n.slug)).toEqual(['still-unsolved','weird-history','why-does-that-happen']);
+  expect(lib.niches.map(n => n.slug)).toEqual(['still-unsolved','weird-history','fern']);
   expect(JSON.stringify(lib)).not.toMatch(/Channel Art|Cast and Voices/);
 });
 test('defaultSeason is the highest season with episodes; empty Season 2 listed', ...); // still-unsolved: seasons ['s1','s2'], defaultSeason 's1'
-test('longform id and copy', ...); // 'got-everything-covered/weird-history/longform/01', copy.ok, thumbnail 'Thumbnail.png'
+test('longform id and copy', ...); // 'weird-history/longform/01', copy.ok, thumbnail 'Thumbnail.png'
 test('ignores AppleDouble and junk files', ...); // Ep01 video.name === 'Ep01 - The Mary Celeste.mp4'; files excludes '._…' and '.DS_Store'
 test('several MP4s: newest wins, others listed', ...); // utimes old.mp4 older → video 'Ep02 - …mp4', otherVideos ['old.mp4']
 test('statuses', async () => {
@@ -941,7 +941,7 @@ test('formatDuration / formatEta', () => { expect(formatDuration(59.4)).toBe('0:
   - Save `docs/screenshots/e2e-overview.png`.
 - [ ] **Step 4: Upload toggle round trip.**
   - Record `cat ../status.json` (or note that it's absent).
-  - Toggle YouTube on `got-everything-covered/weird-history/s1/01` in the UI. Confirm `status.json` now has `"got-everything-covered/weird-history/s1/01": { "facebook": false, "updatedAt": …, "youtube": true }`.
+  - Toggle YouTube on `weird-history/s1/01` in the UI. Confirm `status.json` now has `"weird-history/s1/01": { "facebook": false, "updatedAt": …, "youtube": true }`.
   - Toggle it off again. Restore `status.json` to its recorded state: delete it if it was absent, and confirm with `cat`.
 - [ ] **Step 5: Render the fixture**, in the Fixture Niche tab.
   - Ep01 shows Ready to render. Click Render.

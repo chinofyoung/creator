@@ -30,7 +30,7 @@
   - Save `docs/screenshots/e2e-overview.png`.
 - [ ] **Step 4: Upload toggle round trip.**
   - Record `cat ../status.json` (or note that it's absent).
-  - Toggle YouTube on `got-everything-covered/weird-history/s1/01` in the UI. Confirm `status.json` now has `"got-everything-covered/weird-history/s1/01": { "facebook": false, "updatedAt": …, "youtube": true }`.
+  - Toggle YouTube on `weird-history/s1/01` in the UI. Confirm `status.json` now has `"weird-history/s1/01": { "facebook": false, "updatedAt": …, "youtube": true }`.
   - Toggle it off again. Restore `status.json` to its recorded state: delete it if it was absent, and confirm with `cat`.
 - [ ] **Step 5: Render the fixture**, in the Fixture Niche tab.
   - Ep01 shows Ready to render. Click Render.

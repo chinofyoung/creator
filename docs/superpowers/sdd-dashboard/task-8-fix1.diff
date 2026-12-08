@@ -1,0 +1,783 @@
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/app/page.tsx dashboard/app/page.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/app/page.tsx	2026-12-08 19:39:44
++++ dashboard/app/page.tsx	2026-12-08 19:49:35
+@@ -13,7 +13,7 @@
+ import { TextViewer } from '@/components/TextViewer';
+ import type { Episode, Library, SeasonKey } from '@/lib/types';
+ import {
+-  FILTERS, epLabel, filterEpisodes, searchEpisodes, seasonStats, uploadedOn, type Filter, type RenderRow,
++  FILTERS, epLabel, filterEpisodes, panelJobs, searchEpisodes, seasonStats, uploadedOn, type Filter, type RenderRow,
+ } from '@/lib/view';
+ 
+ type Dialog =
+@@ -38,7 +38,7 @@
+ const readHash = () => (typeof window === 'undefined' ? '' : decodeURIComponent(window.location.hash.slice(1)));
+ 
+ export default function Page() {
+-  const { library, setLibrary, error: libError, refresh: refreshLib } = useLibrary();
++  const { library, error: libError, refresh: refreshLib, mutate } = useLibrary();
+   const { renders, error: rendersError, refresh: refreshRenders } = useRenders(refreshLib);
+   const [nicheSlug, setNicheSlug] = useState<string | null>(null);
+   const [seasonBy, setSeasonBy] = useState<Record<string, SeasonKey>>({});
+@@ -54,7 +54,6 @@
+   const [toast, setToast] = useState<string | null>(null);
+   const bannerSeq = useRef(0);
+   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+-  const now = useNow(true);
+ 
+   // ----- feedback -----
+   const addBanner = useCallback((kind: BannerItem['kind'], text: string) => {
+@@ -118,6 +117,15 @@
+     return { rowById: rows, positionById: pos };
+   }, [renders]);
+ 
++  // Tick every second only while a job is running; otherwise each poll (a new `renders`) refreshes the clock.
++  const now = useNow(renders?.queue.some((q) => q.state === 'running') ?? false, renders);
++  // Leftover queue items after a crash: the card must say paused or stopped, not "Rendering 0%".
++  const stalledById = useMemo(() => {
++    const m = new Map<string, 'paused' | 'stale'>();
++    for (const j of panelJobs(renders, Date.now())) if (j.kind === 'paused' || j.kind === 'stale') m.set(j.id, j.kind);
++    return m;
++  }, [renders]);
++
+   const stats = seasonStats(seasonEps, renders);
+   const counts = useMemo(() => {
+     const searched = searchEpisodes(seasonEps, search);
+@@ -130,10 +138,13 @@
+     async (ep: Episode, overwrite: boolean): Promise<string | null> => {
+       const label = `${epLabel(ep)} · ${ep.title}`;
+       setEpBusy(ep.id, 'render', true);
+-      const r = await api<{ queued?: boolean; position?: number; needsConfirm?: boolean; deliveredFile?: string; uploaded?: { youtube: boolean; facebook: boolean } }>(
+-        '/api/renders',
+-        { id: ep.id, overwrite },
+-      );
++      const r = await mutate({
++        send: () =>
++          api<{ queued?: boolean; position?: number; needsConfirm?: boolean; deliveredFile?: string; uploaded?: { youtube: boolean; facebook: boolean } }>(
++            '/api/renders',
++            { id: ep.id, overwrite },
++          ),
++      });
+       setEpBusy(ep.id, 'render', false);
+       if (r.status === 409 && r.data.needsConfirm) {
+         setDialog({ kind: 'overwrite', ep, deliveredFile: r.data.deliveredFile ?? '', uploaded: r.data.uploaded ?? ep.uploaded });
+@@ -142,10 +153,9 @@
+       if (!r.ok) return `Couldn't queue ${label}: ${r.data.error}`;
+       showToast(`Queued ${label}${r.data.position ? ` · #${r.data.position}` : ''}`);
+       void refreshRenders();
+-      void refreshLib();
+       return null;
+     },
+-    [refreshLib, refreshRenders, setEpBusy, showToast],
++    [mutate, refreshRenders, setEpBusy, showToast],
+   );
+ 
+   const actions: CardActions = useMemo(
+@@ -155,11 +165,14 @@
+       },
+       onToggle: async (ep, platform, value) => {
+         setEpBusy(ep.id, platform, true);
+-        setLibrary((l) => patchEpisode(l, ep.id, (e) => ({ ...e, uploaded: { ...e.uploaded, [platform]: value } })));
+-        const r = await api('/api/upload', { id: ep.id, platform, value });
++        // Optimistic: patched now, rolled back on error, and the library is re-read after the POST settles.
++        const r = await mutate({
++          apply: (l) => patchEpisode(l, ep.id, (e) => ({ ...e, uploaded: { ...e.uploaded, [platform]: value } })),
++          rollback: (l) => patchEpisode(l, ep.id, (e) => ({ ...e, uploaded: { ...e.uploaded, [platform]: !value } })),
++          send: () => api('/api/upload', { id: ep.id, platform, value }),
++        });
+         setEpBusy(ep.id, platform, false);
+         if (!r.ok) {
+-          setLibrary((l) => patchEpisode(l, ep.id, (e) => ({ ...e, uploaded: { ...e.uploaded, [platform]: !value } })));
+           const where = platform === 'youtube' ? 'YouTube' : 'Facebook';
+           addBanner('error', `The ${where} flag for ${epLabel(ep)} · ${ep.title} was not saved: ${r.data.error}`);
+         }
+@@ -171,13 +184,13 @@
+       onTrash: (ep) => setDialog({ kind: 'trash', ep, file: null }),
+       onScript: (ep) => setViewerId(ep.id),
+     }),
+-    [addBanner, queueRender, setEpBusy, setLibrary],
++    [addBanner, mutate, queueRender, setEpBusy],
+   );
+ 
+   const cancelOrRemove = useCallback(
+     async (id: string, verb: 'cancel' | 'remove') => {
+       setIdBusy(id, true);
+-      const r = await api('/api/renders/cancel', { id });
++      const r = await mutate({ send: () => api('/api/renders/cancel', { id }) });
+       setIdBusy(id, false);
+       const ref = episodesById.get(id);
+       const label = ref ? `${epLabel(ref.ep)} · ${ref.ep.title}` : id;
+@@ -189,9 +202,8 @@
+         showToast(verb === 'cancel' ? `Cancelling ${label}` : `Removed ${label} from the queue`);
+       }
+       void refreshRenders();
+-      void refreshLib();
+     },
+-    [addBanner, episodesById, refreshLib, refreshRenders, setIdBusy, showToast],
++    [addBanner, episodesById, mutate, refreshRenders, setIdBusy, showToast],
+   );
+   const onCancel = useCallback((id: string) => void cancelOrRemove(id, 'cancel'), [cancelOrRemove]);
+   const onRemove = useCallback((id: string) => void cancelOrRemove(id, 'remove'), [cancelOrRemove]);
+@@ -207,19 +219,15 @@
+ 
+   const confirmTrash = useCallback(
+     async (ep: Episode, file: string | null): Promise<string | null> => {
+-      const r = await api<{ trashed?: string[] }>('/api/trash', { id: ep.id, name: file, confirm: true });
+-      if (!r.ok) {
+-        // A 500 with `trashed` means the move happened but a follow-up step failed: refresh, show the message.
+-        if (r.data.trashed?.length) void refreshLib();
+-        return r.data.error ?? `HTTP ${r.status}`;
+-      }
++      // mutate() re-reads the library afterwards, which also covers a 500 that still moved the folder.
++      const r = await mutate({ send: () => api<{ trashed?: string[] }>('/api/trash', { id: ep.id, name: file, confirm: true }) });
++      if (!r.ok) return r.data.error ?? `HTTP ${r.status}`;
+       setDialog(null);
+       if (!file && viewerId === ep.id) setViewerId(null);
+       showToast(`Moved ${file ?? `${epLabel(ep)} · ${ep.title}`} to the Trash`);
+-      void refreshLib();
+       return null;
+     },
+-    [refreshLib, showToast, viewerId],
++    [mutate, showToast, viewerId],
+   );
+ 
+   const closeDialog = useCallback(() => setDialog(null), []);
+@@ -230,7 +238,7 @@
+   // ----- banners: library warnings (dismissible until they change), load errors, action errors -----
+   const warnSig = library?.warnings.join('\n') ?? '';
+   const allBanners: BannerItem[] = [
+-    ...(libError ? [{ id: 'lib-error', kind: 'error' as const, text: library ? `${libError}. Showing the last loaded data.` : libError }] : []),
++    ...(libError ? [{ id: 'lib-error', kind: 'error' as const, text: library ? `${libError}. Showing the last loaded data.` : libError, action: 'Retry' }] : []),
+     ...(library && library.warnings.length > 0 && dismissedWarnings !== warnSig
+       ? [{ id: 'lib-warnings', kind: 'warn' as const, text: library.warnings.length === 1 ? 'The library loaded with a warning:' : `The library loaded with ${library.warnings.length} warnings:`, list: library.warnings }]
+       : []),
+@@ -257,7 +265,7 @@
+         {niche ? (
+           <NicheHeader niche={niche} season={seasonKey} onSeason={(k) => setSeasonBy((m) => ({ ...m, [niche.slug]: k }))} />
+         ) : (
+-          <header className="nh"><div><h1>Creator Dashboard</h1><div className="sub">{library ? 'No niches are configured.' : 'Loading the library…'}</div></div></header>
++          <header className="nh"><div><h1>Creator Dashboard</h1><div className="sub">{library ? 'No niches are configured.' : libError ? "Couldn't load the library." : 'Loading the library…'}</div></div></header>
+         )}
+ 
+         <Banners items={allBanners} onDismiss={dismiss} />
+@@ -293,6 +301,7 @@
+                     glyph={niche.glyph}
+                     row={rowById.get(ep.id)}
+                     position={positionById.get(ep.id) ?? null}
++                    stalled={stalledById.get(ep.id) ?? null}
+                     busy={busy[ep.id] ?? NO_BUSY}
+                     actions={actions}
+                   />
+@@ -307,7 +316,9 @@
+       {viewerEp && <TextViewer ep={viewerEp} onClose={closeViewer} onTrashFile={onTrashFile} suspended={dialog !== null} />}
+ 
+       {dialog?.kind === 'trash' && (() => {
+-        const { ep, file } = dialog;
++        // Read live by id, so a library refresh while the dialog is open keeps the list accurate.
++        const ep = episodesById.get(dialog.ep.id)?.ep ?? dialog.ep;
++        const { file } = dialog;
+         const files = file ? [file] : ep.files;
+         const flagged = uploadedOn(ep.uploaded);
+         const showFlag = flagged && (!file || file === ep.video?.name);
+@@ -325,6 +336,7 @@
+                 {files.length} {files.length === 1 ? 'file' : 'files'}:
+                 <ul>{files.map((f) => <li key={f}>{f}</li>)}</ul>
+               </li>
++              {!file && <li>The whole folder is moved, including any hidden files and subfolders.</li>}
+               {showFlag && <li className="flagged">Marked as uploaded on {flagged}. Deleting it here doesn&apos;t remove the online video.</li>}
+             </ul>
+             <div className="sub">You can restore it from the Trash.</div>
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/components/Banners.tsx dashboard/components/Banners.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/components/Banners.tsx	2026-12-08 19:36:33
++++ dashboard/components/Banners.tsx	2026-12-08 19:49:48
+@@ -5,6 +5,8 @@
+   kind: 'warn' | 'error' | 'info';
+   text: string;
+   list?: string[];
++  /** Label for the button when it does more than dismiss (for example "Retry"). */
++  action?: string;
+ }
+ 
+ export function Banners({ items, onDismiss }: { items: BannerItem[]; onDismiss: (id: string) => void }) {
+@@ -19,7 +21,11 @@
+               <ul>{b.list.map((l, i) => <li key={i}>{l}</li>)}</ul>
+             )}
+           </div>
+-          <button type="button" className="x" aria-label="Dismiss" onClick={() => onDismiss(b.id)}>×</button>
++          {b.action ? (
++            <button type="button" className="btn" onClick={() => onDismiss(b.id)}>{b.action}</button>
++          ) : (
++            <button type="button" className="x" aria-label="Dismiss" onClick={() => onDismiss(b.id)}>×</button>
++          )}
+         </div>
+       ))}
+     </div>
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/components/EpisodeCard.tsx dashboard/components/EpisodeCard.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/components/EpisodeCard.tsx	2026-12-08 19:41:06
++++ dashboard/components/EpisodeCard.tsx	2026-12-08 19:50:02
+@@ -19,7 +19,9 @@
+   'Prepared by Claude: script, voice-over, art and timeline are done. Press Render to make the video, master the loudness, and drop it into its folder.';
+ const REPLACING = 'Replacing the delivered file — the old MP4 goes to the Trash when this finishes.';
+ 
+-function pillFor(ep: Episode, row: RenderRow | undefined, position: number | null): { cls: string; text: string } {
++function pillFor(ep: Episode, row: RenderRow | undefined, position: number | null, stalled: 'paused' | 'stale' | null): { cls: string; text: string } {
++  if (stalled === 'stale') return { cls: 'p-fail', text: 'Render stopped' };
++  if (stalled === 'paused') return { cls: 'p-prod', text: 'Paused · waiting for Resume' };
+   if (ep.status === 'rendering' || (row && ep.status !== 'queued')) {
+     if (row && ['mastering', 'previewing', 'delivering'].includes(row.effective)) {
+       const word = row.effective === 'mastering' ? 'Mastering' : row.effective === 'previewing' ? 'Making preview' : 'Delivering';
+@@ -40,16 +42,18 @@
+   glyph: string;
+   row: RenderRow | undefined;
+   position: number | null;
++  /** A leftover queue item with no live worker (after a crash or restart). */
++  stalled: 'paused' | 'stale' | null;
+   busy: { render?: boolean; youtube?: boolean; facebook?: boolean };
+   actions: CardActions;
+ }) {
+-  const { ep, glyph, row, position, busy, actions } = props;
++  const { ep, glyph, row, position, stalled, busy, actions } = props;
+   const [open, setOpen] = useState(false);
+   const [preview, setPreview] = useState(false);
+   const active = ep.status === 'queued' || ep.status === 'rendering' || !!row;
+   const delivered = ep.video !== null;
+   const kind: 'delivered' | 'ready' | 'prod' = delivered ? 'delivered' : ep.manifest && ep.renderable ? 'ready' : 'prod';
+-  const pill = pillFor(ep, row, position);
++  const pill = pillFor(ep, row, position, stalled);
+   const replacing = active && (row ? row.replacing : delivered);
+   const copyOk = ep.copy?.ok ? ep.copy : null;
+   const label = epLabel(ep);
+@@ -136,7 +140,7 @@
+               <button type="button" className="btn" onClick={() => actions.onOpen(ep)} disabled={!ep.folder}>📂 Folder</button>
+               {ep.renderable ? (
+                 <button type="button" className="btn" onClick={() => actions.onRender(ep)} disabled={active || busy.render}>
+-                  {ep.status === 'queued' ? '↻ Queued…' : active ? '↻ Rendering…' : busy.render ? '↻ Queuing…' : '↻ Re-render'}
++                  {stalled ? '↻ Paused' : ep.status === 'queued' ? '↻ Queued…' : active ? '↻ Rendering…' : busy.render ? '↻ Queuing…' : '↻ Re-render'}
+                 </button>
+               ) : null}
+               <button type="button" className="btn danger" onClick={() => actions.onTrash(ep)} style={ep.renderable ? undefined : { gridColumn: '1 / -1' }}>🗑 Delete</button>
+@@ -146,7 +150,7 @@
+         {kind === 'ready' && (
+           <>
+             <button type="button" className="btn primary big" onClick={() => actions.onRender(ep)} disabled={active || busy.render}>
+-              {ep.status === 'queued' ? 'Queued…' : active ? 'Rendering…' : busy.render ? 'Queuing…' : '▶ Render'}
++              {stalled ? 'Paused' : ep.status === 'queued' ? 'Queued…' : active ? 'Rendering…' : busy.render ? 'Queuing…' : '▶ Render'}
+             </button>
+             {toggles(true)}
+             {(ep.folder || scriptBtn) && (
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/components/RenderQueuePanel.tsx dashboard/components/RenderQueuePanel.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/components/RenderQueuePanel.tsx	2026-12-08 19:37:36
++++ dashboard/components/RenderQueuePanel.tsx	2026-12-08 19:49:48
+@@ -105,6 +105,11 @@
+             {busy ? 'Cancelling…' : 'Cancel'}
+           </button>
+         )}
++        {!isQueued && (job.kind === 'stale' || job.kind === 'paused') && job.inQueue && (
++          <button type="button" className="btn ghost" onClick={() => onRemove(job.id)} disabled={busy}>
++            {busy ? 'Removing…' : 'Remove'}
++          </button>
++        )}
+         {isQueued && (
+           <button type="button" className="btn ghost" onClick={() => onRemove(job.id)} disabled={busy}>
+             {busy ? 'Removing…' : 'Remove'}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/components/SeasonTabs.tsx dashboard/components/SeasonTabs.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/components/SeasonTabs.tsx	2026-12-08 19:36:33
++++ dashboard/components/SeasonTabs.tsx	2026-12-08 19:50:11
+@@ -5,13 +5,12 @@
+ export function SeasonTabs({ seasons, value, onChange }: { seasons: SeasonView[]; value: SeasonKey | null; onChange: (k: SeasonKey) => void }) {
+   if (seasons.length === 0) return null;
+   return (
+-    <div className="tabs" role="tablist" aria-label="Seasons">
++    <div className="tabs" role="group" aria-label="Seasons">
+       {seasons.map((s) => (
+         <button
+           key={s.key}
+           type="button"
+-          role="tab"
+-          aria-selected={s.key === value}
++          aria-pressed={s.key === value}
+           className={`tab${s.key === value ? ' active' : ''}`}
+           onClick={() => onChange(s.key)}
+         >
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/components/TextViewer.tsx dashboard/components/TextViewer.tsx
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/components/TextViewer.tsx	2026-12-08 19:37:00
++++ dashboard/components/TextViewer.tsx	2026-12-08 19:50:11
+@@ -16,6 +16,7 @@
+   const [text, setText] = useState<string | null>(null);
+   const [error, setError] = useState<string | null>(null);
+   const closeRef = useRef<HTMLButtonElement>(null);
++  const boxRef = useRef<HTMLDivElement>(null);
+   const titleId = useId();
+ 
+   useEffect(() => {
+@@ -26,7 +27,19 @@
+ 
+   useEffect(() => {
+     if (suspended) return;
+-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
++    const onKey = (e: KeyboardEvent) => {
++      if (e.key === 'Escape') onClose();
++      // Keep Tab inside the dialog (it is aria-modal).
++      if (e.key === 'Tab' && boxRef.current) {
++        const f = boxRef.current.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input, [tabindex]:not([tabindex="-1"])');
++        if (f.length === 0) return;
++        const first = f[0];
++        const last = f[f.length - 1];
++        if (!boxRef.current.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
++        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
++        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
++      }
++    };
+     window.addEventListener('keydown', onKey);
+     return () => window.removeEventListener('keydown', onKey);
+   }, [onClose, suspended]);
+@@ -58,7 +71,7 @@
+ 
+   return (
+     <div className="modal-wrap" onMouseDown={(e) => { if (e.target === e.currentTarget && !suspended) onClose(); }}>
+-      <div className="modal viewer" role="dialog" aria-modal="true" aria-labelledby={titleId}>
++      <div className="modal viewer" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={boxRef}>
+         <div className="vhead">
+           <div>
+             <h4 id={titleId}>{epLabel(ep)} · {ep.title}</h4>
+@@ -68,9 +81,9 @@
+         </div>
+         {texts.length > 0 ? (
+           <>
+-            <div className="vtabs" role="tablist" aria-label="Text files">
++            <div className="vtabs" role="group" aria-label="Text files">
+               {texts.map((n) => (
+-                <button key={n} type="button" role="tab" aria-selected={n === current} className={`tab${n === current ? ' active' : ''}`} onClick={() => setCurrent(n)}>
++                <button key={n} type="button" aria-pressed={n === current} className={`tab${n === current ? ' active' : ''}`} onClick={() => setCurrent(n)}>
+                   {n}
+                 </button>
+               ))}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/components/hooks.ts dashboard/components/hooks.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/components/hooks.ts	2026-12-08 19:35:09
++++ dashboard/components/hooks.ts	2026-12-08 19:49:48
+@@ -3,33 +3,12 @@
+ import { useCallback, useEffect, useRef, useState } from 'react';
+ import type { RendersView } from '@/lib/render/queue';
+ import type { Library } from '@/lib/types';
++import { api } from '@/lib/clientApi';
++import { LibrarySync } from '@/lib/librarySync';
+ import { newlyDone, pollInterval, queueSignature } from '@/lib/view';
+ 
+-export type ApiResult<T = Record<string, unknown>> = { ok: boolean; status: number; data: T & { error?: string } };
++export { api, type ApiResult } from '@/lib/clientApi';
+ 
+-/** JSON fetch that never throws: network failures come back as status 0 with an error message. */
+-export async function api<T = Record<string, unknown>>(path: string, body?: unknown): Promise<ApiResult<T>> {
+-  try {
+-    const res = await fetch(path, {
+-      method: body === undefined ? 'GET' : 'POST',
+-      headers: body === undefined ? undefined : { 'content-type': 'application/json' },
+-      body: body === undefined ? undefined : JSON.stringify(body),
+-      cache: 'no-store',
+-    });
+-    const text = await res.text();
+-    let data: T & { error?: string };
+-    try {
+-      data = (text ? JSON.parse(text) : {}) as T & { error?: string };
+-    } catch {
+-      data = { error: text.slice(0, 300) || `HTTP ${res.status}` } as T & { error?: string };
+-    }
+-    if (!res.ok && !data.error) data.error = `HTTP ${res.status}`;
+-    return { ok: res.ok, status: res.status, data };
+-  } catch (err) {
+-    return { ok: false, status: 0, data: { error: `Can't reach the dashboard server (${(err as Error).message})` } as T & { error?: string } };
+-  }
+-}
+-
+ /**
+  * Runs `fn` with no overlap: a call made while one is in flight is coalesced into a single follow-up run.
+  */
+@@ -55,22 +34,18 @@
+   }, []);
+ }
+ 
++/**
++ * The library, loaded through LibrarySync: no overlapping GETs, and a GET that may predate a mutation's
++ * write is discarded. Use `mutate` for anything that changes files, so the page refreshes after it settles.
++ */
+ export function useLibrary() {
+   const [library, setLibrary] = useState<Library | null>(null);
+   const [error, setError] = useState<string | null>(null);
+-  const refresh = useSerial(async () => {
+-    const r = await api<Library>('/api/library');
+-    if (r.ok && Array.isArray(r.data.niches)) {
+-      setLibrary(r.data);
+-      setError(null);
+-    } else {
+-      setError(`The library could not be loaded: ${r.data.error ?? `HTTP ${r.status}`}`);
+-    }
+-  });
++  const [sync] = useState(() => new LibrarySync({ set: (u) => setLibrary(u), setError }));
+   useEffect(() => {
+-    void refresh();
+-  }, [refresh]);
+-  return { library, setLibrary, error, refresh };
++    void sync.refresh();
++  }, [sync]);
++  return { library, error, refresh: sync.refresh, mutate: sync.mutate };
+ }
+ 
+ /**
+@@ -118,11 +93,13 @@
+   return { renders, error, refresh: poll };
+ }
+ 
+-/** A clock that ticks once a second while `active`, for elapsed times between polls. */
+-export function useNow(active: boolean): number {
++/** A clock that ticks once a second while `active`, and also refreshes whenever `tick` changes. */
++export function useNow(active: boolean, tick?: unknown): number {
+   const [now, setNow] = useState(() => Date.now());
+   useEffect(() => {
+     setNow(Date.now());
++  }, [tick]);
++  useEffect(() => {
+     if (!active) return;
+     const t = setInterval(() => setNow(Date.now()), 1000);
+     return () => clearInterval(t);
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/lib/clientApi.ts dashboard/lib/clientApi.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/lib/clientApi.ts	1970-01-01 08:00:00
++++ dashboard/lib/clientApi.ts	2026-12-08 19:48:52
+@@ -0,0 +1,26 @@
++// Client-safe JSON fetch helper (no React, no Node), shared by the hooks and the library sync.
++
++export type ApiResult<T = Record<string, unknown>> = { ok: boolean; status: number; data: T & { error?: string } };
++
++/** JSON fetch that never throws: network failures come back as status 0 with an error message. */
++export async function api<T = Record<string, unknown>>(path: string, body?: unknown): Promise<ApiResult<T>> {
++  try {
++    const res = await fetch(path, {
++      method: body === undefined ? 'GET' : 'POST',
++      headers: body === undefined ? undefined : { 'content-type': 'application/json' },
++      body: body === undefined ? undefined : JSON.stringify(body),
++      cache: 'no-store',
++    });
++    const text = await res.text();
++    let data: T & { error?: string };
++    try {
++      data = (text ? JSON.parse(text) : {}) as T & { error?: string };
++    } catch {
++      data = { error: text.slice(0, 300) || `HTTP ${res.status}` } as T & { error?: string };
++    }
++    if (!res.ok && !data.error) data.error = `HTTP ${res.status}`;
++    return { ok: res.ok, status: res.status, data };
++  } catch (err) {
++    return { ok: false, status: 0, data: { error: `Can't reach the dashboard server (${(err as Error).message})` } as T & { error?: string } };
++  }
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/lib/librarySync.ts dashboard/lib/librarySync.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/lib/librarySync.ts	1970-01-01 08:00:00
++++ dashboard/lib/librarySync.ts	2026-12-08 19:50:50
+@@ -0,0 +1,75 @@
++// Client-safe library loader that keeps optimistic edits from being overwritten by stale reads.
++import { api, type ApiResult } from './clientApi';
++import type { Library } from './types';
++
++export type LibraryUpdater = (prev: Library | null) => Library | null;
++
++/**
++ * Loads /api/library with no overlapping requests (a refresh asked for mid-flight becomes one follow-up run).
++ *
++ * Every mutation bumps a generation counter. A GET response is discarded when a mutation began after
++ * that GET started, or while any mutation is still pending: it may have read status.json before the
++ * write. Each mutation refreshes once it settles, so the page always ends on what is really on disk.
++ */
++export class LibrarySync {
++  private generation = 0;
++  private pending = 0;
++  private busy = false;
++  private again = false;
++
++  constructor(
++    private readonly cb: {
++      set: (u: LibraryUpdater) => void;
++      setError: (msg: string | null) => void;
++    },
++  ) {}
++
++  refresh = async (): Promise<void> => {
++    if (this.busy) {
++      this.again = true;
++      return;
++    }
++    this.busy = true;
++    try {
++      do {
++        this.again = false;
++        await this.loadOnce();
++      } while (this.again);
++    } finally {
++      this.busy = false;
++    }
++  };
++
++  private async loadOnce(): Promise<void> {
++    const started = this.generation;
++    const r = await api<Library>('/api/library');
++    if (started !== this.generation || this.pending > 0) return; // stale: a mutation's refresh follows
++    if (r.ok && Array.isArray(r.data.niches)) {
++      const lib = r.data;
++      this.cb.set(() => lib);
++      this.cb.setError(null);
++    } else {
++      this.cb.setError(`The library could not be loaded: ${r.data.error ?? `HTTP ${r.status}`}`);
++    }
++  }
++
++  /**
++   * Runs one mutation: `apply` patches the library at once, `send` makes the request, `rollback` undoes
++   * the patch if the request fails. The library is refreshed after it settles, either way.
++   */
++  mutate = async <T,>(o: { apply?: LibraryUpdater; rollback?: LibraryUpdater; send: () => Promise<ApiResult<T>> }): Promise<ApiResult<T>> => {
++    this.generation++;
++    this.pending++;
++    if (o.apply) this.cb.set(o.apply);
++    let r: ApiResult<T>;
++    try {
++      r = await o.send();
++    } catch (err) {
++      r = { ok: false, status: 0, data: { error: (err as Error).message } as T & { error?: string } };
++    }
++    if (!r.ok && o.rollback) this.cb.set(o.rollback);
++    this.pending--;
++    void this.refresh();
++    return r;
++  };
++}
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/lib/view.ts dashboard/lib/view.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/lib/view.ts	2026-12-08 19:37:44
++++ dashboard/lib/view.ts	2026-12-08 19:49:54
+@@ -185,6 +185,8 @@
+   /** 1-based position among waiting items. */
+   position: number | null;
+   status: RenderRow | null;
++  /** True when the id still has a queue item, so it can be removed through /api/renders/cancel. */
++  inQueue: boolean;
+ }
+ 
+ export const FADE_MS = 10 * 60_000;
+@@ -205,21 +207,21 @@
+     const s = byId.get(q.id) ?? null;
+     if (q.state === 'running') {
+       // A finished file from an earlier run is ignored: the worker may not have written the new one yet.
+-      if (s?.effective === 'stale') out.push({ id: q.id, kind: 'stale', position: null, status: s });
++      if (s?.effective === 'stale') out.push({ id: q.id, kind: 'stale', position: null, status: s, inQueue: true });
+       else {
+         const live = s && ACTIVE.has(s.effective) ? s : null;
+-        out.push({ id: q.id, kind: renders.paused ? 'paused' : 'running', position: null, status: live });
++        out.push({ id: q.id, kind: renders.paused ? 'paused' : 'running', position: null, status: live, inQueue: true });
+       }
+     } else {
+       pos++;
+-      out.push({ id: q.id, kind: renders.paused ? 'paused' : 'waiting', position: pos, status: s && ACTIVE.has(s.effective) ? s : null });
++      out.push({ id: q.id, kind: renders.paused ? 'paused' : 'waiting', position: pos, status: s && ACTIVE.has(s.effective) ? s : null, inQueue: true });
+     }
+   }
+   // A live status file with no queue entry (e.g. a terminal `npm run deliver`).
+   for (const s of renders.statuses) {
+     if (seen.has(s.id)) continue;
+     if (ACTIVE.has(s.effective)) {
+-      out.unshift({ id: s.id, kind: 'running', position: null, status: s });
++      out.unshift({ id: s.id, kind: 'running', position: null, status: s, inQueue: false });
+       continue;
+     }
+     const kind: JobKind | null =
+@@ -227,7 +229,7 @@
+     if (!kind) continue;
+     const ref = Date.parse(kind === 'stale' ? s.updatedAt : s.finishedAt ?? s.updatedAt);
+     if (!Number.isFinite(ref) || now - ref > FADE_MS) continue;
+-    out.push({ id: s.id, kind, position: null, status: s });
++    out.push({ id: s.id, kind, position: null, status: s, inQueue: false });
+   }
+   const order: Record<JobKind, number> = { running: 0, stale: 1, paused: 2, waiting: 3, failed: 4, done: 5, cancelled: 6 };
+   return out
+@@ -246,9 +248,12 @@
+   return `${running} running · ${queued} queued`;
+ }
+ 
+-/** 1 s while anything is queued or active, 5 s when idle. */
++/** 1 s while anything is queued or active, 5 s when idle or paused. */
+ export function pollInterval(renders: RendersView | null): number {
+-  return renders && activeIds(renders).size > 0 ? 1000 : 5000;
++  if (!renders) return 5000;
++  // A paused queue (no live worker) makes no progress: poll slowly until something is live again.
++  if (renders.paused && !renders.statuses.some((s) => ACTIVE.has(s.effective))) return 5000;
++  return activeIds(renders).size > 0 ? 1000 : 5000;
+ }
+ 
+ /** Ids whose status turned `done` between two polls (by `finishedAt`, so a re-render counts again). */
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/test/librarySync.test.ts dashboard/test/librarySync.test.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/test/librarySync.test.ts	1970-01-01 08:00:00
++++ dashboard/test/librarySync.test.ts	2026-12-08 19:50:34
+@@ -0,0 +1,153 @@
++import { afterEach, describe, expect, test, vi } from 'vitest';
++import { LibrarySync, type LibraryUpdater } from '../lib/librarySync';
++import type { Episode, Library } from '../lib/types';
++
++// Fixture data and a mocked fetch only: nothing here reaches a server or the filesystem.
++const ID = 'still-unsolved/s1/01';
++
++function lib(youtube: boolean): Library {
++  const ep = {
++    id: ID, niche: 'still-unsolved', season: 's1', number: 1, title: 'The Mary Celeste', folder: null, files: [],
++    video: { name: 'a.mp4', sizeBytes: 1, mtimeMs: 0, durationSec: 59 }, otherVideos: [], copy: null, copyFile: null,
++    scriptFile: null, thumbnail: null, status: 'delivered', uploaded: { youtube, facebook: false }, manifest: null,
++    renderable: false, ledgerNote: null, loudness: null,
++  } as Episode;
++  return {
++    niches: [{ slug: 'still-unsolved', name: 'Still Unsolved', channel: 'C', tagline: 't', glyph: 'g', defaultSeason: 's1', seasons: [{ key: 's1', label: 'Season 1', episodes: [ep] }] }],
++    warnings: [],
++    generatedAt: new Date(0).toISOString(),
++  };
++}
++
++const setYt = (v: boolean): LibraryUpdater => (l) =>
++  l && { ...l, niches: l.niches.map((n) => ({ ...n, seasons: n.seasons.map((s) => ({ ...s, episodes: s.episodes.map((e) => ({ ...e, uploaded: { ...e.uploaded, youtube: v } })) })) })) };
++
++const ytOf = (l: Library | null) => l?.niches[0].seasons[0].episodes[0].uploaded.youtube;
++
++function deferred<T>() {
++  let resolve!: (v: T) => void;
++  const promise = new Promise<T>((r) => { resolve = r; });
++  return { promise, resolve };
++}
++const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
++const flush = () => new Promise((r) => setTimeout(r, 0));
++
++/** A mocked fetch: each GET /api/library and POST /api/upload waits for the test to resolve it. */
++function mockFetch() {
++  const gets: ReturnType<typeof deferred<Response>>[] = [];
++  const posts: ReturnType<typeof deferred<Response>>[] = [];
++  vi.stubGlobal('fetch', vi.fn((url: string, init?: RequestInit) => {
++    const d = deferred<Response>();
++    if (url === '/api/library' && (init?.method ?? 'GET') === 'GET') gets.push(d);
++    else if (url === '/api/upload' && init?.method === 'POST') posts.push(d);
++    else throw new Error(`unexpected request ${init?.method} ${url}`);
++    return d.promise;
++  }));
++  return { gets, posts };
++}
++
++function harness(initial: Library) {
++  let state: Library | null = initial;
++  let error: string | null = null;
++  const sync = new LibrarySync({ set: (u) => { state = u(state); }, setError: (e) => { error = e; } });
++  return { sync, get: () => state, err: () => error };
++}
++
++afterEach(() => vi.unstubAllGlobals());
++
++describe('LibrarySync', () => {
++  test('a stale in-flight GET cannot overwrite an optimistic toggle', async () => {
++    const { gets, posts } = mockFetch();
++    const h = harness(lib(false));
++
++    // 1. A library GET starts (for example after a queue change), reading status.json before the write.
++    const refreshing = h.sync.refresh();
++    await flush();
++    expect(gets).toHaveLength(1);
++
++    // 2. The user flips YouTube on: optimistic patch, POST in flight.
++    const toggling = h.sync.mutate({ apply: setYt(true), rollback: setYt(false), send: async () => {
++      const { api } = await import('../lib/clientApi');
++      return api('/api/upload', { id: ID, platform: 'youtube', value: true });
++    } });
++    await flush();
++    expect(ytOf(h.get())).toBe(true);
++    expect(posts).toHaveLength(1);
++
++    // 3. The stale GET resolves with youtube:false. It must be discarded.
++    gets[0].resolve(json(lib(false)));
++    await refreshing;
++    expect(ytOf(h.get())).toBe(true);
++
++    // 4. The POST succeeds; a follow-up GET reads what is really in status.json.
++    posts[0].resolve(json({ youtube: true, facebook: false, updatedAt: 'x' }));
++    await toggling;
++    await flush();
++    expect(gets).toHaveLength(2);
++    gets[1].resolve(json(lib(true)));
++    await flush();
++    await flush();
++    expect(ytOf(h.get())).toBe(true);
++    expect(h.err()).toBeNull();
++  });
++
++  test('a failed toggle rolls back and re-reads the library', async () => {
++    const { gets, posts } = mockFetch();
++    const h = harness(lib(false));
++    const { api } = await import('../lib/clientApi');
++    const p = h.sync.mutate({ apply: setYt(true), rollback: setYt(false), send: () => api('/api/upload', { id: ID, platform: 'youtube', value: true }) });
++    await flush();
++    expect(ytOf(h.get())).toBe(true);
++    posts[0].resolve(json({ error: 'status.json is corrupt: conflict markers' }, 409));
++    const r = await p;
++    expect(r.ok).toBe(false);
++    expect(r.data.error).toMatch(/corrupt/);
++    expect(ytOf(h.get())).toBe(false);
++    await flush();
++    expect(gets).toHaveLength(1);
++    gets[0].resolve(json(lib(false)));
++    await flush();
++    await flush();
++    expect(ytOf(h.get())).toBe(false);
++  });
++
++  test('a GET that resolves while a mutation is still pending is discarded', async () => {
++    const { gets, posts } = mockFetch();
++    const h = harness(lib(false));
++    const { api } = await import('../lib/clientApi');
++    const p = h.sync.mutate({ apply: setYt(true), rollback: setYt(false), send: () => api('/api/upload', { id: ID, platform: 'youtube', value: true }) });
++    await flush();
++    // A refresh that starts after the mutation began, but before its POST lands.
++    const r = h.sync.refresh();
++    await flush();
++    gets[0].resolve(json(lib(false)));
++    await r;
++    expect(ytOf(h.get())).toBe(true);
++    posts[0].resolve(json({ youtube: true }));
++    await p;
++    await flush();
++    gets[1].resolve(json(lib(true)));
++    await flush();
++    await flush();
++    expect(ytOf(h.get())).toBe(true);
++  });
++
++  test('overlapping refreshes coalesce into one follow-up; errors keep the last data', async () => {
++    const { gets } = mockFetch();
++    const h = harness(lib(true));
++    const a = h.sync.refresh();
++    void h.sync.refresh();
++    void h.sync.refresh();
++    await flush();
++    expect(gets).toHaveLength(1);
++    gets[0].resolve(json({ error: 'boom' }, 500));
++    await flush();
++    await flush();
++    expect(gets).toHaveLength(2);
++    expect(h.err()).toMatch(/could not be loaded: boom/);
++    gets[1].resolve(json(lib(false)));
++    await a;
++    expect(ytOf(h.get())).toBe(false);
++    expect(h.err()).toBeNull();
++  });
++});
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/test/view.test.ts dashboard/test/view.test.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix8a/dashboard/test/view.test.ts	2026-12-08 19:34:52
++++ dashboard/test/view.test.ts	2026-12-08 19:50:39
+@@ -175,7 +175,10 @@
+       statuses: [row({ effective: 'stale' })],
+     });
+     expect(panelJobs(r, NOW).map((j) => j.kind)).toEqual(['stale', 'paused']);
++    expect(panelJobs(r, NOW).every((j) => j.inQueue)).toBe(true);
+     expect(queueSummary(r)).toBe('paused');
++    // Nothing progresses while paused: poll slowly until Resume.
++    expect(pollInterval(r)).toBe(5000);
+   });
+ 
+   test('queueSummary and pollInterval', () => {

@@ -1,0 +1,82 @@
+{
+  "fern/s1/01": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:01.010Z",
+    "youtube": true
+  },
+  "fern/s1/02": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:02.528Z",
+    "youtube": true
+  },
+  "fern/s1/03": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:03.842Z",
+    "youtube": true
+  },
+  "fern/s1/04": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:05.994Z",
+    "youtube": true
+  },
+  "fern/s1/05": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:07.041Z",
+    "youtube": true
+  },
+  "still-unsolved/s1/01": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:37.932Z",
+    "youtube": true
+  },
+  "weird-history/s1/01": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:14.332Z",
+    "youtube": true
+  },
+  "weird-history/s1/02": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:18.166Z",
+    "youtube": true
+  },
+  "weird-history/s1/03": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:20.483Z",
+    "youtube": true
+  },
+  "weird-history/s1/04": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:22.468Z",
+    "youtube": true
+  },
+  "weird-history/s1/05": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:24.120Z",
+    "youtube": true
+  },
+  "weird-history/s1/06": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:26.151Z",
+    "youtube": true
+  },
+  "weird-history/s1/07": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:27.767Z",
+    "youtube": true
+  },
+  "weird-history/s1/08": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:30.120Z",
+    "youtube": true
+  },
+  "weird-history/s1/09": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:31.271Z",
+    "youtube": true
+  },
+  "weird-history/s1/10": {
+    "facebook": true,
+    "updatedAt": "2026-12-08T12:12:33.066Z",
+    "youtube": true
+  }
+}

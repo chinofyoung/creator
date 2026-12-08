@@ -1,0 +1,40 @@
+{
+  "niches": [
+    {
+      "slug": "still-unsolved",
+      "name": "Still Unsolved",
+      "channel": "Got Everything Covered",
+      "tagline": "Got Everything Covered · noir case-file Shorts",
+      "glyph": "🗂",
+      "contentFolder": "output/Got Everything Covered/Still Unsolved",
+      "project": "got-everything-covered/still-unsolved"
+    },
+    {
+      "slug": "weird-history",
+      "name": "Weird History",
+      "channel": "Got Everything Covered",
+      "tagline": "Got Everything Covered · vintage poster Shorts",
+      "glyph": "📜",
+      "contentFolder": "output/Got Everything Covered/Weird History",
+      "project": "got-everything-covered/weird-history"
+    },
+    {
+      "slug": "fern",
+      "name": "Fern",
+      "channel": "Got Everything Covered",
+      "tagline": "Got Everything Covered · everyday science explainers",
+      "glyph": "🧪",
+      "contentFolder": "output/Got Everything Covered/Fern",
+      "project": "got-everything-covered/fern"
+    },
+    {
+      "slug": "fixture-niche",
+      "name": "Fixture Niche",
+      "channel": "Got Everything Covered",
+      "tagline": "E2E fixture",
+      "glyph": "🧪",
+      "contentFolder": "dashboard/fixtures/e2e/Content/Fixture Niche",
+      "project": "dashboard/fixtures/e2e/fixture-project"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "niches": [
+    {"slug":"still-unsolved","name":"Still Unsolved","channel":"Got Everything Covered","tagline":"noir","glyph":"S","contentFolder":"output/Got Everything Covered/Still Unsolved","project":"got-everything-covered/still-unsolved"},
+    {"slug":"weird-history","name":"Weird History","channel":"Got Everything Covered","tagline":"poster","glyph":"W","contentFolder":"output/Got Everything Covered/Weird History"},
+    {"slug":"fern","name":"Fern","channel":"Got Everything Covered","tagline":"science","glyph":"F","contentFolder":"output/Got Everything Covered/Fern"}
+  ]
+}

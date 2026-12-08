@@ -1,0 +1,135 @@
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x components -x globals.css -x page.tsx -x layout.tsx /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix7a/dashboard/app/api/media/route.ts dashboard/app/api/media/route.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix7a/dashboard/app/api/media/route.ts	2026-12-08 19:25:31
++++ dashboard/app/api/media/route.ts	2026-12-08 19:44:38
+@@ -1,6 +1,5 @@
+-import { createReadStream } from 'node:fs';
+ import fs from 'node:fs/promises';
+-import { Readable } from 'node:stream';
++import { streamFile } from '@/lib/api/actions';
+ import { resolveEpisodeFile } from '@/lib/api/files';
+ import { guarded } from '@/lib/api/guard';
+ import { parseRange } from '@/lib/api/range';
+@@ -23,7 +22,7 @@
+     if (size === 0) return new Response(null, { status: 200, headers: { ...base, 'content-length': '0' } });
+     const { start, end } = range ?? { start: 0, end: size - 1 };
+     // Streamed from disk; the file is never buffered, and a client abort destroys the read stream.
+-    const body = Readable.toWeb(createReadStream(abs, { start, end })) as unknown as ReadableStream;
++    const body = streamFile(abs, start, end);
+     return new Response(body, {
+       status: range ? 206 : 200,
+       headers: { ...base, 'content-length': String(end - start + 1), ...(range ? { 'content-range': `bytes ${start}-${end}/${size}` } : {}) },
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x components -x globals.css -x page.tsx -x layout.tsx /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix7a/dashboard/lib/api/actions.ts dashboard/lib/api/actions.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix7a/dashboard/lib/api/actions.ts	2026-12-08 19:25:14
++++ dashboard/lib/api/actions.ts	2026-12-08 19:44:38
+@@ -1,4 +1,5 @@
+ import { spawn } from 'node:child_process';
++import { createReadStream, type ReadStream } from 'node:fs';
+ import fs from 'node:fs/promises';
+ import { enqueue, readQueue, removeQueued, requestCancel } from '../render/queue';
+ import type { TrashFn } from '../render/pipeline';
+@@ -72,7 +73,7 @@
+ ): Promise<void> {
+   const { folderAbs } = await resolveEpisode(ctx, id);
+   const [cmd, args] = openFolderCommand(deps.platform ?? process.platform, folderAbs);
+-  const child = (deps.spawn ?? spawn)(cmd, args, { detached: true, stdio: 'ignore', windowsHide: false });
++  const child = (deps.spawn ?? spawn)(/* turbopackIgnore: true */ cmd, args, { detached: true, stdio: 'ignore', windowsHide: false });
+   child.on('error', () => {});
+   child.unref();
+ }
+@@ -123,4 +124,53 @@
+   if (!active) return { ok: false, status: 404, error: 'Nothing to cancel for this episode' };
+   await requestCancel(ctx.root, id, { alive, kill: deps.kill });
+   return { ok: true };
++}
++
++/**
++ * Web stream over a byte range of a file. Pull-based, so backpressure applies; nothing is enqueued after
++ * close or cancel, cancel destroys the node stream, and node stream errors close the web stream quietly.
++ */
++export function streamFile(
++  abs: string,
++  start: number,
++  end: number,
++  open: (p: string, o: { start: number; end: number }) => ReadStream = createReadStream,
++): ReadableStream<Uint8Array> {
++  const src = open(abs, { start, end });
++  let done = false;
++  let ctl!: ReadableStreamDefaultController<Uint8Array>;
++  let wake: (() => void) | null = null;
++  const finish = () => {
++    if (done) return;
++    done = true;
++    try { ctl.close(); } catch { /* already closed */ }
++    wake?.();
++  };
++  src.on('error', finish);
++  src.on('end', finish);
++  src.on('close', finish);
++  return new ReadableStream<Uint8Array>({
++    start(c) { ctl = c; },
++    pull(c) {
++      if (done) return;
++      return new Promise<void>((resolve) => {
++        const settle = () => { src.off('readable', onReadable); wake = null; resolve(); };
++        const onReadable = () => {
++          if (done) return settle();
++          const chunk = src.read() as Buffer | null;
++          if (chunk === null) return; // keep waiting; 'end' calls finish
++          if (!done) { try { c.enqueue(new Uint8Array(chunk)); } catch { done = true; src.destroy(); } }
++          settle();
++        };
++        wake = settle;
++        src.on('readable', onReadable);
++        onReadable();
++      });
++    },
++    cancel() {
++      done = true;
++      wake?.();
++      src.destroy();
++    },
++  });
+ }
+diff --color -ruN -x node_modules -x .next -x next-env.d.ts -x tsconfig.tsbuildinfo -x AGENTS.md -x components -x globals.css -x page.tsx -x layout.tsx /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix7a/dashboard/test/api.test.ts dashboard/test/api.test.ts
+--- /private/tmp/claude-501/s/041328240169/scratchpad/sdd-snap/fix7a/dashboard/test/api.test.ts	2026-12-08 19:27:10
++++ dashboard/test/api.test.ts	2026-12-08 19:44:38
+@@ -367,3 +367,39 @@
+     expect((await post('not an object' as never)).status).toBe(400);
+   });
+ });
++
++describe('streamFile', () => {
++  test('cancel mid-stream destroys the file stream; no uncaught errors; full read works', async () => {
++    const { streamFile } = await import('@/lib/api/actions');
++    const { createReadStream } = await import('node:fs');
++    const f = path.join(os.tmpdir(), `stream-${process.pid}.bin`);
++    await fsp.writeFile(f, Buffer.alloc(4 * 1024 * 1024, 7));
++    const errs: unknown[] = [];
++    const onU = (e: unknown) => errs.push(e);
++    process.on('uncaughtException', onU);
++    process.on('unhandledRejection', onU);
++    try {
++      let src!: ReturnType<typeof createReadStream>;
++      const open = (p: string, o: { start: number; end: number }) => (src = createReadStream(p, { ...o, highWaterMark: 16 * 1024 }));
++      const reader = streamFile(f, 10, 4 * 1024 * 1024 - 1, open).getReader();
++      expect((await reader.read()).value!.byteLength).toBeGreaterThan(0);
++      await reader.cancel();
++      await new Promise((r) => setTimeout(r, 100));
++      expect(src.destroyed).toBe(true);
++      // a read stream that errors closes the body quietly
++      const bad = streamFile(path.join(os.tmpdir(), 'nope-missing.bin'), 0, 9).getReader();
++      expect((await bad.read()).done).toBe(true);
++      // complete read
++      const r2 = streamFile(f, 0, 99).getReader();
++      let n = 0;
++      for (;;) { const x = await r2.read(); if (x.done) break; n += x.value.byteLength; }
++      expect(n).toBe(100);
++      await new Promise((r) => setTimeout(r, 50));
++      expect(errs).toEqual([]);
++    } finally {
++      process.off('uncaughtException', onU);
++      process.off('unhandledRejection', onU);
++      await fsp.rm(f, { force: true });
++    }
++  });
++});

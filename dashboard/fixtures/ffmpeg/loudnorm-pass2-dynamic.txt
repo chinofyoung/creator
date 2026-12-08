@@ -1,0 +1,13 @@
+[Parsed_loudnorm_0 @ 0x600001] 
+{
+	"input_i" : "-21.40",
+	"input_tp" : "-3.24",
+	"input_lra" : "4.50",
+	"input_thresh" : "-31.87",
+	"output_i" : "-14.98",
+	"output_tp" : "-1.80",
+	"output_lra" : "3.80",
+	"output_thresh" : "-25.40",
+	"normalization_type" : "dynamic",
+	"target_offset" : "1.00"
+}
