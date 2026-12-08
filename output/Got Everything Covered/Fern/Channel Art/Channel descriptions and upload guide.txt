@@ -1,0 +1,42 @@
+WHY DOES THAT HAPPEN? - CHANNEL SETUP
+
+=== UPLOAD GUIDE ===
+YouTube (YouTube Studio > Customization > Branding):
+  - Picture: profile-youtube-800.png
+  - Banner image: banner-youtube-2560x1440.png (title and faces sit in the center strip every device shows)
+Facebook (your Page > edit profile picture / cover photo):
+  - Profile picture: profile-facebook-720.png
+  - Cover photo: cover-facebook-1640x924.png (check the crop preview when uploading)
+
+YouTube channel keywords (Studio > Settings > Channel > Basic info):
+science for kids, everyday science, fun facts, science explained, cartoon, why questions, shorts, educational animation
+
+
+=== YOUTUBE: CHANNEL DESCRIPTION ===
+Why do onions make you cry? Why is the sky blue and not purple? Why does your cat keep knocking things off the table?
+
+Welcome to Why Does That Happen? Short, funny cartoons that answer the everyday science questions you've always wondered about.
+
+Every episode, curious Jess asks a question. Max, who is very confident and very often wrong, answers first. Then Fern, a sleepy houseplant who actually knows the science, sets the record straight.
+
+✔ Quick Shorts, about a minute each
+✔ Real science, explained simply
+✔ Great for curious kids, families and anyone who still asks "but why?"
+
+Got a question you want answered? Drop it in the comments. It might be our next episode!
+
+Subscribe and stay curious. 🌱
+
+
+=== FACEBOOK: PAGE INTRO / BIO (101 characters max) ===
+Everyday science questions, answered in 1-minute cartoons. Curious? So are we. 🌱
+
+
+=== FACEBOOK: PAGE "ABOUT" DESCRIPTION ===
+Why does popcorn pop? Why do your ears pop on a plane? Why do your fingers wrinkle in the bath?
+
+Why Does That Happen? is a cartoon series that answers everyday science questions in about a minute. Curious Jess asks, overconfident Max gets it wrong, and Fern the sleepy houseplant explains what's really going on.
+
+Real science, explained simply, with plenty of laughs along the way. Perfect for curious kids, families and anyone who never stopped asking "but why?"
+
+💬 Send us your questions in the comments or by message. Your question could be our next episode!
