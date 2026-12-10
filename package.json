@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "workspaces": [
     "got-everything-covered/*",
+    "pips-bible-stories/*",
     "dashboard"
   ]
 }

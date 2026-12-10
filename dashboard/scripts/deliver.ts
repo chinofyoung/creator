@@ -1,12 +1,13 @@
 import fs from 'node:fs';
 import { getCtx } from '../lib/ctx';
+import { parseJobId } from '../lib/parse/names';
 import { resolveJob } from '../lib/render/pipeline';
 import { enqueue, readQueue, removeQueued, requestCancel, workerAlive } from '../lib/render/queue';
 import { readStatusFile, TERMINAL_STATES, type RenderStatusFile } from '../lib/render/status';
 import { runWorker } from '../lib/render/worker';
 import { readStatus } from '../lib/statusStore';
 
-// npm run deliver -- <id> [--overwrite]
+// npm run deliver -- <id>[#short1|#short2|#short3] [--overwrite]
 // Exit codes: 0 done, 1 failed or cancelled, 2 refused before queueing.
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -44,7 +45,7 @@ async function main(): Promise<number> {
   const overwrite = args.includes('--overwrite');
   const ids = args.filter((a) => !a.startsWith('--'));
   if (ids.length !== 1) {
-    console.error('usage: npm run deliver -- <niche>/<s1|longform>/<NN> [--overwrite]');
+    console.error('usage: npm run deliver -- <niche>/<s1|longform>/<NN>[#short1|#short2|#short3] [--overwrite]');
     return 2;
   }
   const id = ids[0];
@@ -68,9 +69,14 @@ async function main(): Promise<number> {
     let uploaded = 'upload flags unknown (status.json unreadable)';
     try {
       const st = await readStatus(root);
-      const e = Object.hasOwn(st, id) ? st[id] : undefined;
-      const on = [e?.youtube && 'YouTube', e?.facebook && 'Facebook'].filter(Boolean);
-      uploaded = on.length ? `it is marked uploaded to ${on.join(' and ')}` : 'it is not marked uploaded';
+      const epId = parseJobId(id)?.episodeId ?? id;
+      const e = Object.hasOwn(st, epId) ? st[epId] : undefined;
+      if (r.job.short) {
+        uploaded = e?.uploadedShorts?.[r.job.short] === true ? 'it is marked uploaded' : 'it is not marked uploaded';
+      } else {
+        const on = [e?.youtube && 'YouTube', e?.facebook && 'Facebook'].filter(Boolean);
+        uploaded = on.length ? `it is marked uploaded to ${on.join(' and ')}` : 'it is not marked uploaded';
+      }
     } catch { /* keep "unknown" */ }
     console.error(`${id} is already delivered (${r.job.entry.deliveredFolder}); ${uploaded}.`);
     console.error('Re-run with --overwrite to replace it (the old MP4 goes to the Trash).');

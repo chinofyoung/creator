@@ -1,15 +1,10 @@
 'use client';
 
-import type { seasonStats } from '@/lib/view';
+import type { Platform } from '@/lib/types';
+import { statCells, type seasonStats } from '@/lib/view';
 
-export function StatsRow({ stats }: { stats: ReturnType<typeof seasonStats> }) {
-  const cells: [string, string][] = [
-    [String(stats.episodes), 'Episodes'],
-    [String(stats.delivered), 'Delivered'],
-    [String(stats.active), 'Rendering / queued'],
-    [`${stats.youtube} / ${stats.delivered}`, 'On YouTube'],
-    [`${stats.facebook} / ${stats.delivered}`, 'On Facebook'],
-  ];
+export function StatsRow({ stats, platforms }: { stats: ReturnType<typeof seasonStats>; platforms: Platform[] }) {
+  const cells = statCells(stats, platforms);
   return (
     <div className="stats">
       {cells.map(([n, l]) => (

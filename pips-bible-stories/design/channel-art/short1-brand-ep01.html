@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pip's Bible Stories - Short 1 brand lettering</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; }
+  svg { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<svg id="frame" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <linearGradient id="shRibbon" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C24C42"/><stop offset="1" stop-color="#A83B34"/>
+  </linearGradient>
+  <!-- ========== PAPER FILTERS ==========
+       Each: hand-cut wobble (displacement) -> fibre grain (multiply) -> top-edge light rim -> soft drop shadow -->
+  <filter id="paperSky" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="11" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.22" intercept="0.86"/>
+      <feFuncG type="linear" slope="0.22" intercept="0.86"/>
+      <feFuncB type="linear" slope="0.22" intercept="0.86"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="SourceGraphic" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="SourceGraphic" operator="in"/>
+  </filter>
+
+  <filter id="paperFar" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="2" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="9" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.85 0.3" numOctaves="3" seed="9" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncG type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncB type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFF4DC" flood-opacity="0.28"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
+    <feOffset in="b" dx="-3" dy="-5" result="bo"/>
+    <feFlood flood-color="#6A3446" flood-opacity="0.34"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+
+  <filter id="paperMid" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="5" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="8" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.8 0.3" numOctaves="3" seed="13" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncG type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncB type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFF6D8" flood-opacity="0.3"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="b"/>
+    <feOffset in="b" dx="-4" dy="-7" result="bo"/>
+    <feFlood flood-color="#2E3B22" flood-opacity="0.48"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+
+  <filter id="paperNear" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="8" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.75 0.28" numOctaves="3" seed="21" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.28" intercept="0.83"/>
+      <feFuncG type="linear" slope="0.28" intercept="0.83"/>
+      <feFuncB type="linear" slope="0.28" intercept="0.83"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFF6D0" flood-opacity="0.3"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="15" result="b"/>
+    <feOffset in="b" dx="-5" dy="-9" result="bo"/>
+    <feFlood flood-color="#1A2A14" flood-opacity="0.52"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+
+  <!-- small cut pieces (animals, leaves, fruit, clouds) -->
+  <filter id="piece" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="17" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncG type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncB type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b"/>
+    <feOffset in="b" dx="-2" dy="4" result="bo"/>
+    <feFlood flood-color="#3A2418" flood-opacity="0.38"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/></feMerge>
+  </filter>
+
+  <filter id="pieceSoft" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="6" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="19" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncG type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncB type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="b"/>
+    <feOffset in="b" dx="-4" dy="8" result="bo"/>
+    <feFlood flood-color="#8A4E62" flood-opacity="0.28"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/></feMerge>
+  </filter>
+
+  <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+
+  
+  <filter id="paperBack" x="-10%" y="-30%" width="120%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="12" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="27" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.2" intercept="0.87"/><feFuncG type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncB type="linear" slope="0.2" intercept="0.87"/><feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
+    <feOffset in="b" dx="-3" dy="10" result="bo"/>
+    <feFlood flood-color="#7A3E3A" flood-opacity="0.38"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/></feMerge>
+  </filter>
+  <filter id="letter" x="-10%" y="-30%" width="120%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="31" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="17" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.26" intercept="0.84"/><feFuncG type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncB type="linear" slope="0.26" intercept="0.84"/><feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2.5" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFE9D2" flood-opacity="0.45"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+    <feOffset in="b" dx="-1.5" dy="4" result="bo"/>
+    <feFlood flood-color="#3A1A14" flood-opacity="0.4"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+</defs>
+<g id="sb-pips"><g filter="url(#paperBack)"><text x="540" y="560" font-family="'Arial Rounded MT Bold','SF Pro Rounded',ui-rounded,'Nunito','Varela Round',system-ui,sans-serif" font-size="190" font-weight="bold" text-anchor="middle" letter-spacing="2" rotate="-5 3 -2 4 -3" dy="0 -4 6 -6 8" fill="#FFF6E4" stroke="#FFF6E4" stroke-width="34.2" stroke-linejoin="round">Pip’s</text></g><g filter="url(#letter)"><text x="540" y="560" font-family="'Arial Rounded MT Bold','SF Pro Rounded',ui-rounded,'Nunito','Varela Round',system-ui,sans-serif" font-size="190" font-weight="bold" text-anchor="middle" letter-spacing="2" rotate="-5 3 -2 4 -3" dy="0 -4 6 -6 8"><tspan fill="#B5413A">P</tspan><tspan fill="#C24C42">i</tspan><tspan fill="#A9392F">p</tspan><tspan fill="#B5413A">’</tspan><tspan fill="#C24C42">s</tspan></text></g></g>
+<g id="sb-bible"><g filter="url(#paperBack)"><text x="540" y="716" font-family="'Arial Rounded MT Bold','SF Pro Rounded',ui-rounded,'Nunito','Varela Round',system-ui,sans-serif" font-size="120" font-weight="bold" text-anchor="middle" letter-spacing="3" rotate="-3 2 -2 3 -1 0 3 -2 2 -3 2 -2 3" dy="0 -3 4 -4 3 0 -3 4 -4 3 -3 4 -3" fill="#FFF6E4" stroke="#FFF6E4" stroke-width="24.0" stroke-linejoin="round">Bible Stories</text></g><g filter="url(#letter)"><text x="540" y="716" font-family="'Arial Rounded MT Bold','SF Pro Rounded',ui-rounded,'Nunito','Varela Round',system-ui,sans-serif" font-size="120" font-weight="bold" text-anchor="middle" letter-spacing="3" rotate="-3 2 -2 3 -1 0 3 -2 2 -3 2 -2 3" dy="0 -3 4 -4 3 0 -3 4 -4 3 -3 4 -3"><tspan fill="#7A4A2C">B</tspan><tspan fill="#8A5636">i</tspan><tspan fill="#6E4029">b</tspan><tspan fill="#84502F">l</tspan><tspan fill="#7A4A2C">e</tspan><tspan fill="#000"> </tspan><tspan fill="#6E4029">S</tspan><tspan fill="#8A5636">t</tspan><tspan fill="#7A4A2C">o</tspan><tspan fill="#84502F">r</tspan><tspan fill="#6E4029">i</tspan><tspan fill="#8A5636">e</tspan><tspan fill="#7A4A2C">s</tspan></text></g></g>
+<g id="sb-tagline"><g filter="url(#paperBack)"><path d="M150,770 L930,770 L906,800 L930,830 L150,830 L174,800 Z" fill="url(#shRibbon)"/></g><text x="540" y="814" font-family="'Arial Rounded MT Bold','SF Pro Rounded',ui-rounded,'Nunito','Varela Round',system-ui,sans-serif" font-size="40" font-weight="bold" fill="#FFF4E2" text-anchor="middle" letter-spacing="2" filter="url(#letter)">Gentle Bible stories for kids</text></g>
+</svg>
+</body>
+</html>

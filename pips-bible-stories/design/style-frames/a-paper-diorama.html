@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style A - Paper Diorama - Creation Day 6</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; }
+  svg { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<svg id="frame" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <!-- ========== GRADIENTS ========== -->
+  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7C84BF"/>
+    <stop offset="0.28" stop-color="#C99BC0"/>
+    <stop offset="0.5" stop-color="#F4B3A4"/>
+    <stop offset="0.72" stop-color="#FDD39A"/>
+    <stop offset="1" stop-color="#FFE7B5"/>
+  </linearGradient>
+  <radialGradient id="duskCorner" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) scale(1100 700)">
+    <stop offset="0" stop-color="#4E5596" stop-opacity="0.75"/>
+    <stop offset="1" stop-color="#4E5596" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="sunGlow" cx="1180" cy="330" r="720" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#FFF8DC" stop-opacity="1"/>
+    <stop offset="0.18" stop-color="#FFEFC0" stop-opacity="0.85"/>
+    <stop offset="0.45" stop-color="#FFD99A" stop-opacity="0.35"/>
+    <stop offset="1" stop-color="#FFD99A" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="rayGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFBE8" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#FFFBE8" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="hazeGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFE2BE" stop-opacity="0"/>
+    <stop offset="0.45" stop-color="#FFE2BE" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#FFE2BE" stop-opacity="0.15"/>
+  </linearGradient>
+  <linearGradient id="streamGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#BFE3EA"/>
+    <stop offset="1" stop-color="#5FA7C6"/>
+  </linearGradient>
+  <radialGradient id="vignette" cx="960" cy="520" r="1150" gradientUnits="userSpaceOnUse">
+    <stop offset="0.55" stop-color="#3A1E22" stop-opacity="0"/>
+    <stop offset="1" stop-color="#3A1E22" stop-opacity="0.42"/>
+  </radialGradient>
+  <radialGradient id="warmWash" cx="1180" cy="330" r="1300" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#FFC98A" stop-opacity="0.22"/>
+    <stop offset="1" stop-color="#FFC98A" stop-opacity="0"/>
+  </radialGradient>
+
+  <linearGradient id="gFarHill" x1="0" y1="600" x2="0" y2="760" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#C4D199"/><stop offset="1" stop-color="#A9BD82"/>
+  </linearGradient>
+  <linearGradient id="gMidHill" x1="0" y1="680" x2="0" y2="860" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#A3C873"/><stop offset="1" stop-color="#7FAA57"/>
+  </linearGradient>
+  <linearGradient id="gMidHill2" x1="0" y1="720" x2="0" y2="880" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#8FBF62"/><stop offset="1" stop-color="#6F9F4C"/>
+  </linearGradient>
+  <linearGradient id="gBankL" x1="0" y1="770" x2="0" y2="1080" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#86B958"/><stop offset="1" stop-color="#5E9142"/>
+  </linearGradient>
+  <linearGradient id="gBankR" x1="0" y1="720" x2="0" y2="1080" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#93C35E"/><stop offset="1" stop-color="#67984A"/>
+  </linearGradient>
+  <linearGradient id="gFore" x1="0" y1="900" x2="0" y2="1080" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#5F9847"/><stop offset="1" stop-color="#3F7334"/>
+  </linearGradient>
+  <linearGradient id="gMount" x1="0" y1="440" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#D9A3BE"/><stop offset="1" stop-color="#E7B9BC"/>
+  </linearGradient>
+  <linearGradient id="gMount2" x1="0" y1="500" x2="0" y2="660" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#C895B3"/><stop offset="1" stop-color="#D9AFB3"/>
+  </linearGradient>
+
+  <!-- ========== PAPER FILTERS ==========
+       Each: hand-cut wobble (displacement) -> fibre grain (multiply) -> top-edge light rim -> soft drop shadow -->
+  <filter id="paperSky" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="11" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.22" intercept="0.86"/>
+      <feFuncG type="linear" slope="0.22" intercept="0.86"/>
+      <feFuncB type="linear" slope="0.22" intercept="0.86"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="SourceGraphic" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="SourceGraphic" operator="in"/>
+  </filter>
+
+  <filter id="paperFar" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="2" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="9" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.85 0.3" numOctaves="3" seed="9" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncG type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncB type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFF4DC" flood-opacity="0.28"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
+    <feOffset in="b" dx="-3" dy="-5" result="bo"/>
+    <feFlood flood-color="#6A3446" flood-opacity="0.34"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+
+  <filter id="paperMid" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="5" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="8" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.8 0.3" numOctaves="3" seed="13" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncG type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncB type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFF6D8" flood-opacity="0.3"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="b"/>
+    <feOffset in="b" dx="-4" dy="-7" result="bo"/>
+    <feFlood flood-color="#2E3B22" flood-opacity="0.48"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+
+  <filter id="paperNear" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="8" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.75 0.28" numOctaves="3" seed="21" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.28" intercept="0.83"/>
+      <feFuncG type="linear" slope="0.28" intercept="0.83"/>
+      <feFuncB type="linear" slope="0.28" intercept="0.83"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFF6D0" flood-opacity="0.3"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="15" result="b"/>
+    <feOffset in="b" dx="-5" dy="-9" result="bo"/>
+    <feFlood flood-color="#1A2A14" flood-opacity="0.52"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+
+  <!-- small cut pieces (animals, leaves, fruit, clouds) -->
+  <filter id="piece" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="17" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncG type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncB type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b"/>
+    <feOffset in="b" dx="-2" dy="4" result="bo"/>
+    <feFlood flood-color="#3A2418" flood-opacity="0.38"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/></feMerge>
+  </filter>
+
+  <filter id="pieceSoft" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="6" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="19" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncG type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncB type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="b"/>
+    <feOffset in="b" dx="-4" dy="8" result="bo"/>
+    <feFlood flood-color="#8A4E62" flood-opacity="0.28"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/></feMerge>
+  </filter>
+
+  <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+
+  <!-- ========== REUSABLE PIECES ========== -->
+  <g id="daisy">
+    <circle cx="0" cy="-9" r="7"/><circle cx="8.5" cy="-3" r="7"/><circle cx="5.5" cy="7.5" r="7"/>
+    <circle cx="-5.5" cy="7.5" r="7"/><circle cx="-8.5" cy="-3" r="7"/>
+  </g>
+  <g id="sparkle">
+    <path d="M0,-14 C1.5,-3 3,-1.5 14,0 C3,1.5 1.5,3 0,14 C-1.5,3 -3,1.5 -14,0 C-3,-1.5 -1.5,-3 0,-14 Z"/>
+  </g>
+  <path id="sunRay" d="M1166,236 Q1180,150 1194,236 Z"/>
+  <path id="sunRay2" d="M1170,250 Q1180,186 1190,250 Z"/>
+  <g id="fruit">
+    <circle cx="0" cy="0" r="14" fill="#E9553E"/>
+    <circle cx="-4" cy="-5" r="4" fill="#FFB49A" opacity="0.75"/>
+    <path d="M0,-13 C3,-22 10,-24 15,-21 C11,-16 6,-14 0,-13 Z" fill="#4F8A3A"/>
+  </g>
+</defs>
+
+<!-- =========================================================
+     LAYER 0 : SKY
+     ========================================================= -->
+<g id="L0-sky">
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#skyGrad)" filter="url(#paperSky)"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#duskCorner)"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#sunGlow)"/>
+</g>
+
+<!-- fading stars (upper-left, where night is leaving) -->
+<g id="L0b-stars" fill="#FFF6E0">
+  <use href="#sparkle" transform="translate(120 96) scale(0.9)" opacity="0.85"/>
+  <use href="#sparkle" transform="translate(300 170) scale(0.55)" opacity="0.6"/>
+  <use href="#sparkle" transform="translate(430 70) scale(0.7)" opacity="0.7"/>
+  <use href="#sparkle" transform="translate(70 290) scale(0.45)" opacity="0.45"/>
+  <use href="#sparkle" transform="translate(600 140) scale(0.4)" opacity="0.4"/>
+  <use href="#sparkle" transform="translate(215 40) scale(0.35)" opacity="0.55"/>
+  <circle cx="520" cy="230" r="3" opacity="0.4"/>
+  <circle cx="180" cy="210" r="2.5" opacity="0.5"/>
+  <circle cx="360" cy="260" r="2" opacity="0.35"/>
+  <circle cx="40" cy="150" r="2.5" opacity="0.6"/>
+</g>
+
+<!-- =========================================================
+     LAYER 1 : LIGHT RAYS + SUN
+     ========================================================= -->
+<g id="L1-rays" opacity="0.5" style="mix-blend-mode:screen">
+  <polygon points="1180,330 820,1080 960,1080" fill="url(#rayGrad)"/>
+  <polygon points="1180,330 1100,1080 1230,1080" fill="url(#rayGrad)"/>
+  <polygon points="1180,330 1400,1080 1540,1080" fill="url(#rayGrad)"/>
+  <polygon points="1180,330 1720,1080 1860,1080" fill="url(#rayGrad)"/>
+  <polygon points="1180,330 480,1000 580,1080" fill="url(#rayGrad)" opacity="0.7"/>
+</g>
+
+<g id="L1-sun" filter="url(#pieceSoft)">
+  <g fill="#FFBE62"><use href="#sunRay2" transform="rotate(11.25 1180 330)"/><use href="#sunRay2" transform="rotate(33.75 1180 330)"/><use href="#sunRay2" transform="rotate(56.25 1180 330)"/><use href="#sunRay2" transform="rotate(78.75 1180 330)"/><use href="#sunRay2" transform="rotate(101.25 1180 330)"/><use href="#sunRay2" transform="rotate(123.75 1180 330)"/><use href="#sunRay2" transform="rotate(146.25 1180 330)"/><use href="#sunRay2" transform="rotate(168.75 1180 330)"/><use href="#sunRay2" transform="rotate(191.25 1180 330)"/><use href="#sunRay2" transform="rotate(213.75 1180 330)"/><use href="#sunRay2" transform="rotate(236.25 1180 330)"/><use href="#sunRay2" transform="rotate(258.75 1180 330)"/><use href="#sunRay2" transform="rotate(281.25 1180 330)"/><use href="#sunRay2" transform="rotate(303.75 1180 330)"/><use href="#sunRay2" transform="rotate(326.25 1180 330)"/><use href="#sunRay2" transform="rotate(348.75 1180 330)"/></g>
+</g>
+<g id="L1-sun-petals" filter="url(#piece)">
+  <g fill="#FFD27A"><use href="#sunRay" transform="rotate(0.0 1180 330)"/><use href="#sunRay" transform="rotate(22.5 1180 330)"/><use href="#sunRay" transform="rotate(45.0 1180 330)"/><use href="#sunRay" transform="rotate(67.5 1180 330)"/><use href="#sunRay" transform="rotate(90.0 1180 330)"/><use href="#sunRay" transform="rotate(112.5 1180 330)"/><use href="#sunRay" transform="rotate(135.0 1180 330)"/><use href="#sunRay" transform="rotate(157.5 1180 330)"/><use href="#sunRay" transform="rotate(180.0 1180 330)"/><use href="#sunRay" transform="rotate(202.5 1180 330)"/><use href="#sunRay" transform="rotate(225.0 1180 330)"/><use href="#sunRay" transform="rotate(247.5 1180 330)"/><use href="#sunRay" transform="rotate(270.0 1180 330)"/><use href="#sunRay" transform="rotate(292.5 1180 330)"/><use href="#sunRay" transform="rotate(315.0 1180 330)"/><use href="#sunRay" transform="rotate(337.5 1180 330)"/></g>
+</g>
+<g id="L1-sun-mid" filter="url(#piece)">
+  <circle cx="1180" cy="330" r="100" fill="#FFDB8C"/>
+</g>
+<g id="L1-sun-core" filter="url(#piece)">
+  <circle cx="1180" cy="330" r="78" fill="#FFF0BE"/>
+</g>
+
+<!-- =========================================================
+     LAYER 2 : CLOUDS + BIRDS
+     ========================================================= -->
+<g id="L2-clouds" filter="url(#pieceSoft)">
+  <path id="cloud-a" fill="#FFE9DA" d="M300,300 C290,262 330,240 362,252 C372,214 428,204 452,236 C476,214 528,222 534,262 C566,262 584,288 572,310 Z"/>
+  <path id="cloud-b" fill="#FFF1E2" d="M1520,196 C1512,164 1546,146 1574,156 C1586,122 1640,116 1660,146 C1690,128 1736,140 1738,174 C1768,176 1784,200 1772,220 L1528,220 C1516,214 1514,204 1520,196 Z"/>
+  <path id="cloud-c" fill="#FFE2CF" d="M760,470 C756,448 780,436 800,444 C810,420 850,418 862,440 C882,430 910,440 910,462 C928,464 934,480 926,490 L766,490 C758,486 756,478 760,470 Z" opacity="0.95"/>
+</g>
+
+<g id="L2-birds" filter="url(#piece)">
+  <g id="bird-1" transform="translate(690 300) rotate(-8)">
+    <path d="M-26,4 C-14,-12 10,-12 22,-2 L34,-8 L28,4 C16,14 -10,16 -26,4 Z" fill="#E7735A"/>
+    <path d="M-6,0 C2,-26 16,-34 26,-36 C20,-20 12,-6 4,2 Z" fill="#F29A74"/>
+    <circle cx="16" cy="-1" r="2.6" fill="#3A2420"/>
+  </g>
+  <g id="bird-2" transform="translate(800 240) rotate(-14) scale(0.78)">
+    <path d="M-26,4 C-14,-12 10,-12 22,-2 L34,-8 L28,4 C16,14 -10,16 -26,4 Z" fill="#4FA3A5"/>
+    <path d="M-6,0 C-2,18 10,26 22,28 C18,14 10,6 4,2 Z" fill="#7CC4BE"/>
+    <circle cx="16" cy="-1" r="2.6" fill="#3A2420"/>
+  </g>
+  <g id="bird-3" transform="translate(905 285) rotate(-4) scale(0.6)">
+    <path d="M-26,4 C-14,-12 10,-12 22,-2 L34,-8 L28,4 C16,14 -10,16 -26,4 Z" fill="#E9A23B"/>
+    <path d="M-6,0 C2,-26 16,-34 26,-36 C20,-20 12,-6 4,2 Z" fill="#F6C56A"/>
+    <circle cx="16" cy="-1" r="2.6" fill="#3A2420"/>
+  </g>
+</g>
+
+<!-- =========================================================
+     LAYER 3 : FAR MOUNTAINS (hazy)
+     ========================================================= -->
+<g id="L3a-farthest-range" filter="url(#paperFar)" opacity="0.9">
+  <path fill="#E3B6C8" d="M-20,560 C80,540 160,500 240,505 C330,510 380,470 470,480 C560,490 620,530 700,525 C790,520 860,470 960,478 C1060,486 1110,540 1200,540 C1290,540 1380,500 1480,505 C1580,510 1640,470 1740,480 C1830,490 1880,520 1940,520 L1940,1100 L-20,1100 Z"/>
+</g>
+<rect x="0" y="440" width="1920" height="260" fill="url(#hazeGrad)" opacity="0.6"/>
+<g id="L3-far-mountains" filter="url(#paperFar)">
+  <path fill="url(#gMount)" d="M-20,600 C110,560 190,470 300,470 C400,470 450,560 560,560 C660,560 700,500 800,500 C910,500 960,580 1060,585 C1150,590 1200,540 1300,520 C1420,496 1500,440 1620,450 C1740,460 1800,540 1940,540 L1940,1100 L-20,1100 Z"/>
+</g>
+<rect id="haze-1" x="0" y="420" width="1920" height="320" fill="url(#hazeGrad)"/>
+
+<!-- =========================================================
+     LAYER 4 : FAR HILLS
+     ========================================================= -->
+<g id="L4-far-hills" filter="url(#paperFar)">
+  <path fill="url(#gFarHill)" d="M-20,670 C150,620 300,600 460,625 C600,647 700,612 830,605 C960,598 1040,640 1150,645 C1280,650 1380,610 1520,600 C1660,590 1780,620 1940,610 L1940,1100 L-20,1100 Z"/>
+</g>
+<g id="L4b-far-trees" filter="url(#piece)" opacity="0.8">
+  <g fill="#9DB57A">
+    <rect x="248" y="600" width="5" height="22" fill="#A98C7A"/><circle cx="250" cy="596" r="14"/>
+    <rect x="286" y="604" width="5" height="18" fill="#A98C7A"/><circle cx="288" cy="600" r="11"/>
+    <rect x="1530" y="586" width="5" height="22" fill="#A98C7A"/><circle cx="1532" cy="582" r="14"/>
+    <rect x="1566" y="590" width="5" height="18" fill="#A98C7A"/><circle cx="1568" cy="586" r="10"/>
+    <rect x="890" y="590" width="5" height="18" fill="#A98C7A"/><circle cx="892" cy="586" r="11"/>
+  </g>
+</g>
+<rect id="haze-2" x="0" y="560" width="1920" height="200" fill="url(#hazeGrad)" opacity="0.45"/>
+
+<!-- =========================================================
+     LAYER 5 : MID HILLS
+     ========================================================= -->
+<g id="L5-mid-hills" filter="url(#paperMid)">
+  <path fill="url(#gMidHill)" d="M-20,745 C180,705 360,690 560,705 C740,718 860,712 990,712 C1080,712 1150,700 1260,688 C1420,670 1600,690 1760,676 C1840,670 1900,668 1940,670 L1940,1100 L-20,1100 Z"/>
+</g>
+
+<g id="L5b-mid-bushes" filter="url(#piece)">
+  <path fill="#6E9F4B" d="M380,712 a26,26 0 0 1 40,-26 a30,30 0 0 1 52,4 a24,24 0 0 1 30,22 Z"/>
+  <path fill="#6E9F4B" d="M1300,696 a22,22 0 0 1 34,-22 a26,26 0 0 1 46,4 a20,20 0 0 1 26,18 Z"/>
+  <path fill="#6E9F4B" d="M1820,684 a22,22 0 0 1 34,-20 a24,24 0 0 1 44,6 a18,18 0 0 1 22,14 Z"/>
+</g>
+<g id="L5c-near-mid-hill" filter="url(#paperMid)">
+  <path fill="url(#gMidHill2)" d="M-20,770 C60,735 160,712 260,714 C380,716 470,760 580,790 C680,816 780,812 860,808 L860,1100 L-20,1100 Z"/>
+</g>
+
+<!-- =========================================================
+     LAYER 6 : STREAM
+     ========================================================= -->
+<g id="L6-stream">
+  <g filter="url(#paperMid)">
+    <path id="stream-water" fill="url(#streamGrad)" d="M1012,712 C990,735 952,760 960,790 C970,822 1008,842 1030,872 C1060,912 1090,952 1080,992 C1070,1032 1040,1060 1028,1100 L1310,1100 C1306,1046 1294,994 1272,958 C1240,906 1172,876 1122,846 C1062,810 1014,792 1018,768 C1022,748 1040,730 1052,712 Z"/>
+  </g>
+  <g id="stream-ripples" filter="url(#piece)" fill="#E6F6F6">
+    <path d="M1000,760 C1010,754 1020,756 1028,760 C1020,763 1010,764 1000,760 Z" opacity="0.9"/>
+    <path d="M1030,815 C1048,806 1066,808 1080,816 C1066,821 1048,822 1030,815 Z" opacity="0.9"/>
+    <path d="M1090,880 C1114,870 1138,872 1156,882 C1136,888 1112,888 1090,880 Z"/>
+    <path d="M1130,945 C1160,934 1192,936 1214,948 C1190,955 1158,955 1130,945 Z"/>
+    <path d="M1100,1010 C1136,998 1176,1000 1204,1014 C1174,1022 1134,1022 1100,1010 Z"/>
+    <path d="M1180,1060 C1212,1050 1244,1052 1268,1064 C1242,1070 1210,1070 1180,1060 Z"/>
+  </g>
+</g>
+
+<!-- =========================================================
+     LAYER 7 : NEAR BANKS (left + right)
+     ========================================================= -->
+<g id="L7-bank-left" filter="url(#paperNear)">
+  <path fill="url(#gBankL)" d="M-20,830 C200,810 420,800 620,806 C760,810 880,792 962,796 C990,826 1020,850 1036,876 C1064,916 1090,956 1082,994 C1072,1034 1044,1064 1034,1100 L-20,1100 Z"/>
+</g>
+<g id="L7-bank-right" filter="url(#paperNear)">
+  <path fill="url(#gBankR)" d="M1024,768 C1140,760 1280,742 1430,744 C1590,746 1760,728 1940,722 L1940,1100 L1306,1100 C1302,1046 1290,994 1268,958 C1236,908 1170,878 1120,848 C1066,816 1026,796 1024,768 Z"/>
+</g>
+
+<g id="L7a-stream-source-bush" filter="url(#piece)">
+  <path fill="#5E9644" d="M986,724 a20,20 0 0 1 30,-20 a24,24 0 0 1 42,2 a18,18 0 0 1 24,18 Z"/>
+  <path fill="#73AC52" d="M1004,724 a14,14 0 0 1 22,-12 a16,16 0 0 1 28,4 Z"/>
+</g>
+<g id="L7b-stones" filter="url(#piece)">
+  <ellipse cx="1004" cy="884" rx="18" ry="10" fill="#C9B9A6"/>
+  <ellipse cx="1026" cy="896" rx="11" ry="7" fill="#B7A592"/>
+  <ellipse cx="1236" cy="884" rx="20" ry="11" fill="#CDBDAA"/>
+  <ellipse cx="1300" cy="1040" rx="22" ry="12" fill="#C2B19E"/>
+  <ellipse cx="1062" cy="1046" rx="16" ry="9" fill="#BDAB98"/>
+</g>
+
+<!-- =========================================================
+     LAYER 8 : FRUIT TREE
+     ========================================================= -->
+<g id="L8-tree" transform="translate(1680 760)">
+  <g id="tree-trunk" filter="url(#piece)">
+    <path fill="#8A5A3C" d="M-30,4 C-22,-70 -30,-150 -18,-235 L16,-235 C26,-150 22,-70 36,4 Z"/>
+    <path fill="#8A5A3C" d="M-10,-150 C-40,-180 -70,-200 -96,-240 L-82,-248 C-60,-214 -30,-196 2,-170 Z"/>
+    <path fill="#8A5A3C" d="M8,-170 C36,-196 64,-210 90,-250 L104,-242 C80,-200 50,-182 18,-150 Z"/>
+    <path fill="#A8734E" d="M-4,-20 C-6,-80 -8,-150 -2,-228 L6,-228 C6,-150 8,-80 12,-20 Z" opacity="0.6"/>
+  </g>
+  <g id="tree-canopy-back" filter="url(#piece)">
+    <path fill="#4A8443" d="M-205,-250 A68.3,68.3 0 0 1 -200,-360 A74.7,74.7 0 0 1 -120,-450 A81.8,81.8 0 0 1 0,-505 A82.4,82.4 0 0 1 125,-460 A70.3,70.3 0 0 1 200,-375 A65.4,65.4 0 0 1 210,-270 A59.2,59.2 0 0 1 140,-205 A62.7,62.7 0 0 1 40,-190 A68.2,68.2 0 0 1 -70,-190 A56.6,56.6 0 0 1 -160,-205 A39.5,39.5 0 0 1 -205,-250 Z"/>
+  </g>
+  <g id="tree-canopy-mid" filter="url(#piece)">
+    <path fill="#66A44E" d="M-165,-275 A59.0,59.0 0 0 1 -160,-370 A61.4,61.4 0 0 1 -90,-440 A64.7,64.7 0 0 1 10,-470 A66.8,66.8 0 0 1 110,-430 A60.2,60.2 0 0 1 165,-350 A46.6,46.6 0 0 1 160,-275 A51.6,51.6 0 0 1 90,-230 A55.9,55.9 0 0 1 0,-225 A56.1,56.1 0 0 1 -90,-235 A52.7,52.7 0 0 1 -165,-275 Z"/>
+  </g>
+  <g id="tree-canopy-front" filter="url(#piece)" fill="#7AB556">
+    <path d="M-120,-380 A34.7,34.7 0 0 1 -95,-430 A38.8,38.8 0 0 1 -35,-448 A34.2,34.2 0 0 1 5,-410 A29.2,29.2 0 0 1 -20,-370 A34.7,34.7 0 0 1 -75,-360 A30.5,30.5 0 0 1 -120,-380 Z"/><path d="M30,-445 A31.9,31.9 0 0 1 75,-470 A36.2,36.2 0 0 1 125,-440 A28.1,28.1 0 0 1 120,-395 A31.2,31.2 0 0 1 70,-400 A37.3,37.3 0 0 1 30,-445 Z"/><path d="M-175,-300 A31.9,31.9 0 0 1 -150,-345 A28.1,28.1 0 0 1 -105,-340 A28.1,28.1 0 0 1 -100,-295 A26.5,26.5 0 0 1 -140,-280 A25.0,25.0 0 0 1 -175,-300 Z"/>
+  </g>
+  <g id="tree-fruit" filter="url(#piece)">
+    <use href="#fruit" x="-130" y="-260"/>
+    <use href="#fruit" x="-60" y="-340"/>
+    <use href="#fruit" x="30" y="-380"/>
+    <use href="#fruit" x="120" y="-300"/>
+    <use href="#fruit" x="70" y="-250"/>
+    <use href="#fruit" x="-110" y="-430"/>
+    <use href="#fruit" x="170" y="-360"/>
+    <use href="#fruit" x="-175" y="-245"/>
+    <use href="#fruit" x="-20" y="-250"/>
+  </g>
+  <!-- fallen fruit -->
+  <g filter="url(#piece)"><use href="#fruit" x="-80" y="10" transform="rotate(20 -80 10)"/></g>
+</g>
+
+<!-- =========================================================
+     LAYER 9 : ANIMALS
+     ========================================================= -->
+<!-- ground contact shadows -->
+<g id="L9-contact-shadows" fill="#24401C" opacity="0.28" filter="url(#blur6)">
+  <ellipse cx="830" cy="872" rx="95" ry="14"/>
+  <ellipse cx="1490" cy="868" rx="100" ry="13"/>
+  <ellipse cx="1340" cy="964" rx="62" ry="10"/>
+</g>
+
+<!-- Lion cub -->
+<g id="L9-lion" transform="translate(830 772)">
+  <g id="lion-tail" filter="url(#piece)">
+    <path d="M40,70 C96,84 120,46 108,12" fill="none" stroke="#E5A346" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="108" cy="8" r="15" fill="#B9592A"/>
+  </g>
+  <g id="lion-body" filter="url(#piece)">
+    <ellipse cx="0" cy="46" rx="60" ry="52" fill="#E8A64A"/>
+    <ellipse cx="0" cy="58" rx="33" ry="34" fill="#F7D394"/>
+    <ellipse cx="-50" cy="88" rx="26" ry="15" fill="#E8A64A"/>
+    <ellipse cx="50" cy="88" rx="26" ry="15" fill="#E8A64A"/>
+  </g>
+  <g id="lion-paws" filter="url(#piece)" fill="#F3BE66">
+    <ellipse cx="-21" cy="94" rx="19" ry="13"/>
+    <ellipse cx="21" cy="94" rx="19" ry="13"/>
+  </g>
+  <g id="lion-mane" filter="url(#piece)" fill="#C4612B">
+    <circle cx="0" cy="-34" r="64"/>
+    <circle cx="0" cy="-102" r="25"/><circle cx="34" cy="-93" r="25"/><circle cx="59" cy="-68" r="25"/>
+    <circle cx="68" cy="-34" r="25"/><circle cx="59" cy="0" r="25"/><circle cx="34" cy="25" r="25"/>
+    <circle cx="0" cy="34" r="25"/><circle cx="-34" cy="25" r="25"/><circle cx="-59" cy="0" r="25"/>
+    <circle cx="-68" cy="-34" r="25"/><circle cx="-59" cy="-68" r="25"/><circle cx="-34" cy="-93" r="25"/>
+  </g>
+  <g id="lion-ears" filter="url(#piece)">
+    <circle cx="-42" cy="-78" r="17" fill="#EBAA4E"/><circle cx="-42" cy="-78" r="9" fill="#F8C9A0"/>
+    <circle cx="42" cy="-78" r="17" fill="#EBAA4E"/><circle cx="42" cy="-78" r="9" fill="#F8C9A0"/>
+  </g>
+  <g id="lion-head" filter="url(#piece)">
+    <circle cx="0" cy="-34" r="50" fill="#F4BC5F"/>
+  </g>
+  <g id="lion-face">
+    <g filter="url(#piece)" fill="#FDE7BE">
+      <ellipse cx="-12" cy="-14" rx="17" ry="13"/>
+      <ellipse cx="12" cy="-14" rx="17" ry="13"/>
+    </g>
+    <circle cx="-33" cy="-20" r="9" fill="#F08B79" opacity="0.55"/>
+    <circle cx="33" cy="-20" r="9" fill="#F08B79" opacity="0.55"/>
+    <ellipse cx="-19" cy="-44" rx="7" ry="9" fill="#3A2420"/>
+    <ellipse cx="19" cy="-44" rx="7" ry="9" fill="#3A2420"/>
+    <circle cx="-16.5" cy="-47.5" r="2.8" fill="#FFFFFF"/>
+    <circle cx="21.5" cy="-47.5" r="2.8" fill="#FFFFFF"/>
+    <path d="M-10,-27 Q0,-33 10,-27 Q5,-17 0,-16 Q-5,-17 -10,-27 Z" fill="#6B3A2A"/>
+    <path d="M0,-16 L0,-10 M-8,-7 Q-4,-4 0,-10 Q4,-4 8,-7" fill="none" stroke="#6B3A2A" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</g>
+
+<!-- Lamb (under the tree, facing left) -->
+<g id="L9-lamb" transform="translate(1490 790)">
+  <g id="lamb-legs" filter="url(#piece)" fill="#6A5650">
+    <rect x="-44" y="28" width="13" height="50" rx="6"/>
+    <rect x="-20" y="32" width="13" height="46" rx="6"/>
+    <rect x="22" y="32" width="13" height="46" rx="6"/>
+    <rect x="44" y="28" width="13" height="50" rx="6"/>
+  </g>
+  <g id="lamb-wool" filter="url(#piece)" fill="#FFF8EC">
+    <circle cx="-40" cy="4" r="30"/><circle cx="-12" cy="-14" r="32"/><circle cx="22" cy="-14" r="32"/>
+    <circle cx="52" cy="2" r="30"/><circle cx="40" cy="26" r="28"/><circle cx="6" cy="30" r="30"/>
+    <circle cx="-28" cy="28" r="28"/><circle cx="6" cy="6" r="36"/><circle cx="78" cy="-6" r="15"/>
+  </g>
+  <g id="lamb-head">
+    <g filter="url(#piece)">
+      <ellipse cx="-58" cy="-36" rx="22" ry="10" fill="#E9B79C" transform="rotate(28 -58 -36)"/>
+      <ellipse cx="-76" cy="-26" rx="31" ry="35" fill="#F6DCC6" transform="rotate(-12 -76 -26)"/>
+    </g>
+    <g filter="url(#piece)" fill="#FFF8EC">
+      <circle cx="-80" cy="-58" r="14"/><circle cx="-64" cy="-58" r="12"/><circle cx="-92" cy="-50" r="10"/>
+    </g>
+    <ellipse cx="-86" cy="-28" rx="5.5" ry="7" fill="#3A2420"/>
+    <circle cx="-84" cy="-30.5" r="2.2" fill="#FFFFFF"/>
+    <circle cx="-72" cy="-12" r="7" fill="#F08B79" opacity="0.5"/>
+    <path d="M-102,-12 Q-98,-8 -96,-12" fill="none" stroke="#6B3A2A" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="-103" cy="-18" rx="4" ry="3" fill="#C9786A"/>
+  </g>
+</g>
+
+<!-- Rabbit (right bank by the stream, facing left) -->
+<g id="L9-rabbit" transform="translate(1340 920)">
+  <g id="rabbit-ears" filter="url(#piece)">
+    <ellipse cx="-40" cy="-92" rx="12" ry="34" fill="#D8BEA0" transform="rotate(-12 -40 -92)"/>
+    <ellipse cx="-40" cy="-90" rx="5.5" ry="24" fill="#F4B2A6" transform="rotate(-12 -40 -90)"/>
+    <ellipse cx="-16" cy="-94" rx="12" ry="34" fill="#D8BEA0" transform="rotate(14 -16 -94)"/>
+    <ellipse cx="-16" cy="-92" rx="5.5" ry="24" fill="#F4B2A6" transform="rotate(14 -16 -92)"/>
+  </g>
+  <g id="rabbit-body" filter="url(#piece)">
+    <circle cx="42" cy="8" r="15" fill="#FFF6EC"/>
+    <ellipse cx="4" cy="0" rx="44" ry="38" fill="#DCC3A5"/>
+    <ellipse cx="14" cy="32" rx="32" ry="10" fill="#CBAE8F"/>
+    <ellipse cx="-30" cy="30" rx="11" ry="8" fill="#E8D4BC"/>
+    <circle cx="-28" cy="-40" r="31" fill="#DFC7AA"/>
+    <ellipse cx="-44" cy="-30" rx="15" ry="11" fill="#F3E6D4"/>
+  </g>
+  <ellipse cx="-38" cy="-46" rx="5" ry="6.5" fill="#3A2420"/>
+  <circle cx="-36" cy="-48.5" r="2" fill="#FFFFFF"/>
+  <ellipse cx="-57" cy="-33" rx="4" ry="3" fill="#E58A86"/>
+  <circle cx="-26" cy="-30" r="6" fill="#F08B79" opacity="0.45"/>
+</g>
+
+<!-- =========================================================
+     LAYER 10 : FLOWERS ON THE BANKS
+     ========================================================= -->
+<g id="L10-flowers">
+  <g filter="url(#piece)">
+    <g transform="translate(1440 860) scale(0.9)" fill="#FFF7EC"><use href="#daisy"/><circle r="5" fill="#F4B53F"/></g>
+    <g transform="translate(1580 885) scale(0.8)" fill="#F7A9B8"><use href="#daisy"/><circle r="5" fill="#F4B53F"/></g>
+    <g transform="translate(1790 820) scale(1)" fill="#FFF7EC"><use href="#daisy"/><circle r="5" fill="#F4B53F"/></g>
+    <g transform="translate(1860 870) scale(0.75)" fill="#F7A9B8"><use href="#daisy"/><circle r="5" fill="#F4B53F"/></g>
+    <g transform="translate(1210 800) scale(0.7)" fill="#FFF7EC"><use href="#daisy"/><circle r="5" fill="#F4B53F"/></g>
+    <g transform="translate(720 815) scale(0.75)" fill="#F7A9B8"><use href="#daisy"/><circle r="5" fill="#F4B53F"/></g>
+    <g transform="translate(950 860) scale(0.8)" fill="#FFF7EC"><use href="#daisy"/><circle r="5" fill="#F4B53F"/></g>
+    <g transform="translate(1650 950) scale(0.95)" fill="#FFF7EC"><use href="#daisy"/><circle r="5" fill="#F4B53F"/></g>
+  </g>
+</g>
+
+<!-- =========================================================
+     LAYER 11 : FOREGROUND (calm lower-left hill + right grass)
+     ========================================================= -->
+<g id="L11-foreground-left" filter="url(#paperNear)">
+  <path fill="#5C9446" d="M-20,925 C170,885 380,892 560,940 C680,972 770,1030 810,1100 L-20,1100 Z"/>
+</g>
+<g id="L11-foreground-right" filter="url(#paperNear)">
+  <path fill="url(#gFore)" d="M1500,1100 C1560,1020 1700,972 1940,958 L1940,1100 Z"/>
+</g>
+<g id="L11-foreground-grass" filter="url(#piece)" fill="#4E8A3E">
+  <path d="M1576,1064 Q1574.6,1013.6 1562,980 Q1589.5,1026.2 1606,1064 Z"/><path d="M1598,1064 Q1603.2,996.8 1606,952 Q1617.0,1013.6 1628,1064 Z"/><path d="M1622,1064 Q1635.0,1017.2 1656,986 Q1647.5,1028.9 1652,1064 Z"/><path d="M1746,1014 Q1745.2,956.4 1734,918 Q1760.0,970.8 1776,1014 Z"/><path d="M1770,1014 Q1775.8,938.4 1780,888 Q1789.5,957.3 1800,1014 Z"/><path d="M1794,1014 Q1807.6,962.4 1830,928 Q1820.0,975.3 1824,1014 Z"/><path d="M1858,1004 Q1858.4,941.6 1850,900 Q1873.0,957.2 1888,1004 Z"/><path d="M1880,1004 Q1890.6,958.4 1906,928 Q1903.5,969.8 1910,1004 Z"/><path d="M1526,1090 Q1527.0,1054.0 1520,1030 Q1541.5,1063.0 1556,1090 Z"/>
+</g>
+<g id="L11-foreground-flowers" filter="url(#piece)">
+  <g transform="translate(1700 1010) scale(1.3)" fill="#FFF7EC"><use href="#daisy"/><circle r="5" fill="#F4B53F"/></g>
+  <g transform="translate(1840 1030) scale(1.1)" fill="#F7A9B8"><use href="#daisy"/><circle r="5" fill="#F4B53F"/></g>
+</g>
+
+<!-- =========================================================
+     LAYER 12 : ATMOSPHERE (warm light wash + vignette)
+     ========================================================= -->
+<g id="L12-atmosphere" pointer-events="none">
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#warmWash)" style="mix-blend-mode:soft-light"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#vignette)"/>
+</g>
+</svg>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{
+  "beats": {
+    "S2": "Short 2, Pip Asks: How was there light before the sun?",
+    "S3": "Short 3, Memory Verse: Genesis 1:1"
+  },
+  "lines": [
+    {
+      "id": "S2.1",
+      "beat": "S2",
+      "speaker": "pip",
+      "caption": "Hmm… How was there light before the sun?",
+      "tts": "Hmm… How was there light before the sun?",
+      "quote": null,
+      "ref": null,
+      "note": "Pip's question, curious. Shown in the Day 1 light (no sun in the sky)."
+    },
+    {
+      "id": "S2.2",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "That’s a great question, Pip! On the very first day, God said, “Let there be light,” and there was light.",
+      "tts": "That’s a great question, Pip! On the very first day, God said, “Let there be light,” and there was light.",
+      "quote": "God said, “Let there be light,” and there was light.",
+      "ref": "Gen 1:3",
+      "note": "Gen 1:3-5. The light blooms on 'light' (God shown only as light)."
+    },
+    {
+      "id": "S2.3",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "The sun came later. God made the sun on day four.",
+      "tts": "The sun came later. God made the sun on day four.",
+      "quote": null,
+      "ref": null,
+      "note": "Retelling of Gen 1:14-19 (the two great lights, the fourth day). The only part of Short 2 with anything in the sky."
+    },
+    {
+      "id": "S2.4",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "The Bible doesn’t tell us exactly how. But we know where that first light came from. It came from God! God made the light, even before the sun.",
+      "tts": "The Bible doesn’t tell us exactly how. But we know where that first light came from. It came from God! God made the light, even before the sun.",
+      "quote": null,
+      "ref": null,
+      "note": "Humble answer: no speculation beyond the text. Back in the Day 1 light, no sun."
+    },
+    {
+      "id": "S2.5",
+      "beat": "S2",
+      "speaker": "pip",
+      "caption": "Light first, and the sun later. God made them both!",
+      "tts": "Light first, and the sun later. God made them both!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip's happy reaction, then the channel card."
+    },
+    {
+      "id": "S3.1",
+      "beat": "S3",
+      "speaker": "narrator",
+      "caption": "Here is our memory verse. “In the beginning, God created the heavens and the earth.” Genesis 1:1.",
+      "tts": "Here is our memory verse… “In the beginning, God created the heavens and the earth.” Genesis, chapter one, verse one.",
+      "quote": "In the beginning, God created the heavens and the earth.",
+      "ref": "Gen 1:1",
+      "note": "Identical to Ep01 line 11.3: its VO is reused. Words light up on the card as they are spoken."
+    },
+    {
+      "id": "S3.2",
+      "beat": "S3",
+      "speaker": "pip",
+      "caption": "Now you try! Say it with me!",
+      "tts": "Now you try! Say it with me!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip invites the kids to say it together."
+    },
+    {
+      "id": "S3.3",
+      "beat": "S3",
+      "speaker": "narrator",
+      "caption": "In the beginning, God created the heavens and the earth. Genesis 1:1.",
+      "tts": "In the beginning, God created the heavens and the earth. Genesis, chapter one, verse one.",
+      "quote": "In the beginning, God created the heavens and the earth.",
+      "ref": "Gen 1:1",
+      "note": "The verse again, slower (speed 0.8). Each word appears on the card as it is spoken."
+    },
+    {
+      "id": "S3.4",
+      "beat": "S3",
+      "speaker": "pip",
+      "caption": "You did it! Great job!",
+      "tts": "You did it! Great job!",
+      "quote": null,
+      "ref": null,
+      "note": null
+    }
+  ]
+}

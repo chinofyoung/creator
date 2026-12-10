@@ -1,4 +1,20 @@
 {
+  "bible-stories/s1/01": {
+    "facebook": false,
+    "schedule": {
+      "episode": "2026-12-10T19:00:00+08:00",
+      "short1": "2026-12-11T07:00:00+08:00",
+      "short2": "2026-12-16T07:00:00+08:00",
+      "short3": "2026-12-18T07:00:00+08:00"
+    },
+    "updatedAt": "2026-12-10T05:01:38.561Z",
+    "uploadedShorts": {
+      "short1": true,
+      "short2": true,
+      "short3": true
+    },
+    "youtube": true
+  },
   "fern/s1/01": {
     "facebook": true,
     "updatedAt": "2026-12-08T12:12:01.010Z",

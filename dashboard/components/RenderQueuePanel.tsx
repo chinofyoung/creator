@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import type { RendersView } from '@/lib/render/queue';
 import type { Episode } from '@/lib/types';
 import {
-  epLabel, formatCount, formatEta, formatLoudness, panelJobs, renderPct, stepTrail, type PanelJob, type RenderRow,
+  formatCount, formatEta, formatLoudness, jobEpisodeId, jobTitle, panelJobs, renderPct, stepTrail, type PanelJob, type RenderRow,
 } from '@/lib/view';
 
 export interface EpisodeRef {
@@ -68,7 +68,7 @@ function Eta({ job, now }: { job: PanelJob; now: number }): ReactNode {
 function JobRow(props: { job: PanelJob; ref_: EpisodeRef | undefined; currentNiche: string | null; now: number; busy: boolean; onCancel: (id: string) => void; onRemove: (id: string) => void }) {
   const { job, ref_, currentNiche, now, busy, onCancel, onRemove } = props;
   const s = job.status;
-  const title = ref_ ? `${epLabel(ref_.ep)} · ${ref_.ep.title}` : job.id;
+  const title = jobTitle(job.id, ref_?.ep);
   const otherNiche = ref_ && ref_.nicheSlug !== currentNiche ? ref_.nicheName : null;
   const showTrail = s && job.kind !== 'waiting' && !(job.kind === 'paused' && s.effective === 'queued');
   const pct = !s ? 0 : ['done', 'mastering', 'previewing', 'delivering'].includes(s.effective) ? 100 : renderPct(s);
@@ -157,7 +157,7 @@ export function RenderQueuePanel(props: {
           <JobRow
             key={j.id}
             job={j}
-            ref_={episodes.get(j.id)}
+            ref_={episodes.get(jobEpisodeId(j.id))}
             currentNiche={currentNiche}
             now={now}
             busy={busyIds.has(j.id)}

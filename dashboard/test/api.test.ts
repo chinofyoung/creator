@@ -8,7 +8,7 @@ import { checkRequest } from '@/lib/api/guard';
 import { parseRange } from '@/lib/api/range';
 import { enqueue, readQueue } from '@/lib/render/queue';
 import { blankStatus, statusPath, writeJsonAtomic } from '@/lib/render/status';
-import { setUploaded } from '@/lib/statusStore';
+import { setSchedule, setShortUploaded, setUploaded } from '@/lib/statusStore';
 import { EP01_FOLDER, makeRenderRoot } from './helpers/renderFixture';
 import type { Ctx } from '@/lib/types';
 
@@ -98,14 +98,38 @@ describe('ids and files', () => {
 });
 
 describe('trashEpisode', () => {
-  test('folder: trashes exactly the folder and removes the status entry', async () => {
-    await setUploaded(root, ID, 'youtube', true);
+  test('folder: trashes exactly the folder and removes a status entry with nothing uploaded or scheduled', async () => {
+    await setUploaded(root, ID, 'youtube', false);
     await setUploaded(root, 'still-unsolved/s1/02', 'youtube', true);
     const r = await trashEpisode(ctx, ID, null, fakeTrash);
     expect(trashed).toEqual([[epDir]]);
     expect(r.trashed).toEqual([EP01_FOLDER]);
     const st = JSON.parse(await fsp.readFile(path.join(root, 'status.json'), 'utf8'));
     expect(Object.keys(st)).toEqual(['still-unsolved/s1/02']);
+  });
+
+  test('folder: keeps the status entry (flags and schedule) while anything is uploaded or scheduled', async () => {
+    const read = async () => JSON.parse(await fsp.readFile(path.join(root, 'status.json'), 'utf8'));
+    // uploaded on all platforms, with a schedule
+    await setUploaded(root, ID, 'youtube', true);
+    await setUploaded(root, ID, 'facebook', true);
+    await setSchedule(root, ID, 'episode', '2027-01-09T21:00:00+08:00');
+    await trashEpisode(ctx, ID, null, fakeTrash);
+    expect((await read())[ID]).toMatchObject({ youtube: true, facebook: true, schedule: { episode: '2027-01-09T21:00:00+08:00' } });
+    // nothing uploaded, but scheduled
+    await fsp.rm(path.join(root, 'status.json'));
+    await setSchedule(root, ID, 'episode', '2027-01-16T21:00:00+08:00');
+    await trashEpisode(ctx, ID, null, fakeTrash);
+    expect((await read())[ID].schedule).toEqual({ episode: '2027-01-16T21:00:00+08:00' });
+    // only a Short uploaded
+    await fsp.rm(path.join(root, 'status.json'));
+    await setShortUploaded(root, ID, 'short1', true);
+    await trashEpisode(ctx, ID, null, fakeTrash);
+    expect((await read())[ID].uploadedShorts).toEqual({ short1: true });
+    // everything cleared: dropped
+    await setShortUploaded(root, ID, 'short1', false);
+    await trashEpisode(ctx, ID, null, fakeTrash);
+    expect(Object.keys(await read())).toEqual([]);
   });
 
   test('file: trashes only that file, status kept', async () => {
@@ -146,7 +170,7 @@ describe('trashEpisode', () => {
   });
 
   test('a failing status write is reported with what was trashed', async () => {
-    await setUploaded(root, ID, 'youtube', true);
+    await setUploaded(root, ID, 'youtube', false); // nothing uploaded: the entry is removed, so a write happens
     // make the atomic write fail: a directory where the tmp file would go
     await fsp.mkdir(path.join(root, `status.json.tmp-${process.pid}`));
     const p = trashEpisode(ctx, ID, null, fakeTrash);
@@ -267,6 +291,18 @@ describe('route handlers', () => {
     const f = path.join(rroot, EP01_FOLDER, BIG);
     await fsp.writeFile(f, Buffer.from(Array.from({ length: 1000 }, (_, i) => i % 256)));
     await fsp.writeFile(path.join(rroot, EP01_FOLDER, 'Big.txt'), 'x'.repeat(1_048_577));
+    // Give weird-history a weekly cadence with Shorts, so the schedule routes have a niche with all slot kinds.
+    const cfgFile = path.join(rroot, 'creator.config.json');
+    const cfg = JSON.parse(await fsp.readFile(cfgFile, 'utf8'));
+    cfg.niches[1].platforms = ['youtube'];
+    cfg.niches[1].schedule = {
+      cadence: 'weekly',
+      slots: {
+        episode: { weekday: 'sat', time: '21:00', dayOffset: 0 },
+        short1: { weekday: 'mon', time: '07:00', dayOffset: 2 },
+      },
+    };
+    await fsp.writeFile(cfgFile, JSON.stringify(cfg));
   });
   afterAll(async () => {
     process.env.CREATOR_ROOT = saved.r;
@@ -325,12 +361,16 @@ describe('route handlers', () => {
       renders: await import('@/app/api/renders/route'),
       cancel: await import('@/app/api/renders/cancel/route'),
       resume: await import('@/app/api/renders/resume/route'),
+      schedule: await import('@/app/api/schedule/route'),
+      uploadShort: await import('@/app/api/upload-short/route'),
     };
     const body = JSON.stringify({ id: ID, confirm: true, platform: 'youtube', value: true });
     const post = (p: string, h: Record<string, string>) => new Request(url(p), { method: 'POST', headers: h, body });
     const bads: Record<string, string>[] = [{ host: '127.0.0.1:3333' }, { host: '127.0.0.1:3333', origin: 'http://evil.com' }, { host: 'evil.com', origin: 'http://127.0.0.1:3333' }];
     for (const h of bads) {
       expect((await mods.upload.POST(post('/api/upload', h))).status).toBe(403);
+      expect((await mods.schedule.POST(post('/api/schedule', h))).status).toBe(403);
+      expect((await mods.uploadShort.POST(post('/api/upload-short', h))).status).toBe(403);
       expect((await mods.open.POST(post('/api/open', h))).status).toBe(403);
       expect((await mods.trash.POST(post('/api/trash', h))).status).toBe(403);
       expect((await mods.renders.POST(post('/api/renders', h))).status).toBe(403);
@@ -361,6 +401,54 @@ describe('route handlers', () => {
     expect(r.status).toBe(409);
     expect((await r.json()).error).toMatch(/status\.json is corrupt/);
     expect(await fsp.readFile(path.join(rroot, 'status.json'), 'utf8')).toBe(bad);
+    await fsp.rm(path.join(rroot, 'status.json'));
+  });
+
+  test('schedule: sets, normalizes, clears, and validates id / kind / ISO', async () => {
+    const { POST } = await import('@/app/api/schedule/route');
+    const call = (b: unknown) => POST(new Request(url('/api/schedule'), { method: 'POST', headers: P, body: JSON.stringify(b) }));
+    const ok = await call({ id: ID, kind: 'episode', at: '2027-01-09T13:00:00Z' });
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toMatchObject({ schedule: { episode: '2027-01-09T21:00:00+08:00' } });
+    const st = JSON.parse(await fsp.readFile(path.join(rroot, 'status.json'), 'utf8'));
+    expect(st[ID].schedule).toEqual({ episode: '2027-01-09T21:00:00+08:00' });
+    // bad ISO: no offset, impossible date, not a string
+    expect((await call({ id: ID, kind: 'episode', at: '2027-01-09T21:00:00' })).status).toBe(400);
+    expect((await call({ id: ID, kind: 'episode', at: '2027-02-30T21:00:00+08:00' })).status).toBe(400);
+    expect((await call({ id: ID, kind: 'episode', at: 12 })).status).toBe(400);
+    expect((await call({ id: ID, kind: 'episode' })).status).toBe(400); // at must be given (null to clear)
+    // unknown kind, and a kind this niche has no slot for
+    expect((await call({ id: ID, kind: 'short9', at: null })).status).toBe(400);
+    expect((await call({ id: ID, kind: 'short1', at: '2027-01-11T07:00:00+08:00' })).status).toBe(400);
+    // unknown / malformed id
+    expect((await call({ id: 'still-unsolved/s1/99', kind: 'episode', at: null })).status).toBe(400);
+    expect((await call({ id: '../x/s1/01', kind: 'episode', at: null })).status).toBe(400);
+    expect((await call({ id: 'nope/s1/01', kind: 'episode', at: null })).status).toBe(400);
+    // Shorts on a niche that has them
+    const wh = await call({ id: 'weird-history/longform/01', kind: 'short1', at: '2027-01-11T07:00:00+08:00' });
+    expect(wh.status).toBe(200);
+    // clear
+    const cleared = await call({ id: ID, kind: 'episode', at: null });
+    expect(cleared.status).toBe(200);
+    expect((await cleared.json()).schedule).toBeUndefined();
+    await fsp.rm(path.join(rroot, 'status.json'));
+  });
+
+  test('upload-short: toggles a Short flag; rejects bad kinds, values and ids', async () => {
+    const { POST } = await import('@/app/api/upload-short/route');
+    const call = (b: unknown) => POST(new Request(url('/api/upload-short'), { method: 'POST', headers: P, body: JSON.stringify(b) }));
+    const ok = await call({ id: 'weird-history/longform/01', kind: 'short1', value: true });
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toMatchObject({ uploadedShorts: { short1: true } });
+    expect((await call({ id: 'weird-history/longform/01', kind: 'episode', value: true })).status).toBe(400);
+    expect((await call({ id: 'weird-history/longform/01', kind: 'short2', value: true })).status).toBe(400); // not configured
+    expect((await call({ id: 'weird-history/longform/01', kind: 'short1', value: 'yes' })).status).toBe(400);
+    expect((await call({ id: ID, kind: 'short1', value: true })).status).toBe(400); // still-unsolved has no Shorts slots
+    expect((await call({ id: 'weird-history/longform/99', kind: 'short1', value: true })).status).toBe(400);
+    const lib = await (await import('@/app/api/library/route')).GET(new Request(url('/api/library'), { headers: H }));
+    const body = await lib.json();
+    const e = body.niches[1].seasons.flatMap((s: { episodes: unknown[] }) => s.episodes).find((x: { id: string }) => x.id === 'weird-history/longform/01');
+    expect(e.plan.map((s: { kind: string; uploaded: boolean }) => [s.kind, s.uploaded])).toEqual([['episode', false], ['short1', true]]);
     await fsp.rm(path.join(rroot, 'status.json'));
   });
 

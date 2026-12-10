@@ -6,7 +6,9 @@ import type { TrashFn } from '../render/pipeline';
 import { resolveJob } from '../render/pipeline';
 import { isAlive } from '../render/proc';
 import { ACTIVE_STATES, effectiveState, readStatusFile } from '../render/status';
-import { readStatus, removeStatus } from '../statusStore';
+import { jobId, parseJobId } from '../parse/names';
+import { SHORT_KINDS } from '../schedule';
+import { readStatus, releaseStatus } from '../statusStore';
 import { isInside, toRel } from '../paths';
 import type { Ctx } from '../types';
 import { resolveEpisode, resolveEpisodeFile } from './files';
@@ -14,13 +16,20 @@ import { BadRequest, Conflict } from './guard';
 
 export type { TrashFn };
 
-/** True while the id is running in the worker (cheap checks only: queue state and a plain pid probe). */
+/**
+ * True while the episode, or one of its Shorts (which deliver into the same folder), is running in the
+ * worker. Cheap checks only: queue state and a plain pid probe.
+ */
 async function renderIsRunning(ctx: Ctx, id: string): Promise<boolean> {
-  if ((await readQueue(ctx.root)).items.some((i) => i.id === id && i.state === 'running')) return true;
-  const s = await readStatusFile(ctx.root, id);
-  if (!s) return false;
-  const eff = effectiveState(s, Date.now(), isAlive);
-  return eff !== 'stale' && ACTIVE_STATES.has(eff) && eff !== 'queued';
+  const ids = [id, ...SHORT_KINDS.map((k) => jobId(id, k))];
+  if ((await readQueue(ctx.root)).items.some((i) => ids.includes(i.id) && i.state === 'running')) return true;
+  for (const j of ids) {
+    const s = await readStatusFile(ctx.root, j);
+    if (!s) continue;
+    const eff = effectiveState(s, Date.now(), isAlive);
+    if (eff !== 'stale' && ACTIVE_STATES.has(eff) && eff !== 'queued') return true;
+  }
+  return false;
 }
 
 export class TrashFollowUpError extends Error {
@@ -50,7 +59,8 @@ export async function trashEpisode(ctx: Ctx, id: string, name: string | null, tr
   await trash([folderAbs]);
   const trashed = [toRel(ctx, folderAbs)];
   try {
-    await removeStatus(ctx.root, id);
+    // Keeps the entry while anything is uploaded or scheduled (the online video still exists).
+    await releaseStatus(ctx.root, id);
   } catch (err) {
     throw new TrashFollowUpError(
       `The folder was moved to the Trash, but its status.json entry could not be removed: ${(err as Error).message}`,
@@ -83,18 +93,24 @@ export type EnqueueResult =
   | { needsConfirm: true; deliveredFile: string; uploaded: { youtube: boolean; facebook: boolean } }
   | { error: string };
 
+/** `id` is a render job id: the episode id, or `<episode id>#<kind>` for one of its Shorts. */
 export async function enqueueRender(ctx: Ctx, id: string, overwrite: boolean): Promise<EnqueueResult> {
   const r = await resolveJob(ctx, id);
   if (!r.ok) return { error: r.error };
-  if (!r.renderable) return { error: 'This episode is not renderable (its composition or timeline is missing)' };
+  if (!r.renderable) {
+    return { error: `This ${r.job.short ? 'Short' : 'episode'} is not renderable (its composition or timeline is missing)` };
+  }
   const exists = await fs.stat(r.job.deliveredAbs).then((s) => s.isFile(), () => false);
   if (exists && !overwrite) {
     const st = await readStatus(ctx.root);
-    const e = Object.prototype.hasOwnProperty.call(st, id) ? st[id] : undefined;
+    const epId = parseJobId(id)?.episodeId ?? id;
+    const e = Object.prototype.hasOwnProperty.call(st, epId) ? st[epId] : undefined;
+    // A Short has one uploaded flag for all its platforms; the UI filters by the niche's platforms.
+    const shortUp = r.job.short ? e?.uploadedShorts?.[r.job.short] === true : false;
     return {
       needsConfirm: true,
       deliveredFile: toRel(ctx, r.job.deliveredAbs),
-      uploaded: { youtube: e?.youtube === true, facebook: e?.facebook === true },
+      uploaded: r.job.short ? { youtube: shortUp, facebook: shortUp } : { youtube: e?.youtube === true, facebook: e?.facebook === true },
     };
   }
   const { position } = await enqueue(ctx.root, id, { overwrite });
@@ -117,13 +133,14 @@ export async function cancelRender(
   const item = q.items.find((i) => i.id === id);
   const eff = s ? effectiveState(s, Date.now(), alive) : null;
   if (eff === 'delivering') {
-    return { ok: false, status: 409, error: "Finishing delivery, can't cancel. The episode will be delivered in a moment." };
+    const what = parseJobId(id)?.short ? 'Short' : 'episode';
+    return { ok: false, status: 409, error: `Finishing delivery, can't cancel. The ${what} will be delivered in a moment.` };
   }
   if (item?.state === 'queued' && (await removeQueued(ctx.root, id))) return { ok: true };
   // A running item whose worker died is never finished by anyone: drop it.
   if (item?.state === 'running' && (await removeOrphaned(ctx.root, id, alive))) return { ok: true };
   const active = !!item || (eff !== null && eff !== 'stale' && ACTIVE_STATES.has(eff));
-  if (!active) return { ok: false, status: 404, error: 'Nothing to cancel for this episode' };
+  if (!active) return { ok: false, status: 404, error: `Nothing to cancel for this ${parseJobId(id)?.short ? 'Short' : 'episode'}` };
   await requestCancel(ctx.root, id, { alive, kill: deps.kill });
   return { ok: true };
 }

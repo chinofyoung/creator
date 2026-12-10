@@ -1,0 +1,263 @@
+[
+ {
+  "role": "narrator",
+  "direction": "grandmother",
+  "n": 1,
+  "name": "Maria Moody",
+  "voice_id": "wGcFBfKz5yUQqhqr0mVy",
+  "source": "shared",
+  "description": "Grandmotherly Storykeeper; old American female, calm, narrative_story",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.55,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 0.92
+  },
+  "file": "candidates/narrator-grandmother-1-maria-moody.mp3",
+  "tag_file": "candidates/tag-grandmother-1-maria-moody.mp3"
+ },
+ {
+  "role": "narrator",
+  "direction": "grandmother",
+  "n": 2,
+  "name": "Grandma Rachel",
+  "voice_id": "0rEo3eAjssGDUCXHYENf",
+  "source": "shared",
+  "description": "Wise Southern Senior; friendly grandma, tall tales, old US-southern female",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.55,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 0.92
+  },
+  "file": "candidates/narrator-grandmother-2-grandma-rachel.mp3",
+  "tag_file": "candidates/tag-grandmother-2-grandma-rachel.mp3"
+ },
+ {
+  "role": "narrator",
+  "direction": "grandmother",
+  "n": 3,
+  "name": "Beatrice",
+  "voice_id": "kkPJzQOWz2Oz9cUaEaQd",
+  "source": "shared",
+  "description": "Mature, Gentle and Engaging; old British female, warm rich tone, calm steady pace",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.55,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 0.92
+  },
+  "file": "candidates/narrator-grandmother-3-beatrice.mp3",
+  "tag_file": "candidates/tag-grandmother-3-beatrice.mp3"
+ },
+ {
+  "role": "narrator",
+  "direction": "grandfather",
+  "n": 1,
+  "name": "Michael Moody",
+  "voice_id": "PerZoH0r6nxBZXCoIPpv",
+  "source": "shared",
+  "description": "Grandfatherly, warm; old American male, 'like coming home to grandpa's house'",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.55,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 0.92
+  },
+  "file": "candidates/narrator-grandfather-1-michael-moody.mp3",
+  "tag_file": "candidates/tag-grandfather-1-michael-moody.mp3"
+ },
+ {
+  "role": "narrator",
+  "direction": "grandfather",
+  "n": 2,
+  "name": "Spuds Oxley",
+  "voice_id": "NOpBlnGInO9m6vDvFkFC",
+  "source": "shared",
+  "description": "Grandpa; friendly Southern grandpa, tall tales, warm, gentle (very widely used)",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.55,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 0.92
+  },
+  "file": "candidates/narrator-grandfather-2-spuds-oxley.mp3",
+  "tag_file": "candidates/tag-grandfather-2-spuds-oxley.mp3"
+ },
+ {
+  "role": "narrator",
+  "direction": "grandfather",
+  "n": 3,
+  "name": "Oliver",
+  "voice_id": "L1aJrPa7pLJEyYlh3Ilq",
+  "source": "shared",
+  "description": "Clean, British and Steady; mature, warm and kind with a hint of whimsical humor",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.55,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 0.92
+  },
+  "file": "candidates/narrator-grandfather-3-oliver.mp3",
+  "tag_file": "candidates/tag-grandfather-3-oliver.mp3"
+ },
+ {
+  "role": "narrator",
+  "direction": "young-parent",
+  "n": 1,
+  "name": "Clara",
+  "voice_id": "2OEeJcYw2f3bWMzzjVMU",
+  "source": "shared",
+  "description": "Children's Storyteller; middle-aged American female, warm, enchanting, pleasant",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.55,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 0.92
+  },
+  "file": "candidates/narrator-young-parent-1-clara.mp3",
+  "tag_file": "candidates/tag-young-parent-1-clara.mp3"
+ },
+ {
+  "role": "narrator",
+  "direction": "young-parent",
+  "n": 2,
+  "name": "Jon",
+  "voice_id": "JYUzXNeyCPmymMkfcicu",
+  "source": "shared",
+  "description": "Children's Storyteller; warm American male for kids' stories/bedtime, calm",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.55,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 0.92
+  },
+  "file": "candidates/narrator-young-parent-2-jon.mp3",
+  "tag_file": "candidates/tag-young-parent-2-jon.mp3"
+ },
+ {
+  "role": "narrator",
+  "direction": "young-parent",
+  "n": 3,
+  "name": "Anna",
+  "voice_id": "Cx2PEJFdr8frSuUVB6yZ",
+  "source": "shared",
+  "description": "Children's Book Narrator; young Midwestern American female, excited/upbeat, elementary-teacher feel",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.55,
+   "similarity_boost": 0.8,
+   "style": 0.25,
+   "use_speaker_boost": true,
+   "speed": 0.92
+  },
+  "file": "candidates/narrator-young-parent-3-anna.mp3",
+  "tag_file": "candidates/tag-young-parent-3-anna.mp3"
+ },
+ {
+  "role": "pip",
+  "direction": "-",
+  "n": 1,
+  "name": "Teddy Twinkle",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "source": "shared",
+  "description": "Cute Cartoon; sweet, playful, adorable little cartoon boy, kind, cheerful",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.3,
+   "similarity_boost": 0.75,
+   "style": 0.6,
+   "use_speaker_boost": true,
+   "speed": 1.05
+  },
+  "file": "candidates/pip-1-teddy-twinkle.mp3"
+ },
+ {
+  "role": "pip",
+  "direction": "-",
+  "n": 2,
+  "name": "Lily (cute)",
+  "voice_id": "Pt5YrLNyu6d2s3s4CVMg",
+  "source": "shared",
+  "description": "Soft, Cute and Sweet; young American female, soft cute tone for animated characters",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.3,
+   "similarity_boost": 0.75,
+   "style": 0.6,
+   "use_speaker_boost": true,
+   "speed": 1.05
+  },
+  "file": "candidates/pip-2-lily.mp3"
+ },
+ {
+  "role": "pip",
+  "direction": "-",
+  "n": 3,
+  "name": "Sarah (neutral)",
+  "voice_id": "emSmWzY0c0xtx5IFMCVv",
+  "source": "shared",
+  "description": "Fun, Open-minded and Youthful; young gender-neutral, believable, characters/animation",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.3,
+   "similarity_boost": 0.75,
+   "style": 0.6,
+   "use_speaker_boost": true,
+   "speed": 1.05
+  },
+  "file": "candidates/pip-3-sarah.mp3"
+ },
+ {
+  "role": "pip",
+  "direction": "-",
+  "n": 4,
+  "name": "Riley",
+  "voice_id": "Cq8gMra8w0trADKyB4Hi",
+  "source": "shared",
+  "description": "Soft-Spoken and Curious; energetic expressive animated voice for children's content",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.3,
+   "similarity_boost": 0.75,
+   "style": 0.6,
+   "use_speaker_boost": true,
+   "speed": 1.05
+  },
+  "file": "candidates/pip-4-riley.mp3"
+ },
+ {
+  "role": "pip",
+  "direction": "-",
+  "n": 5,
+  "name": "Cherry Twinkle",
+  "voice_id": "XJ2fW4ybq7HouelYYGcL",
+  "source": "shared",
+  "description": "Bubbly and Sweet; bright, bubbly animated voice for kids content (may skew high-pitched)",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+   "stability": 0.3,
+   "similarity_boost": 0.75,
+   "style": 0.6,
+   "use_speaker_boost": true,
+   "speed": 1.05
+  },
+  "file": "candidates/pip-5-cherry-twinkle.mp3"
+ }
+]

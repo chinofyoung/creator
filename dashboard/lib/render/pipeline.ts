@@ -1,9 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { isRenderable, loadManifest } from '../manifest';
-import { parseEpisodeId } from '../parse/names';
+import { isRenderable, loadManifest, shortManifestEntry } from '../manifest';
+import { parseJobId } from '../parse/names';
 import { isInside, toAbs, toRel } from '../paths';
-import type { Ctx, ManifestEntry, NicheConfig } from '../types';
+import type { Ctx, ManifestEntry, NicheConfig, ShortKind } from '../types';
 import { previewArgs, probeFrames } from './ffmpeg';
 import { masterEpisode } from './master';
 import { remotionRenderCommand, type Runner } from './proc';
@@ -63,7 +63,10 @@ async function statKind(p: string): Promise<'file' | 'dir' | null> {
 
 export interface ResolvedJob {
   niche: NicheConfig;
+  /** For a Short job, the episode entry with the Short's composition, outputs and mastering. */
   entry: ManifestEntry;
+  /** The Short this job renders, or null for the episode itself. */
+  short: ShortKind | null;
   projectAbs: string;
   rawAbs: string;
   finalAbs: string;
@@ -73,14 +76,23 @@ export interface ResolvedJob {
   ledgerAbs: string | null;
 }
 
-/** Looks the id up and resolves every path, refusing any that escape the project or content folder. */
+/**
+ * Looks the id (an episode id, or `<episode id>#<kind>` for a Short) up and resolves every path, refusing
+ * any that escape the project or content folder.
+ */
 export async function resolveJob(ctx: Ctx, id: string): Promise<{ ok: true; job: ResolvedJob; renderable: boolean } | { ok: false; error: string }> {
-  const parsed = parseEpisodeId(id);
+  const parsed = parseJobId(id);
   const niche = parsed ? ctx.config.niches.find((n) => n.slug === parsed.niche) : undefined;
   if (!parsed || !niche || !niche.project) return { ok: false, error: `Unknown id: ${id}` };
   const { entries } = await loadManifest(ctx, niche);
-  const entry = entries.find((e) => e.id === id);
-  if (!entry) return { ok: false, error: `Unknown id: ${id}` };
+  const epEntry = entries.find((e) => e.id === parsed.episodeId);
+  if (!epEntry) return { ok: false, error: `Unknown id: ${id}` };
+  let entry = epEntry;
+  if (parsed.short) {
+    const s = epEntry.shorts?.find((x) => x.kind === parsed.short);
+    if (!s) return { ok: false, error: `Unknown id: ${id}` };
+    entry = shortManifestEntry(epEntry, s);
+  }
   const projectAbs = toAbs(ctx, niche.project);
   const contentAbs = toAbs(ctx, niche.contentFolder);
   const inProject = (rel: string, what: string) => {
@@ -109,7 +121,7 @@ export async function resolveJob(ctx: Ctx, id: string): Promise<{ ok: true; job:
     const deliveredAbs = path.join(deliveredFolderAbs, fileName);
     if (!isInside(contentAbs, deliveredAbs)) throw new Error(`delivered file is outside ${niche.contentFolder}`);
     const renderable = await isRenderable(ctx, niche, entry);
-    return { ok: true, renderable, job: { niche, entry, projectAbs, rawAbs, finalAbs, previewAbs, deliveredFolderAbs, deliveredAbs, ledgerAbs } };
+    return { ok: true, renderable, job: { niche, entry, short: parsed.short, projectAbs, rawAbs, finalAbs, previewAbs, deliveredFolderAbs, deliveredAbs, ledgerAbs } };
   } catch (e) {
     return { ok: false, error: (e as Error).message };
   }
@@ -122,7 +134,7 @@ const tail = (s: string, n: number) => s.split(/\r?\n/).filter((l) => l.trim() !
  * .render-status/<id>.json, the delivered MP4 (old one trashed after the new one is in place) and one ledger line.
  */
 export async function runPipeline(ctx: Ctx, id: string, o: { overwrite: boolean }, deps: PipelineDeps): Promise<PipelineResult> {
-  if (!parseEpisodeId(id)) return { ok: false, error: `Unknown id: ${id}` };
+  if (!parseJobId(id)) return { ok: false, error: `Unknown id: ${id}` };
   const writer = createStatusWriter(ctx.root, id, { status: 'queued', step: null, pid: process.pid });
   const warnings: string[] = [];
   const finish = async (p: Partial<RenderStatusFile>) => {
@@ -251,7 +263,7 @@ export async function runPipeline(ctx: Ctx, id: string, o: { overwrite: boolean 
       }
     }
     if (await deps.isCancelled().catch(() => false)) {
-      warnings.push('Cancel arrived while finishing delivery, which cannot be cancelled; the episode was delivered');
+      warnings.push(`Cancel arrived while finishing delivery, which cannot be cancelled; the ${job.short ? 'Short' : 'episode'} was delivered`);
     }
 
     await finish({ status: 'done', loudness, error: null });

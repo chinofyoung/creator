@@ -1,5 +1,5 @@
 import { enqueueRender } from '@/lib/api/actions';
-import { validateId } from '@/lib/api/files';
+import { validateRenderTarget } from '@/lib/api/files';
 import { guarded, json, readJson } from '@/lib/api/guard';
 import { getCtx } from '@/lib/ctx';
 import { rendersView } from '@/lib/render/queue';
@@ -17,12 +17,13 @@ export function GET(req: Request) {
 export function POST(req: Request) {
   return guarded(req, async () => {
     const b = await readJson(req);
-    validateId(b.id);
     const ctx = getCtx();
-    const r = await enqueueRender(ctx, b.id as string, b.overwrite === true);
+    // `{ id }` renders the episode; `{ id, short: 'short1' }` renders that Short as its own job.
+    const id = validateRenderTarget(ctx, b);
+    const r = await enqueueRender(ctx, id, b.overwrite === true);
     if ('error' in r) return json(r, 400);
     if ('needsConfirm' in r) return json(r, 409);
     ensureWorker(ctx);
-    return json(r);
+    return json({ ...r, jobId: id });
   });
 }

@@ -1,0 +1,1 @@
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --hide-scrollbars --window-size=1920,1080 --screenshot=/Users/chinoyoung/Code/creator/docs/screenshots/ep01-c-stained-glass.png file:///Users/chinoyoung/Code/creator/pips-bible-stories/design/style-frames/c-stained-glass.html 2>&1 | tail -2

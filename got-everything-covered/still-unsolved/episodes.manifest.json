@@ -151,6 +151,36 @@
       "timeline": "episodes/ep10-oak-island/timeline.json",
       "previewOutput": "out/ep10-preview-small.mp4",
       "ledger": "docs/superpowers/sdd-ep10/progress.md"
+    },
+    {
+      "id": "still-unsolved/longform/01",
+      "niche": "still-unsolved",
+      "season": "longform",
+      "number": 1,
+      "title": "D.B. Cooper: The Man Who Jumped",
+      "composition": "DBC",
+      "entry": "src/longform/index.ts",
+      "rawOutput": "out/lf01-db-cooper.mp4",
+      "deliveredFolder": "output/Got Everything Covered/Still Unsolved/Longform/01 - D.B. Cooper",
+      "previewOutput": "out/lf01-preview-phone.mp4",
+      "timeline": "episodes/lf01-db-cooper/timeline.json",
+      "ledger": "docs/superpowers/sdd-lf01/progress.md",
+      "mastering": {
+        "mode": "linear",
+        "targetI": -13.5,
+        "tp": -2,
+        "limiterStart": null,
+        "accept": [
+          -14.5,
+          -13.5
+        ],
+        "preview": "phone480",
+        "faststart": true
+      },
+      "renderOptions": {
+        "concurrency": 4,
+        "timeoutMs": 120000
+      }
     }
   ]
 }

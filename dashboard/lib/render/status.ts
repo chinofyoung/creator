@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { parseEpisodeId } from '../parse/names';
+import { parseJobId } from '../parse/names';
 import { isAlive } from './proc';
 
 export type RenderState =
@@ -47,7 +47,7 @@ export const renderStatusDir = (root: string) => path.join(root, '.render-status
 
 /** `<root>/.render-status/<id>.json`. Throws for anything that is not a canonical episode id. */
 export function statusPath(root: string, id: string): string {
-  if (!parseEpisodeId(id)) throw new Error(`Invalid episode id: ${JSON.stringify(id)}`);
+  if (!parseJobId(id)) throw new Error(`Invalid episode id: ${JSON.stringify(id)}`);
   return path.join(renderStatusDir(root), ...id.split('/')) + '.json';
 }
 
@@ -187,7 +187,7 @@ export function createStatusWriter(
 function isStatusShape(j: unknown): j is RenderStatusFile {
   if (!j || typeof j !== 'object' || Array.isArray(j)) return false;
   const s = j as Record<string, unknown>;
-  return typeof s.id === 'string' && parseEpisodeId(s.id) !== null && typeof s.status === 'string' && ALL_STATES.has(s.status);
+  return typeof s.id === 'string' && parseJobId(s.id) !== null && typeof s.status === 'string' && ALL_STATES.has(s.status);
 }
 
 export async function readStatusFile(root: string, id: string): Promise<RenderStatusFile | null> {

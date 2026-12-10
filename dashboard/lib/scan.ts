@@ -13,6 +13,8 @@ export interface ScannedEpisode {
   files: string[];
   video: { name: string; sizeBytes: number; mtimeMs: number } | null;
   otherVideos: string[];
+  /** Every playable MP4, newest first (`video` is the first, `otherVideos` the rest). */
+  videos: { name: string; sizeBytes: number; mtimeMs: number }[];
   copyFile: string | null;
   scriptFile: string | null;
   thumbnail: string | null;
@@ -52,7 +54,7 @@ async function listDirs(abs: string): Promise<string[]> {
 
 async function scanEpisodeFolder(
   folderAbs: string,
-): Promise<Pick<ScannedEpisode, 'files' | 'video' | 'otherVideos' | 'copyFile' | 'scriptFile' | 'thumbnail'>> {
+): Promise<Pick<ScannedEpisode, 'files' | 'video' | 'otherVideos' | 'videos' | 'copyFile' | 'scriptFile' | 'thumbnail'>> {
   let names: string[] = [];
   try {
     names = await fs.readdir(folderAbs);
@@ -84,6 +86,7 @@ async function scanEpisodeFolder(
     files,
     video: videos[0] ?? null,
     otherVideos: videos.slice(1).map((v) => v.name),
+    videos,
     copyFile,
     scriptFile: files.find((f) => f.toLowerCase() === 'script.md') ?? null,
     thumbnail: files.find((f) => /^thumbnail\.(png|jpe?g|webp)$/i.test(f)) ?? null,

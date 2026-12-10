@@ -2,14 +2,45 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { toAbs } from './paths';
 import { episodeId } from './parse/names';
-import type { Ctx, ManifestEntry, NicheConfig } from './types';
+import { isShortKind, nicheSlotKinds } from './schedule';
+import type { Ctx, ManifestEntry, NicheConfig, ShortManifestEntry } from './types';
 
-export type { ManifestEntry, ManifestFile, MasteringOverrides } from './types';
+export type { ManifestEntry, ManifestFile, MasteringOverrides, ShortManifestEntry } from './types';
 
 const REQUIRED = ['id', 'niche', 'title', 'composition', 'entry', 'rawOutput', 'deliveredFolder'] as const;
-const OPTIONAL = ['deliveredFile', 'previewOutput', 'timeline', 'ledger'] as const;
+const OPTIONAL = ['deliveredFile', 'previewOutput', 'timeline', 'ledger', 'playlist'] as const;
 
-function validateEntry(raw: unknown, niche: NicheConfig): ManifestEntry | string {
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const nonEmpty = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';
+
+/** One Short of an entry: a string is the reason it is dropped. */
+function validateShort(raw: unknown, ep: Record<string, unknown>, allowed: Set<string>, seen: Set<string>, used: { raw: Set<string>; file: Set<string> }): ShortManifestEntry | string {
+  if (!isObj(raw)) return 'not an object';
+  const kind = raw.kind;
+  if (!isShortKind(kind)) return `unknown kind ${JSON.stringify(kind)}`;
+  if (!allowed.has(kind)) return `"${kind}" is not a Short slot of ${String(ep.niche)}`;
+  if (seen.has(kind)) return `duplicate kind "${kind}"`;
+  for (const k of ['composition', 'rawOutput', 'deliveredFile'] as const) {
+    if (!nonEmpty(raw[k])) return `${kind}: missing or invalid "${k}"`;
+  }
+  if (raw.previewOutput !== undefined && !nonEmpty(raw.previewOutput)) return `${kind}: invalid "previewOutput"`;
+  if (raw.mastering !== undefined && !isObj(raw.mastering)) return `${kind}: invalid "mastering"`;
+  if (raw.renderOptions !== undefined && !isObj(raw.renderOptions)) return `${kind}: invalid "renderOptions"`;
+  const rawOut = raw.rawOutput as string;
+  const file = raw.deliveredFile as string;
+  if (used.raw.has(rawOut)) return `${kind}: rawOutput "${rawOut}" is already used by this episode`;
+  if (used.file.has(file)) return `${kind}: deliveredFile "${file}" is already used by this episode`;
+  seen.add(kind);
+  used.raw.add(rawOut);
+  used.file.add(file);
+  const out: ShortManifestEntry = { kind, composition: raw.composition as string, rawOutput: rawOut, deliveredFile: file };
+  if (raw.previewOutput !== undefined) out.previewOutput = raw.previewOutput as string;
+  if (raw.mastering !== undefined) out.mastering = raw.mastering as ShortManifestEntry['mastering'];
+  if (raw.renderOptions !== undefined) out.renderOptions = raw.renderOptions as ShortManifestEntry['renderOptions'];
+  return out;
+}
+
+function validateEntry(raw: unknown, niche: NicheConfig, warnings: string[] = []): ManifestEntry | string {
   if (!raw || typeof raw !== 'object') return 'entry is not an object';
   const e = raw as Record<string, unknown>;
   for (const k of REQUIRED) {
@@ -25,7 +56,40 @@ function validateEntry(raw: unknown, niche: NicheConfig): ManifestEntry | string
   if (e.niche !== niche.slug) return `niche "${String(e.niche)}" does not match "${niche.slug}"`;
   const expected = episodeId(niche.slug, e.season as number | 'longform', e.number as number);
   if (e.id !== expected) return `id "${String(e.id)}" does not match season/number (expected "${expected}")`;
+  if (typeof e.playlist === 'string' && !(niche.playlists ?? []).some((p) => p.id === e.playlist)) {
+    warnings.push(`${niche.slug}: manifest entry ${String(e.id)} has unknown playlist "${e.playlist}"`);
+  }
+  if (e.shorts !== undefined) {
+    if (!Array.isArray(e.shorts)) return 'invalid "shorts" (must be an array)';
+    // A bad Short is dropped on its own, so the episode itself stays renderable.
+    const allowed = new Set<string>(nicheSlotKinds(niche).filter(isShortKind));
+    const seen = new Set<string>();
+    const used = { raw: new Set([e.rawOutput as string]), file: new Set(typeof e.deliveredFile === 'string' ? [e.deliveredFile] : []) };
+    const shorts: ShortManifestEntry[] = [];
+    e.shorts.forEach((s, i) => {
+      const r = validateShort(s, e, allowed, seen, used);
+      if (typeof r === 'string') warnings.push(`${niche.slug}: manifest entry ${String(e.id)} Short #${i + 1} skipped (${r})`);
+      else shorts.push(r);
+    });
+    return { ...(e as unknown as ManifestEntry), shorts };
+  }
   return e as unknown as ManifestEntry;
+}
+
+/** The episode entry as it renders one of its Shorts: the Short's composition and outputs, no ledger. */
+export function shortManifestEntry(ep: ManifestEntry, s: ShortManifestEntry): ManifestEntry {
+  const out: ManifestEntry = { ...ep, composition: s.composition, rawOutput: s.rawOutput, deliveredFile: s.deliveredFile };
+  delete out.shorts;
+  delete out.ledger;
+  delete out.previewOutput;
+  if (s.previewOutput !== undefined) out.previewOutput = s.previewOutput;
+  const mastering = s.mastering ?? ep.mastering;
+  const renderOptions = s.renderOptions ?? ep.renderOptions;
+  if (mastering !== undefined) out.mastering = mastering;
+  else delete out.mastering;
+  if (renderOptions !== undefined) out.renderOptions = renderOptions;
+  else delete out.renderOptions;
+  return out;
 }
 
 export async function loadManifest(
@@ -53,7 +117,9 @@ export async function loadManifest(
   const warnings: string[] = [];
   const seen = new Set<string>();
   list.forEach((raw, i) => {
-    const r = validateEntry(raw, niche);
+    const shortWarnings: string[] = [];
+    const r = validateEntry(raw, niche, shortWarnings);
+    if (typeof r !== 'string') warnings.push(...shortWarnings);
     if (typeof r === 'string') {
       warnings.push(`${niche.slug}: manifest entry #${i + 1} skipped (${r})`);
     } else if (seen.has(r.id)) {

@@ -42,6 +42,12 @@ describe('buildLibrary', () => {
     expect(lib.niches.map((n) => n.channel)).toEqual(Array(3).fill('Got Everything Covered'));
   });
 
+  test('niche view carries its upload platforms (the card toggles): both by default, or as configured', async () => {
+    expect((await buildLibrary(ctx, { probe })).niches.map((n) => n.platforms)).toEqual(Array(3).fill(['youtube', 'facebook']));
+    const yt = { root: tmp, config: validateConfig({ niches: ctx.config.niches.map((n) => (n.slug === 'fern' ? { ...n, platforms: ['youtube'] } : n)) }) };
+    expect((await buildLibrary(yt, { probe })).niches.map((n) => n.platforms)).toEqual([['youtube', 'facebook'], ['youtube', 'facebook'], ['youtube']]);
+  });
+
   test('defaultSeason is the highest season with episodes; empty Season 2 listed', async () => {
     const lib = await buildLibrary(ctx, { probe });
     const su = lib.niches[0];
@@ -243,6 +249,62 @@ describe('buildLibrary', () => {
     expect(deriveStatus({ hasVideo: true, manifest: true, renderable: true, overlay: 'queued' })).toBe('queued');
     expect(deriveStatus({ hasVideo: true, manifest: false, renderable: false, overlay: 'running' })).toBe('rendering');
     expect(deriveStatus({ hasVideo: false, manifest: false, renderable: false })).toBe('in-production');
+    // the local MP4 was cleaned up after uploading on every platform of the niche: still delivered
+    expect(deriveStatus({ hasVideo: false, manifest: true, renderable: true, uploadedAll: true })).toBe('delivered');
+    expect(deriveStatus({ hasVideo: false, manifest: false, renderable: false, uploadedAll: true })).toBe('delivered');
+    expect(deriveStatus({ hasVideo: false, manifest: true, renderable: true, uploadedAll: false })).toBe('ready');
+    expect(deriveStatus({ hasVideo: false, manifest: true, renderable: true, uploadedAll: true, overlay: 'queued' })).toBe('queued');
+  });
+
+  test('an uploaded episode whose MP4 was cleaned up stays delivered (all of the niche platforms required)', async () => {
+    // Ep02 is renderable-by-manifest; remove its MP4s to simulate the clean-up.
+    const dir = path.join(tmp, SU, 'Ep02 - The Lost Colony of Roanoke');
+    for (const f of await fs.readdir(dir)) if (f.endsWith('.mp4')) await fs.rm(path.join(dir, f));
+    await fs.writeFile(path.join(tmp, 'status.json'), JSON.stringify({ 'still-unsolved/s1/02': { youtube: true, facebook: false, updatedAt: 't' } }));
+    let e = ep(await buildLibrary(ctx, { probe }), 'still-unsolved/s1/02');
+    expect(e.video).toBeNull();
+    expect(e.status).not.toBe('delivered'); // YouTube alone is not enough on a two-platform niche
+    await fs.writeFile(path.join(tmp, 'status.json'), JSON.stringify({ 'still-unsolved/s1/02': { youtube: true, facebook: true, updatedAt: 't' } }));
+    e = ep(await buildLibrary(ctx, { probe }), 'still-unsolved/s1/02');
+    expect(e.status).toBe('delivered');
+    // a YouTube-only niche needs just YouTube
+    const yt = { root: tmp, config: validateConfig({ niches: ctx.config.niches.map((n) => (n.slug === 'still-unsolved' ? { ...n, platforms: ['youtube'] } : n)) }) };
+    await fs.writeFile(path.join(tmp, 'status.json'), JSON.stringify({ 'still-unsolved/s1/02': { youtube: true, facebook: false, updatedAt: 't' } }));
+    expect(ep(await buildLibrary(yt, { probe }), 'still-unsolved/s1/02').status).toBe('delivered');
+  });
+
+  test('episodes carry an upload plan; status.json schedule entries are read defensively', async () => {
+    await fs.writeFile(
+      path.join(tmp, 'status.json'),
+      JSON.stringify({
+        'still-unsolved/s1/01': { youtube: true, facebook: true, updatedAt: 't', schedule: { episode: '2027-01-09T21:00:00+08:00', short1: '2027-01-11T07:00:00+08:00' } },
+        'still-unsolved/s1/02': { youtube: false, facebook: false, updatedAt: 't', schedule: { episode: 'garbage' } },
+      }),
+    );
+    const lib = await buildLibrary(ctx, { probe });
+    const e1 = ep(lib, 'still-unsolved/s1/01');
+    // no cadence: one manual episode slot; a stray short1 key is ignored for this niche
+    expect(e1.plan).toEqual([{ kind: 'episode', label: 'Episode', at: '2027-01-09T21:00:00+08:00', source: 'scheduled', platforms: ['youtube', 'facebook'], uploaded: true }]);
+    expect(e1.uploadedShorts).toEqual({});
+    expect(ep(lib, 'still-unsolved/s1/02').plan[0]).toMatchObject({ at: null, source: null });
+  });
+
+  test('a niche cadence suggests dates from its startDate', async () => {
+    const cfg = validateConfig({
+      niches: ctx.config.niches.map((n) =>
+        n.slug === 'still-unsolved'
+          ? { ...n, platforms: ['youtube'], schedule: { cadence: 'weekly', startDate: '2027-01-09', slots: { episode: { weekday: 'sat', time: '21:00', dayOffset: 0 }, short1: { weekday: 'mon', time: '07:00', dayOffset: 2 } } } }
+          : n,
+      ),
+    });
+    const lib = await buildLibrary({ root: tmp, config: cfg }, { probe });
+    // only the niche with a schedule is flagged, so only its cards put the episode controls on the plan row
+    expect(lib.niches.map((n) => [n.slug, n.scheduled])).toEqual(lib.niches.map((n) => [n.slug, n.slug === 'still-unsolved']));
+    const e2 = ep(lib, 'still-unsolved/s1/02');
+    expect(e2.plan.map((s) => [s.kind, s.at, s.source])).toEqual([
+      ['episode', '2027-01-16T21:00:00+08:00', 'suggested'],
+      ['short1', '2027-01-18T07:00:00+08:00', 'suggested'],
+    ]);
   });
 });
 

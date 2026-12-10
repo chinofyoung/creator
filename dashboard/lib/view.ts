@@ -1,7 +1,9 @@
 // Pure, client-safe helpers for the dashboard UI. Type-only imports: nothing here touches Node.
 import type { RendersView } from './render/queue';
 import type { RenderState, RenderStatusFile } from './render/status';
-import type { Episode, NicheView, SeasonKey } from './types';
+import { parseJobId } from './parse/names';
+import { slotLabel, type SlotState } from './schedule';
+import type { Episode, NicheView, ParsedCopy, Platform, SeasonKey, ShortInfo } from './types';
 
 export type Filter = 'all' | 'not-youtube' | 'not-facebook' | 'ready';
 export type RenderRow = RendersView['statuses'][number];
@@ -14,8 +16,119 @@ export const FILTERS: { key: Filter; label: string }[] = [
   { key: 'ready', label: 'Ready to render' },
 ];
 
-/** Delivered means a playable MP4 is in the delivered folder (a re-render in progress keeps it delivered). */
-export const isDelivered = (e: Episode) => e.video !== null;
+/** Filter chips for a niche: the Facebook one only when the niche uploads to Facebook. */
+export function filtersFor(platforms: Platform[]): { key: Filter; label: string }[] {
+  return platforms.includes('facebook') ? FILTERS : FILTERS.filter((f) => f.key !== 'not-facebook');
+}
+
+/** Stat cells [value, label] for a niche: no Facebook cell unless it uploads to Facebook. */
+export function statCells(stats: ReturnType<typeof seasonStats>, platforms: Platform[]): [string, string][] {
+  const cells: [string, string][] = [
+    [String(stats.episodes), 'Episodes'],
+    [String(stats.delivered), 'Delivered'],
+    [String(stats.active), 'Rendering / queued'],
+    [`${stats.youtube} / ${stats.delivered}`, 'On YouTube'],
+  ];
+  if (platforms.includes('facebook')) cells.push([`${stats.facebook} / ${stats.delivered}`, 'On Facebook']);
+  return cells;
+}
+
+/** Copy buttons for a niche's parsed post copy: FB text only when the niche uploads to Facebook. */
+export function copyEntries(copy: ParsedCopy | null, platforms: Platform[]): { label: string; text: string }[] {
+  if (!copy || !copy.ok) return [];
+  const out: { label: string; text: string }[] = [];
+  if (copy.youtubeTitle) out.push({ label: 'YT title', text: copy.youtubeTitle });
+  if (copy.youtubeDescription) out.push({ label: 'YT description', text: copy.youtubeDescription });
+  if (platforms.includes('facebook') && copy.facebookText) out.push({ label: 'FB text', text: copy.facebookText });
+  return out;
+}
+
+/** Copy buttons for one Short: its title and description, when the copy file has a section for it. */
+export function shortCopyEntries(short: Pick<ShortInfo, 'copy'>): { label: string; text: string }[] {
+  const c = short.copy;
+  if (!c) return [];
+  const out: { label: string; text: string }[] = [];
+  if (c.title) out.push({ label: 'Copy title', text: c.title });
+  if (c.description) out.push({ label: 'Copy description', text: c.description });
+  return out;
+}
+
+/**
+ * Delivered means a playable MP4 is in the delivered folder (a re-render in progress keeps it delivered),
+ * or the episode was uploaded on all its niche's platforms and the local file was cleaned up.
+ */
+export const isDelivered = (e: Episode) => e.video !== null || e.status === 'delivered';
+
+export type CardKind = 'delivered' | 'cleaned' | 'ready' | 'prod';
+
+/** Which card layout an episode gets. `cleaned`: uploaded, MP4 gone; no render action is offered. */
+export function cardKind(e: Episode): CardKind {
+  if (e.video !== null) return 'delivered';
+  if (e.status === 'delivered') return 'cleaned';
+  if (e.manifest && e.renderable) return 'ready';
+  return 'prod';
+}
+
+/**
+ * Where a card puts the episode's own controls (upload toggles, preview, render). `inline`: on the Upload
+ * plan's Episode row, beside the Shorts' controls, with Folder / Delete in a footer; only for niches with an
+ * upload schedule. `side`: the classic right-hand column.
+ */
+export function episodeControlsLayout(scheduled: boolean, ep: Pick<Episode, 'plan'>): 'inline' | 'side' {
+  return scheduled && ep.plan.some((s) => s.kind === 'episode') ? 'inline' : 'side';
+}
+
+/**
+ * Label of the episode's render button. `rerender`: a delivered card (↻ Re-render and ↻-prefixed states);
+ * otherwise a ready card (▶ Render, plain states).
+ */
+export function episodeRenderLabel(o: {
+  rerender: boolean;
+  stalled: 'paused' | 'stale' | null;
+  queued: boolean;
+  active: boolean;
+  busy: boolean;
+}): string {
+  const p = o.rerender ? '↻ ' : '';
+  if (o.stalled === 'stale') return `${p}Render stopped`;
+  if (o.stalled) return `${p}Paused`;
+  if (o.queued) return `${p}Queued…`;
+  if (o.active) return `${p}Rendering…`;
+  if (o.busy) return `${p}Queuing…`;
+  return o.rerender ? '↻ Re-render' : '▶ Render';
+}
+
+/**
+ * The one chip on an Upload plan block's header: schedule and upload state merged (the uploaded switch sits
+ * beside it, so "Uploaded" is the only upload word).
+ */
+export function slotChip(state: SlotState): { cls: string; text: string } {
+  switch (state) {
+    case 'uploaded': return { cls: 'p-del', text: 'Uploaded' };
+    case 'overdue': return { cls: 'p-fail', text: 'Overdue' };
+    case 'scheduled': return { cls: 'p-run', text: 'Scheduled' };
+    case 'suggested': return { cls: 'p-ready', text: 'Suggested' };
+    default: return { cls: 'p-prod', text: 'Not scheduled' };
+  }
+}
+
+/**
+ * The render chip of a block's file line, or null when it would only say "Delivered" (the line then shows a
+ * check and the file instead). `progress`: the slim bar's percent while frames are rendering, else null.
+ */
+export function fileLineStatus(
+  pill: { cls: string; text: string },
+  row: Pick<RenderStatusFile, 'status' | 'framesRendered' | 'encodedFrames' | 'totalFrames' | 'step'> | undefined,
+): { chip: { cls: string; text: string } | null; progress: number | null } {
+  const chip = pill.cls === 'p-del' ? null : pill;
+  const progress = row && pill.cls === 'p-run' && /^Rendering/.test(pill.text) ? renderPct(row) : null;
+  return { chip, progress };
+}
+
+/** A Short's delivered MP4 can be previewed: it is in the episode folder under a plain file name. */
+export function shortPreviewFile(s: Pick<ShortInfo, 'hasVideo' | 'deliveredFile'>): string | null {
+  return s.hasVideo && s.deliveredFile && /\.mp4$/i.test(s.deliveredFile) ? s.deliveredFile : null;
+}
 
 export function filterEpisodes(eps: Episode[], f: Filter): Episode[] {
   switch (f) {
@@ -130,14 +243,54 @@ export function epLabel(e: { season: SeasonKey; number: number }): string {
 }
 
 /** `YouTube`, `Facebook`, `YouTube/Facebook` or null. */
-export function uploadedOn(u: { youtube: boolean; facebook: boolean }): string | null {
-  if (u.youtube && u.facebook) return 'YouTube/Facebook';
-  if (u.youtube) return 'YouTube';
-  if (u.facebook) return 'Facebook';
+export function uploadedOn(u: { youtube: boolean; facebook: boolean }, platforms: Platform[] = ['youtube', 'facebook']): string | null {
+  const yt = u.youtube && platforms.includes('youtube');
+  const fb = u.facebook && platforms.includes('facebook');
+  if (yt && fb) return 'YouTube/Facebook';
+  if (yt) return 'YouTube';
+  if (fb) return 'Facebook';
   return null;
 }
 
 // ---------- render queue panel ----------
+
+/** Readable name of a render job: `Ep01 · In the Beginning`, or `Ep01 · Teaser Short` for a Short job. */
+export function jobTitle(id: string, ep: (Pick<Episode, 'season' | 'number' | 'title'> & { shorts?: Pick<ShortInfo, 'kind' | 'label'>[] }) | undefined): string {
+  if (!ep) return id;
+  const short = parseJobId(id)?.short;
+  if (!short) return `${epLabel(ep)} · ${ep.title}`;
+  return `${epLabel(ep)} · ${ep.shorts?.find((s) => s.kind === short)?.label ?? slotLabel(short)}`;
+}
+
+/** Render-queue state of one Short job, for its row on the episode card. */
+export interface ShortJob {
+  row?: RenderRow;
+  position: number | null;
+  stalled: 'paused' | 'stale' | null;
+  busy: boolean;
+}
+
+/** Status chip of a Short row: same words and colours as the episode's pill. */
+export function shortPill(s: Pick<ShortInfo, 'status'>, job: ShortJob | undefined): { cls: string; text: string } {
+  if (job?.stalled === 'stale') return { cls: 'p-fail', text: 'Render stopped' };
+  if (job?.stalled === 'paused') return { cls: 'p-prod', text: 'Paused' };
+  const row = job?.row;
+  if (s.status === 'rendering' || (row && s.status !== 'queued')) {
+    if (row && ['mastering', 'previewing', 'delivering'].includes(row.effective)) {
+      const word = row.effective === 'mastering' ? 'Mastering' : row.effective === 'previewing' ? 'Making preview' : 'Delivering';
+      return { cls: 'p-run', text: `${word}…` };
+    }
+    return { cls: 'p-run', text: `Rendering ${row ? renderPct(row) : 0}%` };
+  }
+  if (s.status === 'queued') return { cls: 'p-run', text: job?.position ? `Queued · #${job.position}` : 'Queued' };
+  if (s.status === 'delivered') return { cls: 'p-del', text: 'Delivered' };
+  if (s.status === 'ready') return { cls: 'p-ready', text: 'Ready' };
+  if (s.status === 'in-production') return { cls: 'p-prod', text: 'Not renderable' };
+  return { cls: 'p-prod', text: 'Not built yet' };
+}
+
+/** The episode a render job belongs to (the id itself for an episode job). */
+export const jobEpisodeId = (id: string): string => parseJobId(id)?.episodeId ?? id;
 
 export type StepState = 'done' | 'now' | 'todo' | 'fail';
 export interface StepView {

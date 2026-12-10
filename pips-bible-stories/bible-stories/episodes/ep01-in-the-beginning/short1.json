@@ -1,0 +1,263 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "durationFrames": 1590,
+ "crossfadeFrames": 10,
+ "segments": [
+  {
+   "id": "0.1",
+   "kind": "vo",
+   "beat": "0",
+   "speaker": "pip",
+   "startFrame": 0,
+   "durationFrames": 224,
+   "audio": "ep01/vo/0.1.wav",
+   "voStartFrame": 9,
+   "voDurationSec": 6.808,
+   "src": "0.1"
+  },
+  {
+   "id": "0.2",
+   "kind": "vo",
+   "beat": "0",
+   "speaker": "pip",
+   "startFrame": 224,
+   "durationFrames": 166,
+   "audio": "ep01/vo/0.2.wav",
+   "voStartFrame": 224,
+   "voDurationSec": 4.813,
+   "src": "0.2"
+  },
+  {
+   "id": "M1",
+   "kind": "montage",
+   "day": 1,
+   "startFrame": 390,
+   "durationFrames": 140,
+   "srcFrame": 1320,
+   "focusKeys": [
+    [
+     0,
+     760
+    ],
+    [
+     140,
+     880
+    ]
+   ]
+  },
+  {
+   "id": "M2",
+   "kind": "montage",
+   "day": 2,
+   "startFrame": 520,
+   "durationFrames": 140,
+   "srcFrame": 2321,
+   "focusKeys": [
+    [
+     0,
+     900
+    ],
+    [
+     140,
+     1000
+    ]
+   ]
+  },
+  {
+   "id": "M3",
+   "kind": "montage",
+   "day": 3,
+   "startFrame": 650,
+   "durationFrames": 140,
+   "srcFrame": 3100,
+   "focusKeys": [
+    [
+     0,
+     1380
+    ],
+    [
+     140,
+     1450
+    ]
+   ]
+  },
+  {
+   "id": "M4",
+   "kind": "montage",
+   "day": 4,
+   "startFrame": 780,
+   "durationFrames": 140,
+   "srcFrame": 3640,
+   "focusKeys": [
+    [
+     0,
+     900
+    ],
+    [
+     90,
+     900
+    ],
+    [
+     140,
+     560
+    ]
+   ]
+  },
+  {
+   "id": "M5",
+   "kind": "montage",
+   "day": 5,
+   "startFrame": 910,
+   "durationFrames": 140,
+   "srcFrame": 4950,
+   "focusKeys": [
+    [
+     0,
+     1000
+    ],
+    [
+     140,
+     1150
+    ]
+   ]
+  },
+  {
+   "id": "M6",
+   "kind": "montage",
+   "day": 6,
+   "startFrame": 1040,
+   "durationFrames": 140,
+   "srcFrame": 5800,
+   "focusKeys": [
+    [
+     0,
+     820
+    ],
+    [
+     140,
+     1240
+    ]
+   ]
+  },
+  {
+   "id": "10.1",
+   "kind": "vo",
+   "beat": "10",
+   "speaker": "narrator",
+   "startFrame": 1170,
+   "durationFrames": 180,
+   "audio": "ep01/vo/10.1.wav",
+   "voStartFrame": 1170,
+   "voDurationSec": 5.665,
+   "src": "10.1"
+  },
+  {
+   "id": "10.2",
+   "kind": "vo",
+   "beat": "10",
+   "speaker": "pip",
+   "startFrame": 1350,
+   "durationFrames": 42,
+   "audio": "ep01/vo/10.2.wav",
+   "voStartFrame": 1350,
+   "voDurationSec": 1.063,
+   "src": "10.2"
+  },
+  {
+   "id": "10.3",
+   "kind": "vo",
+   "beat": "10",
+   "speaker": "narrator",
+   "startFrame": 1392,
+   "durationFrames": 73,
+   "audio": "ep01/vo/10.3.wav",
+   "voStartFrame": 1392,
+   "voDurationSec": 1.732,
+   "src": "10.3"
+  },
+  {
+   "id": "CARD",
+   "kind": "card",
+   "startFrame": 1455,
+   "durationFrames": 135
+  }
+ ],
+ "music": [
+  {
+   "file": "ep01/music/bed.mp3",
+   "startFrame": 0,
+   "durationFrames": 1485,
+   "volume": 0.12,
+   "duckUnderVo": true,
+   "fadeInFrames": 20,
+   "fadeOutFrames": 40
+  },
+  {
+   "file": "ep01/music/end-soft.mp3",
+   "startFrame": 1455,
+   "durationFrames": 135,
+   "volume": 0.1,
+   "duckUnderVo": false,
+   "fadeInFrames": 12,
+   "fadeOutFrames": 30
+  }
+ ],
+ "sfx": [
+  {
+   "file": "ep01/sfx/light-shimmer.wav",
+   "atFrame": 398,
+   "volume": 0.25,
+   "durationFrames": 60
+  },
+  {
+   "file": "ep01/sfx/paper-pop.wav",
+   "atFrame": 410,
+   "volume": 0.3,
+   "durationFrames": 20
+  },
+  {
+   "file": "ep01/sfx/paper-pop.wav",
+   "atFrame": 540,
+   "volume": 0.3,
+   "durationFrames": 20
+  },
+  {
+   "file": "ep01/sfx/paper-pop.wav",
+   "atFrame": 670,
+   "volume": 0.3,
+   "durationFrames": 20
+  },
+  {
+   "file": "ep01/sfx/paper-pop.wav",
+   "atFrame": 800,
+   "volume": 0.3,
+   "durationFrames": 20
+  },
+  {
+   "file": "ep01/sfx/paper-pop.wav",
+   "atFrame": 930,
+   "volume": 0.3,
+   "durationFrames": 20
+  },
+  {
+   "file": "ep01/sfx/paper-pop.wav",
+   "atFrame": 1060,
+   "volume": 0.3,
+   "durationFrames": 20
+  },
+  {
+   "file": "ep01/sfx/page-settle.wav",
+   "atFrame": 1461,
+   "volume": 0.3,
+   "durationFrames": 40
+  },
+  {
+   "file": "ep01/sfx/paper-pop.wav",
+   "atFrame": 1477,
+   "volume": 0.3,
+   "durationFrames": 20
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+PIP'S BIBLE STORIES - CHANNEL SETUP
+
+=== UPLOAD GUIDE ===
+YouTube (YouTube Studio › Customization › Branding):
+  - Picture: profile-youtube-800.png (Pip's face and scarf sit inside the circle crop)
+  - Banner image: banner-youtube-2560x1440.png (name, tagline and Pip sit in the center strip every device shows; the tree, ark and meadow fill out the desktop and TV views)
+YouTube (YouTube Studio › Customization › Basic info):
+  - Name: Pip's Bible Stories
+  - Description: see below
+YouTube (YouTube Studio › Settings › Channel › Advanced settings):
+  - Audience: "Yes, set this channel as made for kids"
+    (comments are turned off on made-for-kids videos, so the description has no "comment below" call)
+
+YouTube channel keywords (Studio › Settings › Channel › Basic info):
+bible stories for kids, kids bible stories, children's bible, bible stories, bedtime bible stories, preschool bible stories, sunday school, christian kids, faith for kids, bible for kids, paper animation, Pip the sparrow
+
+Playlists: each story arc gets its own playlist. First playlist:
+  - In the Beginning (the Creation story and the first stories of Genesis)
+    Playlist description: The very first Bible stories for kids, from the book of Genesis. See how God made the light, the sky, the land and seas, the sun, moon and stars, the fish, birds and animals, and people, and how it was all very good. Little Pip the sparrow asks the questions kids are wondering about, in a gentle paper world made for children aged about 4 to 8.
+    Playlist cover: playlist-in-the-beginning-1280x720.png (YouTube Studio › Content › Playlists › edit › thumbnail; the bottom-right corner is left as plain grass for YouTube's video-count overlay)
+
+
+=== YOUTUBE: CHANNEL DESCRIPTION ===
+Come and sit for a story.
+
+Pip's Bible Stories brings the stories of the Bible to children aged about 4 to 8. Each one is told by a warm grandmother storyteller in a hand-made world of layered paper, where the sun rises, the animals wander and the pages seem to come alive.
+
+Pip is a small, curious house sparrow in a red knitted scarf. He asks the questions young children are already thinking, like "Why did God make the stars?", and listens as the story answers.
+
+We tell the great stories from Genesis to Acts: Creation, Noah, Abraham, Joseph, Moses, David, Jonah, the birth of Jesus, His teaching and miracles, and the early church. Every episode stays faithful to Scripture, and the pace is gentle and calm, right for quiet time or bedtime.
+
+Jesus said that God cares for every sparrow. "You are of more value than many sparrows." (Matthew 10:31) That is the heart of this channel: you matter to God.
+
+New stories are added regularly, so come back soon for the next one.

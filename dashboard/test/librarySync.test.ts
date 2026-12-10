@@ -10,10 +10,10 @@ function lib(youtube: boolean): Library {
     id: ID, niche: 'still-unsolved', season: 's1', number: 1, title: 'The Mary Celeste', folder: null, files: [],
     video: { name: 'a.mp4', sizeBytes: 1, mtimeMs: 0, durationSec: 59 }, otherVideos: [], copy: null, copyFile: null,
     scriptFile: null, thumbnail: null, status: 'delivered', uploaded: { youtube, facebook: false }, manifest: null,
-    renderable: false, ledgerNote: null, loudness: null,
+    renderable: false, ledgerNote: null, loudness: null, plan: [], uploadedShorts: {}, shorts: [], playlist: null,
   } as Episode;
   return {
-    niches: [{ slug: 'still-unsolved', name: 'Still Unsolved', channel: 'C', tagline: 't', glyph: 'g', defaultSeason: 's1', seasons: [{ key: 's1', label: 'Season 1', episodes: [ep] }] }],
+    niches: [{ slug: 'still-unsolved', name: 'Still Unsolved', channel: 'C', tagline: 't', glyph: 'g', platforms: ['youtube', 'facebook'], scheduled: false, playlists: [], defaultSeason: 's1', seasons: [{ key: 's1', label: 'Season 1', episodes: [ep] }] }],
     warnings: [],
     generatedAt: new Date(0).toISOString(),
   };

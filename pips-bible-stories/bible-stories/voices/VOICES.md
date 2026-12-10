@@ -1,0 +1,44 @@
+# Kids Bible: voice auditions (model: eleven_v4, mp3_44100_128)
+
+> **CAST (picked 2026-12-10):** Narrator = **Maria Moody** (`wGcFBfKz5yUQqhqr0mVy`). Pip = **Teddy Twinkle** (`XjGYkUkzth8BPs29fmcV`). Both are shared-library voices used by ID. Final Ep01 settings are recorded in the section below.
+
+
+I haven't listened to any of these, so please audition them yourself. Every file came back from the API with HTTP 200 and has a sensible length (checked with ffprobe): narrator lines run 15.8 to 18.2s, Pip lines 8.9 to 9.8s, tag lines 2.3 to 3.0s.
+
+- Candidates: `candidates/narrator-<direction>-<n>-<name>.mp3`, `candidates/pip-<n>-<name>.mp3`
+- Tag line ("Good question, Pip. Let's find out.") for each narrator: `candidates/tag-<direction>-<n>-<name>.mp3`
+- Demo scenes (narrator line, 0.4s gap, Pip, 0.4s gap, narrator tag): `demo-grandmother.mp3`, `demo-grandfather.mp3`, `demo-young-parent.mp3`. Each one pairs that direction's recommended narrator with Pip #1 (Teddy Twinkle).
+- Regenerate: `python3 scripts/gen.py [file-substring]`. Rebuild a demo: `scripts/demo.sh <direction> <n-slug> <pip-file>`. The full candidate data is in `scripts/cands.json`.
+
+None of the account's premade voices is an older woman, and very few are child or cartoon voices, so every candidate comes from the ElevenLabs shared library. Their voice IDs work directly in the TTS API without adding them to the account's library. The only premade storyteller that fits is **George** (`JBFqnCBsd6RMkjVDRZzb`, "Warm, Captivating Storyteller", British, middle-aged). He would be a strong grandfather pick, but I left him out because another channel already uses him. **Bill** (`pqHfZKP75CvOlQylNhV4`, old American, "Friendly and comforting voice ready to narrate your stories") is a premade backup, but the Fern channel already auditioned him.
+
+| Role | Direction | # | Voice | voice_id | ElevenLabs description | Settings | Pick |
+|---|---|---|---|---|---|---|---|
+| Narrator | grandmother | 1 | Maria Moody | `wGcFBfKz5yUQqhqr0mVy` | Grandmotherly Storykeeper. Old American female, calm, narrative_story. "patience in the pauses" | N | **Recommended**: described outright as a grandmotherly storyteller, calm pace |
+| Narrator | grandmother | 2 | Grandma Rachel | `0rEo3eAjssGDUCXHYENf` | Wise Southern Senior. Friendly grandma who tells tall tales, US Southern | N | |
+| Narrator | grandmother | 3 | Beatrice | `kkPJzQOWz2Oz9cUaEaQd` | Mature, Gentle and Engaging. Old British female, warm rich tone, calm steady pace | N | |
+| Narrator | grandfather | 1 | Michael Moody | `PerZoH0r6nxBZXCoIPpv` | Grandfatherly, warm. Old American male, "like coming home to grandpa's house" | N | **Recommended**: grandfatherly and warm, and not overused |
+| Narrator | grandfather | 2 | Spuds Oxley | `NOpBlnGInO9m6vDvFkFC` | Grandpa. Friendly Southern grandpa, tall tales, warm, gentle. Very widely used (about 3.1M clones), so it may sound familiar | N | |
+| Narrator | grandfather | 3 | Oliver | `L1aJrPa7pLJEyYlh3Ilq` | Clean, British and Steady. Mature, warm and kind, with a hint of whimsical humor | N | |
+| Narrator | young-parent | 1 | Clara | `2OEeJcYw2f3bWMzzjVMU` | Children's Storyteller. American female, warm, enchanting, pleasant | N | **Recommended**: built for children's stories, warm and friendly |
+| Narrator | young-parent | 2 | Jon | `JYUzXNeyCPmymMkfcicu` | Children's Storyteller. Warm American male for kids' and bedtime stories, calm | N | |
+| Narrator | young-parent | 3 | Anna | `Cx2PEJFdr8frSuUVB6yZ` | Children's Book Narrator. Young Midwestern American female, upbeat, elementary-teacher feel | N | |
+| Pip | - | 1 | Teddy Twinkle | `XjGYkUkzth8BPs29fmcV` | Cute Cartoon. Sweet, playful, adorable little cartoon boy who is kind and cheerful | P | **Recommended**: cute little-kid cartoon character that should not be shrill |
+| Pip | - | 2 | Lily (cute) | `Pt5YrLNyu6d2s3s4CVMg` | Soft, Cute and Sweet. Young American female with a soft, cute tone, for animated characters | P | |
+| Pip | - | 3 | Sarah (neutral) | `emSmWzY0c0xtx5IFMCVv` | Fun, Open-minded and Youthful. Young, gender-neutral, believable, characters and animation | P | Alternate if you want Pip to be gender-neutral |
+| Pip | - | 4 | Riley | `Cq8gMra8w0trADKyB4Hi` | Soft-Spoken and Curious. Energetic, expressive animated voice for children's content | P | |
+| Pip | - | 5 | Cherry Twinkle | `XJ2fW4ybq7HouelYYGcL` | Bubbly and Sweet. Bright, bubbly animated voice for kids. May skew high or squeaky | P | |
+
+Settings:
+- **N** (narrator): stability 0.55, similarity 0.8, style 0.25, speed 0.92, speaker boost on.
+- **P** (Pip): stability 0.3, similarity 0.75, style 0.6, speed 1.05, speaker boost on.
+
+No settings were tuned per voice, because I can't judge by ear.
+
+
+## Final Ep01 settings (Task 3, 2026-12-10)
+
+Used by `episodes/ep01-in-the-beginning/scripts/gen_audio.py`, model `eleven_v4`, `/with-timestamps`, mp3_44100_128, then trimmed and normalised to -16 LUFS / -1.5 dBTP. I could not listen, so nothing was tuned by ear; the audition defaults were kept.
+- Narrator, Maria Moody: stability 0.55, similarity 0.8, style 0.25, speed 0.92, speaker boost on. Measured pace about 2.5 words/s.
+- Pip, Teddy Twinkle: stability 0.3, similarity 0.75, style 0.6, speed 1.05, speaker boost on.
+- Pip line 1.4 only ("It's so dark... What's going to happen?", must sound hushed and curious): stability 0.5, style 0.35, speed 0.95, seed 7. Needs a listen; redo with `python3 gen_audio.py vo --redo 1.4` after editing `LINE_SETTINGS`/`LINE_SEED`.

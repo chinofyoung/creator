@@ -1,3 +1,5 @@
+import type { ShortKind } from '../types';
+
 export type SeasonKey = `s${number}` | 'longform';
 
 export function parseSeasonFolder(name: string): number | 'longform' | null {
@@ -28,4 +30,21 @@ export function parseEpisodeId(id: string): { niche: string; season: number | 'l
   if (!m) return null;
   const season = m[2] === 'longform' ? 'longform' : Number(m[2].slice(1));
   return { niche: m[1], season, number: Number(m[3]) };
+}
+
+/** Render job id: the episode id for the episode itself, `<episode id>#<kind>` for one of its Shorts. */
+export function jobId(episode: string, short?: ShortKind | null): string {
+  return short ? `${episode}#${short}` : episode;
+}
+
+/** Parses an episode or Short job id; null for anything else (unknown kinds included). */
+export function parseJobId(
+  id: string,
+): { episodeId: string; niche: string; season: number | 'longform'; number: number; short: ShortKind | null } | null {
+  if (typeof id !== 'string') return null;
+  const m = /^([^#]+)(?:#(short[123]))?$/.exec(id);
+  if (!m) return null;
+  const p = parseEpisodeId(m[1]);
+  if (!p) return null;
+  return { episodeId: m[1], ...p, short: (m[2] as ShortKind | undefined) ?? null };
 }

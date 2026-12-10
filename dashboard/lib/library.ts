@@ -1,13 +1,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { isRenderable, loadManifest } from './manifest';
+import { isRenderable, loadManifest, shortManifestEntry } from './manifest';
 import { latestLedgerNote } from './parse/ledger';
-import { episodeId, seasonKey } from './parse/names';
+import { episodeId, jobId, seasonKey } from './parse/names';
 import { parsePostCopy } from './parse/postCopy';
 import { toAbs } from './paths';
 import { probeDuration } from './probe';
 import { renderOverlay } from './render/queue';
 import { scanNiche, type ScannedEpisode } from './scan';
+import { isShortKind, isSlotKind, nichePlatforms, nicheSlotKinds, normalizeIso, planNiche, slotLabel } from './schedule';
 import { readStatus } from './statusStore';
 import type {
   Ctx,
@@ -17,8 +18,14 @@ import type {
   ManifestEntry,
   NicheConfig,
   NicheView,
+  PlaylistView,
   RenderOverlay,
   SeasonView,
+  ShortInfo,
+  ShortKind,
+  ShortStatus,
+  SlotKind,
+  StatusEntry,
   StatusFile,
 } from './types';
 
@@ -29,12 +36,78 @@ export function deriveStatus(i: {
   manifest: boolean;
   renderable: boolean;
   overlay?: 'queued' | 'running';
+  /** Marked uploaded on every platform of its niche: still delivered after the local MP4 is cleaned up. */
+  uploadedAll?: boolean;
 }): EpisodeStatus {
   if (i.overlay === 'queued') return 'queued';
   if (i.overlay === 'running') return 'rendering';
-  if (i.hasVideo) return 'delivered';
+  if (i.hasVideo || i.uploadedAll) return 'delivered';
   if (i.manifest && i.renderable) return 'ready';
   return 'in-production';
+}
+
+/** A Short's status: as an episode's, with `not-built` while the manifest has no entry for it. */
+export function deriveShortStatus(i: {
+  entry: boolean;
+  renderable: boolean;
+  hasVideo: boolean;
+  overlay?: 'queued' | 'running';
+  /** Marked uploaded: still delivered after the local MP4 is cleaned up. */
+  uploaded?: boolean;
+}): ShortStatus {
+  const s = deriveStatus({ hasVideo: i.hasVideo, manifest: i.entry, renderable: i.renderable, overlay: i.overlay, uploadedAll: i.uploaded });
+  return s === 'in-production' && !i.entry ? 'not-built' : s;
+}
+
+async function isNonEmptyFile(abs: string): Promise<boolean> {
+  try {
+    const st = await fs.stat(abs);
+    return st.isFile() && st.size > 0;
+  } catch {
+    return false;
+  }
+}
+
+/** One row per Short slot of the niche's cadence. */
+async function buildShorts(
+  ctx: Ctx,
+  niche: NicheConfig,
+  id: string,
+  entry: ManifestEntry | undefined,
+  overlay: RenderOverlay,
+  uploadedShorts: Partial<Record<ShortKind, boolean>>,
+  warnings: string[],
+  copy: Episode['copy'] = null,
+): Promise<ShortInfo[]> {
+  const kinds = nicheSlotKinds(niche).filter(isShortKind);
+  return Promise.all(
+    kinds.map(async (kind): Promise<ShortInfo> => {
+      const jid = jobId(id, kind);
+      const spec = entry?.shorts?.find((s) => s.kind === kind);
+      let renderable = false;
+      let hasVideo = false;
+      if (entry && spec) {
+        try {
+          renderable = await isRenderable(ctx, niche, shortManifestEntry(entry, spec));
+        } catch (err) {
+          warnings.push(`${jid}: could not check renderability (${(err as Error).message})`);
+        }
+        hasVideo = await isNonEmptyFile(path.join(toAbs(ctx, entry.deliveredFolder), spec.deliveredFile));
+      }
+      const ov = overlay[jid];
+      return {
+        kind,
+        label: slotLabel(kind, niche.schedule),
+        jobId: jid,
+        status: deriveShortStatus({ entry: !!spec, renderable, hasVideo, overlay: ov?.state, uploaded: uploadedShorts[kind] === true }),
+        renderable,
+        deliveredFile: spec?.deliveredFile ?? null,
+        hasVideo,
+        loudness: ov?.done ?? null,
+        ...(copy?.ok && copy.shorts?.[kind] ? { copy: copy.shorts[kind] } : {}),
+      };
+    }),
+  );
 }
 
 async function readText(abs: string): Promise<string | null> {
@@ -66,15 +139,18 @@ async function buildEpisode(
       warnings.push(`${id}: could not check renderability (${(err as Error).message})`);
     }
   }
+  // Delivered Shorts share the episode's folder: they are never the episode's video, nor "other videos".
+  const shortFiles = new Set((entry?.shorts ?? []).map((s) => s.deliveredFile));
+  const videos = (scanned?.videos ?? []).filter((v) => !shortFiles.has(v.name));
   let video: Episode['video'] = null;
-  if (scanned?.video) {
+  if (scanned && videos[0]) {
     let durationSec: number | null = null;
     try {
-      durationSec = await probe(path.join(scanned.folderAbs, scanned.video.name));
+      durationSec = await probe(path.join(scanned.folderAbs, videos[0].name));
     } catch (err) {
       warnings.push(`${id}: could not read video duration (${(err as Error).message})`);
     }
-    video = { ...scanned.video, durationSec };
+    video = { ...videos[0], durationSec };
   }
   let copy: Episode['copy'] = null;
   if (scanned?.copyFile) {
@@ -91,7 +167,11 @@ async function buildEpisode(
     if (t !== null) ledgerNote = latestLedgerNote(t);
   }
   const ov = overlay[id];
-  const st = status[id];
+  const st = statusEntry(status, id);
+  const uploaded = { youtube: st?.youtube === true, facebook: st?.facebook === true };
+  const uploadedAll = nichePlatforms(niche).every((p) => uploaded[p]);
+  const uploadedShorts = shortFlags(st);
+  const shorts = await buildShorts(ctx, niche, id, entry, overlay, uploadedShorts, warnings, copy);
   return {
     id,
     niche: niche.slug,
@@ -101,19 +181,50 @@ async function buildEpisode(
     folder: scanned?.folder ?? null,
     files: scanned?.files ?? [],
     video,
-    otherVideos: scanned?.otherVideos ?? [],
+    otherVideos: videos.slice(1).map((v) => v.name),
     copy,
     copyFile: scanned?.copyFile ?? null,
     scriptFile: scanned?.scriptFile ?? null,
     thumbnail: scanned?.thumbnail ?? null,
-    // Delivered comes only from a playable MP4 in the delivered folder, never from a ledger flag.
-    status: deriveStatus({ hasVideo: video !== null, manifest: !!entry, renderable, overlay: ov?.state }),
-    uploaded: { youtube: st?.youtube === true, facebook: st?.facebook === true },
+    // Delivered comes from a playable MP4 in the delivered folder (or, once that file is cleaned up, from
+    // being marked uploaded on all the niche's platforms), never from a ledger flag.
+    status: deriveStatus({ hasVideo: video !== null, manifest: !!entry, renderable, overlay: ov?.state, uploadedAll }),
+    uploaded,
     manifest: entry ?? null,
     renderable,
     ledgerNote,
     loudness: ov?.done ?? null,
+    plan: [],
+    uploadedShorts,
+    shorts,
+    playlist: playlistOf(niche, entry),
   };
+}
+
+function statusEntry(status: StatusFile, id: string): Partial<StatusEntry> | undefined {
+  if (!Object.prototype.hasOwnProperty.call(status, id)) return undefined;
+  const v = status[id] as unknown;
+  return v && typeof v === 'object' && !Array.isArray(v) ? (v as Partial<StatusEntry>) : undefined;
+}
+
+/** Saved slots from status.json; hand-edited junk (unknown kinds, bad times) is dropped. */
+function savedSchedule(st: Partial<StatusEntry> | undefined): Partial<Record<SlotKind, string>> {
+  const out: Partial<Record<SlotKind, string>> = {};
+  const raw = st?.schedule as unknown;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (const [k, v] of Object.entries(raw)) {
+    const iso = normalizeIso(v);
+    if (isSlotKind(k) && iso) out[k] = iso;
+  }
+  return out;
+}
+
+function shortFlags(st: Partial<StatusEntry> | undefined): Partial<Record<ShortKind, boolean>> {
+  const out: Partial<Record<ShortKind, boolean>> = {};
+  const raw = st?.uploadedShorts as unknown;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (const [k, v] of Object.entries(raw)) if (isShortKind(k) && typeof v === 'boolean') out[k] = v;
+  return out;
 }
 
 function fallbackEpisode(
@@ -143,6 +254,10 @@ function fallbackEpisode(
     renderable: false,
     ledgerNote: null,
     loudness: null,
+    plan: [],
+    uploadedShorts: {},
+    shorts: [],
+    playlist: playlistOf(niche, entry),
   };
 }
 
@@ -160,6 +275,28 @@ function limiter(n: number) {
       waiting.shift()?.();
     }
   };
+}
+
+/** The niche playlist an entry points at; an unknown id (already warned about by the manifest) is none. */
+function playlistOf(niche: NicheConfig, entry: ManifestEntry | undefined): Episode['playlist'] {
+  const p = entry?.playlist ? (niche.playlists ?? []).find((x) => x.id === entry.playlist) : undefined;
+  return p ? { id: p.id, name: p.name } : null;
+}
+
+async function playlistViews(ctx: Ctx, niche: NicheConfig, episodes: Episode[]): Promise<PlaylistView[]> {
+  return Promise.all(
+    (niche.playlists ?? []).map(async (p) => {
+      let hasCover = false;
+      if (p.cover) {
+        try {
+          hasCover = (await fs.stat(toAbs(ctx, p.cover))).isFile();
+        } catch {
+          hasCover = false;
+        }
+      }
+      return { id: p.id, name: p.name, description: p.description, hasCover, episodeCount: episodes.filter((e) => e.playlist?.id === p.id).length };
+    }),
+  );
 }
 
 async function buildNiche(
@@ -209,6 +346,15 @@ async function buildNiche(
     views.push({ key: seasonKey(season), label: season === 'longform' ? 'Longform' : `Season ${season}`, episodes });
   }
 
+  // Upload plan across the whole niche, in release order (seasons as listed, then episode number).
+  const flat = views.flatMap((v) => v.episodes);
+  const plans = planNiche({
+    schedule: niche.schedule,
+    platforms: nichePlatforms(niche),
+    episodes: flat.map((e) => ({ id: e.id, uploaded: e.uploaded, uploadedShorts: e.uploadedShorts, schedule: savedSchedule(statusEntry(status, e.id)) })),
+  });
+  for (const e of flat) e.plan = plans.get(e.id) ?? [];
+
   const numbered = views.filter((s) => s.key !== 'longform' && s.episodes.length > 0);
   const longform = views.find((s) => s.key === 'longform' && s.episodes.length > 0);
   const defaultSeason = numbered.length ? numbered[numbered.length - 1].key : longform ? longform.key : null;
@@ -219,7 +365,10 @@ async function buildNiche(
     channel: niche.channel,
     tagline: niche.tagline,
     glyph: niche.glyph,
+    platforms: nichePlatforms(niche),
+    scheduled: !!niche.schedule,
     seasons: views,
+    playlists: await playlistViews(ctx, niche, flat),
     defaultSeason,
   };
 }
@@ -259,7 +408,7 @@ export async function buildLibrary(
       niches.push(await buildNiche(ctx, niche, status, overlay, probe, warnings));
     } catch (err) {
       warnings.push(`${niche.slug}: niche could not be loaded (${(err as Error).message})`);
-      niches.push({ slug: niche.slug, name: niche.name, channel: niche.channel, tagline: niche.tagline, glyph: niche.glyph, seasons: [], defaultSeason: null });
+      niches.push({ slug: niche.slug, name: niche.name, channel: niche.channel, tagline: niche.tagline, glyph: niche.glyph, platforms: nichePlatforms(niche), scheduled: !!niche.schedule, seasons: [], playlists: [], defaultSeason: null });
     }
   }
   return { niches, warnings, generatedAt: new Date().toISOString() };

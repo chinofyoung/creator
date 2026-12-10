@@ -1,0 +1,24 @@
+{
+  "name": "bible-stories",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pip's Bible Stories: paper diorama Bible stories for kids",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "still:placeholder": "remotion still src/index.ts Placeholder ../../docs/screenshots/ep01-placeholder.png",
+    "stills:ep01": "node scripts/render_beat_stills.mjs ep01"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "5.9.3"
+  }
+}

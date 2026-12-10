@@ -71,7 +71,7 @@ test('contentRoots maps each niche contentFolder to an absolute path', () => {
 test('getCtx is memoized and carries the default config', () => {
   const a = getCtx();
   expect(getCtx()).toBe(a);
-  expect(a.config.niches.map((n) => n.slug)).toEqual(['still-unsolved', 'weird-history', 'fern']);
+  expect(a.config.niches.map((n) => n.slug)).toEqual(['still-unsolved', 'weird-history', 'fern', 'bible-stories']);
   expect(path.isAbsolute(a.root)).toBe(true);
 });
 

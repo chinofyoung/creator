@@ -3,7 +3,7 @@ import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { parseEpisodeId } from '../parse/names';
+import { parseJobId } from '../parse/names';
 import type { RenderOverlay } from '../types';
 import { isAlive, killTree } from './proc';
 import {
@@ -110,7 +110,7 @@ export async function withQueueLock<T>(root: string, fn: () => Promise<T>): Prom
 function validItem(x: unknown): x is QueueItem {
   if (!x || typeof x !== 'object') return false;
   const i = x as Record<string, unknown>;
-  return typeof i.id === 'string' && parseEpisodeId(i.id) !== null && typeof i.enqueuedAt === 'string' &&
+  return typeof i.id === 'string' && parseJobId(i.id) !== null && typeof i.enqueuedAt === 'string' &&
     typeof i.overwrite === 'boolean' && (i.state === 'queued' || i.state === 'running');
 }
 
@@ -129,7 +129,7 @@ export async function readQueue(root: string): Promise<QueueFile> {
 const writeQueue = (root: string, q: QueueFile) => writeJsonAtomic(queueFile(root), q);
 
 export async function enqueue(root: string, id: string, o: { overwrite: boolean }): Promise<{ position: number; already: boolean }> {
-  if (!parseEpisodeId(id)) throw new Error(`Invalid episode id: ${JSON.stringify(id)}`);
+  if (!parseJobId(id)) throw new Error(`Invalid episode id: ${JSON.stringify(id)}`);
   return withQueueLock(root, async () => {
     const q = await readQueue(root);
     const i = q.items.findIndex((x) => x.id === id);

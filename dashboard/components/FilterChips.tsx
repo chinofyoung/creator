@@ -1,6 +1,7 @@
 'use client';
 
-import { FILTERS, type Filter } from '@/lib/view';
+import type { Platform } from '@/lib/types';
+import { filtersFor, type Filter } from '@/lib/view';
 
 export function FilterChips(props: {
   filter: Filter;
@@ -8,8 +9,9 @@ export function FilterChips(props: {
   search: string;
   onSearch: (q: string) => void;
   counts: Record<Filter, number>;
+  platforms: Platform[];
 }) {
-  const { filter, onFilter, search, onSearch, counts } = props;
+  const { filter, onFilter, search, onSearch, counts, platforms } = props;
   return (
     <div className="toolbar">
       <input
@@ -20,7 +22,7 @@ export function FilterChips(props: {
         onChange={(e) => onSearch(e.target.value)}
       />
       <div role="group" aria-label="Filter episodes" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        {FILTERS.map((f) => (
+        {filtersFor(platforms).map((f) => (
           <button
             key={f.key}
             type="button"

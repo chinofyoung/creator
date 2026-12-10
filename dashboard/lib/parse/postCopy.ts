@@ -1,3 +1,10 @@
+/** Title and description of one Short, from its `=== YOUTUBE SHORTS: SHORT N ===` section. */
+export interface ShortCopy {
+  title: string;
+  description: string;
+}
+export type ShortCopyMap = Partial<Record<'short1' | 'short2' | 'short3', ShortCopy>>;
+
 export type ParsedCopy =
   | {
       ok: true;
@@ -6,26 +13,62 @@ export type ParsedCopy =
       facebookText: string | null;
       alternateTitles: string[];
       tags: string | null;
+      /** Per-Short copy; absent when the file has no `SHORT N` sections. */
+      shorts?: ShortCopyMap;
       raw: string;
     }
   | { ok: false; raw: string };
 
 const HEADER = /^=+\s*(YOUTUBE|FACEBOOK)\b[^=]*=+\s*$/i;
-const YT_LABELS = new Set(['tags:', 'title:', 'alternate titles:']);
+// A numbered Short section: `=== YOUTUBE SHORTS: SHORT 2 ===`. (Unnumbered `=== YOUTUBE SHORTS ===` is the
+// episode-level header used by Shorts-only niches and still counts as the YouTube section.)
+const SHORT_HEADER = /^=+\s*YOUTUBE\s+SHORTS?\s*:\s*SHORT\s*(\d+)\s*=+\s*$/i;
+const YT_LABELS = new Set(['title:', 'alternate titles:']);
+/** `Tags:` or `Tags (14):`. */
+const isTagsLabel = (l: string) => /^tags(\s*\(\d+\))?:$/i.test(l.trim());
+const isYtLabel = (l: string) => YT_LABELS.has(l.trim().toLowerCase()) || isTagsLabel(l);
 
-function sections(lines: string[]): { yt: string[] | null; fb: string[] | null } {
+function sections(lines: string[]): { yt: string[] | null; fb: string[] | null; shorts: Map<number, string[]> } {
   const out: { yt: string[] | null; fb: string[] | null } = { yt: null, fb: null };
-  let cur: 'yt' | 'fb' | null = null;
+  const shorts = new Map<number, string[]>();
+  let cur: 'yt' | 'fb' | number | null = null;
   for (const line of lines) {
+    const sm = SHORT_HEADER.exec(line.trim());
+    if (sm) {
+      cur = Number(sm[1]);
+      if (!shorts.has(cur)) shorts.set(cur, []);
+      continue;
+    }
     const m = HEADER.exec(line.trim());
     if (m) {
       cur = m[1].toUpperCase() === 'YOUTUBE' ? 'yt' : 'fb';
       if (!out[cur]) out[cur] = [];
       continue;
     }
-    if (cur) out[cur]!.push(line);
+    if (typeof cur === 'number') shorts.get(cur)!.push(line);
+    else if (cur) out[cur]!.push(line);
   }
-  return out;
+  return { ...out, shorts };
+}
+
+/** `Title:` (inline or on the next lines) and `Description:` (to the end of the section) of one Short. */
+function parseShortSection(sec: string[]): ShortCopy | null {
+  const ti = sec.findIndex((l) => /^title:/i.test(l.trim()));
+  if (ti < 0) return null;
+  let title = sec[ti].trim().slice('title:'.length).trim();
+  if (!title) {
+    const parts: string[] = [];
+    for (let i = ti + 1; i < sec.length && sec[i].trim() !== ''; i++) parts.push(sec[i].trim());
+    title = parts.join(' ');
+  }
+  if (!title) return null;
+  const di = sec.findIndex((l, i) => i > ti && /^description:/i.test(l.trim()));
+  let description = '';
+  if (di >= 0) {
+    const first = sec[di].trim().slice('description:'.length).trim();
+    description = [...(first ? [first] : []), ...sec.slice(di + 1)].join('\n').trim();
+  }
+  return { title, description };
 }
 
 function findLabel(lines: string[], label: string, from = 0): number {
@@ -44,7 +87,7 @@ function isHashtagLine(line: string): boolean {
 export function parsePostCopy(text: string): ParsedCopy {
   const raw = text;
   const lines = text.replace(/^﻿/, '').replace(/\r\n/g, '\n').split('\n');
-  const { yt, fb } = sections(lines);
+  const { yt, fb, shorts: shortSecs } = sections(lines);
   if (!yt) return { ok: false, raw };
 
   // Title
@@ -71,7 +114,7 @@ export function parsePostCopy(text: string): ParsedCopy {
         if (alternateTitles.length) break;
         continue;
       }
-      if (YT_LABELS.has(t.toLowerCase()) || /^description:/i.test(t)) break;
+      if (isYtLabel(t) || /^description:/i.test(t)) break;
       alternateTitles.push(t.replace(/^\d+[.)]\s+/, ''));
     }
   }
@@ -83,7 +126,7 @@ export function parsePostCopy(text: string): ParsedCopy {
     const first = yt[di].trim().slice('description:'.length).trim();
     const body: string[] = first ? [first] : [];
     for (let i = di + 1; i < yt.length; i++) {
-      if (YT_LABELS.has(yt[i].trim().toLowerCase())) break;
+      if (isYtLabel(yt[i])) break;
       body.push(yt[i]);
     }
     youtubeDescription = body.join('\n').trim();
@@ -91,7 +134,7 @@ export function parsePostCopy(text: string): ParsedCopy {
 
   // Tags
   let tags: string | null = null;
-  const gi = yt.findIndex((l) => l.trim().toLowerCase() === 'tags:');
+  const gi = yt.findIndex((l) => isTagsLabel(l));
   if (gi >= 0) {
     const t: string[] = [];
     for (let i = gi + 1; i < yt.length; i++) if (yt[i].trim() !== '') t.push(yt[i].trim());
@@ -116,5 +159,20 @@ export function parsePostCopy(text: string): ParsedCopy {
     facebookText = out || null;
   }
 
-  return { ok: true, youtubeTitle, youtubeDescription, facebookText, alternateTitles, tags, raw };
+  const shorts: ShortCopyMap = {};
+  for (const [n, sec] of shortSecs) {
+    if (n < 1 || n > 3) continue;
+    const c = parseShortSection(sec);
+    if (c) shorts[`short${n}` as keyof ShortCopyMap] = c;
+  }
+  return {
+    ok: true,
+    youtubeTitle,
+    youtubeDescription,
+    facebookText,
+    alternateTitles,
+    tags,
+    ...(Object.keys(shorts).length ? { shorts } : {}),
+    raw,
+  };
 }

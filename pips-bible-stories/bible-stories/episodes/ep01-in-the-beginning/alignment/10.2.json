@@ -1,0 +1,127 @@
+{
+ "id": "10.2",
+ "speaker": "pip",
+ "tts": "…Including me?",
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.75,
+  "style": 0.6,
+  "use_speaker_boost": true,
+  "speed": 1.05
+ },
+ "seed": null,
+ "note": "Times are seconds. raw* = in the untrimmed TTS mp3; words[] are shifted by trimOffsetSec to match public/ep01/vo/<ID>.wav (leading silence trimmed).",
+ "trimOffsetSec": 0.069,
+ "words": [
+  {
+   "word": "…Including",
+   "start": -0.069,
+   "end": 0.571
+  },
+  {
+   "word": "me?",
+   "start": 0.651,
+   "end": 1.291
+  }
+ ],
+ "rawAlignment": {
+  "characters": [
+   "…",
+   "I",
+   "n",
+   "c",
+   "l",
+   "u",
+   "d",
+   "i",
+   "n",
+   "g",
+   " ",
+   "m",
+   "e",
+   "?"
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.08,
+   0.142,
+   0.204,
+   0.267,
+   0.329,
+   0.391,
+   0.453,
+   0.516,
+   0.578,
+   0.64,
+   0.72,
+   0.88,
+   1.04
+  ],
+  "character_end_times_seconds": [
+   0.08,
+   0.142,
+   0.204,
+   0.267,
+   0.329,
+   0.391,
+   0.453,
+   0.516,
+   0.578,
+   0.64,
+   0.72,
+   0.88,
+   1.04,
+   1.36
+  ]
+ },
+ "rawNormalizedAlignment": {
+  "characters": [
+   "…",
+   "I",
+   "n",
+   "c",
+   "l",
+   "u",
+   "d",
+   "i",
+   "n",
+   "g",
+   " ",
+   "m",
+   "e",
+   "?"
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.08,
+   0.142,
+   0.204,
+   0.267,
+   0.329,
+   0.391,
+   0.453,
+   0.516,
+   0.578,
+   0.64,
+   0.72,
+   0.88,
+   1.04
+  ],
+  "character_end_times_seconds": [
+   0.08,
+   0.142,
+   0.204,
+   0.267,
+   0.329,
+   0.391,
+   0.453,
+   0.516,
+   0.578,
+   0.64,
+   0.72,
+   0.88,
+   1.04,
+   1.36
+  ]
+ }
+}

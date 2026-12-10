@@ -4,7 +4,8 @@ import type { Episode, NicheView, SeasonKey } from '../lib/types';
 import {
   epLabel, filterEpisodes, formatCount, formatDuration, formatEta, formatLoudness, formatMB, newlyDone, panelJobs,
   pollInterval, queueSignature, queueSummary, renderPct, searchEpisodes, seasonStats, sidebarSummary, stepTrail,
-  uploadedOn, type RenderRow,
+  uploadedOn, cardKind, isDelivered, filtersFor, statCells, copyEntries, shortCopyEntries, FILTERS, type RenderRow,
+  episodeControlsLayout, episodeRenderLabel, shortPreviewFile, slotChip, fileLineStatus,
 } from '../lib/view';
 
 function ep(over: Partial<Episode> & { number: number }): Episode {
@@ -27,6 +28,10 @@ function ep(over: Partial<Episode> & { number: number }): Episode {
     renderable: false,
     ledgerNote: null,
     loudness: null,
+    plan: [],
+    uploadedShorts: {},
+    shorts: [],
+    playlist: null,
     ...over,
   };
 }
@@ -34,7 +39,7 @@ const video = { name: 'a.mp4', sizeBytes: 74_000_000, mtimeMs: 0, durationSec: 5
 
 function nicheWith(counts: Record<string, number>): NicheView {
   return {
-    slug: 'x', name: 'X', channel: 'C', tagline: 't', glyph: 'g', defaultSeason: null,
+    slug: 'x', name: 'X', channel: 'C', tagline: 't', glyph: 'g', platforms: ['youtube', 'facebook'], scheduled: false, playlists: [], defaultSeason: null,
     seasons: Object.entries(counts).map(([key, n]) => ({
       key: key as SeasonKey, label: key, episodes: Array.from({ length: n }, (_, i) => ep({ number: i + 1 })),
     })),
@@ -205,5 +210,105 @@ describe('view helpers', () => {
     expect(newlyDone(before, after)).toEqual(['still-unsolved/s1/02']);
     expect(newlyDone(after, after)).toEqual([]);
     expect(queueSignature(renders({ queue: [{ id: 'a/s1/01', enqueuedAt: '', overwrite: false, state: 'queued' }] }))).toBe('a/s1/01:queued');
+  });
+});
+
+describe('cardKind (local file cleaned up after upload)', () => {
+  test('kinds', () => {
+    expect(cardKind(ep({ number: 1, video, status: 'delivered' }))).toBe('delivered');
+    // delivered status with no MP4 = uploaded everywhere, local file cleaned up: no render button
+    const cleaned = ep({ number: 2, status: 'delivered', uploaded: { youtube: true, facebook: true }, manifest: {} as never, renderable: true });
+    expect(cardKind(cleaned)).toBe('cleaned');
+    expect(isDelivered(cleaned)).toBe(true);
+    expect(cardKind(ep({ number: 3, status: 'ready', manifest: {} as never, renderable: true }))).toBe('ready');
+    expect(cardKind(ep({ number: 4 }))).toBe('prod');
+    expect(seasonStats([cleaned, ep({ number: 5, video, status: 'delivered' })], null)).toMatchObject({ delivered: 2, youtube: 1, facebook: 1 });
+  });
+});
+
+describe('episode controls placement', () => {
+  const slot = (kind: 'episode' | 'short1') => ({ kind, label: kind, at: null, source: null, platforms: ['youtube' as const], uploaded: false });
+  test('inline on the Episode plan row only for scheduled niches', () => {
+    expect(episodeControlsLayout(true, ep({ number: 1, plan: [slot('episode'), slot('short1')] }))).toBe('inline');
+    expect(episodeControlsLayout(true, ep({ number: 1, plan: [slot('episode')] }))).toBe('inline');
+    // unscheduled niches keep the side column, even though their plan has an (unscheduled) Episode row
+    expect(episodeControlsLayout(false, ep({ number: 1, plan: [slot('episode')] }))).toBe('side');
+    // no Episode row to carry the controls: fall back to the side column
+    expect(episodeControlsLayout(true, ep({ number: 1, plan: [] }))).toBe('side');
+  });
+
+  test('render button labels: every state, for re-render and first render', () => {
+    const base = { stalled: null, queued: false, active: false, busy: false } as const;
+    expect(episodeRenderLabel({ ...base, rerender: true })).toBe('↻ Re-render');
+    expect(episodeRenderLabel({ ...base, rerender: false })).toBe('▶ Render');
+    expect(episodeRenderLabel({ ...base, rerender: true, stalled: 'stale', queued: true, active: true })).toBe('↻ Render stopped');
+    expect(episodeRenderLabel({ ...base, rerender: false, stalled: 'stale' })).toBe('Render stopped');
+    expect(episodeRenderLabel({ ...base, rerender: true, stalled: 'paused', active: true })).toBe('↻ Paused');
+    expect(episodeRenderLabel({ ...base, rerender: false, stalled: 'paused' })).toBe('Paused');
+    expect(episodeRenderLabel({ ...base, rerender: true, queued: true, active: true })).toBe('↻ Queued…');
+    expect(episodeRenderLabel({ ...base, rerender: false, queued: true, active: true })).toBe('Queued…');
+    expect(episodeRenderLabel({ ...base, rerender: true, active: true, busy: true })).toBe('↻ Rendering…');
+    expect(episodeRenderLabel({ ...base, rerender: false, active: true })).toBe('Rendering…');
+    expect(episodeRenderLabel({ ...base, rerender: true, busy: true })).toBe('↻ Queuing…');
+    expect(episodeRenderLabel({ ...base, rerender: false, busy: true })).toBe('Queuing…');
+  });
+
+  test('one header chip merges schedule and upload state', () => {
+    expect(slotChip('unscheduled')).toEqual({ cls: 'p-prod', text: 'Not scheduled' });
+    expect(slotChip('suggested')).toEqual({ cls: 'p-ready', text: 'Suggested' });
+    expect(slotChip('scheduled')).toEqual({ cls: 'p-run', text: 'Scheduled' });
+    expect(slotChip('overdue')).toEqual({ cls: 'p-fail', text: 'Overdue' });
+    expect(slotChip('uploaded')).toEqual({ cls: 'p-del', text: 'Uploaded' });
+  });
+
+  test('file line: no chip for plain Delivered; a progress bar only while frames render', () => {
+    const r = row({ framesRendered: 1002, totalFrames: 2004 });
+    expect(fileLineStatus({ cls: 'p-del', text: 'Delivered' }, undefined)).toEqual({ chip: null, progress: null });
+    expect(fileLineStatus({ cls: 'p-ready', text: 'Ready' }, undefined)).toEqual({ chip: { cls: 'p-ready', text: 'Ready' }, progress: null });
+    expect(fileLineStatus({ cls: 'p-run', text: 'Rendering 50%' }, r)).toEqual({ chip: { cls: 'p-run', text: 'Rendering 50%' }, progress: 50 });
+    expect(fileLineStatus({ cls: 'p-run', text: 'Mastering…' }, r).progress).toBeNull();
+    expect(fileLineStatus({ cls: 'p-run', text: 'Queued · #2' }, r).progress).toBeNull();
+    expect(fileLineStatus({ cls: 'p-run', text: 'Rendering 0%' }, undefined).progress).toBeNull();
+  });
+
+  test('a Short can be previewed only once its MP4 is delivered', () => {
+    expect(shortPreviewFile({ hasVideo: true, deliveredFile: 'Short 1 - Who Made Everything.mp4' })).toBe('Short 1 - Who Made Everything.mp4');
+    expect(shortPreviewFile({ hasVideo: false, deliveredFile: 'Short 2 - Pip Asks.mp4' })).toBeNull();
+    expect(shortPreviewFile({ hasVideo: true, deliveredFile: null })).toBeNull();
+    expect(shortPreviewFile({ hasVideo: true, deliveredFile: 'notes.txt' })).toBeNull();
+  });
+});
+
+describe('platform-aware UI helpers', () => {
+  const both = ['youtube', 'facebook'] as const;
+  const yt = ['youtube'] as const;
+  test('filtersFor hides the Facebook filter on YouTube-only niches', () => {
+    expect(filtersFor([...both]).map((f) => f.key)).toEqual(['all', 'not-youtube', 'not-facebook', 'ready']);
+    expect(filtersFor([...yt]).map((f) => f.key)).toEqual(['all', 'not-youtube', 'ready']);
+    expect(filtersFor([...both])).toEqual(FILTERS);
+  });
+  test('statCells has no Facebook entry on YouTube-only niches', () => {
+    const stats = { episodes: 3, delivered: 2, active: 0, youtube: 1, facebook: 0 };
+    expect(statCells(stats, [...both]).map((c) => c[1])).toEqual(['Episodes', 'Delivered', 'Rendering / queued', 'On YouTube', 'On Facebook']);
+    expect(statCells(stats, [...yt]).map((c) => c[1])).toEqual(['Episodes', 'Delivered', 'Rendering / queued', 'On YouTube']);
+  });
+  test('shortCopyEntries: title and description, nothing without copy', () => {
+    expect(shortCopyEntries({})).toEqual([]);
+    expect(shortCopyEntries({ copy: { title: 'T #Shorts', description: 'D\n\n#Shorts' } })).toEqual([
+      { label: 'Copy title', text: 'T #Shorts' },
+      { label: 'Copy description', text: 'D\n\n#Shorts' },
+    ]);
+    expect(shortCopyEntries({ copy: { title: 'T', description: '' } }).map((c) => c.label)).toEqual(['Copy title']);
+  });
+
+  test('copyEntries drops FB text on YouTube-only niches', () => {
+    const copy = { ok: true, youtubeTitle: 't', youtubeDescription: 'd', facebookText: 'f' } as never;
+    expect(copyEntries(copy, [...both]).map((c) => c.label)).toEqual(['YT title', 'YT description', 'FB text']);
+    expect(copyEntries(copy, [...yt]).map((c) => c.label)).toEqual(['YT title', 'YT description']);
+  });
+  test('uploadedOn only names the niche platforms', () => {
+    expect(uploadedOn({ youtube: true, facebook: true }, [...yt])).toBe('YouTube');
+    expect(uploadedOn({ youtube: false, facebook: true }, [...yt])).toBeNull();
+    expect(uploadedOn({ youtube: true, facebook: true }, [...both])).toBe('YouTube/Facebook');
   });
 });

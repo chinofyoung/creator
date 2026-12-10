@@ -111,3 +111,13 @@ export const mediaUrl = (id: string, name: string) =>
   `/api/media?id=${encodeURIComponent(id)}&name=${encodeURIComponent(name)}`;
 export const textUrl = (id: string, name: string) =>
   `/api/text?id=${encodeURIComponent(id)}&name=${encodeURIComponent(name)}`;
+
+/** Wall clock for schedule states (overdue, today): refreshes every `everyMs` (default one minute). */
+export function useClock(everyMs = 60_000): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), everyMs);
+    return () => clearInterval(t);
+  }, [everyMs]);
+  return now;
+}

@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { validateConfig } from '../lib/config';
 import { buildLibrary } from '../lib/library';
-import { readStatus, removeStatus, setUploaded, StatusFileCorruptError } from '../lib/statusStore';
+import { readStatus, removeStatus, setSchedule, setShortUploaded, setUploaded, StatusFileCorruptError } from '../lib/statusStore';
 
 let tmp: string;
 let p: string;
@@ -102,5 +102,53 @@ describe('statusStore', () => {
     expect(({} as Record<string, unknown>).youtube).toBeUndefined();
     const out = JSON.parse(await fs.readFile(p, 'utf8'));
     expect(Object.keys(out).sort()).toEqual(['__proto__', 'a/s1/01']);
+  });
+
+  test('setSchedule writes a sorted schedule map, keeps upload flags, and clears keys', async () => {
+    await setUploaded(tmp, 'a/s1/01', 'youtube', true);
+    await setSchedule(tmp, 'a/s1/01', 'short1', '2027-01-11T07:00:00+08:00');
+    const e = await setSchedule(tmp, 'a/s1/01', 'episode', '2027-01-09T21:00:00+08:00');
+    expect(e).toMatchObject({ youtube: true, facebook: false, schedule: { episode: '2027-01-09T21:00:00+08:00', short1: '2027-01-11T07:00:00+08:00' } });
+    const raw = JSON.parse(await fs.readFile(p, 'utf8'));
+    expect(Object.keys(raw['a/s1/01'])).toEqual(['facebook', 'schedule', 'updatedAt', 'youtube']);
+    expect(Object.keys(raw['a/s1/01'].schedule)).toEqual(['episode', 'short1']);
+    await setSchedule(tmp, 'a/s1/01', 'episode', null);
+    expect((await readStatus(tmp))['a/s1/01'].schedule).toEqual({ short1: '2027-01-11T07:00:00+08:00' });
+    await setSchedule(tmp, 'a/s1/01', 'short1', null);
+    expect('schedule' in (await readStatus(tmp))['a/s1/01']).toBe(false);
+    expect((await readStatus(tmp))['a/s1/01'].youtube).toBe(true);
+  });
+
+  test('clearing a slot for an id with no entry does not create status.json', async () => {
+    await setSchedule(tmp, 'a/s1/01', 'episode', null);
+    await expect(fs.stat(p)).rejects.toThrow();
+  });
+
+  test('setShortUploaded toggles uploadedShorts and keeps the rest', async () => {
+    await setSchedule(tmp, 'a/s1/01', 'episode', '2027-01-09T21:00:00+08:00');
+    const e = await setShortUploaded(tmp, 'a/s1/01', 'short2', true);
+    expect(e).toMatchObject({ uploadedShorts: { short2: true }, schedule: { episode: '2027-01-09T21:00:00+08:00' } });
+    await setShortUploaded(tmp, 'a/s1/01', 'short2', false);
+    expect((await readStatus(tmp))['a/s1/01'].uploadedShorts).toEqual({ short2: false });
+    // a later setUploaded keeps both new fields
+    await setUploaded(tmp, 'a/s1/01', 'facebook', true);
+    const s = (await readStatus(tmp))['a/s1/01'];
+    expect(s.schedule).toEqual({ episode: '2027-01-09T21:00:00+08:00' });
+    expect(s.uploadedShorts).toEqual({ short2: false });
+  });
+
+  test('old status.json files without schedule still load and update', async () => {
+    await fs.writeFile(p, JSON.stringify({ 'a/s1/01': { youtube: true, facebook: true, updatedAt: 't' } }));
+    const s = await readStatus(tmp);
+    expect(s['a/s1/01'].schedule).toBeUndefined();
+    await setSchedule(tmp, 'a/s1/01', 'episode', '2027-01-09T21:00:00+08:00');
+    expect((await readStatus(tmp))['a/s1/01']).toMatchObject({ youtube: true, facebook: true, schedule: { episode: '2027-01-09T21:00:00+08:00' } });
+  });
+
+  test('setSchedule and setShortUploaded refuse a corrupt status.json', async () => {
+    await fs.writeFile(p, '<<<<<<< HEAD\n');
+    await expect(setSchedule(tmp, 'a/s1/01', 'episode', '2027-01-09T21:00:00+08:00')).rejects.toBeInstanceOf(StatusFileCorruptError);
+    await expect(setShortUploaded(tmp, 'a/s1/01', 'short1', true)).rejects.toBeInstanceOf(StatusFileCorruptError);
+    expect(await fs.readFile(p, 'utf8')).toBe('<<<<<<< HEAD\n');
   });
 });

@@ -1,0 +1,138 @@
+{
+ "id": "6.4",
+ "speaker": "pip",
+ "tts": "Birds! Like me!",
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.75,
+  "style": 0.6,
+  "use_speaker_boost": true,
+  "speed": 1.05
+ },
+ "seed": null,
+ "note": "Times are seconds. raw* = in the untrimmed TTS mp3; words[] are shifted by trimOffsetSec to match public/ep01/vo/<ID>.wav (leading silence trimmed).",
+ "trimOffsetSec": 0.0,
+ "words": [
+  {
+   "word": "Birds!",
+   "start": 0.0,
+   "end": 0.76
+  },
+  {
+   "word": "Like",
+   "start": 0.88,
+   "end": 1.12
+  },
+  {
+   "word": "me!",
+   "start": 1.2,
+   "end": 1.84
+  }
+ ],
+ "rawAlignment": {
+  "characters": [
+   "B",
+   "i",
+   "r",
+   "d",
+   "s",
+   "!",
+   " ",
+   "L",
+   "i",
+   "k",
+   "e",
+   " ",
+   "m",
+   "e",
+   "!"
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.3,
+   0.36,
+   0.42,
+   0.48,
+   0.64,
+   0.76,
+   0.88,
+   0.94,
+   1.0,
+   1.06,
+   1.12,
+   1.2,
+   1.36,
+   1.52
+  ],
+  "character_end_times_seconds": [
+   0.3,
+   0.36,
+   0.42,
+   0.48,
+   0.64,
+   0.76,
+   0.88,
+   0.94,
+   1.0,
+   1.06,
+   1.12,
+   1.2,
+   1.36,
+   1.52,
+   1.84
+  ]
+ },
+ "rawNormalizedAlignment": {
+  "characters": [
+   "B",
+   "i",
+   "r",
+   "d",
+   "s",
+   "!",
+   " ",
+   "L",
+   "i",
+   "k",
+   "e",
+   " ",
+   "m",
+   "e",
+   "!"
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.3,
+   0.36,
+   0.42,
+   0.48,
+   0.64,
+   0.76,
+   0.88,
+   0.94,
+   1.0,
+   1.06,
+   1.12,
+   1.2,
+   1.36,
+   1.52
+  ],
+  "character_end_times_seconds": [
+   0.3,
+   0.36,
+   0.42,
+   0.48,
+   0.64,
+   0.76,
+   0.88,
+   0.94,
+   1.0,
+   1.06,
+   1.12,
+   1.2,
+   1.36,
+   1.52,
+   1.84
+  ]
+ }
+}

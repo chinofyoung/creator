@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { loadManifest } from '../manifest';
-import { episodeId, parseEpisodeId } from '../parse/names';
+import { episodeId, jobId, parseEpisodeId } from '../parse/names';
+import { isShortKind, nicheSlotKinds } from '../schedule';
 import { isInside, toAbs } from '../paths';
 import { scanNiche, isJunk } from '../scan';
 import type { Ctx, ManifestEntry, NicheConfig } from '../types';
@@ -13,6 +14,19 @@ export function validateId(id: unknown): { niche: string; season: number | 'long
   const p = parseEpisodeId(id);
   if (!p || episodeId(p.niche, p.season, p.number) !== id) throw new BadRequest('Invalid episode id');
   return p;
+}
+
+/**
+ * The render job a request targets: `{ id }` is the episode, `{ id, short: 'short1' }` one of its Shorts.
+ * The kind must be a Short slot of the episode's niche. Returns the job id.
+ */
+export function validateRenderTarget(ctx: Ctx, b: Record<string, unknown>): string {
+  const p = validateId(b.id);
+  if (b.short === undefined || b.short === null) return b.id as string;
+  if (!isShortKind(b.short)) throw new BadRequest('Unknown Short kind');
+  const niche = ctx.config.niches.find((n) => n.slug === p.niche);
+  if (!niche || !nicheSlotKinds(niche).includes(b.short)) throw new BadRequest(`"${b.short}" is not a Short slot of this channel`);
+  return jobId(b.id as string, b.short);
 }
 
 export interface Located {
@@ -74,6 +88,27 @@ export async function resolveEpisodeFile(ctx: Ctx, id: string, name: string, all
   }
   const folderReal = await fs.realpath(folderAbs);
   if (!isInside(folderReal, real)) throw new BadRequest('File is outside the episode folder');
+  if (!(await fs.stat(real)).isFile()) throw new BadRequest('Not a file');
+  return abs;
+}
+
+/**
+ * The cover image of a configured playlist. Looked up by niche slug and playlist id, never by a client path;
+ * the configured file must be an image whose realpath stays inside the repo root (no symlink escape).
+ */
+export async function resolvePlaylistCover(ctx: Ctx, nicheSlug: unknown, playlistId: unknown): Promise<string> {
+  const niche = ctx.config.niches.find((n) => n.slug === nicheSlug);
+  const playlist = niche?.playlists?.find((p) => p.id === playlistId);
+  if (!playlist?.cover) throw new BadRequest('Unknown playlist cover');
+  if (!/\.(png|jpe?g|webp)$/i.test(playlist.cover)) throw new BadRequest('File type not allowed');
+  const abs = toAbs(ctx, playlist.cover);
+  let real: string;
+  try {
+    real = await fs.realpath(abs);
+  } catch {
+    throw new BadRequest('File not found');
+  }
+  if (!isInside(await fs.realpath(ctx.root), real)) throw new BadRequest('File is outside the repo');
   if (!(await fs.stat(real)).isFile()) throw new BadRequest('Not a file');
   return abs;
 }
