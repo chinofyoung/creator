@@ -18,7 +18,7 @@ import { Frame } from "./transform";
 
 export type PersonWho = "adam" | "eve";
 export type PersonView = "front" | "3q";
-export type PersonExpr = "wonder" | "smile" | "calm";
+export type PersonExpr = "wonder" | "smile" | "calm" | "sleep" | "waking" | "worried" | "ashamed" | "sad";
 export type ArmPose = { shoulder: number; elbow: number; hand: "open" | "reach" };
 
 export type ShouldersUpPersonProps = {
@@ -40,6 +40,12 @@ export type ShouldersUpPersonProps = {
   armR?: ArmPose | null;
   flipX?: boolean;
   blink?: boolean;
+  /** Ep02, Gen 3:21: the clothes God made (people/<who>-tunic over the shoulder band, clipped at the collarbone
+   *  like everything else; shows only as a neckline and shoulders). Only from 10.2 on. */
+  clothes?: boolean;
+  /** Ep02, Gen 3:7: the sewn fig-leaf coverings (people/fig-leaves), drawn in FRONT of the collarbone clip so they
+   *  cover the cut line; they hang below it over the scene. Only in beats 7-9. */
+  figLeaves?: boolean;
   /** TEST ONLY: draws a magenta block from 30 px above the collarbone to 600 px below it, inside the
    *  clip. Rendered, only a 30 px band may show; its lower edge is the cut line. */
   clipProbe?: boolean;
@@ -54,13 +60,13 @@ export const PERSON_SHOULDERS: Record<PersonView, { L: [number, number]; R: [num
 };
 
 type ExprRig = {
-  eyes: "bead" | "wide" | "happy";
+  eyes: "bead" | "wide" | "happy" | "closed" | "half";
   /** pupil offset, piece units */
   look: [number, number];
   /** brow lift (piece units, - = up) and inner-end lift (deg, + = inner end up) */
   browDy: number;
   browIn: number;
-  mouth: "smile" | "o" | "soft";
+  mouth: "smile" | "o" | "soft" | "worry" | "sad";
   blush: number;
   tilt: number;
 };
@@ -70,6 +76,17 @@ export const PERSON_EXPR: Record<PersonExpr, ExprRig> = {
   wonder: { eyes: "wide", look: [0, -1.2], browDy: -14, browIn: 4, mouth: "o", blush: 0.55, tilt: 0 },
   smile: { eyes: "happy", look: [0, 0], browDy: -6, browIn: -2, mouth: "smile", blush: 0.7, tilt: -4 },
   calm: { eyes: "bead", look: [0, 0], browDy: 0, browIn: 6, mouth: "soft", blush: 0.5, tilt: 0 },
+  // Ep02 additions (Noah-sheet construction; gentle, never distressed)
+  /** 5.1 deep sleep: eyes closed, soft mouth, head resting a little to one side */
+  sleep: { eyes: "closed", look: [0, 0], browDy: 2, browIn: 0, mouth: "soft", blush: 0.55, tilt: 7 },
+  /** 1.3 coming alive: drowsy half-open eyes (sleep -> waking -> wonder as he wakes) */
+  waking: { eyes: "half", look: [0, 1.2], browDy: 1, browIn: 4, mouth: "soft", blush: 0.5, tilt: 3 },
+  /** 6.x, 8.1 worried: brows up in the middle, a small wobbly mouth */
+  worried: { eyes: "bead", look: [0, 1], browDy: -6, browIn: 14, mouth: "worry", blush: 0.4, tilt: 3 },
+  /** 7.4, 8.2-8.6 ashamed: looking down and aside, head bowed a little */
+  ashamed: { eyes: "bead", look: [-1.5, 3], browDy: -2, browIn: 12, mouth: "worry", blush: 0.65, tilt: 8 },
+  /** 9.x sad: eyes down, a soft downturned mouth */
+  sad: { eyes: "bead", look: [0, 2.5], browDy: -3, browIn: 12, mouth: "sad", blush: 0.45, tilt: 5 },
 };
 
 /** The collarbone line (piece units below the base of the neck) from pieces.json. Throws if missing. */
@@ -122,6 +139,8 @@ export const ShouldersUpPerson: React.FC<ShouldersUpPersonProps> = ({
   armR = null,
   flipX = false,
   blink = false,
+  clothes = false,
+  figLeaves = false,
   clipProbe = false,
 }) => {
   const E = PERSON_EXPR[expr];
@@ -137,7 +156,7 @@ export const ShouldersUpPerson: React.FC<ShouldersUpPersonProps> = ({
   };
 
   const eyeKind = blink ? "closed" : E.eyes;
-  const look = blink || E.eyes === "happy" ? [0, 0] : E.look;
+  const look = blink || E.eyes === "happy" || E.eyes === "closed" ? [0, 0] : E.look;
 
   const arm = (side: "L" | "R", a: ArmPose | null) => {
     if (!a) return null;
@@ -162,6 +181,7 @@ export const ShouldersUpPerson: React.FC<ShouldersUpPersonProps> = ({
         </Frame>
         <Piece name={`people/${who}-neck`} x={0} y={0} />
         <Piece name={`people/${who}-shoulders`} x={0} y={0} />
+        {clothes ? <Piece name={`people/${who}-tunic`} x={0} y={0} /> : null}
         <Frame x={H[0] * UNIT} y={H[1] * UNIT} rotate={tilt}>
           {head("head")}
           {head("blush", { opacity: E.blush })}
@@ -192,6 +212,8 @@ export const ShouldersUpPerson: React.FC<ShouldersUpPersonProps> = ({
           />
         ) : null}
       </CollarboneClip>
+      {/* in front of the clip: covers the straight cut edge (never reveals anything, nothing exists below it) */}
+      {figLeaves ? <Piece name="people/fig-leaves" x={0} y={0} /> : null}
     </Frame>
   );
 };

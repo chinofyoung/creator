@@ -129,6 +129,15 @@ def eye_svg(kind, sx, side, lash):
         if lash:
             s += f'<path d="M{side*w:.1f},1.4 l{side*3.6:.1f},1.6" stroke="{INK}" stroke-width="2.2" stroke-linecap="round"/>'
         return s
+    if kind == "half":      # Ep02: drowsy / waking (2:7) -- a bead eye with its top third under a soft, arched lid
+        w = 5.2 * sx
+        x2 = w * 0.953
+        s = (f'<path d="M{-x2:.2f},-2 L{x2:.2f},-2 A{w:.2f},6.6 0 1 1 {-x2:.2f},-2 Z" fill="{INK}"/>'
+             f'<circle cx="{1.6*sx:.1f}" cy="1" r="1.8" fill="{WHITE}"/>'
+             f'<path d="M{-w-1.6:.1f},-1.2 Q0,-7 {w+1.6:.1f},-1.2" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>')
+        if lash:
+            s += f'<path d="M{side*(w+1.4):.1f},-1.4 l{side*3.8:.1f},-2" stroke="{INK}" stroke-width="2.2" stroke-linecap="round"/>'
+        return s
     rx, ry, hr = (5.9 * sx, 7.8, 2.3) if kind == "wide" else (5.2 * sx, 6.6, 2.1)
     s = (f'<ellipse cx="0" cy="0" rx="{rx:.2f}" ry="{ry}" fill="{INK}"/>'
          f'<circle cx="{1.8*sx:.1f}" cy="-2.6" r="{hr}" fill="{WHITE}"/>')
@@ -157,6 +166,10 @@ def mouth_svg(kind, sx, L):
     elif kind == "o":       # wonder (Noah "o", smaller)
         g += (f'<g transform="scale(0.78)"><ellipse cx="0" cy="3" rx="6" ry="7.5" fill="{mo}"/>'
               f'<ellipse cx="0" cy="7.4" rx="3.6" ry="2.4" fill="{tg}"/></g>')
+    elif kind == "worry":   # Ep02: worried / ashamed -- a small wobbly line
+        g += f'<path d="M-6.5,1.5 Q-3.2,-1.6 0,1 Q3.2,3.4 6.5,0.2" fill="none" stroke="{lip}" stroke-width="2.6" stroke-linecap="round"/>'
+    elif kind == "sad":     # Ep02: sad -- a small soft downturn (gentle, not crying)
+        g += f'<path d="M-6,3 Q0,-2.4 6,3" fill="none" stroke="{lip}" stroke-width="2.8" stroke-linecap="round"/>'
     else:
         raise ValueError(kind)
     return g + '</g>'
@@ -267,6 +280,48 @@ def shoulders_path(C=COLLARBONE_N):
             f'C56,{C-4:g} 54,9 48,4 C40,-3 26,-5 12,-7 Q0,-1 -12,-7 Z')
 
 
+# ------------------------------------------------------------------ Ep02: Gen 3:21 clothes and Gen 3:7 fig leaves
+# The first clothing ever shown, and only because the text gives it (3:21 "God made coats ... and clothed them").
+# The tunic covers the shoulder band exactly and is cut flat at the same collarbone line, so it shows only as a
+# neckline and shoulders (framing stays shoulders-up; it is not a torso piece).
+TUNIC = {"adam": ("#C9A878", "#A78558"), "eve": ("#B9B27E", "#938D5A")}   # flax / sage, earthy
+
+
+def tunic_path(C=COLLARBONE_N):
+    """the shoulder band, 2 N fuller over the shoulder tops, with a rounded scoop neckline, cut flat at y = C."""
+    return (f'M-15,-9.5 C-28,-7.5 -42,-5.5 -50,2.5 C-56.5,8.5 -58,{C-4:g} -58,{C:g} L58,{C:g} '
+            f'C58,{C-4:g} 56.5,8.5 50,2.5 C42,-5.5 28,-7.5 15,-9.5 C11,5 -11,5 -15,-9.5 Z')
+
+
+def tunic_svg(who):
+    c, d = TUNIC[who]
+    return (f'<path d="{tunic_path()}" fill="{c}"/>'
+            f'<path d="M-15,-9.5 C-11,5 11,5 15,-9.5" fill="none" stroke="{d}" stroke-width="3.2" stroke-linecap="round"/>'
+            f'<path d="M-12.6,-5.2 C-8.4,3.2 8.4,3.2 12.6,-5.2" fill="none" stroke="{d}" stroke-width="1.3" '
+            f'stroke-dasharray="3 3" stroke-linecap="round" opacity="0.85"/>'
+            f'<path d="M-44,0 C-40,6 -38,12 -37,{COLLARBONE_N:g} M44,0 C40,6 38,12 37,{COLLARBONE_N:g}" fill="none" stroke="{d}" '
+            f'stroke-width="1.3" stroke-dasharray="3 3" opacity="0.6"/>')
+
+
+FIG = ("M0,0 C-8,-6 -20,-4 -30,-10 C-46,-4 -60,-16 -52,-30 C-62,-40 -58,-58 -42,-56 C-46,-72 -34,-86 -22,-78 "
+       "C-20,-92 -8,-100 0,-104 C8,-100 20,-92 22,-78 C34,-86 46,-72 42,-56 C58,-58 62,-40 52,-30 "
+       "C60,-16 46,-4 30,-10 C20,-4 8,-6 0,0 Z")
+FIG_VEINS = "M0,-4 L0,-92 M0,-30 L-38,-52 M0,-30 L38,-52 M0,-14 L-40,-20 M0,-14 L40,-20"
+
+
+def fig_leaves_svg():
+    """Gen 3:7 'they sewed fig leaves together': a row of fig leaves across the cut line (person frame, N units),
+    tops at ~y 6, hanging well below the collarbone, stitched together with a little cord."""
+    leaves = ''
+    for x, y, ang, s, col in ((-40, 66, -18, 0.6, "#7A9E3A"), (40, 66, 18, 0.6, "#7A9E3A"),
+                              (-19, 68, -7, 0.62, "#8BAE46"), (20, 68, 7, 0.62, "#8BAE46"), (0, 71, 0, 0.64, "#9ABD54")):
+        leaves += (f'<g transform="translate({x} {y}) rotate({ang}) scale({s})"><path d="{FIG}" fill="{col}"/>'
+                   f'<path d="{FIG_VEINS}" fill="none" stroke="#5A7A28" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/></g>')
+    cord = ('<path d="M-56,28 C-34,23 -10,21 0,21 C10,21 34,23 56,28" fill="none" stroke="#8A5A3C" stroke-width="2.4" '
+            'stroke-dasharray="5 4" stroke-linecap="round"/>')
+    return leaves + cord
+
+
 # ------------------------------------------------------------------ piece list
 def specs():
     out = []
@@ -284,6 +339,8 @@ def specs():
         sh = (f'<path d="{shoulders_path()}" fill="{SK}"/>'
               f'<path d="M-13,-6.4 Q0,0.5 13,-6.4 Q0,4 -13,-6.4 Z" fill="{SKD}" opacity="0.55"/>')
         add(f"{who}-shoulders", paper(sh), (0, 0), meta={"collarboneY": COLLARBONE_N * K})
+        # ---- Ep02 (Gen 3:21): clothes from God, over the shoulder band, cut at the same collarbone line
+        add(f"{who}-tunic", paper(tunic_svg(who)), (0, 0), meta={"collarboneY": COLLARBONE_N * K})
         # ---- arms (joint frames, hanging down), L = viewer-left, R = viewer-right
         for side, mirror in (("L", -1), ("R", 1)):
             add(f"{who}-upper-{side}", paper(upper_arm_svg(SK)), (0, 0))
@@ -321,13 +378,13 @@ def specs():
                 f'<ellipse cx="{bx:.1f}" cy="{by}" rx="{r}" ry="{r*0.74:.1f}" fill="{BLUSH}"/>' for bx, by, r in F["blush"]))))
             lash = who == "eve"
             for (ex, ey, sx, sd), side in zip(F["eyes"], ("L", "R")):
-                for kind in ("bead", "wide", "happy", "closed"):
+                for kind in ("bead", "wide", "happy", "closed", "half"):
                     add(f"{pre}-eye-{kind}-{side}",
                         flat(at_head(f'<g transform="translate({ex:.1f} {ey})">{eye_svg(kind, sx, sd, lash)}</g>')))
             for (bx, by, sx, sd), side in zip(F["brows"], ("L", "R")):
                 add(f"{pre}-brow-{side}", flat(at_head(f'<g transform="translate({bx:.1f} {by})">{brow_svg(sx, HAIR)}</g>')))
             mx, my, msx = F["mouth"]
-            for kind in ("smile", "o", "soft"):
+            for kind in ("smile", "o", "soft", "worry", "sad"):
                 add(f"{pre}-mouth-{kind}", flat(at_head(f'<g transform="translate({mx:.1f} {my})">{mouth_svg(kind, msx, L)}</g>')))
             # ---- hair in front of the face
             if who == "adam":
@@ -353,6 +410,11 @@ def specs():
                 add(f"{pre}-locks", paper(at_head(lk)))
                 fxy = (-31, -26) if view == "front" else (X(-31) + 2, -27)
                 add(f"{pre}-flower", paper(at_head(daisy(fxy[0], fxy[1], 0.78, L["PETAL"], L["CENTRE"]))))
+
+
+    # ---- Ep02 (Gen 3:7): the fig-leaf coverings, one piece for either person (person frame, pivot = base of the neck).
+    # <ShouldersUpPerson figLeaves> draws it in FRONT of (outside) the collarbone clip, so it covers the cut line.
+    add("fig-leaves", paper(fig_leaves_svg()), (0, 0))
     return out
 
 

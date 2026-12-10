@@ -17,11 +17,15 @@ from test_pieces_manifest import MANIFEST, PUBLIC, read_png
 
 WHO = ("adam", "eve")
 VIEWS = ("front", "3q")
-FORBIDDEN = ("torso", "body", "chest", "robe", "tunic")
+FORBIDDEN = ("torso", "body", "chest", "robe")
+# Ep02, Gen 3:21: the only clothing pieces. Each sits on the shoulder band and stops at the collarbone like the band.
+TUNICS = ("people/adam-tunic", "people/eve-tunic")
 HEAD_PARTS = ("hair-back", "head", "nose", "blush", "hair",
               "eye-bead-L", "eye-bead-R", "eye-wide-L", "eye-wide-R",
               "eye-happy-L", "eye-happy-R", "eye-closed-L", "eye-closed-R",
-              "brow-L", "brow-R", "mouth-smile", "mouth-o", "mouth-soft")
+              "brow-L", "brow-R", "mouth-smile", "mouth-o", "mouth-soft",
+              # Ep02: waking / ashamed eyes, worried and sad mouths
+              "eye-half-L", "eye-half-R", "mouth-worry", "mouth-sad")
 BODY_PARTS = ("neck", "shoulders",
               "upper-L", "upper-R", "forearm-L", "forearm-R",
               "hand-open-L", "hand-open-R", "hand-reach-L", "hand-reach-R")
@@ -87,11 +91,87 @@ class PeoplePieces(unittest.TestCase):
                 self.assertLessEqual(bottom, cut + 8,
                                      f"{who}-shoulders art reaches row {bottom}, collarbone is row {cut:.1f}")
 
+    def test_clothing_only_the_gen_3_21_tunics(self):
+        for name in self.people:
+            if "tunic" in name:
+                self.assertIn(name, TUNICS, f"{name}: the only clothing pieces are the Gen 3:21 tunics")
+        for name in TUNICS:
+            self.assertIn(name, self.people)
+
+    def test_tunic_bottom_at_or_above_collarbone_plus_8px(self):
+        for name in TUNICS:
+            e = self.people[name]
+            self.assertEqual(e.get("at"), [0, 0], f"{name} pivot must be the person origin")
+            cut = e["pivot"][1] + e["collarboneY"] * e["ppu"]
+            bottom = last_opaque_row(os.path.join(PUBLIC, e["file"]))
+            self.assertLessEqual(bottom, cut + 8, f"{name} reaches row {bottom}, collarbone is row {cut:.1f}")
+
+    def test_fig_leaves_cover_the_cut_line(self):
+        """Gen 3:7 coverings: one piece in the person frame whose leaves start above the collarbone (they are drawn
+        in front of the clip and hide the cut edge)."""
+        e = self.people.get("people/fig-leaves")
+        self.assertIsNotNone(e, "missing people/fig-leaves")
+        self.assertEqual(e.get("at"), [0, 0])
+        cb = self.people["people/adam-shoulders"]["collarboneY"]
+        w, h, ctype, rows = read_png(os.path.join(PUBLIC, e["file"]))
+        top = next(y for y in range(h) if any(rows[y][x * 4 + 3] > ALPHA_MIN for x in range(w)))
+        cut = e["pivot"][1] + cb * e["ppu"]
+        self.assertLess(top, cut - 20, "fig leaves must start well above the collarbone line")
+
     def test_props_group_exported(self):
         props = [k for k in self.man if k.startswith("people-props/")]
         for n in ("backdrop", "bush-a", "bush-b", "leaf-big", "daisy-white", "daisy-pink",
                   "lamb", "rabbit", "lion-cub", "bird", "butterfly", "tree"):
             self.assertIn(f"people-props/{n}", props)
+
+
+
+# sp01 full clothed figures (figures.py, episodes/sp01.py LOOKS). Clothed bodies are allowed here (cast/ only).
+CAST_WHO = ("mary", "joseph", "shepherd-elder", "shepherd-young", "shepherd-boy")
+CAST_HEAD = ("back", "head", "nose", "blush", "covering", "brow-L", "brow-R") + tuple(
+    f"eyes-{k}" for k in ("bead", "wide", "happy", "closed", "half")) + tuple(f"mouth-{k}" for k in ("soft", "smile", "o", "talk"))
+CAST_VIEW = ("feet", "body", "body-kneel")
+CAST_ARM = ("neck", "upper", "forearm") + tuple(f"hand-{p}-{s}" for p in ("open", "rest", "grip", "point", "wave") for s in "LR")
+FACE_WORDS = ("eye", "mouth", "nose", "brow", "face", "head", "blush", "hand", "arm")
+
+
+class CastPieces(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.man = load()
+        cls.cast = {k: v for k, v in cls.man.items() if k.startswith("cast/")}
+        cls.angels = {k: v for k, v in cls.man.items() if k.startswith("angels/")}
+
+    def test_cast_parts_complete(self):
+        for who in CAST_WHO:
+            for view in ("front", "3q"):
+                for part in CAST_HEAD + CAST_VIEW:
+                    self.assertIn(f"cast/{who}-{view}-{part}", self.cast)
+            for part in CAST_ARM:
+                self.assertIn(f"cast/{who}-{part}", self.cast)
+        for n in ("crook", "crook-small", "baby-sleep", "baby-awake"):
+            self.assertIn(f"cast/{n}", self.cast)
+
+    def test_cast_stage_scale(self):
+        for k, v in self.cast.items():
+            self.assertEqual(v.get("stageScale"), 1, k)
+
+    def test_no_halo_anywhere(self):
+        """Luke 2: no halos, no special glow on the baby; the only glow pieces are the angels' and lamp / fire light."""
+        for k in self.man:
+            self.assertNotIn("halo", k.lower(), k)
+            self.assertNotIn("comet", k.lower(), k)
+            self.assertNotIn("star-of", k.lower(), k)
+        for k in self.cast:
+            self.assertNotIn("glow", k, f"{k}: no glow pieces on the cast (baby included)")
+
+    def test_angels_have_no_face_or_hands(self):
+        """angels are faceless glowing paper shapes: never a person, never a depiction of God."""
+        self.assertTrue(self.angels, "no angels/* pieces")
+        for k in self.angels:
+            part = k.split("/", 1)[1].lower()
+            for bad in FACE_WORDS:
+                self.assertNotIn(bad, part, f"{k}: angels must not have {bad} parts")
 
 
 if __name__ == "__main__":

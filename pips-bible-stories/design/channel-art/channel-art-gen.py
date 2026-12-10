@@ -7,6 +7,10 @@ Writes two pure inline-SVG pages next to this file:
                            1546x423 safe strip x 507-2053, y 508-931)
   playlist-in-the-beginning.html 1280x720, shorts-cover-ep01.html 1080x1920 (Short 1 cover)
   thumbnail-ep01.html   1280x720  (Ep01 thumbnail, "WHO MADE EVERYTHING?")
+  thumbnail-ep02.html   1280x720  (Ep02 thumbnail, "THE FIRST GARDEN"; uses the exported piece PNGs.
+                                   `channel-art-gen.py ep02` writes only the Ep02 pages)
+  shorts-cover-ep02.html, short1-{card-bg,hook}-ep02.html, short{2,3}-hook-ep02.html  1080x1920 Ep02 Short 1 cover
+      and the overlays for the Remotion Ep02Short / Ep02Short2 / Ep02Short3 (same scheme as Ep01's)
   short1-{hook,brand,card-bg}-ep01.html  1080x1920 overlays for the Remotion Ep01Short
   short2-hook-ep01.html, short3-hook-ep01.html  1080x1920 hook lettering for Ep01Short2 / Ep01Short3 (Task 11);
       their covers are frame 0 of those compositions, so cover and Short match exactly
@@ -862,7 +866,249 @@ def build_thumb_ep01(check=False):
     return page(TW, TH, "Pip's Bible Stories - Ep01 thumbnail: Who made everything?", "\n".join(o))
 
 
+# =============================================================================
+# EXPORTED PIECES (Ep02 on): the kit's PNGs from bible-stories/public/pieces, placed like <WorldPiece>.
+# The page links them by a path relative to this folder, so render the HTML from here (file://).
+# =============================================================================
+PUBLIC_REL = "../../bible-stories/public"
+PIECE_UNIT = 1.5                          # bible-stories/src/kit/pieces.ts UNIT
+_PIECES = {}
+
+
+def pieces_json():
+    if not _PIECES:
+        import json
+        with open(os.path.join(HERE, PUBLIC_REL, "pieces", "pieces.json")) as f:
+            _PIECES.update(json.load(f))
+    return _PIECES
+
+
+def world_piece(name, x=0.0, y=0.0, scale=1.0, flip=False, opacity=1.0, rotate=0.0):
+    """One kit piece with its drawing ORIGIN at (x, y), in 1920x1080 stage px (same maths as
+    bible-stories/src/kit/WorldPiece.tsx + Piece.tsx: PNG at half size x stageScale x scale, about its pivot)."""
+    p = pieces_json()[name]
+    ss = p.get("stageScale", 1.0)
+    at = p.get("at") or [0.0, 0.0]
+    f = -1 if flip else 1
+    S = scale * ss
+    pvx, pvy = x + at[0] * PIECE_UNIT * ss * scale * f, y + at[1] * PIECE_UNIT * ss * scale
+    k = p["scale"]
+    w, h, ox, oy = p["w"] / k, p["h"] / k, p["pivot"][0] / k, p["pivot"][1] / k
+    g = f'<g transform="translate({pvx:.2f} {pvy:.2f}) rotate({rotate}) scale({S * f:.4f} {S:.4f})" opacity="{opacity}">'
+    sh = p.get("shadow")
+    if sh:   # the baked shadow falls the same way on screen whatever the flip
+        g += (f'<image href="{PUBLIC_REL}/{sh["file"]}" x="{-ox + f * sh["dx"] / k:.2f}" y="{-oy + sh["dy"] / k:.2f}" '
+              f'width="{w:.2f}" height="{h:.2f}"/>')
+    g += f'<image href="{PUBLIC_REL}/{p["file"]}" x="{-ox:.2f}" y="{-oy:.2f}" width="{w:.2f}" height="{h:.2f}"/>'
+    return g + '</g>'
+
+
+def garden_tree(kind, x, y, scale, branch=False, flip=False):
+    """A garden tree rig (Ep02DesignSheet Tree): trunk, canopy, optional tree-knowledge branch; origin = trunk base."""
+    parts = [f"garden/{kind}-trunk", f"garden/{kind}-canopy"] + (["garden/tree-knowledge-branch"] if branch else [])
+    return "".join(world_piece(n, x, y, scale, flip=flip) for n in parts)
+
+
+# =============================================================================
+# EP02 THUMBNAIL 1280x720 -- "THE FIRST GARDEN"
+# The garden by day, built from the exported Ep02 pieces in stage px (x 2/3 -> 1280x720): the tree of the
+# knowledge of good and evil (rosy fruit) with the soft serpent peeking from its low branch, the tree of
+# life (gold fruit) behind on the right. Hook on the left (legible at 320x180); big curious Pip on the right,
+# looking at the serpent. No glow or light source behind Pip (never haloed); no people, so no modesty issue.
+# =============================================================================
+GARDEN_INK = ["#3F7F3A", "#C8475C", "#B9791C", "#2E7F80", "#4F8A3A", "#C8475C"]
+
+
+def build_thumb_ep02(check=False):
+    TW, TH = 1280, 720
+    K = TW / 1920                       # stage px -> thumbnail px
+    KT = (1050, 860, 1.15)              # tree of knowledge: trunk base x, y, scale (stage px)
+    o = []
+    a = o.append
+    a(f"""<defs>
+  <linearGradient id="shRibbon" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C24C42"/><stop offset="1" stop-color="#A83B34"/>
+  </linearGradient>
+  <radialGradient id="th2TextGlow" cx="330" cy="300" r="480" gradientUnits="userSpaceOnUse" gradientTransform="translate(330 300) scale(1 0.7) translate(-330 -300)">
+    <stop offset="0" stop-color="#FFF8E4" stop-opacity="0.45"/><stop offset="1" stop-color="#FFF3D6" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="th2Vignette" cx="640" cy="360" r="820" gradientUnits="userSpaceOnUse">
+    <stop offset="0.62" stop-color="#1A1430" stop-opacity="0"/><stop offset="1" stop-color="#1A1430" stop-opacity="0.32"/>
+  </radialGradient>
+  {FILTERS}
+{LETTER_FILTERS}
+</defs>""")
+    # --- the garden, in stage px
+    w = [world_piece("sky/day"), world_piece("sky/cloud-a"), world_piece("sky/cloud-b"),
+         world_piece("land/mountains"), world_piece("land/hills-far"), world_piece("garden/ground"),
+         world_piece("garden/river-four"),
+         garden_tree("tree-life", 1700, 800, 1.0),
+         garden_tree("tree-knowledge", KT[0], KT[1], KT[2], branch=True)]
+    # serpent on the low branch: neck at tree + (230, -232) x tree scale (SERPENT_ON_BRANCH), facing right
+    nx, ny = KT[0] + 230 * KT[2], KT[1] - 232 * KT[2]
+    SS = 1.45                           # the serpent a little larger than the rig scale, so it reads at phone size
+    w += [world_piece("serpent/coil-body", nx, ny, SS), world_piece("serpent/head", nx, ny, SS, rotate=-8)]
+    # front plants along the bottom (the push-in below shows stage y up to ~935)
+    w += [world_piece("plants/bush-b", 170, 950, 0.85), world_piece("plants/bush-a", 1640, 955, 1.1),
+          world_piece("plants/flower-white", 420, 925), world_piece("plants/flower-pink", 480, 940),
+          world_piece("plants/flower-yellow", 1240, 930), world_piece("plants/flower-white", 1300, 945),
+          world_piece("plants/grass-2", 600, 950), world_piece("plants/grass-1", 1880, 950)]
+    # a gentle push-in on the garden (zoom Z about stage point ZA): bigger trees and serpent, less river
+    Z, ZA = 1.18, (1100, 120)
+    a(f'<g transform="scale({K:.6f}) translate({ZA[0]} {ZA[1]}) scale({Z}) translate({-ZA[0]} {-ZA[1]})">' + "".join(w) + '</g>')
+    a(f'<rect width="{TW}" height="{TH}" fill="url(#th2Vignette)"/>')
+    a(f'<rect x="0" y="0" width="700" height="620" fill="url(#th2TextGlow)"/>')
+
+    # Pip: big and curious, on the right, turned toward the serpent (beside it, nothing glowing behind him)
+    a(pip("pip-th2", 1150, 590, 2.0, view="q34", expr="curious", flip=True,
+          extra_expr=dict(blush=0.8, look=(-3, 1)), wings={"L": 30, "R": 40}, feet_mode="tuck", scarf_flutter=0, body_rot=4))
+
+    # ribbon + hook (left half; big enough to read at 320x180)
+    tag = "Pip’s Bible Stories"
+    a(f'<g id="th2-ribbon"><g filter="url(#paperBack)"><path d="M130,70 L540,70 L518,98 L540,126 L130,126 L152,98 Z" fill="url(#shRibbon)"/></g>'
+      f'<text x="335" y="110" font-family="{FONT}" font-size="36" font-weight="bold" fill="#FFF4E2" text-anchor="middle" letter-spacing="2" filter="url(#letter)">{tag}</text></g>')
+    a(cut_text("th2-hook-1", 335, 258, "THE FIRST", 104, ["#7A4A2C", "#8A5636", "#6E4029", "#000", "#84502F", "#7A4A2C", "#8A5636", "#6E4029", "#84502F"],
+               rot=[-4, 3, -3, 0, 3, -2, 4, -3, 2], dy=[0, -4, 4, 0, -3, 4, -4, 3, -2], ls=2, border=0.2))
+    a(cut_text("th2-hook-2", 335, 420, "GARDEN", 146, GARDEN_INK,
+               rot=[-4, 3, -3, 4, -2, 3], dy=[0, -4, 5, -5, 4, -3], ls=2, border=0.18))
+    if check:   # the duration badge corner
+        a('<rect x="1100" y="640" width="180" height="80" fill="#E0177A" opacity="0.3"/>')
+    return page(TW, TH, "Pip's Bible Stories - Ep02 thumbnail: The first garden", "\n".join(o))
+
+
+# =============================================================================
+# EP02 SHORTS 1080x1920 -- "What Was the First Garden Like?"
+# Short 1 cover = Short 1's first frame: the cover world (bare=True -> public/short/ep02-short1-card-bg.png, drawn
+# by Remotion's Ep02Short under its own Pip) + Pip at (300, 1120) + the hook lettering (public/short/ep02-short1-hook.png).
+# The world is the garden by day, built from the exported kit pieces (stage px, re-framed for vertical like the
+# Remotion Reframed: x 1.7 about stage x 960). No light source or glow anywhere near Pip (never haloed); no people,
+# no serpent. Safe zone x 60-1020, y 250-1500: hook text and Pip's face inside.
+# Shorts 2 and 3 hooks (ep02-short{2,3}-hook.png): same ribbon + cut-paper hook as Ep01's, new words; their covers
+# are frame 0 of Ep02Short2 / Ep02Short3 with {"cover": true} (scripts/render_covers.sh ep02).
+# The end-card lettering ("Pip's / Bible Stories") is the channel's, shared: public/short/ep01-short1-brand.png.
+# =============================================================================
+EP02_SKY_K = 1.9                          # the sky layer, scaled to fill the frame
+EP02_LAND = (-1092, 97, 1.7)              # stage px -> vertical px: translate(x, y) scale(k); stage horizon y 690 -> 1270
+
+
+def ep02_short_world():
+    o = []
+    a = o.append
+    sk = EP02_SKY_K
+    a(f'<g transform="translate({540 - 960 * sk:.1f} 0) scale({sk})">' + world_piece("sky/day") + '</g>')
+    tx, ty, k = EP02_LAND
+    w = [world_piece("sky/cloud-a", 520, 40), world_piece("sky/cloud-d", 160, 120),
+         world_piece("land/mountains"), world_piece("land/hills-far"), world_piece("garden/ground"),
+         world_piece("garden/river-four"),
+         garden_tree("fruit-tree-b", 700, 725, 0.34), garden_tree("fruit-tree-a", 1250, 728, 0.36),
+         garden_tree("tree-knowledge", 760, 760, 0.45, branch=True),
+         garden_tree("tree-life", 1190, 905, 0.6)]
+    w += [world_piece("plants/bush-b", 690, 1050, 0.7), world_piece("plants/bush-a", 1230, 1065, 0.8),
+          world_piece("plants/flower-white", 800, 1000), world_piece("plants/flower-pink", 845, 1020),
+          world_piece("plants/flower-yellow", 1100, 1010), world_piece("plants/flower-pink", 1160, 1035),
+          world_piece("plants/flower-white", 960, 1060), world_piece("plants/grass-2", 650, 1085),
+          world_piece("plants/grass-1", 1290, 1085)]
+    a(f'<g transform="translate({tx} {ty}) scale({k})">' + "".join(w) + '</g>')
+    # a lamb and a rabbit on the banks (Ep01's animal rigs; origin = ground point), in vertical px
+    a(f'<g transform="translate(370 1462) scale(0.85)">' + "".join(world_piece(n) for n in
+      ("animals/lamb-legs", "animals/lamb-body", "animals/lamb-head")) + '</g>')
+    a(f'<g transform="translate(690 1795) scale(1.0)">' + "".join(world_piece(n, flip=True) for n in
+      ("animals/rabbit-ears", "animals/rabbit-body", "animals/rabbit-head")) + '</g>')
+    a('<rect width="1080" height="1920" fill="url(#sh2Vignette)"/>')
+    a('<rect x="0" y="230" width="1080" height="640" fill="url(#sh2TitleGlow)"/>')
+    return o
+
+
+SH2_DEFS = f"""<defs>
+  <linearGradient id="shRibbon" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C24C42"/><stop offset="1" stop-color="#A83B34"/>
+  </linearGradient>
+  <radialGradient id="sh2TitleGlow" cx="540" cy="540" r="620" gradientUnits="userSpaceOnUse" gradientTransform="translate(540 540) scale(1 0.55) translate(-540 -540)">
+    <stop offset="0" stop-color="#FFF8E4" stop-opacity="0.5"/><stop offset="1" stop-color="#FFF3D6" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="sh2Vignette" cx="540" cy="960" r="1150" gradientUnits="userSpaceOnUse">
+    <stop offset="0.62" stop-color="#1A1430" stop-opacity="0"/><stop offset="1" stop-color="#1A1430" stop-opacity="0.3"/>
+  </radialGradient>
+  {FILTERS}
+{LETTER_FILTERS}
+</defs>"""
+
+
+def _wobble(n, rots=(-4, 3, -3, 4, -2, 3, -4, 2), dys=(0, -4, 5, -5, 4, -3, 5, -4)):
+    return [rots[i % len(rots)] for i in range(n)], [dys[i % len(dys)] for i in range(n)]
+
+
+def short_hook_parts_ep02():
+    """The Ep02 Short 1 hook: ribbon + "WHAT WAS THE / FIRST GARDEN / LIKE?" (the Short 1 title), shared by the
+    cover and the Short's overlay."""
+    tag = "Pip’s Bible Stories"
+    brown = ["#7A4A2C", "#8A5636", "#6E4029", "#84502F"]
+    lines = [("WHAT WAS THE", 470, 106, brown, 2), ("FIRST GARDEN", 612, 112, GARDEN_INK, 1), ("LIKE?", 770, 150, brown, 3)]
+    o = [f'<g id="sh-ribbon"><g filter="url(#paperBack)"><path d="M300,286 L780,286 L756,316 L780,346 L300,346 L324,316 Z" fill="url(#shRibbon)"/></g>'
+         f'<text x="540" y="330" font-family="{FONT}" font-size="40" font-weight="bold" fill="#FFF4E2" text-anchor="middle" letter-spacing="2" filter="url(#letter)">{tag}</text></g>']
+    for i, (t, y, size, ink, ls) in enumerate(lines):
+        r, d = _wobble(len(t))
+        o.append(cut_text(f"sh2-hook-{i + 1}", 540, y, t, size, ink, rot=r, dy=d, ls=ls, border=0.19))
+    return o
+
+
+def build_short_ep02(check=False, bare=False):
+    o = [SH2_DEFS] + ep02_short_world()
+    if bare:
+        return page(1080, 1920, "Pip's Bible Stories - Ep02 Short 1 card background", "\n".join(o))
+    # Pip: big, amazed, wings up, at the left over the garden (same spot as Ep01's cover; nothing glowing behind
+    # him). Short 1's first frame matches: PIP_HOME in bible-stories/src/ep02/Short.tsx.
+    o.append(pip("pip-sh2", 300, 1120, 2.2, view="front", expr="amazed",
+                 extra_expr=dict(blush=0.8, look=(0, -1)),
+                 wings={"L": 78, "R": 78}, wing_len=1.05, feet_mode="tuck", scarf_flutter=0))
+    o.extend(short_hook_parts_ep02())
+    if check:
+        x0, y0, x1, y1 = SHORT_SAFE
+        o.append(f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="none" stroke="#E0177A" stroke-width="6" stroke-dasharray="26 14"/>')
+        o.append(f'<text x="{x0+10}" y="{y0-14}" font-family="{FONT}" font-size="30" fill="#E0177A">SAFE ZONE x60-1020, y250-1500</text>')
+    return page(1080, 1920, "Pip's Bible Stories - Shorts cover: Ep02 The Very First Garden", "\n".join(o))
+
+
+def build_short1_hook_ep02():
+    return page(1080, 1920, "Pip's Bible Stories - Ep02 Short 1 hook overlay",
+                "\n".join([SH2_DEFS] + short_hook_parts_ep02()), transparent=True)
+
+
+def build_short2_hook_ep02():
+    # "DID GOD STOP / LOVING THEM?" (Pip Asks). Brown first line, garden colours second line.
+    return short_hook_page("Pip's Bible Stories - Ep02 Short 2 hook overlay",
+                           "DID GOD STOP", 108, ["#7A4A2C", "#8A5636", "#6E4029", "#84502F"],
+                           "LOVING THEM?", 108, GARDEN_INK, y1=470, y2=612)
+
+
+def build_short3_hook_ep02():
+    # "SAY IT / WITH ME!" (Memory Verse). Brown first line, garden colours second line.
+    return short_hook_page("Pip's Bible Stories - Ep02 Short 3 hook overlay",
+                           "SAY IT", 132, ["#7A4A2C", "#8A5636", "#6E4029", "#84502F"],
+                           "WITH ME!", 124, GARDEN_INK, y1=470, y2=612)
+
+
+def write_ep02(tmp):
+    open(os.path.join(HERE, "thumbnail-ep02.html"), "w").write(build_thumb_ep02())
+    open(os.path.join(tmp, "thumbnail-ep02-check.html"), "w").write(build_thumb_ep02(check=True))
+    open(os.path.join(HERE, "shorts-cover-ep02.html"), "w").write(build_short_ep02())
+    open(os.path.join(HERE, "short1-card-bg-ep02.html"), "w").write(build_short_ep02(bare=True))
+    open(os.path.join(HERE, "short1-hook-ep02.html"), "w").write(build_short1_hook_ep02())
+    open(os.path.join(HERE, "short2-hook-ep02.html"), "w").write(build_short2_hook_ep02())
+    open(os.path.join(HERE, "short3-hook-ep02.html"), "w").write(build_short3_hook_ep02())
+    open(os.path.join(tmp, "shorts-cover-ep02-check.html"), "w").write(build_short_ep02(check=True))
+
+
 if __name__ == "__main__":
+    import sys
+    # check pages (safe-zone overlays) go to $T10, else a scratch folder under the system temp dir
+    tmp = os.environ.get("T10") or os.path.join(tempfile.gettempdir(), "pips-channel-art-check")
+    os.makedirs(tmp, exist_ok=True)
+    if sys.argv[1:] == ["ep02"]:     # only the Ep02 pages (render.sh ep02)
+        write_ep02(tmp)
+        print("wrote the Ep02 thumbnail, Short 1 cover and Short overlay pages (+ check pages in", tmp + ")")
+        sys.exit(0)
+    write_ep02(tmp)
     open(os.path.join(HERE, "profile.html"), "w").write(build_profile())
     open(os.path.join(HERE, "banner.html"), "w").write(build_banner())
     open(os.path.join(HERE, "playlist-in-the-beginning.html"), "w").write(build_playlist_beginning())
@@ -873,9 +1119,6 @@ if __name__ == "__main__":
     open(os.path.join(HERE, "short1-card-bg-ep01.html"), "w").write(build_short_ep01(bare=True))
     open(os.path.join(HERE, "short2-hook-ep01.html"), "w").write(build_short2_hook())
     open(os.path.join(HERE, "short3-hook-ep01.html"), "w").write(build_short3_hook())
-    # check pages (safe-zone overlays) go to $T10, else a scratch folder under the system temp dir
-    tmp = os.environ.get("T10") or os.path.join(tempfile.gettempdir(), "pips-channel-art-check")
-    os.makedirs(tmp, exist_ok=True)
     open(os.path.join(tmp, "banner-check.html"), "w").write(build_banner(check=True))
     open(os.path.join(tmp, "shorts-cover-ep01-check.html"), "w").write(build_short_ep01(check=True))
     open(os.path.join(tmp, "thumbnail-ep01-check.html"), "w").write(build_thumb_ep01(check=True))

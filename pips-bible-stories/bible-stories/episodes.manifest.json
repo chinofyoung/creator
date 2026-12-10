@@ -89,6 +89,94 @@
           }
         }
       ]
+    },
+    {
+      "id": "bible-stories/s1/02",
+      "playlist": "in-the-beginning",
+      "niche": "bible-stories",
+      "season": 1,
+      "number": 2,
+      "title": "The Very First Garden",
+      "composition": "Ep02",
+      "entry": "src/index.ts",
+      "rawOutput": "out/ep02-the-very-first-garden.mp4",
+      "deliveredFolder": "output/Pip's Bible Stories/Bible Stories/Season 1/Ep02 - The Very First Garden",
+      "deliveredFile": "The Very First Garden.mp4",
+      "timeline": "episodes/ep02-the-very-first-garden/timeline.json",
+      "previewOutput": "out/ep02-preview-small.mp4",
+      "ledger": "docs/superpowers/sdd-ep02/progress.md",
+      "mastering": {
+        "mode": "linear",
+        "targetI": -16,
+        "tp": -1.5,
+        "limiterStart": null,
+        "accept": [
+          -17,
+          -15
+        ],
+        "preview": "small720",
+        "faststart": true
+      },
+      "renderOptions": {
+        "concurrency": 4,
+        "timeoutMs": 120000
+      },
+      "shorts": [
+        {
+          "kind": "short1",
+          "composition": "Ep02Short",
+          "rawOutput": "out/ep02-short1.mp4",
+          "deliveredFile": "Short 1 - What Was the First Garden Like.mp4",
+          "mastering": {
+            "mode": "linear",
+            "targetI": -16,
+            "tp": -1.5,
+            "limiterStart": null,
+            "accept": [
+              -17,
+              -15
+            ],
+            "preview": "small720",
+            "faststart": true
+          }
+        },
+        {
+          "kind": "short2",
+          "composition": "Ep02Short2",
+          "rawOutput": "out/ep02-short2.mp4",
+          "deliveredFile": "Short 2 - Pip Asks.mp4",
+          "mastering": {
+            "mode": "linear",
+            "targetI": -16,
+            "tp": -1.5,
+            "limiterStart": null,
+            "accept": [
+              -17,
+              -15
+            ],
+            "preview": "small720",
+            "faststart": true
+          }
+        },
+        {
+          "kind": "short3",
+          "composition": "Ep02Short3",
+          "rawOutput": "out/ep02-short3.mp4",
+          "deliveredFile": "Short 3 - Memory Verse.mp4",
+          "mastering": {
+            "mode": "linear",
+            "targetI": -16,
+            "tp": -1.5,
+            "limiterStart": null,
+            "accept": [
+              -17,
+              -15
+            ],
+            "preview": "small720",
+            "faststart": true
+          }
+        }
+      ]
     }
   ]
 }

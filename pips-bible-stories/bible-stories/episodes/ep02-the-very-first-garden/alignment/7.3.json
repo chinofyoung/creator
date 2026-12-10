@@ -1,0 +1,74 @@
+{
+ "id": "7.3",
+ "speaker": "pip",
+ "tts": "Uh-oh…",
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.75,
+  "style": 0.6,
+  "use_speaker_boost": true,
+  "speed": 1.05
+ },
+ "seed": null,
+ "note": "Times are seconds. raw* = in the untrimmed TTS mp3; words[] are shifted by trimOffsetSec to match public/<episode>/vo/<ID>.wav (leading silence trimmed).",
+ "trimOffsetSec": 0.0,
+ "words": [
+  {
+   "word": "Uh-oh…",
+   "start": 0.0,
+   "end": 1.36
+  }
+ ],
+ "rawAlignment": {
+  "characters": [
+   "U",
+   "h",
+   "-",
+   "o",
+   "h",
+   "…"
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.24,
+   0.32,
+   0.4,
+   0.68,
+   0.96
+  ],
+  "character_end_times_seconds": [
+   0.24,
+   0.32,
+   0.4,
+   0.68,
+   0.96,
+   1.36
+  ]
+ },
+ "rawNormalizedAlignment": {
+  "characters": [
+   "U",
+   "h",
+   "-",
+   "o",
+   "h",
+   "…"
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.24,
+   0.32,
+   0.4,
+   0.68,
+   0.96
+  ],
+  "character_end_times_seconds": [
+   0.24,
+   0.32,
+   0.4,
+   0.68,
+   0.96,
+   1.36
+  ]
+ }
+}

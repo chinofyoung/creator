@@ -5,8 +5,8 @@ import { Pip } from "../../kit/Pip";
 import { ShouldersUpPerson } from "../../kit/ShouldersUpPerson";
 import { WorldPiece } from "../../kit/WorldPiece";
 import { Frame } from "../../kit/transform";
-import { blinkAt, dropY, flap, keys, lerp, popScale, qbez, ramp, sp, wave } from "../anim";
-import type { SceneComponent } from "../sceneTypes";
+import { blinkAt, dropY, flap, keys, lerp, popScale, qbez, ramp, sp, wave } from "../../episode/anim";
+import type { SceneComponent } from "../../episode/sceneTypes";
 import { beatFrame, beatSpan, FPS, mouthAt, segById } from "../timeline";
 import { Bloom, clampCam, Vignette } from "./common";
 

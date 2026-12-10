@@ -4,8 +4,8 @@ import { Camera } from "../../kit/Camera";
 import { Pip } from "../../kit/Pip";
 import { WorldPiece } from "../../kit/WorldPiece";
 import { Frame } from "../../kit/transform";
-import { blinkAt, flap, keys, lin, popScale, qbez, ramp, sp, wave } from "../anim";
-import type { SceneComponent } from "../sceneTypes";
+import { blinkAt, flap, keys, lin, popScale, qbez, ramp, sp, wave } from "../../episode/anim";
+import type { SceneComponent } from "../../episode/sceneTypes";
 import { beatFrame, beatSpan, mouthAt, segById } from "../timeline";
 import { Bloom, clampCam, DayCard, LAND_BOUNDS, Vignette } from "./common";
 

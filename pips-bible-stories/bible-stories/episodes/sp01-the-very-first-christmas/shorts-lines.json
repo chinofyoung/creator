@@ -1,0 +1,98 @@
+{
+  "beats": {
+    "S2": "Short 2, Pip Asks: Why were the shepherds so happy?",
+    "S3": "Short 3, Memory Verse: Luke 2:11"
+  },
+  "lines": [
+    {
+      "id": "S2.1",
+      "beat": "S2",
+      "speaker": "pip",
+      "caption": "Hmm… why were the shepherds so happy?",
+      "tts": "Hmm… why were the shepherds so happy?",
+      "quote": null,
+      "ref": null,
+      "note": "Pip's question, curious. Shown on the night hillside."
+    },
+    {
+      "id": "S2.2",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "That’s a great question, Pip! An angel came to them, and said to them, “Don’t be afraid, for behold, I bring you good news of great joy which will be to all the people.”",
+      "tts": "That’s a great question, Pip! An angel came to them, and said to them, “Don’t be afraid, for behold, I bring you good news of great joy which will be to all the people.”",
+      "quote": "said to them, “Don’t be afraid, for behold, I bring you good news of great joy which will be to all the people.",
+      "ref": "Luke 2:9-10",
+      "note": "Glory light from above (God only as light); faceless angel glow. Pip beside, not inside, the glow."
+    },
+    {
+      "id": "S2.3",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "The good news was this: a baby was born that day, in David’s city, “a Savior, who is Christ the Lord.”",
+      "tts": "The good news was this: a baby was born that day, in David’s city, “a Savior, who is Christ the Lord.”",
+      "quote": "a Savior, who is Christ the Lord.",
+      "ref": "Luke 2:11",
+      "note": "Quote is part of the memory verse, not all of it, so the planner does not treat it as the verse read."
+    },
+    {
+      "id": "S2.4",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "That’s why they were so happy! God had sent a Savior, just as He promised.",
+      "tts": "That’s why they were so happy! God had sent a Savior, just as He promised.",
+      "quote": null,
+      "ref": "Luke 2:10-11",
+      "note": "Answer from 2:10–11 (joy = the good news of the Savior). 'just as He promised' is the episode's gentle link (see TEXT-CHECK)."
+    },
+    {
+      "id": "S2.5",
+      "beat": "S2",
+      "speaker": "pip",
+      "caption": "Good news for everyone! No wonder they were so happy!",
+      "tts": "Good news for everyone! No wonder they were so happy!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip's happy reaction, then the channel card."
+    },
+    {
+      "id": "S3.1",
+      "beat": "S3",
+      "speaker": "narrator",
+      "caption": "Here is our memory verse. “For there is born to you today, in David’s city, a Savior, who is Christ the Lord.” Luke 2:11.",
+      "tts": "Here is our memory verse… “For there is born to you today, in David’s city, a Savior, who is Christ the Lord.” Luke, chapter two, verse eleven.",
+      "quote": "For there is born to you today, in David’s city, a Savior, who is Christ the Lord.",
+      "ref": "Luke 2:11",
+      "note": "Identical to episode line 11.5: its VO is reused. Words light up on the card as they are spoken."
+    },
+    {
+      "id": "S3.2",
+      "beat": "S3",
+      "speaker": "pip",
+      "caption": "Now you try! Say it with me!",
+      "tts": "Now you try! Say it with me!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip invites the kids to say it together."
+    },
+    {
+      "id": "S3.3",
+      "beat": "S3",
+      "speaker": "narrator",
+      "caption": "For there is born to you today, in David’s city, a Savior, who is Christ the Lord. Luke 2:11.",
+      "tts": "For there is born to you today, in David’s city, a Savior, who is Christ the Lord. Luke, chapter two, verse eleven.",
+      "quote": "For there is born to you today, in David’s city, a Savior, who is Christ the Lord.",
+      "ref": "Luke 2:11",
+      "note": "The verse again, slower (speed 0.7). Each word appears on the card as it is spoken."
+    },
+    {
+      "id": "S3.4",
+      "beat": "S3",
+      "speaker": "pip",
+      "caption": "You did it! Great job! Merry Christmas!",
+      "tts": "You did it! Great job! Merry Christmas!",
+      "quote": null,
+      "ref": null,
+      "note": "Short 3 publishes on Christmas morning."
+    }
+  ]
+}

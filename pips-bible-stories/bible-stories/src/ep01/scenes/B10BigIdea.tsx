@@ -3,8 +3,8 @@ import { AbsoluteFill } from "remotion";
 import { Camera } from "../../kit/Camera";
 import { Pip } from "../../kit/Pip";
 import { WorldPiece } from "../../kit/WorldPiece";
-import { blinkAt, keys, lerp, popScale, ramp, wave } from "../anim";
-import type { SceneComponent } from "../sceneTypes";
+import { blinkAt, keys, lerp, popScale, ramp, wave } from "../../episode/anim";
+import type { SceneComponent } from "../../episode/sceneTypes";
 import { beatFrame, beatSpan, mouthAt, segById } from "../timeline";
 import { Bloom, clampCam, PieceFilter, Vignette } from "./common";
 

@@ -1,0 +1,91 @@
+{
+  "id": "sp01",
+  "public": "sp01",
+  "title": "The Very First Christmas",
+  "memoryVerse": {"text": "For there is born to you today, in David’s city, a Savior, who is Christ the Lord.", "refWord": "luke"},
+
+  "episode": {
+    "extraGaps": {"0.2": 0.4, "1.3": 0.6, "2.5": 0.8, "3.3": 0.8, "3.5": 1.0, "4.3": 1.0, "5.4": 1.0, "5.5": 0.6, "6.2": 1.2, "7.4": 1.0, "8.4": 0.8, "8.5": 1.0, "9.2": 0.8, "10.3": 0.6, "10.5": 1.2, "11.1": 3.0, "11.3": 3.0},
+    "sfx": [
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "T", "offset": 4}},
+      {"name": "paper-rustle", "volume": 0.25, "at": {"seg": "1.3", "word": "bethlehem"}},
+      {"name": "paper-rustle", "volume": 0.25, "at": {"seg": "2.1", "offset": 2}},
+      {"name": "paper-rustle", "volume": 0.25, "at": {"seg": "2.4", "offset": 2}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "3.3", "word": "trough"}},
+      {"name": "paper-rustle", "volume": 0.25, "at": {"seg": "4.1", "offset": 2}},
+      {"name": "paper-rustle", "volume": 0.25, "at": {"seg": "7.1", "word": "bethlehem"}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "8.3", "word": "heart"}},
+      {"name": "paper-rustle", "volume": 0.25, "at": {"seg": "9.1", "offset": 2}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "10.2", "word": "gift"}},
+      {"name": "page-settle", "volume": 0.3, "at": {"seg": "E", "offset": 20}}
+    ],
+    "music": [
+      {"file": "sting-title", "start": {"seg": "T"}, "end": {"seg": "T", "edge": "end"}, "capToFile": true,
+       "props": {"volume": 0.12, "duckUnderVo": true, "note": "title sting"}},
+      {"file": "bed", "start": {"seg": "T"}, "end": {"seg": "E"},
+       "props": {"volume": 0.1, "duckUnderVo": true, "loop": true, "fadeInFrames": 60, "fadeOutFrames": 45,
+                 "note": "warm music-box bed, title to end card"}},
+      {"file": "end-soft", "start": {"seg": "E"}, "end": {"seg": "E", "edge": "end"}, "capToFile": true,
+       "props": {"volume": 0.1, "duckUnderVo": true, "fadeOutFrames": 45, "note": "softer end variation"}}
+    ]
+  },
+
+  "shorts": {
+    "crossfadeFrames": 10,
+    "common": {
+      "sfx": [
+        {"name": "page-settle", "volume": 0.3, "at": {"seg": "CARD", "offset": 6}},
+        {"name": "paper-pop", "volume": 0.3, "at": {"seg": "CARD", "offset": 22}}
+      ],
+      "music": [
+        {"file": "bed", "start": 0, "end": {"seg": "CARD", "plus": 30},
+         "props": {"volume": 0.12, "duckUnderVo": true, "fadeInFrames": 20, "fadeOutFrames": 40}},
+        {"file": "end-soft", "start": {"seg": "CARD"}, "end": {"seg": "CARD", "edge": "end"},
+         "props": {"volume": 0.1, "duckUnderVo": false, "fadeInFrames": 12, "fadeOutFrames": 30}}
+      ]
+    },
+    "plans": {
+      "S1": {
+        "TODO": "PLACEHOLDER montage clips (Task 1). Every clip's seg/offset/until/focus must be set from the real timeline.json and the finished scenes before Short 1 ships; offsets 0 and centre focus are not reviewed shots. open/close ids are the proposed hook (0.1) and big-idea close (10.3-10.5). Clips: night hillside (4.1), heavenly host (6.1), shepherds hurrying (7.1), the manger (7.3). Delete this key when finalised.",
+        "card": 135,
+        "open": ["0.1"],
+        "montage": {
+          "clipFrames": 140,
+          "clips": [
+            {"day": 1, "seg": "4.1", "offset": 0, "until": "4.3", "focus": [[0, 960], [140, 960]]},
+            {"day": 2, "seg": "6.1", "offset": 0, "until": "6.3", "focus": [[0, 960], [140, 960]]},
+            {"day": 3, "seg": "7.1", "offset": 0, "until": "7.3", "focus": [[0, 960], [140, 960]]},
+            {"day": 4, "seg": "7.3", "offset": 0, "until": "7.4", "focus": [[0, 960], [140, 960]]}
+          ]
+        },
+        "close": ["10.3", "10.4", "10.5"],
+        "sfxFrames": {"paper-pop": 20, "page-settle": 40},
+        "sfx": [
+          {"name": "paper-pop", "volume": 0.3, "each": "montage", "offset": 20}
+        ]
+      },
+      "S2": {
+        "leadIn": 0.5, "lineGap": 0.4, "card": 135,
+        "extra": {"S2.1": 0.3, "S2.2": 0.3, "S2.3": 0.3, "S2.4": 0.4, "S2.5": 0.3},
+        "sfx": []
+      },
+      "S3": {
+        "leadIn": 0.6, "lineGap": 0.4, "card": 105,
+        "extra": {"S3.1": 0.3, "S3.2": 0.2, "S3.3": 0.5, "S3.4": 0.3},
+        "sfx": [
+          {"name": "paper-rustle", "volume": 0.2, "at": {"seg": "S3.2"}}
+        ]
+      }
+    }
+  },
+
+  "audio": {
+    "lineSettings": {
+      "S3.3": {"speed": 0.7, "stability": 0.7}
+    },
+    "lineSeed": {"3.1": 11, "3.3": 11, "11.1": 11},
+    "pauseBefore": {"S3.3": {"7": 0.4, "10": 0.4, "12": 0.4, "17": 0.5}},
+    "sfx": [],
+    "music": []
+  }
+}

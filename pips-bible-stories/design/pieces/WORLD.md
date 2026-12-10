@@ -165,6 +165,407 @@ Columns: size = on-screen px at stageScale (w x h); pivot = PNG px; at = pivot i
 | `animals/giraffe-legs` | 112 x 146 | 1 | 111, 43 | -7, -104 | yes | Giraffe (Noah frame), faces right, rig origin = ground between the feet. Order: legs-far, tail, neck, body, legs, head. Near legs. |
 | `animals/giraffe-head` | 112 x 108 | 1 | 105, 157 | 62, -244 | yes | Giraffe (Noah frame), faces right, rig origin = ground between the feet. Order: legs-far, tail, neck, body, legs, head. Head; nod +-6 deg about the top of the neck. |
 
+## garden
+
+| piece | size | stageScale | pivot | at (stage px) | shadow | use |
+|---|---|---|---|---|---|---|
+| `garden/fruit-tree-a-trunk` | 225 x 284 | 1 | 215, 517 | 0, 0 | yes | Rig origin = trunk base (ground); trunk and canopy share it. Draw trunk, then canopy. Canopy pivot = top of trunk (sway +-2 deg). Garden fruit tree A (round canopy, orange fruit), trunk. |
+| `garden/fruit-tree-a-canopy` | 476 x 383 | 1 | 470, 586 | 0, -230 | yes | Rig origin = trunk base (ground); trunk and canopy share it. Draw trunk, then canopy. Canopy pivot = top of trunk (sway +-2 deg). Garden fruit tree A (round canopy, orange fruit), canopy with fruit. |
+| `garden/fruit-tree-b-trunk` | 225 x 297 | 1 | 215, 543 | 0, 0 | yes | Rig origin = trunk base (ground); trunk and canopy share it. Draw trunk, then canopy. Canopy pivot = top of trunk (sway +-2 deg). Garden fruit tree B (tall oval canopy, golden pears), trunk. |
+| `garden/fruit-tree-b-canopy` | 368 x 516 | 1 | 374, 831 | 0, -250 | yes | Rig origin = trunk base (ground); trunk and canopy share it. Draw trunk, then canopy. Canopy pivot = top of trunk (sway +-2 deg). Garden fruit tree B (tall oval canopy, golden pears), canopy with fruit. |
+| `garden/fruit-tree-c-trunk` | 225 x 265 | 1 | 215, 479 | 0, 0 | yes | Rig origin = trunk base (ground); trunk and canopy share it. Draw trunk, then canopy. Canopy pivot = top of trunk (sway +-2 deg). Garden fruit tree C (wide umbrella canopy, purple plums), trunk. |
+| `garden/fruit-tree-c-canopy` | 567 x 337 | 1 | 584, 501 | 0, -200 | yes | Rig origin = trunk base (ground); trunk and canopy share it. Draw trunk, then canopy. Canopy pivot = top of trunk (sway +-2 deg). Garden fruit tree C (wide umbrella canopy, purple plums), canopy with fruit. |
+| `garden/tree-life-trunk` | 225 x 327 | 1 | 215, 603 | 0, 0 | yes | Rig origin = trunk base (ground); trunk and canopy share it. Draw trunk, then canopy. Canopy pivot = top of trunk (sway +-2 deg). The tree of life (middle of the garden, 2:9): paler trunk. |
+| `garden/tree-life-canopy` | 612 x 468 | 1 | 600, 734 | 0, -280 | yes | Rig origin = trunk base (ground); trunk and canopy share it. Draw trunk, then canopy. Canopy pivot = top of trunk (sway +-2 deg). The tree of life, canopy: soft teal-green with golden fruit and cream blossoms. Not a light source and never God's light (no rays or glow on it). |
+| `garden/life-fruit` | 73 x 82 | 1 | 73, 92 | 0, 0 | yes | One golden fruit of the tree of life (close-ups, 3:22). Pivot = centre. |
+| `garden/tree-knowledge-trunk` | 225 x 307 | 1 | 215, 563 | 0, 0 | yes | Rig origin = trunk base (ground); trunk and canopy share it. Draw trunk, then canopy. Canopy pivot = top of trunk (sway +-2 deg). The tree of the knowledge of good and evil (2:9, 2:17): trunk. Add tree-knowledge-branch for the serpent. |
+| `garden/tree-knowledge-canopy` | 541 x 438 | 1 | 553, 727 | -10, -260 | yes | Rig origin = trunk base (ground); trunk and canopy share it. Draw trunk, then canopy. Canopy pivot = top of trunk (sway +-2 deg). Tree of knowledge, canopy: deeper green, big rosy two-tone fruit (distinct from the tree of life). Highlight it softly in 3.2 with a scene-side warm rim or slight scale-up, never with light/* God-light. |
+| `garden/tree-knowledge-branch` | 454 x 228 | 1 | 50, 331 | 6, -180 | yes | Rig origin = trunk base (ground); trunk and canopy share it. Draw trunk, then canopy. Canopy pivot = top of trunk (sway +-2 deg). Tree of knowledge: the low branch to the right (draw after the canopy). Pivot = where it leaves the trunk. The serpent rests on it: put the serpent rig origin (its neck) at tree origin + (230, -232) with serpent/coil-body (its belly then sits on the branch top). One fruit hangs under it. |
+| `garden/knowledge-fruit` | 84 x 93 | 1 | 81, 105 | 0, 0 | yes | One fruit of the tree of knowledge (7.1: a hand lifting fruit near the face; no bite close-up). Pivot = centre. |
+| `garden/river-four` | 2380 x 613 | 1.33333 | 1785, 414 | 960, 900 | baked | Stage layer: the river out of Eden (source at the horizon, x 960 y 690) parting into four streams that fan out to the bottom edge (2:10). Draw on garden/ground, under bushes and trees. Drift a light sweep over it. |
+| `garden/ground` | 2320 x 545 | 1.33333 | 1740, 397 | 960, 880 | baked | Stage layer: the garden floor (soft green from y ~690 down, two near corners). Over land/hills-far (and hills-mid if wanted), under garden/river-four. |
+| `garden/bare-land` | 2320 x 585 | 1.33333 | 1740, 457 | 960, 880 | baked | Stage layer: bare, plantless earth in soft sandy browns (2:5 'no plant had sprung up'). Replaces garden/ground + hills before the garden grows. Calm, warm; under a soft sky. |
+| `garden/earth-mound` | 763 x 203 | 1 | 763, 364 | 0, 0 | yes | A soft mound of earth (720x170 fpx), pivot = bottom centre. 1.3 'formed from the dust': Adam rises from behind it (keep his collarbone cut below the mound's top edge). |
+| `garden/mist-a` | 1035 x 178 | 1 | 1035, 241 | 0, 0 | baked | Rising mist (2:6): a soft, see-through band of tissue paper, pivot = centre of its base. Rise slowly (y -40 over 4 s), fade 0 -> 1, drift x. Layer two or three at different depths, some in front of the land. |
+| `garden/mist-b` | 759 x 178 | 1 | 759, 241 | 0, 0 | baked | Rising mist (2:6): a soft, see-through band of tissue paper, pivot = centre of its base. Rise slowly (y -40 over 4 s), fade 0 -> 1, drift x. Layer two or three at different depths, some in front of the land. |
+| `garden/big-leaf-a` | 310 x 603 | 1 | 310, 1163 | 0, 40 | yes | Big broad leaf (520 fpx tall) on a short stem, pivot = stem base. Hiding set (3:8): stand several in front of Adam and Eve, lean +-25 deg, sway +-2 deg; part two to let a face peek through. |
+| `garden/big-leaf-b` | 336 x 523 | 1 | 336, 1003 | 0, 40 | yes | Big leaf B (440 fpx, rounder, lighter green), same use as big-leaf-a. |
+| `garden/big-leaf-c` | 234 x 463 | 1 | 234, 883 | 0, 40 | yes | Big leaf C (380 fpx, slim, dark green), same use as big-leaf-a; good for the front-most layer. |
+| `garden/leaf-clump` | 1364 x 650 | 1 | 1366, 1111 | 0, 0 | yes | A fan of five big leaves (~1000x520 fpx), pivot = bottom centre. One piece hiding screen for 8.2: put it in front of a person so only the head shows above / between the leaves. Under the person's cut line. |
+| `garden/fig-leaf` | 226 x 208 | 1 | 226, 375 | 0, 0 | yes | One fig leaf (166 fpx tall), pivot = stem. For 7.4 close-ups ('they sewed fig leaves together'). On a person use people/fig-leaves via <ShouldersUpPerson figLeaves />. |
+| `garden/thorn-sprig` | 123 x 220 | 1 | 123, 399 | 0, 0 | yes | A tiny thorn-and-thistle sprig (3:18), ~190 fpx tall, pivot = base. Soft rounded thorns and a purple thistle tuft; pops up small in 9.3. Keep it small and gentle. |
+| `garden/sunrise-sky` | 2124 x 1200 | 2 | 1062, 600 | 960, 540 | baked | Stage layer sky for leaving the garden (10.4-10.5): a warm sunrise, brightest low on the right (x ~1440). Add sun/* low on the horizon there if wanted (a created thing, never God). |
+| `garden/edge-glow` | 1528 x 848 | 2 | 764, 424 | 0, 0 | baked | Soft warm glow (1520x840 fpx) behind garden/garden-wall as they leave: the garden glows behind them. It is the garden's own glow at sunrise, not God's light; keep it behind the trees, never on a person. |
+| `garden/garden-wall` | 1452 x 638 | 1 | 1443, 1117 | 0, 0 | yes | The garden's edge seen from outside (~1400x560 fpx): a lush row of trees and bushes, pivot = bottom centre. 10.4: it sits behind Adam and Eve (with garden/edge-glow behind it) as they leave. |
+| `garden/path` | 944 x 625 | 1.33333 | 772, 357 | 1100, 900 | baked | Stage layer: a sandy path winding from the front (x ~820) to the sunrise (x ~1460, y ~740). On garden/ground or land/hills-near, for walking out of the garden (10.4). |
+
+## serpent
+
+| piece | size | stageScale | pivot | at (stage px) | shadow | use |
+|---|---|---|---|---|---|---|
+| `serpent/head` | 155 x 122 | 1 | 83, 148 | 4, 4 | yes | The serpent, faces right; rig origin = its NECK (head and body share it). Draw the body, then the head. Soft and round, sly not scary: slow moves only, no lunges, nothing at camera. Head (~110x80 fpx): half-lidded sly eyes, smooth closed smile, no fangs, no tongue. Pivot = neck; tilt +-8 deg slowly. Same head for both body poses. |
+| `serpent/coil-body` | 284 x 234 | 1 | 475, 93 | 0, 0 | yes | The serpent, faces right; rig origin = its NECK (head and body share it). Draw the body, then the head. Soft and round, sly not scary: slow moves only, no lunges, nothing at camera. Body resting on a branch (6.1-6.6): lies along the branch top (belly line ~y +80 from the neck, x -40..-180), the tail hangs in a soft curl. Pair with garden/tree-knowledge-branch (see that piece). 'Coils slowly down a branch': slide the whole rig along the branch. |
+| `serpent/slink-body` | 411 x 127 | 1 | 733, 89 | 0, 0 | yes | The serpent, faces right; rig origin = its NECK (head and body share it). Draw the body, then the head. Soft and round, sly not scary: slow moves only, no lunges, nothing at camera. Low body for 3:14 ('on its belly, in the dust'): long and low, ground under it at y ~+60 from the neck. Use the head tilted down ~10 deg; slide it away slowly (left, then off). |
+
+## bethlehem
+
+| piece | size | stageScale | pivot | at (stage px) | shadow | use |
+|---|---|---|---|---|---|---|
+| `bethlehem/night-sky` | 2124 x 1200 | 2 | 1062, 600 | 960, 540 | baked | Bethlehem (Luke 2:4-7). Stage sky: calm deep night blue (never black), a soft violet lift low over the town. Every night scene. |
+| `bethlehem/stars` | 2139 x 584 | 1.33333 | 1636, 441 | 960, 240 | baked | Bethlehem (Luke 2:4-7). Ordinary night-sky stars over the upper sky: small dots and small sparkles, all about the same size. NO star of Bethlehem, no comet (Luke has none). Twinkle with sky/star-small accents (scale 0.3-0.5). |
+| `bethlehem/hills-far` | 2320 x 651 | 1.33333 | 1740, 287 | 960, 700 | baked | Bethlehem (Luke 2:4-7). Stage layer: far night hills (top ~ y 560-640). Behind town-far / shepherds layers. |
+| `bethlehem/town-far` | 2320 x 858 | 1.33333 | 1740, 597 | 960, 700 | baked | Bethlehem (Luke 2:4-7). Stage layer: the little town on its hill (centre-right, top ~ y 460), dozens of flat roofs and warm windows, two palms. Pan to it in 1.3; backdrop for the street scenes. |
+| `bethlehem/street` | 2320 x 401 | 1.33333 | 1740, 272 | 960, 940 | baked | Bethlehem (Luke 2:4-7). Stage layer: the town street at night (packed earth, a few stones), top ~ y 820. People stand on it. |
+| `bethlehem/house-a` | 361 x 312 | 1 | 361, 577 | 0, 0 | yes | Bethlehem (Luke 2:4-7). Single-storey house: lit window, closed door, outside steps to the roof. Origin = bottom centre (put it on the street line ~ y 830-860). Roofs are flat (people sleep up there). |
+| `bethlehem/house-b` | 315 x 489 | 1 | 301, 837 | 0, 0 | yes | Bethlehem (Luke 2:4-7). Two-storey house, three lit openings and a lit doorway (full of guests). Origin = bottom centre (put it on the street line ~ y 830-860). Roofs are flat (people sleep up there). |
+| `bethlehem/house-c` | 441 x 292 | 1 | 441, 537 | 0, 0 | yes | Bethlehem (Luke 2:4-7). Wide house with a striped awning and two lit windows. Origin = bottom centre (put it on the street line ~ y 830-860). Roofs are flat (people sleep up there). |
+| `bethlehem/house-d` | 251 x 232 | 1 | 251, 417 | 0, 0 | yes | Bethlehem (Luke 2:4-7). Small house, one lit window. Origin = bottom centre (put it on the street line ~ y 830-860). Roofs are flat (people sleep up there). |
+| `bethlehem/inn` | 621 x 571 | 1 | 621, 957 | 0, 0 | yes | Bethlehem (Luke 2:4-7). The inn (2:7 'no room'): two storeys, a balcony, every window lit. Its doorway (x +50, 110x170 fpx) is lit; put bethlehem/inn-door over it at (x -5, y 0) to close it. Origin = bottom centre. |
+| `bethlehem/inn-door` | 142 x 202 | 1 | 32, 372 | 0, 0 | yes | Bethlehem (Luke 2:4-7). The inn's door. Pivot = hinge (bottom-left). Place at inn origin + (-5, 0). Close it with scaleX 1, swing it open with scaleX 1 -> 0.25 (2D hinge). |
+| `bethlehem/window-folk` | 305 x 291 | 1 | 305, 401 | 0, 0 | yes | Bethlehem (Luke 2:4-7). 8.2: a lit arched window with two townsfolk leaning out, amazed. Prop, origin = centre (240x260 fpx). |
+| `bethlehem/crowd-a` | 228 x 202 | 1 | 244, 371 | 0, 0 | yes | Bethlehem (Luke 2:4-7). Travellers in silhouette (the town is full for the census): place in front of lit windows / doorways, mid-distance, scale 0.5-0.9. Origin = ground centre. Drift slowly for a busy street. |
+| `bethlehem/crowd-b` | 182 x 193 | 1 | 184, 354 | 0, 0 | yes | Bethlehem (Luke 2:4-7). Travellers in silhouette (the town is full for the census): place in front of lit windows / doorways, mid-distance, scale 0.5-0.9. Origin = ground centre. Drift slowly for a busy street. |
+| `bethlehem/lantern` | 133 x 133 | 1 | 133, 41 | 0, -70 | yes | Bethlehem (Luke 2:4-7). Hanging lantern with a warm window of light. Pivot = hook at the top; swing +-3 deg. |
+| `bethlehem/palm` | 275 x 296 | 1 | 239, 543 | 0, 0 | yes | Bethlehem (Luke 2:4-7). A palm tree (night-muted greens). Origin = trunk base. |
+| `bethlehem/scroll` | 489 x 305 | 1 | 489, 305 | 0, 0 | yes | Bethlehem (Luke 2:4-7). 2.1: Caesar's decree as an unrolled paper scroll (wavy lines, no readable text, red seal). Unroll with scaleX 0.1 -> 1. No ruler figure. |
+| `bethlehem/road` | 2320 x 673 | 1.33333 | 1740, 470 | 960, 800 | baked | Bethlehem (Luke 2:4-7). 2.2-2.4 the journey: stage layer of golden-green hills with a sandy road winding from the lower left to a far point near (1500, 560). Use over sky/dawn or sky/day; walk Joseph and Mary along it (scale 0.35 far -> 0.8 near). No donkey (Luke does not mention one). |
+
+## nativity
+
+| piece | size | stageScale | pivot | at (stage px) | shadow | use |
+|---|---|---|---|---|---|---|
+| `nativity/shelter-back` | 2359 x 1320 | 1.33333 | 1740, 990 | 960, 540 | baked | Where the animals were fed (2:7). Never call it a stable. Stage layer: the sheltered feeding area inside: rough stone wall, earth floor with straw (top ~ y 790), an opening to the starry night on the right (x 1520-1880). Warm and calm; add nativity/lamp-glow. |
+| `nativity/shelter-front` | 2320 x 1300 | 1.33333 | 1740, 990 | 960, 540 | baked | Where the animals were fed (2:7). Never call it a stable. Stage layer in FRONT of everything: the roof beam with straw thatch across the top (to ~ y 200) and two wooden posts at the edges. Frames the manger scene; transparent in the middle. |
+| `nativity/manger-back` | 341 x 216 | 1 | 341, 393 | 0, 0 | yes | Where the animals were fed (2:7). Never call it a stable. The manger (feeding trough), back half: back boards and the straw bed. Draw, then cast/baby-*, then manger-front at the same x, y. Origin = ground centre; the baby's centre goes at (0, -150) x scale. ~300 fpx wide: right for people at <Person scale ~0.8> with the baby at scale ~0.65. |
+| `nativity/manger-front` | 361 x 182 | 1 | 361, 325 | 0, 0 | yes | Where the animals were fed (2:7). Never call it a stable. The manger, front half (front board, legs, straw tufts over the rim). Same origin as manger-back; covers the lower part of the baby bundle. |
+| `nativity/straw-pile` | 281 x 134 | 1 | 281, 229 | 0, 0 | yes | Where the animals were fed (2:7). Never call it a stable. A heap of straw. Origin = bottom centre. |
+| `nativity/oil-lamp` | 116 x 64 | 1 | 99, 91 | 0, 0 | yes | Where the animals were fed (2:7). Never call it a stable. Clay oil lamp. Origin = bottom centre; nativity/lamp-flame goes at (46, -20). Set on a ledge or the floor. |
+| `nativity/ledge` | 221 x 59 | 1 | 221, 45 | 0, 0 | yes | Where the animals were fed (2:7). Never call it a stable. A stone ledge on the back wall for the oil lamp. Origin = top centre; set the lamp on it at (0, -6). |
+| `nativity/lamp-flame` | 43 x 70 | 1 | 43, 117 | 0, 0 | yes | Where the animals were fed (2:7). Never call it a stable. The lamp's small flame. Pivot = base; flicker with scaleY 0.92-1.06 and rotate +-3 deg. |
+| `nativity/lamp-glow` | 1248 x 1248 | 2 | 624, 624 | 0, 0 | baked | Where the animals were fed (2:7). Never call it a stable. Warm lamplight (r 620 fpx), centred on the lamp. NOT God-light and never centred on the baby or a head (no halo): keep it beside/above the manger. Draw with mixBlendMode 'screen' at opacity 0.5-0.8. |
+| `nativity/cow-body` | 349 x 174 | 1 | 298, 166 | 0, -60 | yes | Resting cow, lying down, faces left, rig origin = ground under the body centre. Order: body, head. Body; breathe with scaleY 1-1.02. |
+| `nativity/cow-head` | 175 x 148 | 1 | 215, 209 | -100, -80 | yes | Resting cow, lying down, faces left, rig origin = ground under the body centre. Order: body, head. Head (bead eyes, soft smile); nod / tilt +-5 deg about the neck. |
+| `nativity/donkey-legs` | 217 x 132 | 1 | 215, 43 | 12, -90 | yes | Donkey, standing, faces left, rig origin = ground between the feet. Order: legs, body, head. Legs. |
+| `nativity/donkey-body` | 267 x 144 | 1 | 243, 143 | 10, -118 | yes | Donkey, standing, faces left, rig origin = ground between the feet. Order: legs, body, head. Body and tail; flick the tail. |
+| `nativity/donkey-head` | 145 x 192 | 1 | 211, 289 | -82, -136 | yes | Donkey, standing, faces left, rig origin = ground between the feet. Order: legs, body, head. Head with long ears; nod +-5 deg, twitch an ear. |
+| `nativity/heart` | 141 x 141 | 1 | 141, 129 | 0, 0 | yes | 8.3 (Mary kept these things in her heart) and 10.5: a small paper heart that pops in beside Mary or Pip (spring scale). Never over a head. |
+
+## shepherds
+
+| piece | size | stageScale | pivot | at (stage px) | shadow | use |
+|---|---|---|---|---|---|---|
+| `shepherds/hills-far` | 2320 x 695 | 1.33333 | 1740, 323 | 960, 680 | baked | Shepherds in the fields by night (2:8). Stage layer: far night hills (top ~ y 540-610) with little Bethlehem's lights on the left hill (~x 300). |
+| `shepherds/hills-mid` | 2320 x 559 | 1.33333 | 1740, 329 | 960, 820 | baked | Shepherds in the fields by night (2:8). Stage layer: mid hills, dark blue-green fields with a few bushes (top ~ y 680-720). |
+| `shepherds/hillside` | 2320 x 431 | 1.33333 | 1740, 317 | 960, 940 | baked | Shepherds in the fields by night (2:8). Stage layer: the near slope where the shepherds watch (top ~ y 790-830), grass tufts. People and sheep stand on it. |
+| `shepherds/campfire` | 256 x 90 | 1 | 253, 105 | 0, 0 | yes | Shepherds in the fields by night (2:8). A small, gentle campfire: crossed logs in a ring of stones. Origin = ground centre; flames at (0, -14). |
+| `shepherds/flame-a` | 113 x 162 | 1 | 108, 297 | 0, 0 | yes | Shepherds in the fields by night (2:8). Campfire flame, frame A: alternate a / b every 6-8 frames (gentle, never roaring). Pivot = base, at campfire origin + (0, -14). |
+| `shepherds/flame-b` | 104 x 149 | 1 | 100, 270 | 0, 0 | yes | Shepherds in the fields by night (2:8). Campfire flame, frame B: alternate a / b every 6-8 frames (gentle, never roaring). Pivot = base, at campfire origin + (0, -14). |
+| `shepherds/fire-glow` | 1048 x 1048 | 2 | 524, 524 | 0, 0 | baked | Shepherds in the fields by night (2:8). Warm firelight (r 520 fpx) around the campfire; mixBlendMode 'screen', opacity 0.5-0.7, breathe +-5%. Firelight, not God-light. |
+| `shepherds/rock-a` | 196 x 92 | 1 | 192, 157 | 0, 0 | yes | Shepherds in the fields by night (2:8). A rounded rock (a seat for a shepherd). Origin = bottom centre. |
+| `shepherds/rock-b` | 132 x 70 | 1 | 130, 113 | 0, 0 | yes | Shepherds in the fields by night (2:8). A rounded rock (a seat for a shepherd). Origin = bottom centre. |
+| `shepherds/fold-wall` | 633 x 128 | 1 | 633, 225 | 0, 0 | yes | Shepherds in the fields by night (2:8). A low dry-stone sheepfold wall (600 fpx). Origin = bottom centre. Sheep rest behind / beside it. |
+| `shepherds/sheep-resting` | 227 x 116 | 1 | 251, 201 | 0, 0 | yes | Shepherds in the fields by night (2:8). A sheep lying down, resting, faces left (round, soft, smiling). Origin = ground centre. Use with animals/lamb-* for standing sheep. Breathe with scaleY 1-1.02. |
+| `shepherds/dawn-sky` | 2124 x 1200 | 2 | 1062, 600 | 960, 540 | baked | Shepherds in the fields by night (2:8). 9.1: the dawn-blue sky as the shepherds walk back, praising God (soft blue to peach at the horizon). |
+
+## angels
+
+| piece | size | stageScale | pivot | at (stage px) | shadow | use |
+|---|---|---|---|---|---|---|
+| `angels/glory-wash` | 2120 x 1196 | 2 | 1060, 598 | 960, 540 | baked | Luke 2:9-14. 'The glory of the Lord shone around them' (2:9): God shown only as light, a warm gold wash from ABOVE over the whole hillside (same language as light/*). Fade in slowly (2-3 s, opacity 0 -> 1), never a flash. No figure, face or source shape. Pip stays at the side, never centred in it. |
+| `angels/glory-rays` | 2658 x 1705 | 2 | 1329, 844 | 960, 540 | baked | Luke 2:9-14. Soft paper rays fanning DOWN from above the top of the frame (source (960, -300)), with glory-wash. Stage layer; slide x to move the source. Rotate at most +-3 deg, slowly. |
+| `angels/angel-glow` | 888 x 888 | 2 | 444, 444 | 0, 0 | baked | Luke 2:9-14. Soft round glow behind the angel (r 440 fpx). Centre it on angel origin + (0, -280). Gentle pulse +-4%. |
+| `angels/angel-body` | 345 x 586 | 1 | 345, 581 | 0, -270 | yes | Luke 2:9-14. The angel of the Lord (2:9): a tall, soft, glowing paper shape in pale gold and cream layers, ~540 fpx tall. NO face, NO hands, no figure details: it reads as an angel by its glow and wings, never as a person and never as God. Rig origin = base of the shape; wings attach at (+-40, -400). Rise slowly (y -40 over 2 s) with angel-glow; sway +-1.5 deg. |
+| `angels/angel-wing-R` | 380 x 318 | 1 | 40, 525 | 0, 0 | yes | Luke 2:9-14. The angel's right wing (viewer-right), gentle feather scallops, cream and pale gold. Pivot = attach point; place at angel origin + (40, -400), behind angel-body. Flutter slowly +-4 deg (never flapping fast). |
+| `angels/angel-wing-L` | 380 x 318 | 1 | 719, 525 | 0, 0 | yes | Luke 2:9-14. The angel's left wing (mirror of wing-R). Place at angel origin + (-40, -400), behind angel-body. |
+| `angels/host-a` | 161 x 161 | 1 | 161, 161 | 0, -30 | baked | Luke 2:9-14. 'A multitude of the heavenly army' (2:13): one small glowing host shape (faceless teardrop + tiny wings + its own soft glow), ~90 fpx. Scatter 20-40 across the night sky (mix a / b / c, scale 0.6-1.3, flipX some); fade in softly one by one and bob +-6 px. Pivot = centre of the glow. |
+| `angels/host-b` | 161 x 161 | 1 | 161, 161 | 0, -30 | baked | Luke 2:9-14. 'A multitude of the heavenly army' (2:13): one small glowing host shape (faceless teardrop + tiny wings + its own soft glow), ~90 fpx. Scatter 20-40 across the night sky (mix a / b / c, scale 0.6-1.3, flipX some); fade in softly one by one and bob +-6 px. Pivot = centre of the glow. |
+| `angels/host-c` | 161 x 161 | 1 | 161, 161 | 0, -30 | baked | Luke 2:9-14. 'A multitude of the heavenly army' (2:13): one small glowing host shape (faceless teardrop + tiny wings + its own soft glow), ~90 fpx. Scatter 20-40 across the night sky (mix a / b / c, scale 0.6-1.3, flipX some); fade in softly one by one and bob +-6 px. Pivot = centre of the glow. |
+| `angels/host-orb` | 161 x 161 | 1 | 161, 161 | 0, -30 | baked | Luke 2:9-14. A tiny far-away glow for the back of the heavenly host (fill the sky between host-a/b/c). |
+
+## cast
+
+| piece | size | stageScale | pivot | at (stage px) | shadow | use |
+|---|---|---|---|---|---|---|
+| `cast/mary-front-feet` | 165 x 120 | 1 | 165, 186 | 0, 0 | yes | Mary: legs and sandals (front). Pivot = ground point. Stand pose only. |
+| `cast/mary-front-body` | 255 x 306 | 1 | 255, 570 | 0, 0 | yes | Mary: clothed body (front): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `cast/mary-front-body-kneel` | 282 x 297 | 1 | 282, 366 | 0, 0 | yes | Mary: kneeling body (front); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `cast/mary-front-back` | 240 x 307 | 1 | 240, 307 | 0, -306 | yes | Mary's veil falling behind her shoulders. Draw first (behind the body). |
+| `cast/mary-front-head` | 156 x 162 | 1 | 156, 162 | 0, -333 | yes |  |
+| `cast/mary-front-nose` | 56 x 54 | 1 | 56, 54 | 0, -320 | yes |  |
+| `cast/mary-front-blush` | 140 x 61 | 1 | 140, 61 | 0, -315 | yes |  |
+| `cast/mary-front-eyes-bead` | 112 x 63 | 1 | 112, 63 | 0, -335 | yes |  |
+| `cast/mary-front-eyes-wide` | 114 x 66 | 1 | 114, 66 | 0, -334 | yes |  |
+| `cast/mary-front-eyes-happy` | 114 x 49 | 1 | 114, 49 | 0, -334 | yes |  |
+| `cast/mary-front-eyes-closed` | 114 x 45 | 1 | 114, 45 | 0, -332 | yes |  |
+| `cast/mary-front-eyes-half` | 116 x 59 | 1 | 116, 59 | 0, -333 | yes |  |
+| `cast/mary-front-brow-L` | 69 x 54 | 1 | 69, 54 | -22, -354 | yes |  |
+| `cast/mary-front-brow-R` | 69 x 54 | 1 | 69, 54 | 23, -354 | yes |  |
+| `cast/mary-front-mouth-soft` | 62 x 47 | 1 | 62, 47 | 0, -299 | yes |  |
+| `cast/mary-front-mouth-smile` | 70 x 62 | 1 | 70, 62 | 0, -294 | yes |  |
+| `cast/mary-front-mouth-o` | 57 x 60 | 1 | 57, 60 | 0, -296 | yes |  |
+| `cast/mary-front-mouth-talk` | 65 x 56 | 1 | 65, 56 | 0, -296 | yes |  |
+| `cast/mary-front-hair` | 141 x 72 | 1 | 141, 72 | 0, -357 | yes |  |
+| `cast/mary-front-covering` | 192 x 234 | 1 | 192, 234 | 0, -333 | yes | Mary's veil (head covering), framing the face. Drawn last on the head. |
+| `cast/mary-3q-feet` | 144 x 118 | 1 | 126, 192 | 0, 0 | yes | Mary: legs and sandals (3q). Pivot = ground point. Stand pose only. |
+| `cast/mary-3q-body` | 230 x 306 | 1 | 212, 570 | 0, 0 | yes | Mary: clothed body (3q): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `cast/mary-3q-body-kneel` | 312 x 297 | 1 | 252, 366 | 0, 0 | yes | Mary: kneeling body (3q); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `cast/mary-3q-back` | 240 x 307 | 1 | 240, 307 | -14, -306 | yes | Mary's veil falling behind her shoulders. Draw first (behind the body). |
+| `cast/mary-3q-head` | 156 x 162 | 1 | 156, 162 | 2, -333 | yes |  |
+| `cast/mary-3q-nose` | 58 x 54 | 1 | 58, 54 | 24, -320 | yes |  |
+| `cast/mary-3q-blush` | 135 x 61 | 1 | 135, 61 | 7, -315 | yes |  |
+| `cast/mary-3q-eyes-bead` | 110 x 63 | 1 | 110, 63 | 12, -335 | yes |  |
+| `cast/mary-3q-eyes-wide` | 112 x 66 | 1 | 112, 66 | 12, -334 | yes |  |
+| `cast/mary-3q-eyes-happy` | 111 x 49 | 1 | 111, 49 | 12, -334 | yes |  |
+| `cast/mary-3q-eyes-closed` | 111 x 45 | 1 | 111, 45 | 12, -332 | yes |  |
+| `cast/mary-3q-eyes-half` | 114 x 59 | 1 | 114, 59 | 12, -333 | yes |  |
+| `cast/mary-3q-brow-L` | 69 x 54 | 1 | 69, 54 | -10, -354 | yes |  |
+| `cast/mary-3q-brow-R` | 62 x 54 | 1 | 62, 54 | 35, -354 | yes |  |
+| `cast/mary-3q-mouth-soft` | 59 x 47 | 1 | 59, 47 | 22, -299 | yes |  |
+| `cast/mary-3q-mouth-smile` | 66 x 62 | 1 | 66, 62 | 22, -294 | yes |  |
+| `cast/mary-3q-mouth-o` | 55 x 60 | 1 | 55, 60 | 22, -296 | yes |  |
+| `cast/mary-3q-mouth-talk` | 62 x 56 | 1 | 62, 56 | 22, -296 | yes |  |
+| `cast/mary-3q-hair` | 141 x 72 | 1 | 141, 72 | 2, -357 | yes |  |
+| `cast/mary-3q-covering` | 192 x 234 | 1 | 192, 234 | -6, -333 | yes | Mary's veil (head covering), framing the face. Drawn last on the head. |
+| `cast/mary-neck` | 78 x 90 | 1 | 78, 90 | 0, -267 | yes |  |
+| `cast/mary-upper` | 83 x 136 | 1 | 83, 83 | 0, 0 | yes | Mary: upper arm, shoulder frame (pivot = shoulder, hangs down +y). |
+| `cast/mary-forearm` | 99 x 120 | 1 | 99, 80 | 0, 0 | yes | Mary: forearm with cuff, elbow frame (pivot = elbow). |
+| `cast/mary-hand-open-L` | 92 x 89 | 1 | 104, 41 | 0, 0 | yes | Mary: open hand, wrist frame (pivot = wrist). |
+| `cast/mary-hand-rest-L` | 82 x 87 | 1 | 87, 41 | 0, 0 | yes | Mary: rest hand, wrist frame (pivot = wrist). |
+| `cast/mary-hand-grip-L` | 80 x 78 | 1 | 86, 37 | 0, 0 | yes | Mary: grip hand, wrist frame (pivot = wrist). |
+| `cast/mary-hand-grip-back-L` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Mary: back half of the grip hand (drawn before the held prop). |
+| `cast/mary-hand-point-L` | 78 x 92 | 1 | 80, 41 | 0, 0 | yes | Mary: point hand, wrist frame (pivot = wrist). |
+| `cast/mary-hand-wave-L` | 87 x 90 | 1 | 98, 41 | 0, 0 | yes | Mary: wave hand, wrist frame (pivot = wrist). |
+| `cast/mary-hand-open-R` | 92 x 89 | 1 | 80, 41 | 0, 0 | yes | Mary: open hand, wrist frame (pivot = wrist). |
+| `cast/mary-hand-rest-R` | 82 x 87 | 1 | 76, 41 | 0, 0 | yes | Mary: rest hand, wrist frame (pivot = wrist). |
+| `cast/mary-hand-grip-R` | 80 x 78 | 1 | 74, 37 | 0, 0 | yes | Mary: grip hand, wrist frame (pivot = wrist). |
+| `cast/mary-hand-grip-back-R` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Mary: back half of the grip hand (drawn before the held prop). |
+| `cast/mary-hand-point-R` | 78 x 92 | 1 | 75, 41 | 0, 0 | yes | Mary: point hand, wrist frame (pivot = wrist). |
+| `cast/mary-hand-wave-R` | 87 x 90 | 1 | 76, 41 | 0, 0 | yes | Mary: wave hand, wrist frame (pivot = wrist). |
+| `cast/joseph-front-feet` | 165 x 120 | 1 | 165, 186 | 0, 0 | yes | Joseph: legs and sandals (front). Pivot = ground point. Stand pose only. |
+| `cast/joseph-front-body` | 250 x 304 | 1 | 258, 566 | 0, 0 | yes | Joseph: clothed body (front): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `cast/joseph-front-body-kneel` | 282 x 274 | 1 | 282, 362 | 0, 0 | yes | Joseph: kneeling body (front); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `cast/joseph-front-back` | 222 x 251 | 1 | 222, 251 | 0, -331 | yes | Head-cloth drape behind the shoulders. Draw first (behind the body). |
+| `cast/joseph-front-head` | 156 x 162 | 1 | 156, 162 | 0, -333 | yes |  |
+| `cast/joseph-front-nose` | 56 x 54 | 1 | 56, 54 | 0, -320 | yes |  |
+| `cast/joseph-front-blush` | 140 x 61 | 1 | 140, 61 | 0, -315 | yes |  |
+| `cast/joseph-front-eyes-bead` | 100 x 62 | 1 | 100, 62 | 0, -334 | yes |  |
+| `cast/joseph-front-eyes-wide` | 102 x 66 | 1 | 102, 66 | 0, -334 | yes |  |
+| `cast/joseph-front-eyes-happy` | 103 x 49 | 1 | 103, 49 | 0, -334 | yes |  |
+| `cast/joseph-front-eyes-closed` | 103 x 45 | 1 | 103, 45 | 0, -332 | yes |  |
+| `cast/joseph-front-eyes-half` | 105 x 59 | 1 | 105, 59 | 0, -333 | yes |  |
+| `cast/joseph-front-brow-L` | 69 x 54 | 1 | 69, 54 | -22, -354 | yes |  |
+| `cast/joseph-front-brow-R` | 69 x 54 | 1 | 69, 54 | 23, -354 | yes |  |
+| `cast/joseph-front-mouth-soft` | 62 x 47 | 1 | 62, 47 | 0, -287 | yes |  |
+| `cast/joseph-front-mouth-smile` | 70 x 62 | 1 | 70, 62 | 0, -282 | yes |  |
+| `cast/joseph-front-mouth-o` | 57 x 60 | 1 | 57, 60 | 0, -284 | yes |  |
+| `cast/joseph-front-mouth-talk` | 65 x 56 | 1 | 65, 56 | 0, -284 | yes |  |
+| `cast/joseph-front-beard` | 169 x 150 | 1 | 169, 150 | 0, -291 | yes |  |
+| `cast/joseph-front-covering` | 185 x 137 | 1 | 185, 137 | 0, -382 | yes | Head cloth with its band (glued to the head). Drawn last on the head. |
+| `cast/joseph-3q-feet` | 144 x 118 | 1 | 126, 192 | 0, 0 | yes | Joseph: legs and sandals (3q). Pivot = ground point. Stand pose only. |
+| `cast/joseph-3q-body` | 226 x 304 | 1 | 215, 566 | 0, 0 | yes | Joseph: clothed body (3q): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `cast/joseph-3q-body-kneel` | 312 x 274 | 1 | 252, 362 | 0, 0 | yes | Joseph: kneeling body (3q); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `cast/joseph-3q-back` | 222 x 251 | 1 | 222, 251 | -11, -331 | yes | Head-cloth drape behind the shoulders. Draw first (behind the body). |
+| `cast/joseph-3q-head` | 156 x 162 | 1 | 156, 162 | 2, -333 | yes |  |
+| `cast/joseph-3q-nose` | 58 x 54 | 1 | 58, 54 | 24, -320 | yes |  |
+| `cast/joseph-3q-blush` | 135 x 61 | 1 | 135, 61 | 7, -315 | yes |  |
+| `cast/joseph-3q-eyes-bead` | 98 x 62 | 1 | 98, 62 | 12, -334 | yes |  |
+| `cast/joseph-3q-eyes-wide` | 100 x 66 | 1 | 100, 66 | 12, -334 | yes |  |
+| `cast/joseph-3q-eyes-happy` | 101 x 49 | 1 | 101, 49 | 12, -334 | yes |  |
+| `cast/joseph-3q-eyes-closed` | 101 x 45 | 1 | 101, 45 | 12, -332 | yes |  |
+| `cast/joseph-3q-eyes-half` | 103 x 59 | 1 | 103, 59 | 12, -333 | yes |  |
+| `cast/joseph-3q-brow-L` | 69 x 54 | 1 | 69, 54 | -10, -354 | yes |  |
+| `cast/joseph-3q-brow-R` | 62 x 54 | 1 | 62, 54 | 35, -354 | yes |  |
+| `cast/joseph-3q-mouth-soft` | 59 x 47 | 1 | 59, 47 | 22, -287 | yes |  |
+| `cast/joseph-3q-mouth-smile` | 66 x 62 | 1 | 66, 62 | 22, -282 | yes |  |
+| `cast/joseph-3q-mouth-o` | 55 x 60 | 1 | 55, 60 | 22, -284 | yes |  |
+| `cast/joseph-3q-mouth-talk` | 62 x 56 | 1 | 62, 56 | 22, -284 | yes |  |
+| `cast/joseph-3q-beard` | 166 x 150 | 1 | 166, 150 | 2, -291 | yes |  |
+| `cast/joseph-3q-covering` | 185 x 137 | 1 | 185, 137 | -5, -382 | yes | Head cloth with its band (glued to the head). Drawn last on the head. |
+| `cast/joseph-neck` | 78 x 90 | 1 | 78, 90 | 0, -267 | yes |  |
+| `cast/joseph-upper` | 83 x 136 | 1 | 83, 83 | 0, 0 | yes | Joseph: upper arm, shoulder frame (pivot = shoulder, hangs down +y). |
+| `cast/joseph-forearm` | 99 x 120 | 1 | 99, 80 | 0, 0 | yes | Joseph: forearm with cuff, elbow frame (pivot = elbow). |
+| `cast/joseph-hand-open-L` | 92 x 89 | 1 | 104, 41 | 0, 0 | yes | Joseph: open hand, wrist frame (pivot = wrist). |
+| `cast/joseph-hand-rest-L` | 82 x 87 | 1 | 87, 41 | 0, 0 | yes | Joseph: rest hand, wrist frame (pivot = wrist). |
+| `cast/joseph-hand-grip-L` | 80 x 78 | 1 | 86, 37 | 0, 0 | yes | Joseph: grip hand, wrist frame (pivot = wrist). |
+| `cast/joseph-hand-grip-back-L` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Joseph: back half of the grip hand (drawn before the held prop). |
+| `cast/joseph-hand-point-L` | 78 x 92 | 1 | 80, 41 | 0, 0 | yes | Joseph: point hand, wrist frame (pivot = wrist). |
+| `cast/joseph-hand-wave-L` | 87 x 90 | 1 | 98, 41 | 0, 0 | yes | Joseph: wave hand, wrist frame (pivot = wrist). |
+| `cast/joseph-hand-open-R` | 92 x 89 | 1 | 80, 41 | 0, 0 | yes | Joseph: open hand, wrist frame (pivot = wrist). |
+| `cast/joseph-hand-rest-R` | 82 x 87 | 1 | 76, 41 | 0, 0 | yes | Joseph: rest hand, wrist frame (pivot = wrist). |
+| `cast/joseph-hand-grip-R` | 80 x 78 | 1 | 74, 37 | 0, 0 | yes | Joseph: grip hand, wrist frame (pivot = wrist). |
+| `cast/joseph-hand-grip-back-R` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Joseph: back half of the grip hand (drawn before the held prop). |
+| `cast/joseph-hand-point-R` | 78 x 92 | 1 | 75, 41 | 0, 0 | yes | Joseph: point hand, wrist frame (pivot = wrist). |
+| `cast/joseph-hand-wave-R` | 87 x 90 | 1 | 76, 41 | 0, 0 | yes | Joseph: wave hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-elder-front-feet` | 165 x 120 | 1 | 165, 186 | 0, 0 | yes | Elder shepherd: legs and sandals (front). Pivot = ground point. Stand pose only. |
+| `cast/shepherd-elder-front-body` | 243 x 306 | 1 | 243, 569 | 0, 0 | yes | Elder shepherd: clothed body (front): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `cast/shepherd-elder-front-body-kneel` | 282 x 276 | 1 | 282, 365 | 0, 0 | yes | Elder shepherd: kneeling body (front); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `cast/shepherd-elder-front-back` | 222 x 251 | 1 | 222, 251 | 0, -331 | yes | Head-cloth drape behind the shoulders. Draw first (behind the body). |
+| `cast/shepherd-elder-front-head` | 156 x 162 | 1 | 156, 162 | 0, -333 | yes |  |
+| `cast/shepherd-elder-front-nose` | 56 x 54 | 1 | 56, 54 | 0, -320 | yes |  |
+| `cast/shepherd-elder-front-blush` | 140 x 61 | 1 | 140, 61 | 0, -315 | yes |  |
+| `cast/shepherd-elder-front-eyes-bead` | 100 x 62 | 1 | 100, 62 | 0, -334 | yes |  |
+| `cast/shepherd-elder-front-eyes-wide` | 102 x 66 | 1 | 102, 66 | 0, -334 | yes |  |
+| `cast/shepherd-elder-front-eyes-happy` | 103 x 49 | 1 | 103, 49 | 0, -334 | yes |  |
+| `cast/shepherd-elder-front-eyes-closed` | 103 x 45 | 1 | 103, 45 | 0, -332 | yes |  |
+| `cast/shepherd-elder-front-eyes-half` | 105 x 59 | 1 | 105, 59 | 0, -333 | yes |  |
+| `cast/shepherd-elder-front-brow-L` | 69 x 54 | 1 | 69, 54 | -22, -354 | yes |  |
+| `cast/shepherd-elder-front-brow-R` | 69 x 54 | 1 | 69, 54 | 23, -354 | yes |  |
+| `cast/shepherd-elder-front-mouth-soft` | 62 x 47 | 1 | 62, 47 | 0, -287 | yes |  |
+| `cast/shepherd-elder-front-mouth-smile` | 70 x 62 | 1 | 70, 62 | 0, -282 | yes |  |
+| `cast/shepherd-elder-front-mouth-o` | 57 x 60 | 1 | 57, 60 | 0, -284 | yes |  |
+| `cast/shepherd-elder-front-mouth-talk` | 65 x 56 | 1 | 65, 56 | 0, -284 | yes |  |
+| `cast/shepherd-elder-front-beard` | 169 x 150 | 1 | 169, 150 | 0, -291 | yes |  |
+| `cast/shepherd-elder-front-covering` | 185 x 137 | 1 | 185, 137 | 0, -382 | yes | Head cloth with its band (glued to the head). Drawn last on the head. |
+| `cast/shepherd-elder-3q-feet` | 144 x 118 | 1 | 126, 192 | 0, 0 | yes | Elder shepherd: legs and sandals (3q). Pivot = ground point. Stand pose only. |
+| `cast/shepherd-elder-3q-body` | 219 x 306 | 1 | 201, 569 | 0, 0 | yes | Elder shepherd: clothed body (3q): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `cast/shepherd-elder-3q-body-kneel` | 312 x 276 | 1 | 252, 365 | 0, 0 | yes | Elder shepherd: kneeling body (3q); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `cast/shepherd-elder-3q-back` | 222 x 251 | 1 | 222, 251 | -11, -331 | yes | Head-cloth drape behind the shoulders. Draw first (behind the body). |
+| `cast/shepherd-elder-3q-head` | 156 x 162 | 1 | 156, 162 | 2, -333 | yes |  |
+| `cast/shepherd-elder-3q-nose` | 58 x 54 | 1 | 58, 54 | 24, -320 | yes |  |
+| `cast/shepherd-elder-3q-blush` | 135 x 61 | 1 | 135, 61 | 7, -315 | yes |  |
+| `cast/shepherd-elder-3q-eyes-bead` | 98 x 62 | 1 | 98, 62 | 12, -334 | yes |  |
+| `cast/shepherd-elder-3q-eyes-wide` | 100 x 66 | 1 | 100, 66 | 12, -334 | yes |  |
+| `cast/shepherd-elder-3q-eyes-happy` | 101 x 49 | 1 | 101, 49 | 12, -334 | yes |  |
+| `cast/shepherd-elder-3q-eyes-closed` | 101 x 45 | 1 | 101, 45 | 12, -332 | yes |  |
+| `cast/shepherd-elder-3q-eyes-half` | 103 x 59 | 1 | 103, 59 | 12, -333 | yes |  |
+| `cast/shepherd-elder-3q-brow-L` | 69 x 54 | 1 | 69, 54 | -10, -354 | yes |  |
+| `cast/shepherd-elder-3q-brow-R` | 62 x 54 | 1 | 62, 54 | 35, -354 | yes |  |
+| `cast/shepherd-elder-3q-mouth-soft` | 59 x 47 | 1 | 59, 47 | 22, -287 | yes |  |
+| `cast/shepherd-elder-3q-mouth-smile` | 66 x 62 | 1 | 66, 62 | 22, -282 | yes |  |
+| `cast/shepherd-elder-3q-mouth-o` | 55 x 60 | 1 | 55, 60 | 22, -284 | yes |  |
+| `cast/shepherd-elder-3q-mouth-talk` | 62 x 56 | 1 | 62, 56 | 22, -284 | yes |  |
+| `cast/shepherd-elder-3q-beard` | 166 x 150 | 1 | 166, 150 | 2, -291 | yes |  |
+| `cast/shepherd-elder-3q-covering` | 185 x 137 | 1 | 185, 137 | -5, -382 | yes | Head cloth with its band (glued to the head). Drawn last on the head. |
+| `cast/shepherd-elder-neck` | 78 x 90 | 1 | 78, 90 | 0, -267 | yes |  |
+| `cast/shepherd-elder-upper` | 83 x 136 | 1 | 83, 83 | 0, 0 | yes | Elder shepherd: upper arm, shoulder frame (pivot = shoulder, hangs down +y). |
+| `cast/shepherd-elder-forearm` | 99 x 120 | 1 | 99, 80 | 0, 0 | yes | Elder shepherd: forearm with cuff, elbow frame (pivot = elbow). |
+| `cast/shepherd-elder-hand-open-L` | 92 x 89 | 1 | 104, 41 | 0, 0 | yes | Elder shepherd: open hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-elder-hand-rest-L` | 82 x 87 | 1 | 87, 41 | 0, 0 | yes | Elder shepherd: rest hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-elder-hand-grip-L` | 80 x 78 | 1 | 86, 37 | 0, 0 | yes | Elder shepherd: grip hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-elder-hand-grip-back-L` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Elder shepherd: back half of the grip hand (drawn before the held prop). |
+| `cast/shepherd-elder-hand-point-L` | 78 x 92 | 1 | 80, 41 | 0, 0 | yes | Elder shepherd: point hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-elder-hand-wave-L` | 87 x 90 | 1 | 98, 41 | 0, 0 | yes | Elder shepherd: wave hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-elder-hand-open-R` | 92 x 89 | 1 | 80, 41 | 0, 0 | yes | Elder shepherd: open hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-elder-hand-rest-R` | 82 x 87 | 1 | 76, 41 | 0, 0 | yes | Elder shepherd: rest hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-elder-hand-grip-R` | 80 x 78 | 1 | 74, 37 | 0, 0 | yes | Elder shepherd: grip hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-elder-hand-grip-back-R` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Elder shepherd: back half of the grip hand (drawn before the held prop). |
+| `cast/shepherd-elder-hand-point-R` | 78 x 92 | 1 | 75, 41 | 0, 0 | yes | Elder shepherd: point hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-elder-hand-wave-R` | 87 x 90 | 1 | 76, 41 | 0, 0 | yes | Elder shepherd: wave hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-young-front-feet` | 165 x 120 | 1 | 165, 186 | 0, 0 | yes | Young shepherd: legs and sandals (front). Pivot = ground point. Stand pose only. |
+| `cast/shepherd-young-front-body` | 250 x 304 | 1 | 258, 566 | 0, 0 | yes | Young shepherd: clothed body (front): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `cast/shepherd-young-front-body-kneel` | 282 x 274 | 1 | 282, 362 | 0, 0 | yes | Young shepherd: kneeling body (front); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `cast/shepherd-young-front-back` | 222 x 251 | 1 | 222, 251 | 0, -331 | yes | Head-cloth drape behind the shoulders. Draw first (behind the body). |
+| `cast/shepherd-young-front-head` | 156 x 162 | 1 | 156, 162 | 0, -333 | yes |  |
+| `cast/shepherd-young-front-nose` | 56 x 54 | 1 | 56, 54 | 0, -320 | yes |  |
+| `cast/shepherd-young-front-blush` | 140 x 61 | 1 | 140, 61 | 0, -315 | yes |  |
+| `cast/shepherd-young-front-eyes-bead` | 100 x 62 | 1 | 100, 62 | 0, -334 | yes |  |
+| `cast/shepherd-young-front-eyes-wide` | 102 x 66 | 1 | 102, 66 | 0, -334 | yes |  |
+| `cast/shepherd-young-front-eyes-happy` | 103 x 49 | 1 | 103, 49 | 0, -334 | yes |  |
+| `cast/shepherd-young-front-eyes-closed` | 103 x 45 | 1 | 103, 45 | 0, -332 | yes |  |
+| `cast/shepherd-young-front-eyes-half` | 105 x 59 | 1 | 105, 59 | 0, -333 | yes |  |
+| `cast/shepherd-young-front-brow-L` | 69 x 54 | 1 | 69, 54 | -22, -354 | yes |  |
+| `cast/shepherd-young-front-brow-R` | 69 x 54 | 1 | 69, 54 | 23, -354 | yes |  |
+| `cast/shepherd-young-front-mouth-soft` | 62 x 47 | 1 | 62, 47 | 0, -299 | yes |  |
+| `cast/shepherd-young-front-mouth-smile` | 70 x 62 | 1 | 70, 62 | 0, -294 | yes |  |
+| `cast/shepherd-young-front-mouth-o` | 57 x 60 | 1 | 57, 60 | 0, -296 | yes |  |
+| `cast/shepherd-young-front-mouth-talk` | 65 x 56 | 1 | 65, 56 | 0, -296 | yes |  |
+| `cast/shepherd-young-front-beard` | 159 x 121 | 1 | 159, 121 | 0, -297 | yes |  |
+| `cast/shepherd-young-front-covering` | 185 x 137 | 1 | 185, 137 | 0, -382 | yes | Head cloth with its band (glued to the head). Drawn last on the head. |
+| `cast/shepherd-young-3q-feet` | 144 x 118 | 1 | 126, 192 | 0, 0 | yes | Young shepherd: legs and sandals (3q). Pivot = ground point. Stand pose only. |
+| `cast/shepherd-young-3q-body` | 226 x 304 | 1 | 215, 566 | 0, 0 | yes | Young shepherd: clothed body (3q): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `cast/shepherd-young-3q-body-kneel` | 312 x 274 | 1 | 252, 362 | 0, 0 | yes | Young shepherd: kneeling body (3q); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `cast/shepherd-young-3q-back` | 222 x 251 | 1 | 222, 251 | -11, -331 | yes | Head-cloth drape behind the shoulders. Draw first (behind the body). |
+| `cast/shepherd-young-3q-head` | 156 x 162 | 1 | 156, 162 | 2, -333 | yes |  |
+| `cast/shepherd-young-3q-nose` | 58 x 54 | 1 | 58, 54 | 24, -320 | yes |  |
+| `cast/shepherd-young-3q-blush` | 135 x 61 | 1 | 135, 61 | 7, -315 | yes |  |
+| `cast/shepherd-young-3q-eyes-bead` | 98 x 62 | 1 | 98, 62 | 12, -334 | yes |  |
+| `cast/shepherd-young-3q-eyes-wide` | 100 x 66 | 1 | 100, 66 | 12, -334 | yes |  |
+| `cast/shepherd-young-3q-eyes-happy` | 101 x 49 | 1 | 101, 49 | 12, -334 | yes |  |
+| `cast/shepherd-young-3q-eyes-closed` | 101 x 45 | 1 | 101, 45 | 12, -332 | yes |  |
+| `cast/shepherd-young-3q-eyes-half` | 103 x 59 | 1 | 103, 59 | 12, -333 | yes |  |
+| `cast/shepherd-young-3q-brow-L` | 69 x 54 | 1 | 69, 54 | -10, -354 | yes |  |
+| `cast/shepherd-young-3q-brow-R` | 62 x 54 | 1 | 62, 54 | 35, -354 | yes |  |
+| `cast/shepherd-young-3q-mouth-soft` | 59 x 47 | 1 | 59, 47 | 22, -299 | yes |  |
+| `cast/shepherd-young-3q-mouth-smile` | 66 x 62 | 1 | 66, 62 | 22, -294 | yes |  |
+| `cast/shepherd-young-3q-mouth-o` | 55 x 60 | 1 | 55, 60 | 22, -296 | yes |  |
+| `cast/shepherd-young-3q-mouth-talk` | 62 x 56 | 1 | 62, 56 | 22, -296 | yes |  |
+| `cast/shepherd-young-3q-beard` | 159 x 121 | 1 | 159, 121 | 1, -297 | yes |  |
+| `cast/shepherd-young-3q-covering` | 185 x 137 | 1 | 185, 137 | -5, -382 | yes | Head cloth with its band (glued to the head). Drawn last on the head. |
+| `cast/shepherd-young-neck` | 78 x 90 | 1 | 78, 90 | 0, -267 | yes |  |
+| `cast/shepherd-young-upper` | 83 x 136 | 1 | 83, 83 | 0, 0 | yes | Young shepherd: upper arm, shoulder frame (pivot = shoulder, hangs down +y). |
+| `cast/shepherd-young-forearm` | 99 x 120 | 1 | 99, 80 | 0, 0 | yes | Young shepherd: forearm with cuff, elbow frame (pivot = elbow). |
+| `cast/shepherd-young-hand-open-L` | 92 x 89 | 1 | 104, 41 | 0, 0 | yes | Young shepherd: open hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-young-hand-rest-L` | 82 x 87 | 1 | 87, 41 | 0, 0 | yes | Young shepherd: rest hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-young-hand-grip-L` | 80 x 78 | 1 | 86, 37 | 0, 0 | yes | Young shepherd: grip hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-young-hand-grip-back-L` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Young shepherd: back half of the grip hand (drawn before the held prop). |
+| `cast/shepherd-young-hand-point-L` | 78 x 92 | 1 | 80, 41 | 0, 0 | yes | Young shepherd: point hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-young-hand-wave-L` | 87 x 90 | 1 | 98, 41 | 0, 0 | yes | Young shepherd: wave hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-young-hand-open-R` | 92 x 89 | 1 | 80, 41 | 0, 0 | yes | Young shepherd: open hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-young-hand-rest-R` | 82 x 87 | 1 | 76, 41 | 0, 0 | yes | Young shepherd: rest hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-young-hand-grip-R` | 80 x 78 | 1 | 74, 37 | 0, 0 | yes | Young shepherd: grip hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-young-hand-grip-back-R` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Young shepherd: back half of the grip hand (drawn before the held prop). |
+| `cast/shepherd-young-hand-point-R` | 78 x 92 | 1 | 75, 41 | 0, 0 | yes | Young shepherd: point hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-young-hand-wave-R` | 87 x 90 | 1 | 76, 41 | 0, 0 | yes | Young shepherd: wave hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-boy-front-feet` | 165 x 174 | 1 | 165, 294 | 0, 0 | yes | Boy shepherd: legs and sandals (front). Pivot = ground point. Stand pose only. |
+| `cast/shepherd-boy-front-body` | 219 x 300 | 1 | 219, 558 | 0, 0 | yes | Boy shepherd: clothed body (front): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `cast/shepherd-boy-front-body-kneel` | 282 x 202 | 1 | 282, 354 | 0, 0 | yes | Boy shepherd: kneeling body (front); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `cast/shepherd-boy-front-back` | 190 x 146 | 1 | 190, 146 | 0, -363 | yes | Curly hair behind the head. Draw first. |
+| `cast/shepherd-boy-front-head` | 176 x 162 | 1 | 176, 162 | 0, -333 | yes |  |
+| `cast/shepherd-boy-front-nose` | 56 x 54 | 1 | 56, 54 | 0, -320 | yes |  |
+| `cast/shepherd-boy-front-blush` | 140 x 61 | 1 | 140, 61 | 0, -315 | yes |  |
+| `cast/shepherd-boy-front-eyes-bead` | 100 x 62 | 1 | 100, 62 | 0, -334 | yes |  |
+| `cast/shepherd-boy-front-eyes-wide` | 102 x 66 | 1 | 102, 66 | 0, -334 | yes |  |
+| `cast/shepherd-boy-front-eyes-happy` | 103 x 49 | 1 | 103, 49 | 0, -334 | yes |  |
+| `cast/shepherd-boy-front-eyes-closed` | 103 x 45 | 1 | 103, 45 | 0, -332 | yes |  |
+| `cast/shepherd-boy-front-eyes-half` | 105 x 59 | 1 | 105, 59 | 0, -333 | yes |  |
+| `cast/shepherd-boy-front-brow-L` | 69 x 54 | 1 | 69, 54 | -22, -354 | yes |  |
+| `cast/shepherd-boy-front-brow-R` | 69 x 54 | 1 | 69, 54 | 23, -354 | yes |  |
+| `cast/shepherd-boy-front-mouth-soft` | 62 x 47 | 1 | 62, 47 | 0, -299 | yes |  |
+| `cast/shepherd-boy-front-mouth-smile` | 70 x 62 | 1 | 70, 62 | 0, -294 | yes |  |
+| `cast/shepherd-boy-front-mouth-o` | 57 x 60 | 1 | 57, 60 | 0, -296 | yes |  |
+| `cast/shepherd-boy-front-mouth-talk` | 65 x 56 | 1 | 65, 56 | 0, -296 | yes |  |
+| `cast/shepherd-boy-front-hair` | 171 x 112 | 1 | 171, 112 | 1, -370 | yes |  |
+| `cast/shepherd-boy-front-covering` | 165 x 75 | 1 | 165, 75 | 0, -368 | yes | Headband over the curls. |
+| `cast/shepherd-boy-3q-feet` | 144 x 172 | 1 | 126, 300 | 0, 0 | yes | Boy shepherd: legs and sandals (3q). Pivot = ground point. Stand pose only. |
+| `cast/shepherd-boy-3q-body` | 198 x 300 | 1 | 180, 558 | 0, 0 | yes | Boy shepherd: clothed body (3q): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `cast/shepherd-boy-3q-body-kneel` | 312 x 202 | 1 | 252, 354 | 0, 0 | yes | Boy shepherd: kneeling body (3q); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `cast/shepherd-boy-3q-back` | 189 x 146 | 1 | 189, 146 | -3, -363 | yes | Curly hair behind the head. Draw first. |
+| `cast/shepherd-boy-3q-head` | 162 x 162 | 1 | 162, 162 | -1, -333 | yes |  |
+| `cast/shepherd-boy-3q-nose` | 58 x 54 | 1 | 58, 54 | 24, -320 | yes |  |
+| `cast/shepherd-boy-3q-blush` | 135 x 61 | 1 | 135, 61 | 7, -315 | yes |  |
+| `cast/shepherd-boy-3q-eyes-bead` | 98 x 62 | 1 | 98, 62 | 12, -334 | yes |  |
+| `cast/shepherd-boy-3q-eyes-wide` | 100 x 66 | 1 | 100, 66 | 12, -334 | yes |  |
+| `cast/shepherd-boy-3q-eyes-happy` | 101 x 49 | 1 | 101, 49 | 12, -334 | yes |  |
+| `cast/shepherd-boy-3q-eyes-closed` | 101 x 45 | 1 | 101, 45 | 12, -332 | yes |  |
+| `cast/shepherd-boy-3q-eyes-half` | 103 x 59 | 1 | 103, 59 | 12, -333 | yes |  |
+| `cast/shepherd-boy-3q-brow-L` | 69 x 54 | 1 | 69, 54 | -10, -354 | yes |  |
+| `cast/shepherd-boy-3q-brow-R` | 62 x 54 | 1 | 62, 54 | 35, -354 | yes |  |
+| `cast/shepherd-boy-3q-mouth-soft` | 59 x 47 | 1 | 59, 47 | 22, -299 | yes |  |
+| `cast/shepherd-boy-3q-mouth-smile` | 66 x 62 | 1 | 66, 62 | 22, -294 | yes |  |
+| `cast/shepherd-boy-3q-mouth-o` | 55 x 60 | 1 | 55, 60 | 22, -296 | yes |  |
+| `cast/shepherd-boy-3q-mouth-talk` | 62 x 56 | 1 | 62, 56 | 22, -296 | yes |  |
+| `cast/shepherd-boy-3q-hair` | 169 x 111 | 1 | 169, 111 | 0, -371 | yes |  |
+| `cast/shepherd-boy-3q-covering` | 165 x 75 | 1 | 165, 75 | -2, -368 | yes | Headband over the curls. |
+| `cast/shepherd-boy-neck` | 78 x 90 | 1 | 78, 90 | 0, -267 | yes |  |
+| `cast/shepherd-boy-upper` | 86 x 114 | 1 | 86, 83 | 0, 0 | yes | Boy shepherd: upper arm, shoulder frame (pivot = shoulder, hangs down +y). |
+| `cast/shepherd-boy-forearm` | 69 x 122 | 1 | 69, 74 | 0, 0 | yes | Boy shepherd: forearm with cuff, elbow frame (pivot = elbow). |
+| `cast/shepherd-boy-hand-open-L` | 92 x 89 | 1 | 104, 41 | 0, 0 | yes | Boy shepherd: open hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-boy-hand-rest-L` | 82 x 87 | 1 | 87, 41 | 0, 0 | yes | Boy shepherd: rest hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-boy-hand-grip-L` | 80 x 78 | 1 | 86, 37 | 0, 0 | yes | Boy shepherd: grip hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-boy-hand-grip-back-L` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Boy shepherd: back half of the grip hand (drawn before the held prop). |
+| `cast/shepherd-boy-hand-point-L` | 78 x 92 | 1 | 80, 41 | 0, 0 | yes | Boy shepherd: point hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-boy-hand-wave-L` | 87 x 90 | 1 | 98, 41 | 0, 0 | yes | Boy shepherd: wave hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-boy-hand-open-R` | 92 x 89 | 1 | 80, 41 | 0, 0 | yes | Boy shepherd: open hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-boy-hand-rest-R` | 82 x 87 | 1 | 76, 41 | 0, 0 | yes | Boy shepherd: rest hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-boy-hand-grip-R` | 80 x 78 | 1 | 74, 37 | 0, 0 | yes | Boy shepherd: grip hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-boy-hand-grip-back-R` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Boy shepherd: back half of the grip hand (drawn before the held prop). |
+| `cast/shepherd-boy-hand-point-R` | 78 x 92 | 1 | 75, 41 | 0, 0 | yes | Boy shepherd: point hand, wrist frame (pivot = wrist). |
+| `cast/shepherd-boy-hand-wave-R` | 87 x 90 | 1 | 76, 41 | 0, 0 | yes | Boy shepherd: wave hand, wrist frame (pivot = wrist). |
+| `cast/crook` | 109 x 536 | 1 | 48, 652 | 0, 0 | yes | Shepherd's crook, upright; pivot = grip point (put it at the grip hand, counter-rotated so it stays upright). Draw between hand-grip-back and hand-grip. |
+| `cast/crook-small` | 109 x 431 | 1 | 48, 530 | 0, 0 | yes | The boy shepherd's smaller crook; same rig as cast/crook. |
+| `cast/baby-sleep` | 247 x 134 | 1 | 282, 137 | 0, 0 | yes | Baby Jesus in bands of cloth, asleep (2:7, 2:12). Lies in the manger between nativity/manger-back and manger-front. Real baby: no halo, no glow; lamplight on the scene is fine. |
+| `cast/baby-awake` | 247 x 134 | 1 | 282, 137 | 0, 0 | yes | Baby Jesus, awake and peaceful (same bundle). Swap with baby-sleep. |
+
 ## ui
 
 | piece | size | stageScale | pivot | at (stage px) | shadow | use |
@@ -189,6 +590,12 @@ Columns: size = on-screen px at stageScale (w x h); pivot = PNG px; at = pivot i
 | `ui/verse-card` | 1403 x 643 | 1 | 1403, 643 | 0, 0 | yes | Memory-verse card, Genesis 1:1 (WEB, verbatim). 1360x600 fpx. Recap (beat 11). |
 | `ui/end-plate` | 1443 x 803 | 1 | 1443, 803 | 0, 0 | yes | Blank end-card plate (1400x760 fpx), reused every episode. Pip waves beside or on it. |
 | `ui/end-tease-ep02` | 1052 x 253 | 1 | 1052, 258 | 0, 0 | yes | End-card tease lettering for Ep02 (matches Pip's line). On the end plate. |
+| `ui/title-ep02` | 1142 x 164 | 1 | 1143, 160 | 0, 0 | yes | Ep02 title lettering (Ep01's title style, sized to fit the plate). On ui/title-plate at y +70. |
+| `ui/verse-card-ep02` | 1403 x 643 | 1 | 1403, 643 | 0, 0 | yes | Memory-verse card, Genesis 3:9 (WEB, verbatim: Yahweh God called to the man, and said to him, “Where are you?”), split over three lines. 1360x600 fpx, same layout as Ep01's verse-card. Recap (beat 12), Short 3. |
+| `ui/end-tease-ep03` | 846 x 253 | 1 | 846, 258 | 0, 0 | yes | End-card tease lettering for Ep03 (Noah), same two-line layout as Ep01's end-tease-ep02. On ui/end-plate. |
+| `ui/title-sp01` | 1068 x 142 | 1 | 1068, 132 | 0, 0 | yes | sp01 title lettering (Ep01's title style, sized to fit the plate). On ui/title-plate at y +70. |
+| `ui/verse-card-sp01` | 1403 x 643 | 1 | 1403, 643 | 0, 0 | yes | Memory-verse card, Luke 2:11 (WEB, verbatim: For there is born to you today, in David’s city, a Savior, who is Christ the Lord.), over three lines. 1360x600 fpx, same layout as Ep01/Ep02. Recap (11.5), Short 3. |
+| `ui/end-tease-sp01` | 915 x 370 | 1 | 915, 449 | 0, 0 | yes | End-card lettering matching E.1 (Merry Christmas! Next time: a really big boat!), three lines. On ui/end-plate at plate y +20 (Ep01 put its two-line tease at +40). |
 
 ## Overlap with `people-props` (Task 6, kept for AdamEveSheet)
 

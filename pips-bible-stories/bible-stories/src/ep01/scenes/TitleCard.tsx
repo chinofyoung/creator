@@ -2,8 +2,8 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Camera } from "../../kit/Camera";
 import { WorldPiece } from "../../kit/WorldPiece";
-import { dropY, lerp, lin, popScale, ramp, wave } from "../anim";
-import type { SceneComponent } from "../sceneTypes";
+import { dropY, lerp, lin, popScale, ramp, wave } from "../../episode/anim";
+import type { SceneComponent } from "../../episode/sceneTypes";
 import { clampCam, Vignette } from "./common";
 
 // Beat T, the title card (150 frames, gentle sting, no VO): the meadow page, the plate drops in on a spring,

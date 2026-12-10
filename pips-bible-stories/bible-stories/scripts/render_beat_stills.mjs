@@ -21,8 +21,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const repoRoot = path.resolve(root, "..", "..");
 const args = process.argv.slice(2);
 const ep = args[0];
-if (!ep || !/^ep\d+$/.test(ep)) {
-  console.error("usage: node scripts/render_beat_stills.mjs epNN [beat|id[,..]] [--pct 15,50,85] [--guides]");
+if (!ep || !/^(ep|sp)\d+$/.test(ep)) {
+  console.error("usage: node scripts/render_beat_stills.mjs epNN|spNN [beat|id[,..]] [--pct 15,50,85] [--guides]");
   process.exit(1);
 }
 let filter = null;
@@ -39,7 +39,7 @@ for (let i = 1; i < args.length; i++) {
 const epDir = fs.readdirSync(path.join(root, "episodes")).find((d) => d.startsWith(`${ep}-`));
 if (!epDir) throw new Error(`no episodes/${ep}-* folder`);
 const segments = JSON.parse(fs.readFileSync(path.join(root, "episodes", epDir, "timeline.json"), "utf8"));
-const compId = ep.charAt(0).toUpperCase() + ep.slice(1); // ep01 -> Ep01
+const compId = ep.charAt(0).toUpperCase() + ep.slice(1); // ep01 -> Ep01, sp01 -> Sp01
 const outDir = outArg ?? path.join(repoRoot, "docs", "screenshots");
 fs.mkdirSync(outDir, { recursive: true });
 

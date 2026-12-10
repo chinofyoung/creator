@@ -7,7 +7,8 @@
     "studio": "remotion studio",
     "typecheck": "tsc --noEmit",
     "still:placeholder": "remotion still src/index.ts Placeholder ../../docs/screenshots/ep01-placeholder.png",
-    "stills:ep01": "node scripts/render_beat_stills.mjs ep01"
+    "stills:ep01": "node scripts/render_beat_stills.mjs ep01",
+    "stills:ep02": "node scripts/render_beat_stills.mjs ep02"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",

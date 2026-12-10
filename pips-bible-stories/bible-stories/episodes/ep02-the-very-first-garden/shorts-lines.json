@@ -1,0 +1,98 @@
+{
+  "beats": {
+    "S2": "Short 2, Pip Asks: Did God stop loving them?",
+    "S3": "Short 3, Memory Verse: Genesis 3:9"
+  },
+  "lines": [
+    {
+      "id": "S2.1",
+      "beat": "S2",
+      "speaker": "pip",
+      "caption": "Hmm… Adam and Eve broke God’s rule. Did God stop loving them?",
+      "tts": "Hmm… Adam and Eve broke God’s rule. Did God stop loving them?",
+      "quote": null,
+      "ref": null,
+      "note": "Pip's question, a little worried. Shown in the garden."
+    },
+    {
+      "id": "S2.2",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "That’s a great question, Pip! When they hid, God called to the man, and said to him, “Where are you?”",
+      "tts": "That’s a great question, Pip! When they hid, God called to the man, and said to him, “Where are you?”",
+      "quote": "called to the man, and said to him, “Where are you?”",
+      "ref": "Gen 3:9",
+      "note": "Warm light moving through the trees (God only as light). Quote is a part of the memory verse, not all of it, so the planner does not treat it as the verse read."
+    },
+    {
+      "id": "S2.3",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "God came looking for them. And before they left the garden, God made clothes for them.",
+      "tts": "God came looking for them. And before they left the garden, God made clothes for them.",
+      "quote": null,
+      "ref": "Gen 3:9, 3:21",
+      "note": "Tunics at neckline and shoulders. No skins."
+    },
+    {
+      "id": "S2.4",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "No, Pip. God did not stop loving them. Even when they chose wrong, He still took care of them.",
+      "tts": "No, Pip. God did not stop loving them. Even when they chose wrong, He still took care of them.",
+      "quote": null,
+      "ref": null,
+      "note": "Answer from 3:9 and 3:21 (application; see TEXT-CHECK). No speculation beyond the text."
+    },
+    {
+      "id": "S2.5",
+      "beat": "S2",
+      "speaker": "pip",
+      "caption": "God came looking for them… He still loved them!",
+      "tts": "God came looking for them… He still loved them!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip's happy reaction, then the channel card."
+    },
+    {
+      "id": "S3.1",
+      "beat": "S3",
+      "speaker": "narrator",
+      "caption": "Here is our memory verse. Yahweh God called to the man, and said to him, “Where are you?” Genesis 3:9.",
+      "tts": "Here is our memory verse… Yahweh God called to the man, and said to him, “Where are you?” Genesis, chapter three, verse nine.",
+      "quote": "Yahweh God called to the man, and said to him, “Where are you?”",
+      "ref": "Gen 3:9",
+      "note": "Identical to episode line 12.3: its VO is reused. Words light up on the card as they are spoken."
+    },
+    {
+      "id": "S3.2",
+      "beat": "S3",
+      "speaker": "pip",
+      "caption": "Now you try! Say it with me!",
+      "tts": "Now you try! Say it with me!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip invites the kids to say it together."
+    },
+    {
+      "id": "S3.3",
+      "beat": "S3",
+      "speaker": "narrator",
+      "caption": "Yahweh God called to the man, and said to him, “Where are you?” Genesis 3:9.",
+      "tts": "Yahweh God called to the man, and said to him, “Where are you?” Genesis, chapter three, verse nine.",
+      "quote": "Yahweh God called to the man, and said to him, “Where are you?”",
+      "ref": "Gen 3:9",
+      "note": "The verse again, slower (speed 0.7). Each word appears on the card as it is spoken."
+    },
+    {
+      "id": "S3.4",
+      "beat": "S3",
+      "speaker": "pip",
+      "caption": "You did it! Great job!",
+      "tts": "You did it! Great job!",
+      "quote": null,
+      "ref": null,
+      "note": null
+    }
+  ]
+}

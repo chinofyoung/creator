@@ -45,8 +45,10 @@ PAD_SHADOW = 14     # 3 sigma blur (10.5) + wobble + half the widest stroke
 PAD_FLAT = 5
 
 GROUPS = {"pip": "pip", "people": "people", "people-props": "people_props"}  # group -> module name
-# world kit (Task 5): one module, one specs function per group ("module:function")
-WORLD_GROUPS = ("sky", "light", "water", "land", "plants", "sun", "moon", "fish", "birds", "animals", "ui")
+# world kit: world.py has one specs function per group ("module:function"); it puts the shared kit
+# (worldkit.py) and the per-episode pieces (episodes/epNN.py) together
+WORLD_GROUPS = ("sky", "light", "water", "land", "plants", "sun", "moon", "fish", "birds", "animals", "garden", "serpent",
+                "bethlehem", "nativity", "shepherds", "angels", "cast", "ui")
 GROUPS.update({g: f"world:{g}" for g in WORLD_GROUPS})
 
 

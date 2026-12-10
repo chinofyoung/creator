@@ -1,0 +1,139 @@
+{
+ "id": "10.5",
+ "speaker": "pip",
+ "tts": "Goodbye, garden…",
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.75,
+  "style": 0.6,
+  "use_speaker_boost": true,
+  "speed": 1.05
+ },
+ "seed": null,
+ "note": "Times are seconds. raw* = in the untrimmed TTS mp3; words[] are shifted by trimOffsetSec to match public/<episode>/vo/<ID>.wav (leading silence trimmed).",
+ "trimOffsetSec": 0.023,
+ "words": [
+  {
+   "word": "Goodbye,",
+   "start": -0.023,
+   "end": 0.497
+  },
+  {
+   "word": "garden…",
+   "start": 0.537,
+   "end": 1.577
+  }
+ ],
+ "rawAlignment": {
+  "characters": [
+   "G",
+   "o",
+   "o",
+   "d",
+   "b",
+   "y",
+   "e",
+   ",",
+   " ",
+   "g",
+   "a",
+   "r",
+   "d",
+   "e",
+   "n",
+   "…"
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.15,
+   0.18,
+   0.21,
+   0.24,
+   0.32,
+   0.4,
+   0.48,
+   0.52,
+   0.56,
+   0.64,
+   0.736,
+   0.832,
+   0.928,
+   1.024,
+   1.12
+  ],
+  "character_end_times_seconds": [
+   0.15,
+   0.18,
+   0.21,
+   0.24,
+   0.32,
+   0.4,
+   0.48,
+   0.52,
+   0.56,
+   0.64,
+   0.736,
+   0.832,
+   0.928,
+   1.024,
+   1.12,
+   1.6
+  ]
+ },
+ "rawNormalizedAlignment": {
+  "characters": [
+   "G",
+   "o",
+   "o",
+   "d",
+   "b",
+   "y",
+   "e",
+   ",",
+   " ",
+   "g",
+   "a",
+   "r",
+   "d",
+   "e",
+   "n",
+   "…"
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.15,
+   0.18,
+   0.21,
+   0.24,
+   0.32,
+   0.4,
+   0.48,
+   0.52,
+   0.56,
+   0.64,
+   0.736,
+   0.832,
+   0.928,
+   1.024,
+   1.12
+  ],
+  "character_end_times_seconds": [
+   0.15,
+   0.18,
+   0.21,
+   0.24,
+   0.32,
+   0.4,
+   0.48,
+   0.52,
+   0.56,
+   0.64,
+   0.736,
+   0.832,
+   0.928,
+   1.024,
+   1.12,
+   1.6
+  ]
+ }
+}

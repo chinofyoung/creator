@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pip's Bible Stories - Ep02 Short 1 card background</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; }
+  svg { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<svg id="frame" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <linearGradient id="shRibbon" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C24C42"/><stop offset="1" stop-color="#A83B34"/>
+  </linearGradient>
+  <radialGradient id="sh2TitleGlow" cx="540" cy="540" r="620" gradientUnits="userSpaceOnUse" gradientTransform="translate(540 540) scale(1 0.55) translate(-540 -540)">
+    <stop offset="0" stop-color="#FFF8E4" stop-opacity="0.5"/><stop offset="1" stop-color="#FFF3D6" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="sh2Vignette" cx="540" cy="960" r="1150" gradientUnits="userSpaceOnUse">
+    <stop offset="0.62" stop-color="#1A1430" stop-opacity="0"/><stop offset="1" stop-color="#1A1430" stop-opacity="0.3"/>
+  </radialGradient>
+  <!-- ========== PAPER FILTERS ==========
+       Each: hand-cut wobble (displacement) -> fibre grain (multiply) -> top-edge light rim -> soft drop shadow -->
+  <filter id="paperSky" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="11" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.22" intercept="0.86"/>
+      <feFuncG type="linear" slope="0.22" intercept="0.86"/>
+      <feFuncB type="linear" slope="0.22" intercept="0.86"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="SourceGraphic" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="SourceGraphic" operator="in"/>
+  </filter>
+
+  <filter id="paperFar" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="2" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="9" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.85 0.3" numOctaves="3" seed="9" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncG type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncB type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFF4DC" flood-opacity="0.28"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
+    <feOffset in="b" dx="-3" dy="-5" result="bo"/>
+    <feFlood flood-color="#6A3446" flood-opacity="0.34"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+
+  <filter id="paperMid" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="5" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="8" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.8 0.3" numOctaves="3" seed="13" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncG type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncB type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFF6D8" flood-opacity="0.3"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="b"/>
+    <feOffset in="b" dx="-4" dy="-7" result="bo"/>
+    <feFlood flood-color="#2E3B22" flood-opacity="0.48"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+
+  <filter id="paperNear" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="8" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.75 0.28" numOctaves="3" seed="21" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.28" intercept="0.83"/>
+      <feFuncG type="linear" slope="0.28" intercept="0.83"/>
+      <feFuncB type="linear" slope="0.28" intercept="0.83"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFF6D0" flood-opacity="0.3"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="15" result="b"/>
+    <feOffset in="b" dx="-5" dy="-9" result="bo"/>
+    <feFlood flood-color="#1A2A14" flood-opacity="0.52"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+
+  <!-- small cut pieces (animals, leaves, fruit, clouds) -->
+  <filter id="piece" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="17" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncG type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncB type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b"/>
+    <feOffset in="b" dx="-2" dy="4" result="bo"/>
+    <feFlood flood-color="#3A2418" flood-opacity="0.38"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/></feMerge>
+  </filter>
+
+  <filter id="pieceSoft" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="6" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="19" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncG type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncB type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="b"/>
+    <feOffset in="b" dx="-4" dy="8" result="bo"/>
+    <feFlood flood-color="#8A4E62" flood-opacity="0.28"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/></feMerge>
+  </filter>
+
+  <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+
+  
+  <filter id="paperBack" x="-10%" y="-30%" width="120%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="12" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="27" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.2" intercept="0.87"/><feFuncG type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncB type="linear" slope="0.2" intercept="0.87"/><feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
+    <feOffset in="b" dx="-3" dy="10" result="bo"/>
+    <feFlood flood-color="#7A3E3A" flood-opacity="0.38"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/></feMerge>
+  </filter>
+  <filter id="letter" x="-10%" y="-30%" width="120%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="31" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="17" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.26" intercept="0.84"/><feFuncG type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncB type="linear" slope="0.26" intercept="0.84"/><feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2.5" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFE9D2" flood-opacity="0.45"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+    <feOffset in="b" dx="-1.5" dy="4" result="bo"/>
+    <feFlood flood-color="#3A1A14" flood-opacity="0.4"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+</defs>
+<g transform="translate(-1284.0 0) scale(1.9)"><g transform="translate(960.00 540.00) rotate(0.0) scale(2.0000 2.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/sky/day.png" x="-531.00" y="-300.00" width="1062.00" height="600.00"/></g></g>
+<g transform="translate(-1092 97) scale(1.7)"><g transform="translate(957.00 345.00) rotate(0.0) scale(1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/sky/cloud-a.png" x="-179.00" y="-128.50" width="358.00" height="174.00"/></g><g transform="translate(1366.00 272.00) rotate(0.0) scale(1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/sky/cloud-d.png" x="-148.00" y="-109.00" width="293.00" height="149.50"/></g><g transform="translate(960.00 560.00) rotate(0.0) scale(1.3333 1.3333)" opacity="1.0"><image href="../../bible-stories/public/pieces/land/mountains.png" x="-870.00" y="-150.00" width="1740.00" height="600.00"/></g><g transform="translate(960.00 640.00) rotate(0.0) scale(1.3333 1.3333)" opacity="1.0"><image href="../../bible-stories/public/pieces/land/hills-far.png" x="-870.00" y="-105.00" width="1740.00" height="495.00"/></g><g transform="translate(960.00 880.00) rotate(0.0) scale(1.3333 1.3333)" opacity="1.0"><image href="../../bible-stories/public/pieces/garden/ground.png" x="-870.00" y="-198.50" width="1740.00" height="408.50"/></g><g transform="translate(960.00 900.00) rotate(0.0) scale(1.3333 1.3333)" opacity="1.0"><image href="../../bible-stories/public/pieces/garden/river-four.png" x="-892.50" y="-207.00" width="1785.00" height="460.00"/></g><g transform="translate(700.00 725.00) rotate(0.0) scale(0.3400 0.3400)" opacity="1.0"><image href="../../bible-stories/public/pieces/garden/fruit-tree-b-trunk.shadow.png" x="-109.50" y="-267.50" width="225.00" height="297.00"/><image href="../../bible-stories/public/pieces/garden/fruit-tree-b-trunk.png" x="-107.50" y="-271.50" width="225.00" height="297.00"/></g><g transform="translate(700.00 640.00) rotate(0.0) scale(0.3400 0.3400)" opacity="1.0"><image href="../../bible-stories/public/pieces/garden/fruit-tree-b-canopy.shadow.png" x="-189.00" y="-411.50" width="368.00" height="516.50"/><image href="../../bible-stories/public/pieces/garden/fruit-tree-b-canopy.png" x="-187.00" y="-415.50" width="368.00" height="516.50"/></g><g transform="translate(1250.00 728.00) rotate(0.0) scale(0.3600 0.3600)" opacity="1.0"><image href="../../bible-stories/public/pieces/garden/fruit-tree-a-trunk.shadow.png" x="-109.50" y="-254.50" width="225.00" height="284.00"/><image href="../../bible-stories/public/pieces/garden/fruit-tree-a-trunk.png" x="-107.50" y="-258.50" width="225.00" height="284.00"/></g><g transform="translate(1250.00 645.20) rotate(0.0) scale(0.3600 0.3600)" opacity="1.0"><image href="../../bible-stories/public/pieces/garden/fruit-tree-a-canopy.shadow.png" x="-237.00" y="-289.00" width="476.50" height="383.00"/><image href="../../bible-stories/public/pieces/garden/fruit-tree-a-canopy.png" x="-235.00" y="-293.00" width="476.50" height="383.00"/></g><g transform="translate(760.00 760.00) rotate(0.0) scale(0.4500 0.4500)" opacity="1.0"><image href="../../bible-stories/public/pieces/garden/tree-knowledge-trunk.shadow.png" x="-109.50" y="-277.50" width="225.00" height="307.00"/><image href="../../bible-stories/public/pieces/garden/tree-knowledge-trunk.png" x="-107.50" y="-281.50" width="225.00" height="307.00"/></g><g transform="translate(755.50 643.00) rotate(0.0) scale(0.4500 0.4500)" opacity="1.0"><image href="../../bible-stories/public/pieces/garden/tree-knowledge-canopy.shadow.png" x="-278.50" y="-359.50" width="541.00" height="438.00"/><image href="../../bible-stories/public/pieces/garden/tree-knowledge-canopy.png" x="-276.50" y="-363.50" width="541.00" height="438.00"/></g><g transform="translate(762.70 679.00) rotate(0.0) scale(0.4500 0.4500)" opacity="1.0"><image href="../../bible-stories/public/pieces/garden/tree-knowledge-branch.shadow.png" x="-27.00" y="-161.50" width="453.50" height="227.50"/><image href="../../bible-stories/public/pieces/garden/tree-knowledge-branch.png" x="-25.00" y="-165.50" width="453.50" height="227.50"/></g><g transform="translate(1190.00 905.00) rotate(0.0) scale(0.6000 0.6000)" opacity="1.0"><image href="../../bible-stories/public/pieces/garden/tree-life-trunk.shadow.png" x="-109.50" y="-297.50" width="225.00" height="327.00"/><image href="../../bible-stories/public/pieces/garden/tree-life-trunk.png" x="-107.50" y="-301.50" width="225.00" height="327.00"/></g><g transform="translate(1190.00 737.00) rotate(0.0) scale(0.6000 0.6000)" opacity="1.0"><image href="../../bible-stories/public/pieces/garden/tree-life-canopy.shadow.png" x="-302.00" y="-363.00" width="611.50" height="467.50"/><image href="../../bible-stories/public/pieces/garden/tree-life-canopy.png" x="-300.00" y="-367.00" width="611.50" height="467.50"/></g><g transform="translate(690.00 1050.00) rotate(0.0) scale(0.7000 0.7000)" opacity="1.0"><image href="../../bible-stories/public/pieces/plants/bush-b.shadow.png" x="-235.00" y="-197.00" width="473.50" height="222.00"/><image href="../../bible-stories/public/pieces/plants/bush-b.png" x="-233.00" y="-201.00" width="473.50" height="222.00"/></g><g transform="translate(1230.00 1065.00) rotate(0.0) scale(0.8000 0.8000)" opacity="1.0"><image href="../../bible-stories/public/pieces/plants/bush-a.shadow.png" x="-133.50" y="-93.50" width="287.00" height="118.50"/><image href="../../bible-stories/public/pieces/plants/bush-a.png" x="-131.50" y="-97.50" width="287.00" height="118.50"/></g><g transform="translate(800.00 1000.00) rotate(0.0) scale(1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/plants/flower-white.shadow.png" x="-39.00" y="-63.50" width="80.50" height="88.50"/><image href="../../bible-stories/public/pieces/plants/flower-white.png" x="-37.00" y="-67.50" width="80.50" height="88.50"/></g><g transform="translate(845.00 1020.00) rotate(0.0) scale(1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/plants/flower-pink.shadow.png" x="-39.00" y="-63.50" width="80.50" height="88.50"/><image href="../../bible-stories/public/pieces/plants/flower-pink.png" x="-37.00" y="-67.50" width="80.50" height="88.50"/></g><g transform="translate(1100.00 1010.00) rotate(0.0) scale(1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/plants/flower-yellow.shadow.png" x="-41.00" y="-64.50" width="82.50" height="89.50"/><image href="../../bible-stories/public/pieces/plants/flower-yellow.png" x="-39.00" y="-68.50" width="82.50" height="89.50"/></g><g transform="translate(1160.00 1035.00) rotate(0.0) scale(1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/plants/flower-pink.shadow.png" x="-39.00" y="-63.50" width="80.50" height="88.50"/><image href="../../bible-stories/public/pieces/plants/flower-pink.png" x="-37.00" y="-67.50" width="80.50" height="88.50"/></g><g transform="translate(960.00 1060.00) rotate(0.0) scale(1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/plants/flower-white.shadow.png" x="-39.00" y="-63.50" width="80.50" height="88.50"/><image href="../../bible-stories/public/pieces/plants/flower-white.png" x="-37.00" y="-67.50" width="80.50" height="88.50"/></g><g transform="translate(650.00 1085.00) rotate(0.0) scale(1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/plants/grass-2.shadow.png" x="-65.50" y="-143.50" width="139.00" height="168.50"/><image href="../../bible-stories/public/pieces/plants/grass-2.png" x="-63.50" y="-147.50" width="139.00" height="168.50"/></g><g transform="translate(1290.00 1085.00) rotate(0.0) scale(1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/plants/grass-1.shadow.png" x="-52.50" y="-129.50" width="137.00" height="154.50"/><image href="../../bible-stories/public/pieces/plants/grass-1.png" x="-50.50" y="-133.50" width="137.00" height="154.50"/></g></g>
+<g transform="translate(370 1462) scale(0.85)"><g transform="translate(6.00 -28.00) rotate(0.0) scale(1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/animals/lamb-legs.shadow.png" x="-73.50" y="-39.50" width="144.00" height="92.50"/><image href="../../bible-stories/public/pieces/animals/lamb-legs.png" x="-71.50" y="-43.50" width="144.00" height="92.50"/></g><g transform="translate(6.00 -72.00) rotate(0.0) scale(1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/animals/lamb-body.shadow.png" x="-99.50" y="-69.50" width="206.00" height="148.50"/><image href="../../bible-stories/public/pieces/animals/lamb-body.png" x="-97.50" y="-73.50" width="206.00" height="148.50"/></g><g transform="translate(-50.00 -98.00) rotate(0.0) scale(1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/animals/lamb-head.shadow.png" x="-87.00" y="-69.50" width="122.50" height="129.50"/><image href="../../bible-stories/public/pieces/animals/lamb-head.png" x="-85.00" y="-73.50" width="122.50" height="129.50"/></g></g>
+<g transform="translate(690 1795) scale(1.0)"><g transform="translate(28.00 -102.00) rotate(0.0) scale(-1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/animals/rabbit-ears.shadow.png" x="-50.00" y="-85.00" width="105.00" height="116.00"/><image href="../../bible-stories/public/pieces/animals/rabbit-ears.png" x="-52.00" y="-89.00" width="105.00" height="116.00"/></g><g transform="translate(-4.00 -40.00) rotate(0.0) scale(-1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/animals/rabbit-body.shadow.png" x="-64.50" y="-55.50" width="141.00" height="123.00"/><image href="../../bible-stories/public/pieces/animals/rabbit-body.png" x="-66.50" y="-59.50" width="141.00" height="123.00"/></g><g transform="translate(20.00 -55.00) rotate(0.0) scale(-1.0000 1.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/animals/rabbit-head.shadow.png" x="-60.50" y="-73.50" width="106.50" height="104.50"/><image href="../../bible-stories/public/pieces/animals/rabbit-head.png" x="-62.50" y="-77.50" width="106.50" height="104.50"/></g></g>
+<rect width="1080" height="1920" fill="url(#sh2Vignette)"/>
+<rect x="0" y="230" width="1080" height="640" fill="url(#sh2TitleGlow)"/>
+</svg>
+</body>
+</html>

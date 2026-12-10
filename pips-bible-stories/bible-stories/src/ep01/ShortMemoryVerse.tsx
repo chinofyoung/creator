@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 import { Pip } from "../kit/Pip";
 import { WorldPiece } from "../kit/WorldPiece";
-import { blinkAt, clamp01, dropY, flap, keys, lerp, lin, popScale, qbez, ramp, wave } from "./anim";
+import { blinkAt, clamp01, dropY, flap, keys, lerp, lin, popScale, qbez, ramp, wave } from "../episode/anim";
 import { Bloom } from "./scenes/common";
 import { FILL, Overlay, PlanAudio, planMouth, planSeg, SHORT3, ShortProps, SW } from "./shortKit";
 

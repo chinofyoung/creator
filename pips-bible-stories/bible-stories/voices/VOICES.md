@@ -38,7 +38,22 @@ No settings were tuned per voice, because I can't judge by ear.
 
 ## Final Ep01 settings (Task 3, 2026-12-10)
 
-Used by `episodes/ep01-in-the-beginning/scripts/gen_audio.py`, model `eleven_v4`, `/with-timestamps`, mp3_44100_128, then trimmed and normalised to -16 LUFS / -1.5 dBTP. I could not listen, so nothing was tuned by ear; the audition defaults were kept.
+Used by `scripts/gen_audio.py` (settings from `scripts/channel.json`, per-line overrides in the episode's `episode.json`), model `eleven_v4`, `/with-timestamps`, mp3_44100_128, then trimmed and normalised to -16 LUFS / -1.5 dBTP. I could not listen, so nothing was tuned by ear; the audition defaults were kept.
 - Narrator, Maria Moody: stability 0.55, similarity 0.8, style 0.25, speed 0.92, speaker boost on. Measured pace about 2.5 words/s.
 - Pip, Teddy Twinkle: stability 0.3, similarity 0.75, style 0.6, speed 1.05, speaker boost on.
 - Pip line 1.4 only ("It's so dark... What's going to happen?", must sound hushed and curious): stability 0.5, style 0.35, speed 0.95, seed 7. Needs a listen; redo with `python3 gen_audio.py vo --redo 1.4` after editing `LINE_SETTINGS`/`LINE_SEED`.
+
+
+## Ep02 settings (Task 3, 2026-12-10)
+
+Channel voices and settings unchanged (narrator Maria Moody, Pip Teddy Twinkle; see channel.json). Nothing tuned by ear; I could not listen.
+- Lines 3.1, 4.2, 7.2 (narrator) came out fast (3.5-4 words/s vs about 2.5-3 typical; short words). Re-voiced twice (second time with seed 11 recorded in `episode.json` `lineSeed`); pace stayed about the same, so kept. Worth a listen.
+- S3.3 keeps the Ep01 override (speed 0.7, stability 0.7) with pauses before "and", "Where", "Genesis" (word indices 6, 10, 13; confirmed against the real alignment).
+- Alignment caveat: ElevenLabs `/with-timestamps` returns the input text's characters, so the alignment cannot reveal a mispronounced word. Pronunciation of "Yahweh" (4.1, 8.3, 12.3/S3.1, S3.3), "Eden", "serpent" needs a human listen.
+
+## Special sp01 settings (Task 3, 2026-12-10)
+
+Channel voices and settings unchanged (narrator Maria Moody, Pip Teddy Twinkle; see channel.json). Nothing tuned by ear; I could not listen.
+- Lines 3.1, 3.3 (narrator) and 11.1 (Pip) came out fast (3.4-3.6 words/s, short words). Re-voiced three times in all (the third with seed 11, recorded in `episode.json` `lineSeed`); pace stayed about the same, so kept. Worth a listen.
+- S3.3 keeps the Ep01 override (speed 0.7, stability 0.7) with pauses before "in", "a", "who", "Luke" (word indices 7, 10, 12, 17; confirmed against the real alignment, resulting pauses about 0.48 / 0.48 / 0.48 / 0.82 s).
+- Alignment caveat: the alignment returns the input text's characters, so it cannot reveal a mispronounced word. A human listen is needed for "Caesar Augustus" (2.1), "Nazareth" (2.2), "Bethlehem" (1.3, 2.2, 2.4, 7.1) and "Christ" (5.4, 11.5/S3.1, S3.3).

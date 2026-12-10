@@ -1,0 +1,530 @@
+{
+  "beats": {
+    "0": "Cold open",
+    "T": "Title",
+    "1": "The promise",
+    "2": "The journey",
+    "3": "No room",
+    "4": "The shepherds",
+    "5": "The angel",
+    "6": "The heavenly host",
+    "7": "Hurry to Bethlehem",
+    "8": "They told everyone",
+    "9": "Praising God",
+    "10": "Big idea",
+    "11": "Recap and memory verse",
+    "E": "End"
+  },
+  "lines": [
+    {
+      "id": "0.1",
+      "beat": "0",
+      "speaker": "pip",
+      "caption": "Psst! Do you know the best present ever given?",
+      "tts": "Psst! Do you know the best present ever given?",
+      "quote": null,
+      "ref": null,
+      "note": "Whispered to camera, night sky behind. Also the hook that opens Short 1 (spec line)."
+    },
+    {
+      "id": "0.2",
+      "beat": "0",
+      "speaker": "pip",
+      "caption": "It wasn’t wrapped in shiny paper, and it didn’t have a bow. Come on, let’s find out together!",
+      "tts": "It wasn’t wrapped in shiny paper, and it didn’t have a bow. Come on, let’s find out together!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip flutters toward a quiet Bethlehem hillside. Foreshadows the bands of cloth (2:7)."
+    },
+    {
+      "id": "1.1",
+      "beat": "1",
+      "speaker": "pip",
+      "caption": "Hey, remember the very first garden? God made a promise there!",
+      "tts": "Hey, remember the very first garden? God made a promise there!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip remembers Ep02's promise (Ep02 9.2). A Ep02 garden piece glimpsed softly."
+    },
+    {
+      "id": "1.2",
+      "beat": "1",
+      "speaker": "narrator",
+      "caption": "That’s right, Pip. Long ago, God promised that one day, a child of the woman would come, and make things right.",
+      "tts": "That’s right, Pip. Long ago, God promised that one day, a child of the woman would come, and make things right.",
+      "quote": null,
+      "ref": "Gen 3:15",
+      "note": "Link to the garden promise (Ep02 9.2 wording 'a child of the woman'). Said gently; see TEXT-CHECK flag."
+    },
+    {
+      "id": "1.3",
+      "beat": "1",
+      "speaker": "narrator",
+      "caption": "People waited a long, long time. And then, in a little town called Bethlehem, God kept His promise.",
+      "tts": "People waited a long, long time. And then, in a little town called Bethlehem, God kept His promise.",
+      "quote": null,
+      "ref": "Luke 2:4, 2:11",
+      "note": "Link line (see TEXT-CHECK flag). Pan to the little town of Bethlehem."
+    },
+    {
+      "id": "1.4",
+      "beat": "1",
+      "speaker": "pip",
+      "caption": "Ooh! Tell me, tell me!",
+      "tts": "Ooh! Tell me, tell me!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip bounces."
+    },
+    {
+      "id": "2.1",
+      "beat": "2",
+      "speaker": "narrator",
+      "caption": "In those days, the ruler Caesar Augustus gave an order. Everyone had to go to their own town, to be counted.",
+      "tts": "In those days, the ruler Caesar Augustus gave an order. Everyone had to go to their own town, to be counted.",
+      "quote": null,
+      "ref": "Luke 2:1-3",
+      "note": "Retelling of the decree and enrollment (census). A paper scroll unrolls; no ruler figure needed."
+    },
+    {
+      "id": "2.2",
+      "beat": "2",
+      "speaker": "narrator",
+      "caption": "Joseph belonged to the family of King David. So he went from the town of Nazareth, to David’s city, which is called Bethlehem.",
+      "tts": "Joseph belonged to the family of King David. So he went from the town of Nazareth, to David’s city, which is called Bethlehem.",
+      "quote": "to David’s city, which is called Bethlehem",
+      "ref": "Luke 2:4",
+      "note": "Joseph and Mary walking along a winding road. No donkey (Luke does not mention one)."
+    },
+    {
+      "id": "2.3",
+      "beat": "2",
+      "speaker": "narrator",
+      "caption": "Mary went with him. She was going to have a baby!",
+      "tts": "Mary went with him. She was going to have a baby!",
+      "quote": null,
+      "ref": "Luke 2:5",
+      "note": "Retelling of 'to enroll himself with Mary ... being pregnant'. Modest: robes, gentle walk."
+    },
+    {
+      "id": "2.4",
+      "beat": "2",
+      "speaker": "narrator",
+      "caption": "So they traveled a long way, all the way to Bethlehem.",
+      "tts": "So they traveled a long way, all the way to Bethlehem.",
+      "quote": null,
+      "ref": "Luke 2:4-5",
+      "note": "'went up from Galilee ... into Judea'. Road winding over paper hills. No donkey named or shown as a claim."
+    },
+    {
+      "id": "2.5",
+      "beat": "2",
+      "speaker": "pip",
+      "caption": "That’s a long trip! Are we there yet?",
+      "tts": "That’s a long trip! Are we there yet?",
+      "quote": null,
+      "ref": null,
+      "note": "Gentle humour; Pip flies beside them."
+    },
+    {
+      "id": "3.1",
+      "beat": "3",
+      "speaker": "narrator",
+      "caption": "While they were there, the day had come for her to give birth.",
+      "tts": "While they were there, the day had come for her to give birth.",
+      "quote": "While they were there, the day had come for her to give birth.",
+      "ref": "Luke 2:6",
+      "note": "Busy, full little town at night; warm windows."
+    },
+    {
+      "id": "3.2",
+      "beat": "3",
+      "speaker": "narrator",
+      "caption": "She gave birth to her firstborn son. His name was Jesus.",
+      "tts": "She gave birth to her firstborn son. His name was Jesus.",
+      "quote": "She gave birth to her firstborn son.",
+      "ref": "Luke 2:7 (name: Luke 1:31, 2:21)",
+      "note": "Name given in Luke 1:31 / 2:21 (see TEXT-CHECK)."
+    },
+    {
+      "id": "3.3",
+      "beat": "3",
+      "speaker": "narrator",
+      "caption": "She wrapped him in bands of cloth and laid him in a feeding trough, because there was no room for them in the inn.",
+      "tts": "She wrapped him in bands of cloth and laid him in a feeding trough, because there was no room for them in the inn.",
+      "quote": "She wrapped him in bands of cloth and laid him in a feeding trough, because there was no room for them in the inn.",
+      "ref": "Luke 2:7",
+      "note": "WEB verbatim. Baby in cloths, face visible, peaceful; warm lamplight. No halo, no glow on the baby."
+    },
+    {
+      "id": "3.4",
+      "beat": "3",
+      "speaker": "narrator",
+      "caption": "A feeding trough is a manger, a box where the animals eat their food.",
+      "tts": "A feeding trough is a manger, a box where the animals eat their food.",
+      "quote": null,
+      "ref": "Luke 2:7",
+      "note": "Kid explanation of the WEB word. Ep01 sheep / cow nearby. Never say 'stable'."
+    },
+    {
+      "id": "3.5",
+      "beat": "3",
+      "speaker": "pip",
+      "caption": "Aww… a tiny baby, right where the animals eat!",
+      "tts": "Aww… a tiny baby, right where the animals eat!",
+      "quote": null,
+      "ref": null,
+      "note": "Softly. Pip at the edge of the lamplight."
+    },
+    {
+      "id": "4.1",
+      "beat": "4",
+      "speaker": "narrator",
+      "caption": "Out in the fields nearby, there were shepherds, keeping watch by night over their flock.",
+      "tts": "Out in the fields nearby, there were shepherds, keeping watch by night over their flock.",
+      "quote": "keeping watch by night over their flock",
+      "ref": "Luke 2:8",
+      "note": "Hillside, sheep, ordinary night-sky stars; three shepherds (one a boy) by a small fire or lamp."
+    },
+    {
+      "id": "4.2",
+      "beat": "4",
+      "speaker": "narrator",
+      "caption": "All night long, they took care of their sheep, and kept them safe.",
+      "tts": "All night long, they took care of their sheep, and kept them safe.",
+      "quote": null,
+      "ref": "Luke 2:8",
+      "note": "Retelling of 'keeping watch by night'. The boy shepherd strokes a lamb."
+    },
+    {
+      "id": "4.3",
+      "beat": "4",
+      "speaker": "pip",
+      "caption": "It’s so quiet out here…",
+      "tts": "It’s so quiet out here…",
+      "quote": null,
+      "ref": null,
+      "note": "Whispered. Calm, not ominous."
+    },
+    {
+      "id": "5.1",
+      "beat": "5",
+      "speaker": "narrator",
+      "caption": "Then an angel of the Lord stood by them, and the glory of the Lord shone around them.",
+      "tts": "Then an angel of the Lord stood by them, and the glory of the Lord shone around them.",
+      "quote": "an angel of the Lord stood by them, and the glory of the Lord shone around them",
+      "ref": "Luke 2:9",
+      "note": "Glory = warm golden light from above (God only as light). Angel = tall faceless glowing paper shape. Gentle rise, no flash, no loud SFX."
+    },
+    {
+      "id": "5.2",
+      "beat": "5",
+      "speaker": "narrator",
+      "caption": "The shepherds were so afraid!",
+      "tts": "The shepherds were so afraid!",
+      "quote": null,
+      "ref": "Luke 2:9",
+      "note": "Retelling of 'they were terrified'. A startle only, at once answered by 5.3."
+    },
+    {
+      "id": "5.3",
+      "beat": "5",
+      "speaker": "narrator",
+      "caption": "But the angel said to them, “Don’t be afraid, for behold, I bring you good news of great joy which will be to all the people.”",
+      "tts": "But the angel said to them, “Don’t be afraid, for behold, I bring you good news of great joy which will be to all the people.”",
+      "quote": "said to them, “Don’t be afraid, for behold, I bring you good news of great joy which will be to all the people.",
+      "ref": "Luke 2:10",
+      "note": "WEB verbatim. The angel keeps speaking in the WEB, so it has no closing quote mark here; the caption closes it (as Ep02 4.1)."
+    },
+    {
+      "id": "5.4",
+      "beat": "5",
+      "speaker": "narrator",
+      "caption": "“For there is born to you today, in David’s city, a Savior, who is Christ the Lord.”",
+      "tts": "“For there is born to you today, in David’s city, a Savior, who is Christ the Lord.”",
+      "quote": "For there is born to you today, in David’s city, a Savior, who is Christ the Lord.",
+      "ref": "Luke 2:11",
+      "note": "The memory verse, in the story. The WEB's opening quote mark is at 2:10; the caption opens and closes it for this line."
+    },
+    {
+      "id": "5.5",
+      "beat": "5",
+      "speaker": "narrator",
+      "caption": "“This is the sign to you: you will find a baby wrapped in strips of cloth, lying in a feeding trough.”",
+      "tts": "“This is the sign to you: you will find a baby wrapped in strips of cloth, lying in a feeding trough.”",
+      "quote": "This is the sign to you: you will find a baby wrapped in strips of cloth, lying in a feeding trough.",
+      "ref": "Luke 2:12",
+      "note": "WEB verbatim."
+    },
+    {
+      "id": "5.6",
+      "beat": "5",
+      "speaker": "pip",
+      "caption": "A baby in a feeding trough? We just saw him! But… what’s a Savior?",
+      "tts": "A baby in a feeding trough? We just saw him! But… what’s a Savior?",
+      "quote": null,
+      "ref": null,
+      "note": "Pip beside (never inside) the glow, curious."
+    },
+    {
+      "id": "5.7",
+      "beat": "5",
+      "speaker": "narrator",
+      "caption": "Someone who saves us, Pip. This baby was the One God had promised!",
+      "tts": "Someone who saves us, Pip. This baby was the One God had promised!",
+      "quote": null,
+      "ref": "Luke 2:11 (Gen 3:15 link)",
+      "note": "Kid gloss of 'Savior' plus the gentle promise link (see TEXT-CHECK flag)."
+    },
+    {
+      "id": "6.1",
+      "beat": "6",
+      "speaker": "narrator",
+      "caption": "Then, all at once, a great crowd of angels from heaven was with the angel, praising God and saying,",
+      "tts": "Then, all at once, a great crowd of angels from heaven was with the angel, praising God and saying,",
+      "quote": "praising God and saying,",
+      "ref": "Luke 2:13",
+      "note": "'a multitude of the heavenly army' retold. Many small glowing shapes fill the sky softly (slow fade-in, not sudden)."
+    },
+    {
+      "id": "6.2",
+      "beat": "6",
+      "speaker": "narrator",
+      "caption": "“Glory to God in the highest, on earth peace, good will toward men.”",
+      "tts": "“Glory to God in the highest, on earth peace, good will toward men.”",
+      "quote": "“Glory to God in the highest, on earth peace, good will toward men.”",
+      "ref": "Luke 2:14",
+      "note": "WEB verbatim. Read warmly (said, not sung: the WEB says 'saying')."
+    },
+    {
+      "id": "6.3",
+      "beat": "6",
+      "speaker": "pip",
+      "caption": "Wow… so many angels, all praising God!",
+      "tts": "Wow… so many angels, all praising God!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip in awe, at the side of the glow (halo rule)."
+    },
+    {
+      "id": "7.1",
+      "beat": "7",
+      "speaker": "narrator",
+      "caption": "When the angels went away into the sky, the shepherds said to one another, “Let’s go to Bethlehem, now, and see this thing that has happened, which the Lord has made known to us.”",
+      "tts": "When the angels went away into the sky, the shepherds said to one another, “Let’s go to Bethlehem, now, and see this thing that has happened, which the Lord has made known to us.”",
+      "quote": "the shepherds said to one another, “Let’s go to Bethlehem, now, and see this thing that has happened, which the Lord has made known to us.”",
+      "ref": "Luke 2:15",
+      "note": "Glow fades upward; shepherds stand, the boy shepherd first."
+    },
+    {
+      "id": "7.2",
+      "beat": "7",
+      "speaker": "pip",
+      "caption": "Hurry, hurry! Wait for me! Let’s go too!",
+      "tts": "Hurry, hurry! Wait for me! Let’s go too!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip zips ahead."
+    },
+    {
+      "id": "7.3",
+      "beat": "7",
+      "speaker": "narrator",
+      "caption": "They came with haste, and found Mary and Joseph, and the baby lying in the feeding trough, just as the angel had said.",
+      "tts": "They came with haste, and found Mary and Joseph, and the baby lying in the feeding trough, just as the angel had said.",
+      "quote": "lying in the feeding trough",
+      "ref": "Luke 2:16",
+      "note": "'They came with haste and found both Mary and Joseph' retold. Shepherds kneel gently at the manger."
+    },
+    {
+      "id": "7.4",
+      "beat": "7",
+      "speaker": "pip",
+      "caption": "Shh… there he is. The baby in the manger!",
+      "tts": "Shh… there he is. The baby in the manger!",
+      "quote": null,
+      "ref": null,
+      "note": "Whispered, delighted."
+    },
+    {
+      "id": "8.1",
+      "beat": "8",
+      "speaker": "narrator",
+      "caption": "Then the shepherds told everyone what the angel had said about this child.",
+      "tts": "Then the shepherds told everyone what the angel had said about this child.",
+      "quote": null,
+      "ref": "Luke 2:17",
+      "note": "Retelling of 'they publicized widely the saying which was spoken to them about this child'."
+    },
+    {
+      "id": "8.2",
+      "beat": "8",
+      "speaker": "narrator",
+      "caption": "All who heard it wondered at what the shepherds told them.",
+      "tts": "All who heard it wondered at what the shepherds told them.",
+      "quote": "All who heard it wondered",
+      "ref": "Luke 2:18",
+      "note": "Townspeople leaning out of windows, amazed."
+    },
+    {
+      "id": "8.3",
+      "beat": "8",
+      "speaker": "narrator",
+      "caption": "But Mary kept all these sayings, pondering them in her heart.",
+      "tts": "But Mary kept all these sayings, pondering them in her heart.",
+      "quote": "But Mary kept all these sayings, pondering them in her heart.",
+      "ref": "Luke 2:19",
+      "note": "WEB verbatim. Quiet close-up of Mary with the baby in lamplight; a small paper heart."
+    },
+    {
+      "id": "8.4",
+      "beat": "8",
+      "speaker": "narrator",
+      "caption": "She thought about them quietly, again and again.",
+      "tts": "She thought about them quietly, again and again.",
+      "quote": null,
+      "ref": "Luke 2:19",
+      "note": "Kid gloss of 'pondering'."
+    },
+    {
+      "id": "8.5",
+      "beat": "8",
+      "speaker": "pip",
+      "caption": "Like keeping a treasure, safe inside.",
+      "tts": "Like keeping a treasure, safe inside.",
+      "quote": null,
+      "ref": null,
+      "note": "Softly."
+    },
+    {
+      "id": "9.1",
+      "beat": "9",
+      "speaker": "narrator",
+      "caption": "The shepherds returned, praising God for all the things that they had heard and seen, just as it was told them.",
+      "tts": "The shepherds returned, praising God for all the things that they had heard and seen, just as it was told them.",
+      "quote": "for all the things that they had heard and seen, just as it was told them.",
+      "ref": "Luke 2:20",
+      "note": "'glorifying and praising God' shortened to 'praising God'. Shepherds walk back toward the hills at dawn-blue."
+    },
+    {
+      "id": "9.2",
+      "beat": "9",
+      "speaker": "pip",
+      "caption": "They were so happy! And I’m happy too!",
+      "tts": "They were so happy! And I’m happy too!",
+      "quote": null,
+      "ref": null,
+      "note": null
+    },
+    {
+      "id": "10.1",
+      "beat": "10",
+      "speaker": "narrator",
+      "caption": "Long ago, God made a promise. And on that very first Christmas, God kept His promise.",
+      "tts": "Long ago, God made a promise. And on that very first Christmas, God kept His promise.",
+      "quote": null,
+      "ref": null,
+      "note": "Big idea (spec). Link back to beat 1."
+    },
+    {
+      "id": "10.2",
+      "beat": "10",
+      "speaker": "narrator",
+      "caption": "He sent the best gift ever: baby Jesus, the Savior.",
+      "tts": "He sent the best gift ever: baby Jesus, the Savior.",
+      "quote": null,
+      "ref": "Luke 2:11",
+      "note": "Big idea (spec). 'gift' is the spec's framing."
+    },
+    {
+      "id": "10.3",
+      "beat": "10",
+      "speaker": "narrator",
+      "caption": "Good news of great joy, for all the people. For grown-ups and children, near and far. And that includes you.",
+      "tts": "Good news of great joy, for all the people. For grown-ups and children, near and far. And that includes you.",
+      "quote": null,
+      "ref": "Luke 2:10",
+      "note": "Big idea (spec). Echoes 2:10 (retelling, sentence-case, so quote null). Ep01/Ep02 'that includes you' pattern."
+    },
+    {
+      "id": "10.4",
+      "beat": "10",
+      "speaker": "pip",
+      "caption": "…Even for a little sparrow?",
+      "tts": "…Even for a little sparrow?",
+      "quote": null,
+      "ref": null,
+      "note": "Softly. Pip close."
+    },
+    {
+      "id": "10.5",
+      "beat": "10",
+      "speaker": "narrator",
+      "caption": "Yes, Pip. God never forgets even one little sparrow.",
+      "tts": "Yes, Pip. God never forgets even one little sparrow.",
+      "quote": null,
+      "ref": null,
+      "note": "Gentle yes, framed as God's care for sparrows (Luke 12:6); see TEXT-CHECK. A little heart."
+    },
+    {
+      "id": "11.1",
+      "beat": "11",
+      "speaker": "pip",
+      "caption": "Can you remember who came to see baby Jesus that night?",
+      "tts": "Can you remember who came to see baby Jesus that night?… …",
+      "quote": null,
+      "ref": null,
+      "note": "Leave a pause for kids to answer."
+    },
+    {
+      "id": "11.2",
+      "beat": "11",
+      "speaker": "narrator",
+      "caption": "The shepherds! An angel told them the good news, and they hurried to Bethlehem.",
+      "tts": "The shepherds! … An angel told them the good news, and they hurried to Bethlehem.",
+      "quote": null,
+      "ref": "Luke 2:8-16",
+      "note": "Recap."
+    },
+    {
+      "id": "11.3",
+      "beat": "11",
+      "speaker": "pip",
+      "caption": "And where was the baby lying?",
+      "tts": "And where was the baby lying?… …",
+      "quote": null,
+      "ref": null,
+      "note": "Second pause for kids to answer."
+    },
+    {
+      "id": "11.4",
+      "beat": "11",
+      "speaker": "narrator",
+      "caption": "In a manger! Wrapped in strips of cloth, just as the angel said.",
+      "tts": "In a manger! … Wrapped in strips of cloth, just as the angel said.",
+      "quote": null,
+      "ref": "Luke 2:12, 2:16",
+      "note": "Recap."
+    },
+    {
+      "id": "11.5",
+      "beat": "11",
+      "speaker": "narrator",
+      "caption": "Here is our memory verse. “For there is born to you today, in David’s city, a Savior, who is Christ the Lord.” Luke 2:11.",
+      "tts": "Here is our memory verse… “For there is born to you today, in David’s city, a Savior, who is Christ the Lord.” Luke, chapter two, verse eleven.",
+      "quote": "For there is born to you today, in David’s city, a Savior, who is Christ the Lord.",
+      "ref": "Luke 2:11",
+      "note": "Memory-verse card 'Luke 2:11'. Outer quote marks as Ep01 11.3 (the verse itself has none)."
+    },
+    {
+      "id": "E.1",
+      "beat": "E",
+      "speaker": "pip",
+      "caption": "Merry Christmas! Next time: a really big boat!",
+      "tts": "Merry Christmas! Next time: a really big boat!",
+      "quote": null,
+      "ref": null,
+      "note": "End card; Pip waving. Ep03 tease (Noah)."
+    }
+  ]
+}

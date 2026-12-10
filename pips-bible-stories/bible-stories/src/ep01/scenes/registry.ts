@@ -1,9 +1,9 @@
 // Beat -> scene component. Ep01 mounts the component registered for a segment's `beat` for every
 // segment of that beat (each in its own <Sequence from={seg.startFrame}>). A beat with no entry
-// falls back to PlaceholderScene (prints the segment id).
+// falls back to PlaceholderScene (src/episode/PlaceholderScene.tsx, prints the segment id).
 //
 // Task 7 owns beats 0, T, 1-5; Task 8 owns 6-11 and E.
-import type { SceneComponent } from "../sceneTypes";
+import type { SceneRegistry } from "../../episode/Episode";
 import { B0ColdOpen } from "./B0ColdOpen";
 import { B1Before } from "./B1Before";
 import { B2Day1 } from "./B2Day1";
@@ -19,7 +19,7 @@ import { B11Recap } from "./B11Recap";
 import { EndCard } from "./EndCard";
 import { TitleCard } from "./TitleCard";
 
-export const SCENES: Partial<Record<string, SceneComponent>> = {
+export const SCENES: SceneRegistry = {
   "0": B0ColdOpen,
   T: TitleCard,
   "1": B1Before,

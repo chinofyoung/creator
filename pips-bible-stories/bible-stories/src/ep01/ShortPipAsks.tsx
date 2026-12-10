@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 import { Pip } from "../kit/Pip";
-import { blinkAt, dropY, keys, ramp, wave } from "./anim";
+import { blinkAt, dropY, keys, ramp, wave } from "../episode/anim";
 import { Bloom } from "./scenes/common";
 import {
   CoverWorld,

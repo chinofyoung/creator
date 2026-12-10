@@ -180,7 +180,28 @@ WORLD_PIECES = {
                 "elephant-body", "elephant-head", "elephant-legs", "elephant-legs-far", "elephant-tail",
                 "giraffe-body", "giraffe-neck", "giraffe-head", "giraffe-legs", "giraffe-legs-far", "giraffe-tail"],
     "ui": [f"day-{i}" for i in range(1, 8)] + [f"daycard-{i}" for i in range(1, 8)]
-          + ["title-plate", "verse-card", "end-plate"],
+          + ["title-plate", "verse-card", "end-plate",
+             # Ep02 (episodes/ep02.py)
+             "title-ep02", "verse-card-ep02", "end-tease-ep03",
+             # sp01 (episodes/sp01.py)
+             "title-sp01", "verse-card-sp01", "end-tease-sp01"],
+    # Ep02 "The Very First Garden" (episodes/ep02.py)
+    "garden": [f"fruit-tree-{k}-{p}" for k in "abc" for p in ("trunk", "canopy")]
+              + ["tree-life-trunk", "tree-life-canopy", "life-fruit",
+                 "tree-knowledge-trunk", "tree-knowledge-canopy", "tree-knowledge-branch", "knowledge-fruit",
+                 "river-four", "ground", "bare-land", "earth-mound", "mist-a", "mist-b",
+                 "big-leaf-a", "big-leaf-b", "big-leaf-c", "leaf-clump", "fig-leaf", "thorn-sprig",
+                 "sunrise-sky", "edge-glow", "garden-wall", "path"],
+    "serpent": ["head", "coil-body", "slink-body"],
+    # sp01 "The Very First Christmas" (episodes/sp01.py)
+    "bethlehem": ["night-sky", "stars", "hills-far", "town-far", "street", "house-a", "house-b", "house-c", "house-d",
+                  "inn", "inn-door", "window-folk", "crowd-a", "crowd-b", "lantern", "palm", "scroll", "road"],
+    "nativity": ["shelter-back", "shelter-front", "manger-back", "manger-front", "straw-pile", "oil-lamp", "ledge",
+                 "lamp-flame", "lamp-glow", "cow-body", "cow-head", "donkey-legs", "donkey-body", "donkey-head", "heart"],
+    "shepherds": ["hills-far", "hills-mid", "hillside", "campfire", "flame-a", "flame-b", "fire-glow", "rock-a", "rock-b",
+                  "fold-wall", "sheep-resting", "dawn-sky"],
+    "angels": ["glory-wash", "glory-rays", "angel-glow", "angel-body", "angel-wing-L", "angel-wing-R",
+               "host-a", "host-b", "host-c", "host-orb"],
 }
 
 

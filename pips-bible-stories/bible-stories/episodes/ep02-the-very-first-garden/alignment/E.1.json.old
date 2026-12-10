@@ -1,0 +1,161 @@
+{
+ "id": "E.1",
+ "speaker": "pip",
+ "tts": "See you next time!",
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.75,
+  "style": 0.6,
+  "use_speaker_boost": true,
+  "speed": 1.05
+ },
+ "seed": null,
+ "note": "Times are seconds. raw* = in the untrimmed TTS mp3; words[] are shifted by trimOffsetSec to match public/<episode>/vo/<ID>.wav (leading silence trimmed).",
+ "trimOffsetSec": 0.0,
+ "words": [
+  {
+   "word": "See",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "word": "you",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "word": "next",
+   "start": 0.4,
+   "end": 0.64
+  },
+  {
+   "word": "time!",
+   "start": 0.72,
+   "end": 1.36
+  }
+ ],
+ "rawAlignment": {
+  "characters": [
+   "S",
+   "e",
+   "e",
+   " ",
+   "y",
+   "o",
+   "u",
+   " ",
+   "n",
+   "e",
+   "x",
+   "t",
+   " ",
+   "t",
+   "i",
+   "m",
+   "e",
+   "!"
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.16,
+   0.2,
+   0.24,
+   0.28,
+   0.293,
+   0.307,
+   0.32,
+   0.4,
+   0.46,
+   0.52,
+   0.58,
+   0.64,
+   0.72,
+   0.82,
+   0.92,
+   1.02,
+   1.12
+  ],
+  "character_end_times_seconds": [
+   0.16,
+   0.2,
+   0.24,
+   0.28,
+   0.293,
+   0.307,
+   0.32,
+   0.4,
+   0.46,
+   0.52,
+   0.58,
+   0.64,
+   0.72,
+   0.82,
+   0.92,
+   1.02,
+   1.12,
+   1.36
+  ]
+ },
+ "rawNormalizedAlignment": {
+  "characters": [
+   "S",
+   "e",
+   "e",
+   " ",
+   "y",
+   "o",
+   "u",
+   " ",
+   "n",
+   "e",
+   "x",
+   "t",
+   " ",
+   "t",
+   "i",
+   "m",
+   "e",
+   "!"
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.16,
+   0.2,
+   0.24,
+   0.28,
+   0.293,
+   0.307,
+   0.32,
+   0.4,
+   0.46,
+   0.52,
+   0.58,
+   0.64,
+   0.72,
+   0.82,
+   0.92,
+   1.02,
+   1.12
+  ],
+  "character_end_times_seconds": [
+   0.16,
+   0.2,
+   0.24,
+   0.28,
+   0.293,
+   0.307,
+   0.32,
+   0.4,
+   0.46,
+   0.52,
+   0.58,
+   0.64,
+   0.72,
+   0.82,
+   0.92,
+   1.02,
+   1.12,
+   1.36
+  ]
+ }
+}
