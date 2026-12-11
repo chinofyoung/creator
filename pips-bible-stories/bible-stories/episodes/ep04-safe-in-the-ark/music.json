@@ -1,0 +1,30 @@
+[
+  {
+    "file": "channel/music/sting-title.mp3",
+    "startFrame": 300,
+    "durationFrames": 150,
+    "volume": 0.12,
+    "duckUnderVo": true,
+    "note": "title sting"
+  },
+  {
+    "file": "channel/music/bed.mp3",
+    "startFrame": 300,
+    "durationFrames": 10061,
+    "volume": 0.1,
+    "duckUnderVo": true,
+    "loop": true,
+    "fadeInFrames": 60,
+    "fadeOutFrames": 45,
+    "note": "warm music-box bed, title to end card"
+  },
+  {
+    "file": "channel/music/end-soft.mp3",
+    "startFrame": 10361,
+    "durationFrames": 150,
+    "volume": 0.1,
+    "duckUnderVo": true,
+    "fadeOutFrames": 45,
+    "note": "softer end variation"
+  }
+]

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pip's Bible Stories - Ep04 thumbnail: Safe in the ark</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; }
+  svg { display: block; width: 1280px; height: 720px; }
+</style>
+</head>
+<body>
+<svg id="frame" xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+  <linearGradient id="shRibbon" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C24C42"/><stop offset="1" stop-color="#A83B34"/>
+  </linearGradient>
+  <radialGradient id="th4TextGlow" cx="330" cy="290" r="480" gradientUnits="userSpaceOnUse" gradientTransform="translate(330 290) scale(1 0.7) translate(-330 -290)">
+    <stop offset="0" stop-color="#FFF8E4" stop-opacity="0.5"/><stop offset="1" stop-color="#FFF3D6" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="th4Vignette" cx="640" cy="360" r="820" gradientUnits="userSpaceOnUse">
+    <stop offset="0.62" stop-color="#1A1430" stop-opacity="0"/><stop offset="1" stop-color="#1A1430" stop-opacity="0.28"/>
+  </radialGradient>
+  <!-- ========== PAPER FILTERS ==========
+       Each: hand-cut wobble (displacement) -> fibre grain (multiply) -> top-edge light rim -> soft drop shadow -->
+  <filter id="paperSky" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="11" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.22" intercept="0.86"/>
+      <feFuncG type="linear" slope="0.22" intercept="0.86"/>
+      <feFuncB type="linear" slope="0.22" intercept="0.86"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="SourceGraphic" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="SourceGraphic" operator="in"/>
+  </filter>
+
+  <filter id="paperFar" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="2" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="9" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.85 0.3" numOctaves="3" seed="9" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncG type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncB type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFF4DC" flood-opacity="0.28"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
+    <feOffset in="b" dx="-3" dy="-5" result="bo"/>
+    <feFlood flood-color="#6A3446" flood-opacity="0.34"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+
+  <filter id="paperMid" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="5" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="8" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.8 0.3" numOctaves="3" seed="13" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncG type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncB type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFF6D8" flood-opacity="0.3"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="b"/>
+    <feOffset in="b" dx="-4" dy="-7" result="bo"/>
+    <feFlood flood-color="#2E3B22" flood-opacity="0.48"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+
+  <filter id="paperNear" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="8" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.75 0.28" numOctaves="3" seed="21" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.28" intercept="0.83"/>
+      <feFuncG type="linear" slope="0.28" intercept="0.83"/>
+      <feFuncB type="linear" slope="0.28" intercept="0.83"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFF6D0" flood-opacity="0.3"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="15" result="b"/>
+    <feOffset in="b" dx="-5" dy="-9" result="bo"/>
+    <feFlood flood-color="#1A2A14" flood-opacity="0.52"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+
+  <!-- small cut pieces (animals, leaves, fruit, clouds) -->
+  <filter id="piece" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="17" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncG type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncB type="linear" slope="0.24" intercept="0.85"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b"/>
+    <feOffset in="b" dx="-2" dy="4" result="bo"/>
+    <feFlood flood-color="#3A2418" flood-opacity="0.38"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/></feMerge>
+  </filter>
+
+  <filter id="pieceSoft" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="6" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="19" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncG type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncB type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="b"/>
+    <feOffset in="b" dx="-4" dy="8" result="bo"/>
+    <feFlood flood-color="#8A4E62" flood-opacity="0.28"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/></feMerge>
+  </filter>
+
+  <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+
+  
+  <filter id="paperBack" x="-10%" y="-30%" width="120%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="12" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="27" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.2" intercept="0.87"/><feFuncG type="linear" slope="0.2" intercept="0.87"/>
+      <feFuncB type="linear" slope="0.2" intercept="0.87"/><feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
+    <feOffset in="b" dx="-3" dy="10" result="bo"/>
+    <feFlood flood-color="#7A3E3A" flood-opacity="0.38"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/></feMerge>
+  </filter>
+  <filter id="letter" x="-10%" y="-30%" width="120%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="31" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="3" seed="17" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="g2">
+      <feFuncR type="linear" slope="0.26" intercept="0.84"/><feFuncG type="linear" slope="0.26" intercept="0.84"/>
+      <feFuncB type="linear" slope="0.26" intercept="0.84"/><feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="cut" in2="g2" mode="multiply" result="tex"/>
+    <feComposite in="tex" in2="cut" operator="in" result="paper"/>
+    <feOffset in="cut" dy="2.5" result="cutD"/>
+    <feComposite in="cut" in2="cutD" operator="out" result="rim"/>
+    <feFlood flood-color="#FFE9D2" flood-opacity="0.45"/>
+    <feComposite in2="rim" operator="in" result="rimC"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+    <feOffset in="b" dx="-1.5" dy="4" result="bo"/>
+    <feFlood flood-color="#3A1A14" flood-opacity="0.4"/>
+    <feComposite in2="bo" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="paper"/><feMergeNode in="rimC"/></feMerge>
+  </filter>
+</defs>
+<g transform="scale(0.666667)"><g transform="translate(960.00 540.00) rotate(0.0) scale(2.0000 2.0000)" opacity="1.0"><image href="../../bible-stories/public/pieces/sky/day.png" x="-531.00" y="-300.00" width="1062.00" height="600.00"/></g><g transform="translate(1180.00 250.00) rotate(0.0) scale(0.7500 0.7500)" opacity="1.0"><image href="../../bible-stories/public/pieces/weather/cloud-a.png" x="-250.50" y="-246.50" width="509.00" height="307.50"/></g><g transform="translate(1780.00 200.00) rotate(0.0) scale(0.6000 0.6000)" opacity="1.0"><image href="../../bible-stories/public/pieces/weather/cloud-d.png" x="-346.50" y="-318.50" width="711.00" height="393.00"/></g><g transform="translate(420.00 560.00) rotate(0.0) scale(0.7000 0.7000)" opacity="1.0"><image href="../../bible-stories/public/pieces/weather/cloud-c.png" x="-210.50" y="-200.50" width="421.00" height="258.00"/></g><g transform="translate(960.00 900.00) rotate(0.0) scale(1.3333 1.3333)" opacity="1.0"><image href="../../bible-stories/public/pieces/sea/horizon.png" x="-945.00" y="-238.50" width="1890.00" height="733.50"/></g><g transform="translate(920.00 820.00) rotate(0.0) scale(1.3333 1.3333)" opacity="1.0"><image href="../../bible-stories/public/pieces/sea/wave-back.png" x="-1215.00" y="-127.50" width="2520.00" height="727.50"/></g><g transform="translate(1010.00 920.00) rotate(0.0) scale(1.3333 1.3333)" opacity="1.0"><image href="../../bible-stories/public/pieces/sea/wave-mid.png" x="-1260.00" y="-129.50" width="2610.00" height="654.50"/></g><g transform="translate(1390.00 962.00) rotate(0.0) scale(0.8000 0.8000)" opacity="1.0"><image href="../../bible-stories/public/pieces/sea/ark-ripple.png" x="-740.50" y="-100.50" width="1491.00" height="140.50"/></g><g transform="rotate(-1.2 1390 962)"><g transform="translate(1390.00 962.00) rotate(0.0) scale(0.8000 0.8000)" opacity="1.0"><image href="../../bible-stories/public/pieces/ark/cabin.shadow.png" x="-422.50" y="-474.50" width="841.00" height="498.50"/><image href="../../bible-stories/public/pieces/ark/cabin.png" x="-420.50" y="-478.50" width="841.00" height="498.50"/></g><g transform="translate(1390.00 962.00) rotate(0.0) scale(0.8000 0.8000)" opacity="1.0"><image href="../../bible-stories/public/pieces/afloat/window-closed.shadow.png" x="-20.50" y="-467.50" width="393.00" height="487.50"/><image href="../../bible-stories/public/pieces/afloat/window-closed.png" x="-18.50" y="-471.50" width="393.00" height="487.50"/></g><g transform="translate(1390.00 962.00) rotate(0.0) scale(0.8000 0.8000)" opacity="1.0"><image href="../../bible-stories/public/pieces/ark/roof.shadow.png" x="-537.50" y="-564.50" width="1081.00" height="588.50"/><image href="../../bible-stories/public/pieces/ark/roof.png" x="-535.50" y="-568.50" width="1081.00" height="588.50"/></g><g transform="translate(1390.00 962.00) rotate(0.0) scale(0.8000 0.8000)" opacity="1.0"><image href="../../bible-stories/public/pieces/afloat/roof-cover.shadow.png" x="-232.50" y="-597.50" width="473.00" height="617.50"/><image href="../../bible-stories/public/pieces/afloat/roof-cover.png" x="-230.50" y="-601.50" width="473.00" height="617.50"/></g><g transform="translate(1390.00 962.00) rotate(0.0) scale(0.8000 0.8000)" opacity="1.0"><image href="../../bible-stories/public/pieces/ark/ribs.shadow.png" x="-657.50" y="-497.50" width="1311.00" height="525.50"/><image href="../../bible-stories/public/pieces/ark/ribs.png" x="-655.50" y="-501.50" width="1311.00" height="525.50"/></g><g transform="translate(1390.00 962.00) rotate(0.0) scale(0.8000 0.8000)" opacity="1.0"><image href="../../bible-stories/public/pieces/ark/planks-low.shadow.png" x="-666.50" y="-268.50" width="1329.00" height="296.50"/><image href="../../bible-stories/public/pieces/ark/planks-low.png" x="-664.50" y="-272.50" width="1329.00" height="296.50"/></g><g transform="translate(1390.00 962.00) rotate(0.0) scale(0.8000 0.8000)" opacity="1.0"><image href="../../bible-stories/public/pieces/ark/planks-high.shadow.png" x="-666.50" y="-505.50" width="1329.00" height="533.50"/><image href="../../bible-stories/public/pieces/ark/planks-high.png" x="-664.50" y="-509.50" width="1329.00" height="533.50"/></g><g transform="translate(1390.00 962.00) rotate(0.0) scale(0.8000 0.8000)" opacity="0.85"><image href="../../bible-stories/public/pieces/ark/pitch-coat.png" x="-603.50" y="-442.00" width="1207.00" height="450.00"/></g><g transform="translate(1390.00 962.00) rotate(0.0) scale(0.8000 0.8000)" opacity="1.0"><image href="../../bible-stories/public/pieces/ark/door-closed.shadow.png" x="-259.50" y="-244.00" width="275.50" height="264.00"/><image href="../../bible-stories/public/pieces/ark/door-closed.png" x="-257.50" y="-248.00" width="275.50" height="264.00"/></g></g><g transform="translate(930.00 1012.00) rotate(0.0) scale(1.3333 1.3333)" opacity="1.0"><image href="../../bible-stories/public/pieces/sea/wave-front.png" x="-1305.00" y="-131.00" width="2610.00" height="566.00"/></g><g transform="rotate(-6 1720 225)"><g transform="translate(1720.00 225.00) rotate(0.0) scale(-1.4500 1.4500)" opacity="1.0"><image href="../../bible-stories/public/pieces/flight/dove-a.shadow.png" x="-116.50" y="-116.50" width="217.00" height="170.50"/><image href="../../bible-stories/public/pieces/flight/dove-a.png" x="-118.50" y="-120.50" width="217.00" height="170.50"/></g><g transform="translate(1720.00 225.00) rotate(0.0) scale(-1.4500 1.4500)" opacity="1.0"><image href="../../bible-stories/public/pieces/flight/dove-leaf.shadow.png" x="-14.50" y="-44.50" width="172.50" height="74.00"/><image href="../../bible-stories/public/pieces/flight/dove-leaf.png" x="-16.50" y="-48.50" width="172.50" height="74.00"/></g></g></g>
+<rect width="1280" height="720" fill="url(#th4Vignette)"/>
+<rect x="0" y="0" width="700" height="560" fill="url(#th4TextGlow)"/>
+<g id="pip-th4" transform="translate(905 352) scale(1.15 1.15) rotate(-4 0 -70)"><g id="pip-th4-tail" transform="translate(-30 -34) rotate(64) scale(1.0)"><g filter="url(#piece)"><path d="M-6,0 C-8,22 -6,40 0,48 C6,40 8,22 6,0 Z" fill="#7C4A2C" transform="rotate(-22)"/><path d="M-6,0 C-8,22 -6,40 0,48 C6,40 8,22 6,0 Z" fill="#7C4A2C" transform="rotate(22)"/><path d="M-6,0 C-8,22 -6,40 0,48 C6,40 8,22 6,0 Z" fill="#6B3C22" transform="rotate(0)"/></g></g><g id="pip-th4-wing-R" transform="translate(42 -82) rotate(-40)"><g filter="url(#piece)"><path d="M-15,0 C-21,23.2 -13,46.5 0,58.1 C13,46.5 21,23.2 15,0 C10,-11 -10,-11 -15,0 Z" fill="#94603A"/></g></g><g id="pip-th4-feet" filter="url(#piece)"><ellipse cx="-7" cy="-14" rx="8" ry="5" fill="#DC9A70"/><ellipse cx="21" cy="-14" rx="8" ry="5" fill="#BF7C55"/></g><g id="pip-th4-body" filter="url(#piece)"><ellipse cx="0" cy="-58" rx="54" ry="50" transform="rotate(-4 0 -58)" fill="#B27646"/></g><g id="pip-th4-belly" filter="url(#piece)"><ellipse cx="12" cy="-47" rx="32" ry="36" fill="#F4E6CA"/></g><g id="pip-th4-head" transform="rotate(14 0 -84)"><g id="pip-th4-head-base" filter="url(#piece)"><circle cx="5" cy="-117" r="47" fill="#B27646"/></g><g id="pip-th4-face" filter="url(#piece)"><ellipse cx="13" cy="-104" rx="40" ry="38" fill="#F4E6CA"/></g><g id="pip-th4-cheek" filter="url(#piece)"><ellipse cx="-22" cy="-101" rx="9.0" ry="7.5" fill="#D2CBC1"/></g><g id="pip-th4-cap" filter="url(#piece)"><path d="M-41,-120 C-44,-150 -20,-164 5,-164 C30,-164 50,-150 51,-128 C46,-138 37,-143 26,-144 Q18,-144 13,-140 Q6,-144 -4,-143 C-20,-140 -33,-132 -41,-120 Z" fill="#8A4528"/></g><g id="pip-th4-tuft" filter="url(#piece)"><ellipse cx="7" cy="-167.5" rx="5" ry="8.5" transform="rotate(-30 7 -160)" fill="#8A4528"/><ellipse cx="7" cy="-170.0" rx="5" ry="11.0" transform="rotate(-8 7 -160)" fill="#8A4528"/><ellipse cx="7" cy="-166.5" rx="5" ry="7.5" transform="rotate(14 7 -160)" fill="#8A4528"/></g><g id="pip-th4-blush"><ellipse cx="-8" cy="-93" rx="7.5" ry="5.2" fill="#E8705C" opacity="0.8"/><ellipse cx="34" cy="-93" rx="7.5" ry="5.2" fill="#E8705C" opacity="0.8"/></g><g id="pip-th4-eye-L"><ellipse cx="4" cy="-114" rx="7.2" ry="9.4" fill="#2B1A14"/><circle cx="6.4" cy="-117.4" r="2.7" fill="#FFFFFF"/></g><g id="pip-th4-eye-R"><ellipse cx="31" cy="-114" rx="5.9" ry="9.4" fill="#2B1A14"/><circle cx="33.0" cy="-117.4" r="2.7" fill="#FFFFFF"/></g><g id="pip-th4-brow-L" transform="rotate(0 1 -128)"><ellipse cx="0.4" cy="-126.4" rx="7.5" ry="3" fill="#3A2418" opacity="0.18"/><ellipse cx="1" cy="-128" rx="7.5" ry="3" fill="#5E321F"/></g><g id="pip-th4-brow-R" transform="rotate(-10 28 -134)"><ellipse cx="27.4" cy="-132.4" rx="6.1" ry="3" fill="#3A2418" opacity="0.18"/><ellipse cx="28" cy="-134" rx="6.1" ry="3" fill="#5E321F"/></g><g id="pip-th4-beak" transform="translate(16 -101) rotate(-14) scale(0.92 1)"><g id="pip-th4-beak-lower" transform="translate(0 0.0)" filter="url(#piece)"><path d="M-9,4 Q0,6 9,4 Q3,12 0,15 Q-3,12 -9,4 Z" fill="#D38F2C"/></g><g id="pip-th4-beak-upper" filter="url(#piece)"><path d="M-12,-1 Q0,-6 12,-1 Q5,6 0,9 Q-5,6 -12,-1 Z" fill="#EDAE45"/></g></g></g><g id="pip-th4-scarf" filter="url(#piece)"><path d="M-40,-93 C-18,-80 30,-80 50,-92 L51,-75 C30,-60 -18,-60 -42,-76 Z" fill="#B5413A"/><path d="M-32,-84.8 L-32,-75.8" stroke="#8E2F2B" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M-24,-83.8 L-24,-74.8" stroke="#8E2F2B" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M-16,-82.9 L-16,-73.9" stroke="#8E2F2B" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M-8,-81.9 L-8,-72.9" stroke="#8E2F2B" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M0,-81.0 L0,-72.0" stroke="#8E2F2B" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M8,-80.0 L8,-71.0" stroke="#8E2F2B" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M16,-81.0 L16,-72.0" stroke="#8E2F2B" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M24,-81.9 L24,-72.9" stroke="#8E2F2B" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M32,-82.9 L32,-73.9" stroke="#8E2F2B" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M40,-83.8 L40,-74.8" stroke="#8E2F2B" stroke-width="2" stroke-linecap="round" opacity="0.8"/></g><g id="pip-th4-scarf-end" transform="translate(34 -73) rotate(10)"><g filter="url(#piece)"><path d="M-8,-2 L8,-2 L9,36 L-7,38 Z" fill="#B5413A"/><path d="M-8.4,21 L8.6,20 L8.8,27 L-8,28 Z" fill="#F1DDB4"/><rect x="-6.6" y="36" width="3.4" height="7" rx="1.5" fill="#8E2F2B" transform="rotate(-6.0 -5 36)"/><rect x="-2.6" y="36" width="3.4" height="7" rx="1.5" fill="#8E2F2B" transform="rotate(-1.2 -1 36)"/><rect x="1.4" y="36" width="3.4" height="7" rx="1.5" fill="#8E2F2B" transform="rotate(3.5999999999999996 3 36)"/><rect x="5.4" y="36" width="3.4" height="7" rx="1.5" fill="#8E2F2B" transform="rotate(8.4 7 36)"/><path d="M-2,4 L-2,34 M3,4 L3,34" stroke="#8E2F2B" stroke-width="1.6" opacity="0.6"/></g></g><g id="pip-th4-scarf-knot" filter="url(#piece)"><ellipse cx="34" cy="-73" rx="9" ry="8" fill="#8E2F2B"/><ellipse cx="33" cy="-74" rx="6" ry="5" fill="#B5413A"/></g><g id="pip-th4-wing-L" transform="translate(-42 -82) rotate(30)"><g filter="url(#piece)"><path d="M-15,0 C-21,23.2 -13,46.5 0,58.1 C13,46.5 21,23.2 15,0 C10,-11 -10,-11 -15,0 Z" fill="#9C6038"/><path d="M-17.5,14.5 Q0,20.9 17.5,14.5 L17,20.9 Q0,27.3 -17,20.9 Z" fill="#F6EAD0"/><path d="M-15,32.5 Q0,38.3 15,32.5 C12,47.6 6,53.4 0,58.1 C-6,53.4 -12,47.6 -15,32.5 Z" fill="#6B3C22"/><path d="M0,36.0 L0,55.2" stroke="#9C6038" stroke-width="2.4" stroke-linecap="round"/></g></g></g>
+<g id="th4-ribbon"><g filter="url(#paperBack)"><path d="M130,70 L540,70 L518,98 L540,126 L130,126 L152,98 Z" fill="url(#shRibbon)"/></g><text x="335" y="110" font-family="'Arial Rounded MT Bold','SF Pro Rounded',ui-rounded,'Nunito','Varela Round',system-ui,sans-serif" font-size="36" font-weight="bold" fill="#FFF4E2" text-anchor="middle" letter-spacing="2" filter="url(#letter)">Pip’s Bible Stories</text></g>
+<g id="th4-hook-1"><g filter="url(#paperBack)"><text x="335" y="262" font-family="'Arial Rounded MT Bold','SF Pro Rounded',ui-rounded,'Nunito','Varela Round',system-ui,sans-serif" font-size="130" font-weight="bold" text-anchor="middle" letter-spacing="3" rotate="-4 3 -3 4 -2 3 -4" dy="0 -4 5 -5 4 -3 5" fill="#FFF6E4" stroke="#FFF6E4" stroke-width="26.0" stroke-linejoin="round">SAFE IN</text></g><g filter="url(#letter)"><text x="335" y="262" font-family="'Arial Rounded MT Bold','SF Pro Rounded',ui-rounded,'Nunito','Varela Round',system-ui,sans-serif" font-size="130" font-weight="bold" text-anchor="middle" letter-spacing="3" rotate="-4 3 -3 4 -2 3 -4" dy="0 -4 5 -5 4 -3 5"><tspan fill="#7A4A2C">S</tspan><tspan fill="#8A5636">A</tspan><tspan fill="#6E4029">F</tspan><tspan fill="#84502F">E</tspan><tspan fill="#000"> </tspan><tspan fill="#7A4A2C">I</tspan><tspan fill="#8A5636">N</tspan></text></g></g>
+<g id="th4-hook-2"><g filter="url(#paperBack)"><text x="335" y="420" font-family="'Arial Rounded MT Bold','SF Pro Rounded',ui-rounded,'Nunito','Varela Round',system-ui,sans-serif" font-size="128" font-weight="bold" text-anchor="middle" letter-spacing="2" rotate="-4 3 -3 4 -2 3 -4" dy="0 -4 5 -5 4 -3 5" fill="#FFF6E4" stroke="#FFF6E4" stroke-width="23.0" stroke-linejoin="round">THE ARK</text></g><g filter="url(#letter)"><text x="335" y="420" font-family="'Arial Rounded MT Bold','SF Pro Rounded',ui-rounded,'Nunito','Varela Round',system-ui,sans-serif" font-size="128" font-weight="bold" text-anchor="middle" letter-spacing="2" rotate="-4 3 -3 4 -2 3 -4" dy="0 -4 5 -5 4 -3 5"><tspan fill="#2E7F80">T</tspan><tspan fill="#B9791C">H</tspan><tspan fill="#4F8A3A">E</tspan><tspan fill="#000"> </tspan><tspan fill="#C8582E">A</tspan><tspan fill="#B5413A">R</tspan><tspan fill="#2E7F80">K</tspan></text></g></g>
+</svg>
+</body>
+</html>

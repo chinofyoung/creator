@@ -1,0 +1,651 @@
+{
+  "beats": {
+    "0": "Cold open",
+    "T": "Title",
+    "1": "Into the ark",
+    "2": "The door is shut",
+    "3": "The rain comes",
+    "4": "Safe inside",
+    "5": "Was Noah scared?",
+    "6": "God remembered Noah",
+    "7": "The wind",
+    "8": "The window and the dove",
+    "9": "The olive leaf",
+    "10": "Go out of the ship",
+    "11": "Big idea",
+    "12": "Recap",
+    "E": "End"
+  },
+  "lines": [
+    {
+      "id": "0.1",
+      "beat": "0",
+      "speaker": "pip",
+      "caption": "Psst! Hey! Remember Noah’s really, really big boat?",
+      "tts": "Psst! Hey! Remember Noah’s really, really big boat?",
+      "quote": null,
+      "ref": null,
+      "note": "Whispered to camera. Also the hook that opens Short 1. Callback to Ep03's 0.1."
+    },
+    {
+      "id": "0.2",
+      "beat": "0",
+      "speaker": "pip",
+      "caption": "Today, we get to go inside! Come on, the rain is coming!",
+      "tts": "Today, we get to go inside! Come on, the rain is coming!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip flutters toward the finished ark (Ep03's E plate ark, door open, ramp). Clear-to-soft-grey sky, no rain yet."
+    },
+    {
+      "id": "1.1",
+      "beat": "1",
+      "speaker": "narrator",
+      "caption": "Noah was six hundred years old when the flood of waters came on the earth.",
+      "tts": "Noah was six hundred years old when the flood of waters came on the earth.",
+      "quote": "Noah was six hundred years old when the flood of waters came on the earth.",
+      "ref": "Gen 7:6",
+      "note": "WEB verbatim. Noah by the ramp, smiling; a soft grey-blue sky (no dark clouds, no water yet)."
+    },
+    {
+      "id": "1.2",
+      "beat": "1",
+      "speaker": "pip",
+      "caption": "Six hundred years old? That’s a lot of birthdays!",
+      "tts": "Six hundred years old? That’s a lot of birthdays!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip amazed; humour about the number, never about the verse."
+    },
+    {
+      "id": "1.3",
+      "beat": "1",
+      "speaker": "narrator",
+      "caption": "Noah went into the ship with his sons, his wife, and his sons’ wives.",
+      "tts": "Noah went into the ship with his sons, his wife, and his sons’ wives.",
+      "quote": "Noah went into the ship with his sons, his wife, and his sons’ wives",
+      "ref": "Gen 7:7",
+      "note": "WEB verbatim (the verse goes on 'because of the floodwaters'; the caption closes it). The family of eight walk up the ramp and in."
+    },
+    {
+      "id": "1.4",
+      "beat": "1",
+      "speaker": "pip",
+      "caption": "In they go! Shem, Ham, and Japheth, and everybody!",
+      "tts": "In they go! Shem, Ham, and Japheth, and everybody!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip waves as the family goes in (names from 7:13)."
+    },
+    {
+      "id": "1.5",
+      "beat": "1",
+      "speaker": "narrator",
+      "caption": "And the animals came too. They went by pairs to Noah into the ship, male and female, as God commanded Noah.",
+      "tts": "And the animals came too. They went by pairs to Noah into the ship, male and female, as God commanded Noah.",
+      "quote": "went by pairs to Noah into the ship, male and female, as God commanded Noah",
+      "ref": "Gen 7:8-9, 7:14-15",
+      "note": "WEB verbatim from 'went'. Animal pairs (Ep01/Ep03 rigs) walk up the ramp two by two; birds fly in pairs."
+    },
+    {
+      "id": "1.6",
+      "beat": "1",
+      "speaker": "pip",
+      "caption": "Two by two! Here come the giraffes!",
+      "tts": "Two by two! Here come the giraffes!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip bouncing on the ramp rail."
+    },
+    {
+      "id": "2.1",
+      "beat": "2",
+      "speaker": "narrator",
+      "caption": "Everyone was inside. Then Yahweh shut him in.",
+      "tts": "Everyone was inside. Then Yahweh shut him in.",
+      "quote": "Yahweh shut him in",
+      "ref": "Gen 7:16",
+      "note": "WEB verbatim 'Yahweh shut him in'. The side door swings shut by itself; warm light from above glows along its edges (God only as light: no hand, no figure)."
+    },
+    {
+      "id": "2.2",
+      "beat": "2",
+      "speaker": "pip",
+      "caption": "God shut the door Himself?",
+      "tts": "God shut the door Himself?",
+      "quote": null,
+      "ref": null,
+      "note": "Pip beside the glow, never in it."
+    },
+    {
+      "id": "2.3",
+      "beat": "2",
+      "speaker": "narrator",
+      "caption": "Yes, Pip. God closed the door, and Noah’s family and the animals were safe inside.",
+      "tts": "Yes, Pip. God closed the door, and Noah’s family and the animals were safe inside.",
+      "quote": null,
+      "ref": "Gen 7:16",
+      "note": "Retelling of 7:16. The safety beat: the closed door, a soft warm glow on the hull."
+    },
+    {
+      "id": "2.4",
+      "beat": "2",
+      "speaker": "pip",
+      "caption": "Safe inside the ark!",
+      "tts": "Safe inside the ark!",
+      "quote": null,
+      "ref": null,
+      "note": "Callback to Ep03's end tease. Pip settles on the roof under the eave."
+    },
+    {
+      "id": "3.1",
+      "beat": "3",
+      "speaker": "narrator",
+      "caption": "After the seven days, the floodwaters came on the earth.",
+      "tts": "After the seven days, the floodwaters came on the earth.",
+      "quote": "After the seven days, the floodwaters came on the earth",
+      "ref": "Gen 7:10",
+      "note": "WEB verbatim. Soft paper raindrops begin, gentle and slanted; soft grey-blue paper clouds, no dark storm, no lightning, no thunder."
+    },
+    {
+      "id": "3.2",
+      "beat": "3",
+      "speaker": "narrator",
+      "caption": "It rained on the earth forty days and forty nights.",
+      "tts": "It rained on the earth forty days and forty nights.",
+      "quote": "It rained on the earth forty days and forty nights.",
+      "ref": "Gen 7:12",
+      "note": "WEB verbatim. Gentle rain on the ark's roof. 7:11 (the great deep burst open) is left out."
+    },
+    {
+      "id": "3.3",
+      "beat": "3",
+      "speaker": "pip",
+      "caption": "Forty days and forty nights? That’s a lot of rain!",
+      "tts": "Forty days and forty nights? That’s a lot of rain!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip under the eave, peeking out."
+    },
+    {
+      "id": "3.4",
+      "beat": "3",
+      "speaker": "narrator",
+      "caption": "The waters lifted up the ship, and the ship floated on the surface of the waters.",
+      "tts": "The waters lifted up the ship, and the ship floated on the surface of the waters.",
+      "quote": "the ship floated on the surface of the waters",
+      "ref": "Gen 7:17-18",
+      "note": "'lifted up the ship' from 7:17; quote verbatim from 7:18. The ark rises gently on soft paper waves. Camera on the ark only."
+    },
+    {
+      "id": "3.5",
+      "beat": "3",
+      "speaker": "pip",
+      "caption": "We’re floating! Up and down, up and down…",
+      "tts": "We’re floating! Up and down, up and down…",
+      "quote": null,
+      "ref": null,
+      "note": "Pip sways with the ark. Gentle, not a thrill ride."
+    },
+    {
+      "id": "3.6",
+      "beat": "3",
+      "speaker": "narrator",
+      "caption": "The whole world was covered with water, even the high mountains.",
+      "tts": "The whole world was covered with water, even the high mountains.",
+      "quote": null,
+      "ref": "Gen 7:19-20",
+      "note": "The arc plan's wording, then left there. Wide shot: calm sea, the ark small, soft rain. Nothing else in the water, ever (no people, animals or debris)."
+    },
+    {
+      "id": "4.1",
+      "beat": "4",
+      "speaker": "narrator",
+      "caption": "And the water stayed for a long, long time: one hundred fifty days.",
+      "tts": "And the water stayed for a long, long time: one hundred fifty days.",
+      "quote": null,
+      "ref": "Gen 7:24",
+      "note": "Retelling of 'The waters flooded the earth one hundred fifty days.' A slow, soft day/night light cycle over the ark on the calm sea (no on-screen numbers)."
+    },
+    {
+      "id": "4.2",
+      "beat": "4",
+      "speaker": "pip",
+      "caption": "A hundred and fifty days? That’s about five whole months!",
+      "tts": "A hundred and fifty days? That’s about five whole months!",
+      "quote": null,
+      "ref": null,
+      "note": "Correct: 150 days ~ 5 months of 30 days."
+    },
+    {
+      "id": "4.3",
+      "beat": "4",
+      "speaker": "narrator",
+      "caption": "But inside the ark, Noah’s family and all the animals were dry and safe.",
+      "tts": "But inside the ark, Noah’s family and all the animals were dry and safe.",
+      "quote": null,
+      "ref": "Gen 7:16, 7:23",
+      "note": "Inference (TEXT-CHECK flag): the ship was sealed with pitch (6:14) and God shut them in (7:16); 7:23b says they were kept. Cut to the cosy lamplit interior: family, animals resting in their rooms."
+    },
+    {
+      "id": "4.4",
+      "beat": "4",
+      "speaker": "narrator",
+      "caption": "They had the food Noah had gathered, for his family and for all the animals.",
+      "tts": "They had the food Noah had gathered, for his family and for all the animals.",
+      "quote": null,
+      "ref": "Gen 6:21",
+      "note": "Callback to Ep03 6.5 (6:21). Baskets, sacks and jars; someone shares grain with the lambs."
+    },
+    {
+      "id": "4.5",
+      "beat": "4",
+      "speaker": "pip",
+      "caption": "Listen… pitter, patter, pitter, patter. Rain on the roof!",
+      "tts": "Listen… pitter, patter, pitter, patter. Rain on the roof!",
+      "quote": null,
+      "ref": null,
+      "note": "Whispered, cosy. Pip on a beam; the rain SFX (Task 3) is gentle under the VO."
+    },
+    {
+      "id": "5.1",
+      "beat": "5",
+      "speaker": "pip",
+      "caption": "Hmm… was Noah scared in the big storm?",
+      "tts": "Hmm… was Noah scared in the big storm?",
+      "quote": null,
+      "ref": null,
+      "note": "The arc plan's Pip question (also Short 2). Pip thoughtful, on the beam by Noah."
+    },
+    {
+      "id": "5.2",
+      "beat": "5",
+      "speaker": "narrator",
+      "caption": "That’s a good question, Pip. The Bible doesn’t tell us how Noah felt.",
+      "tts": "That’s a good question, Pip. The Bible doesn’t tell us how Noah felt.",
+      "quote": null,
+      "ref": null,
+      "note": "Honest: the text is silent on Noah's feelings. Noah sits calmly with his family."
+    },
+    {
+      "id": "5.3",
+      "beat": "5",
+      "speaker": "narrator",
+      "caption": "But it does tell us something wonderful.",
+      "tts": "But it does tell us something wonderful.",
+      "quote": null,
+      "ref": null,
+      "note": "Sets up 8:1. A warm glow begins above the ark (outside shot)."
+    },
+    {
+      "id": "6.1",
+      "beat": "6",
+      "speaker": "narrator",
+      "caption": "God remembered Noah, all the animals, and all the livestock that were with him in the ship.",
+      "tts": "God remembered Noah, all the animals, and all the livestock that were with him in the ship.",
+      "quote": "God remembered Noah, all the animals, and all the livestock that were with him in the ship",
+      "ref": "Gen 8:1",
+      "note": "The memory verse, heard in the story (as Ep03 7.2). Outside: warm light from above rests on the ark on the calm sea; the rain thins. God only as light; Pip beside it."
+    },
+    {
+      "id": "6.2",
+      "beat": "6",
+      "speaker": "pip",
+      "caption": "God remembered them? Even the animals?",
+      "tts": "God remembered them? Even the animals?",
+      "quote": null,
+      "ref": null,
+      "note": "Pip wide-eyed."
+    },
+    {
+      "id": "6.3",
+      "beat": "6",
+      "speaker": "narrator",
+      "caption": "Yes! God had not forgotten them, not for one moment. He was caring for every one of them.",
+      "tts": "Yes! God had not forgotten them, not for one moment. He was caring for every one of them.",
+      "quote": null,
+      "ref": "Gen 8:1",
+      "note": "Gloss of 'remembered' (TEXT-CHECK flag). Inside: the lamp-lit family and animals in a slow pan."
+    },
+    {
+      "id": "6.4",
+      "beat": "6",
+      "speaker": "pip",
+      "caption": "Even little birds like me!",
+      "tts": "Even little birds like me!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip happy; a pair of sparrows in the ark nestles beside him."
+    },
+    {
+      "id": "7.1",
+      "beat": "7",
+      "speaker": "narrator",
+      "caption": "Then God made a wind to pass over the earth.",
+      "tts": "Then God made a wind to pass over the earth.",
+      "quote": "God made a wind to pass over the earth",
+      "ref": "Gen 8:1",
+      "note": "WEB verbatim from 'God'. Soft paper wind swirls drift over the water (the wind is created; the light above stays God's only sign)."
+    },
+    {
+      "id": "7.2",
+      "beat": "7",
+      "speaker": "narrator",
+      "caption": "The rain stopped, and the water went down… and down… and down.",
+      "tts": "The rain stopped, and the water went down… and down… and down.",
+      "quote": null,
+      "ref": "Gen 8:2-3",
+      "note": "Retelling of 'the rain from the sky was restrained' and 'the waters continually receded'. The rain stops; clouds part; the waterline lowers in steps."
+    },
+    {
+      "id": "7.3",
+      "beat": "7",
+      "speaker": "pip",
+      "caption": "Whoosh! Bye-bye, rain!",
+      "tts": "Whoosh! Bye-bye, rain!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip's feathers ruffle in the soft wind; he waves at the clouds."
+    },
+    {
+      "id": "7.4",
+      "beat": "7",
+      "speaker": "narrator",
+      "caption": "Then the ark came to rest on the mountains of Ararat.",
+      "tts": "Then the ark came to rest on the mountains of Ararat.",
+      "quote": null,
+      "ref": "Gen 8:4",
+      "note": "Retelling of 'The ship rested … on Ararat’s mountains' (date left out). The ark settles gently on a green-brown paper mountain top. TTS: AIR-uh-rat."
+    },
+    {
+      "id": "7.5",
+      "beat": "7",
+      "speaker": "pip",
+      "caption": "The ark is sitting on a mountain!",
+      "tts": "The ark is sitting on a mountain!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip amazed."
+    },
+    {
+      "id": "7.6",
+      "beat": "7",
+      "speaker": "narrator",
+      "caption": "Slowly, the tops of the mountains were visible.",
+      "tts": "Slowly, the tops of the mountains were visible.",
+      "quote": "the tops of the mountains were visible",
+      "ref": "Gen 8:5",
+      "note": "WEB verbatim 'the tops of the mountains were visible'. Paper peaks pop up around the ark one by one."
+    },
+    {
+      "id": "8.1",
+      "beat": "8",
+      "speaker": "narrator",
+      "caption": "Noah opened the window of the ship which he had made.",
+      "tts": "Noah opened the window of the ship which he had made.",
+      "quote": "Noah opened the window of the ship which he had made",
+      "ref": "Gen 8:6",
+      "note": "WEB verbatim (the verse continues into 8:7; the caption closes it). A little square window high on the ark opens; daylight."
+    },
+    {
+      "id": "8.2",
+      "beat": "8",
+      "speaker": "narrator",
+      "caption": "First he sent out a raven. It went back and forth, back and forth.",
+      "tts": "First he sent out a raven. It went back and forth, back and forth.",
+      "quote": "It went back and forth",
+      "ref": "Gen 8:7",
+      "note": "Kept, simply (see spec): one line, no Pip reaction. A round, soft, smiling black paper raven loops back and forth across the sky."
+    },
+    {
+      "id": "8.3",
+      "beat": "8",
+      "speaker": "narrator",
+      "caption": "Then Noah sent out a dove, to see if the water had gone down.",
+      "tts": "Then Noah sent out a dove, to see if the water had gone down.",
+      "quote": null,
+      "ref": "Gen 8:8",
+      "note": "Retelling of 'to see if the waters were abated'. The white dove (pre-designed in Ep03) flies out of the window."
+    },
+    {
+      "id": "8.4",
+      "beat": "8",
+      "speaker": "narrator",
+      "caption": "But the dove found no place to rest her foot, and she came back.",
+      "tts": "But the dove found no place to rest her foot, and she came back.",
+      "quote": "the dove found no place to rest her foot",
+      "ref": "Gen 8:9",
+      "note": "WEB verbatim from 'the dove'. The dove circles over water only (no ground yet), then returns."
+    },
+    {
+      "id": "8.5",
+      "beat": "8",
+      "speaker": "narrator",
+      "caption": "He put out his hand, and took her, and brought her to him into the ship.",
+      "tts": "He put out his hand, and took her, and brought her to him into the ship.",
+      "quote": "He put out his hand, and took her, and brought her to him into the ship.",
+      "ref": "Gen 8:9",
+      "note": "WEB verbatim. Tender: Noah's hand out of the window, the dove settles into it."
+    },
+    {
+      "id": "8.6",
+      "beat": "8",
+      "speaker": "pip",
+      "caption": "Aww. Noah took care of her.",
+      "tts": "Aww. Noah took care of her.",
+      "quote": null,
+      "ref": null,
+      "note": "Pip soft and warm."
+    },
+    {
+      "id": "9.1",
+      "beat": "9",
+      "speaker": "narrator",
+      "caption": "Noah waited seven more days, and he sent the dove out again.",
+      "tts": "Noah waited seven more days, and he sent the dove out again.",
+      "quote": null,
+      "ref": "Gen 8:10",
+      "note": "Retelling of 'He waited yet another seven days; and again he sent the dove out of the ship.' Two soft day/night light cycles."
+    },
+    {
+      "id": "9.2",
+      "beat": "9",
+      "speaker": "narrator",
+      "caption": "The dove came back in the evening, and in her mouth was a freshly plucked olive leaf.",
+      "tts": "The dove came back in the evening, and in her mouth was a freshly plucked olive leaf.",
+      "quote": "in her mouth was a freshly plucked olive leaf",
+      "ref": "Gen 8:11",
+      "note": "Quote verbatim from 'in her mouth'; 'came back … at evening' retold. Golden evening light; the dove lands on Noah's hand with a green paper olive leaf."
+    },
+    {
+      "id": "9.3",
+      "beat": "9",
+      "speaker": "pip",
+      "caption": "A leaf! A green leaf! That means trees are growing again!",
+      "tts": "A leaf! A green leaf! That means trees are growing again!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip's inference matches the text's own (8:11b: 'So Noah knew that the waters were abated')."
+    },
+    {
+      "id": "9.4",
+      "beat": "9",
+      "speaker": "narrator",
+      "caption": "Then Noah knew that the water was going away.",
+      "tts": "Then Noah knew that the water was going away.",
+      "quote": null,
+      "ref": "Gen 8:11",
+      "note": "Retelling of 'So Noah knew that the waters were abated from the earth.'"
+    },
+    {
+      "id": "9.5",
+      "beat": "9",
+      "speaker": "narrator",
+      "caption": "He waited another seven days, and sent out the dove again. This time, she didn’t return.",
+      "tts": "He waited another seven days, and sent out the dove again. This time, she didn’t return.",
+      "quote": "she didn’t return",
+      "ref": "Gen 8:12",
+      "note": "'she didn’t return' verbatim. The dove flies off toward a green hill and does not come back."
+    },
+    {
+      "id": "9.6",
+      "beat": "9",
+      "speaker": "pip",
+      "caption": "She found a dry place to live! Bye-bye, little dove!",
+      "tts": "She found a dry place to live! Bye-bye, little dove!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip's happy inference (TEXT-CHECK flag), so the 'didn't return' is never sad. Pip waves; the dove lands in a far olive tree."
+    },
+    {
+      "id": "10.1",
+      "beat": "10",
+      "speaker": "narrator",
+      "caption": "Noah removed the covering of the ship, and looked. He saw that the surface of the ground was dry.",
+      "tts": "Noah removed the covering of the ship, and looked. He saw that the surface of the ground was dry.",
+      "quote": "Noah removed the covering of the ship, and looked. He saw that the surface of the ground was dry.",
+      "ref": "Gen 8:13",
+      "note": "WEB verbatim. A roof panel lifts; Noah looks out at green and brown land, sunshine."
+    },
+    {
+      "id": "10.2",
+      "beat": "10",
+      "speaker": "pip",
+      "caption": "Dry ground! Hooray!",
+      "tts": "Dry ground! Hooray!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip hops onto the roof edge."
+    },
+    {
+      "id": "10.3",
+      "beat": "10",
+      "speaker": "narrator",
+      "caption": "Then God spoke to Noah: “Go out of the ship, you, your wife, your sons, and your sons’ wives with you.”",
+      "tts": "Then God spoke to Noah: “Go out of the ship, you, your wife, your sons, and your sons’ wives with you.”",
+      "quote": "Go out of the ship, you, your wife, your sons, and your sons’ wives with you.",
+      "ref": "Gen 8:15-16",
+      "note": "WEB verbatim. God only as light: warm rays from above around the ark; Noah listens. Pip beside, outside the light."
+    },
+    {
+      "id": "10.4",
+      "beat": "10",
+      "speaker": "narrator",
+      "caption": "Noah went out, with his sons, his wife, and his sons’ wives with him.",
+      "tts": "Noah went out, with his sons, his wife, and his sons’ wives with him.",
+      "quote": "Noah went out, with his sons, his wife, and his sons’ wives with him.",
+      "ref": "Gen 8:18",
+      "note": "WEB verbatim. The door opens, the ramp comes down; the family of eight walk out onto dry grass."
+    },
+    {
+      "id": "10.5",
+      "beat": "10",
+      "speaker": "narrator",
+      "caption": "And every animal, every creeping thing, and every bird went out of the ship, too.",
+      "tts": "And every animal, every creeping thing, and every bird went out of the ship, too.",
+      "quote": null,
+      "ref": "Gen 8:17, 8:19",
+      "note": "Retelling of 8:19 (list shortened). Animal pairs trot down the ramp; birds burst up into a clear sky."
+    },
+    {
+      "id": "10.6",
+      "beat": "10",
+      "speaker": "pip",
+      "caption": "Everybody’s out! Hello, dry ground!",
+      "tts": "Everybody’s out! Hello, dry ground!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip flies a happy loop over the family."
+    },
+    {
+      "id": "10.7",
+      "beat": "10",
+      "speaker": "narrator",
+      "caption": "They had been inside the ark for more than a whole year.",
+      "tts": "They had been inside the ark for more than a whole year.",
+      "quote": null,
+      "ref": "Gen 7:11, 8:14",
+      "note": "From the dates: in 600th year, 2nd month, 17th day (7:11); out after 601st year, 2nd month, 27th day (8:14) = about a year and ten days."
+    },
+    {
+      "id": "11.1",
+      "beat": "11",
+      "speaker": "narrator",
+      "caption": "God kept Noah’s family and the animals safe through the storm.",
+      "tts": "God kept Noah’s family and the animals safe through the storm.",
+      "quote": null,
+      "ref": "Gen 7:16, 8:1",
+      "note": "Big idea (arc plan wording). The family on dry ground, sunshine; Pip close."
+    },
+    {
+      "id": "11.2",
+      "beat": "11",
+      "speaker": "narrator",
+      "caption": "God remembered Noah. And God remembers you, too.",
+      "tts": "God remembered Noah. And God remembers you, too.",
+      "quote": null,
+      "ref": "Gen 8:1",
+      "note": "Application to the viewer (TEXT-CHECK flag). Soft viewer glow beside Pip, never around him."
+    },
+    {
+      "id": "11.3",
+      "beat": "11",
+      "speaker": "pip",
+      "caption": "Even when it’s raining… and I feel a little scared?",
+      "tts": "Even when it’s raining… and I feel a little scared?",
+      "quote": null,
+      "ref": null,
+      "note": "Pip honest and small."
+    },
+    {
+      "id": "11.4",
+      "beat": "11",
+      "speaker": "narrator",
+      "caption": "Yes, Pip. Even then. God never forgets you.",
+      "tts": "Yes, Pip. Even then. God never forgets you.",
+      "quote": null,
+      "ref": null,
+      "note": "Application. Varies Ep02/Ep03's 'Even then, Pip.' Pip smiles; a little heart."
+    },
+    {
+      "id": "12.1",
+      "beat": "12",
+      "speaker": "pip",
+      "caption": "Can you remember which bird brought Noah a leaf?",
+      "tts": "Can you remember which bird brought Noah a leaf?",
+      "quote": null,
+      "ref": null,
+      "note": "Kids answer in the pause (extraGaps 3.0)."
+    },
+    {
+      "id": "12.2",
+      "beat": "12",
+      "speaker": "narrator",
+      "caption": "The dove! And God remembered Noah the whole time.",
+      "tts": "The dove! And God remembered Noah the whole time.",
+      "quote": null,
+      "ref": "Gen 8:1, 8:11",
+      "note": "Recap. The dove with the olive leaf pops up."
+    },
+    {
+      "id": "12.3",
+      "beat": "12",
+      "speaker": "narrator",
+      "caption": "Here is our memory verse. God remembered Noah, all the animals, and all the livestock that were with him in the ship. Genesis 8:1.",
+      "tts": "Here is our memory verse… God remembered Noah, all the animals, and all the livestock that were with him in the ship. Genesis, chapter eight, verse one.",
+      "quote": "God remembered Noah, all the animals, and all the livestock that were with him in the ship",
+      "ref": "Gen 8:1",
+      "note": "Memory verse, first clause of 8:1 (WEB has ';' after 'ship'; the caption closes it with a period). Verse card 'Genesis 8:1'."
+    },
+    {
+      "id": "E.1",
+      "beat": "E",
+      "speaker": "pip",
+      "caption": "Next time: a rainbow promise!",
+      "tts": "Next time: a rainbow promise!",
+      "quote": null,
+      "ref": null,
+      "note": "End plate with Pip waving; tease lettering (arc plan)."
+    }
+  ]
+}

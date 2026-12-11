@@ -63,3 +63,11 @@ Channel voices and settings unchanged (narrator Maria Moody, Pip Teddy Twinkle; 
 Channel voices and settings unchanged (narrator Maria Moody, Pip Teddy Twinkle; see channel.json). Nothing tuned by ear; no line needed a redo (no pace outlier: narrator 1.9-3.2 words/s, Pip 1.1-3.1).
 - New check: every Ep03 VO file was run through ElevenLabs speech-to-text (scribe_v1); all transcripts match the script (Yahweh, Shem, Ham, Japheth, gopher, cubit/cubits recognised as written). STT can't judge stress, so "Japheth" (2.5, 2.6; wanted JAY-feth) and "Yahweh" (1.2, 2.1, 9.1, 10.1) still deserve a listen: `out/listen-check-ep03.wav`.
 - S3.3 keeps the Ep01 override (speed 0.7, stability 0.7) with pauses before "He" and "Genesis" (word indices 3, 10; confirmed against the real alignment; 0.4 / 0.5 s).
+
+## Ep04 settings (Task 3, 2026-12-11)
+
+Channel voices and settings unchanged (narrator Maria Moody, Pip Teddy Twinkle; see channel.json). Every Ep04 VO file was run through ElevenLabs speech-to-text (scribe_v1); all match the script except numerals and 9.4 (below).
+- 9.4 "So Noah knew that the water was going away.": three takes all transcribed as "So no one knew…". Kept take 3 (lineSettings speed 0.85, stability 0.7) with a 0.15 s pause before "knew" (pauseBefore word 2). Needs a human listen: `out/listen-check-ep04.wav` 1:46.
+- 8.1, 8.3, 8.5 (dove beat, 3.3-3.4 words/s) redone with speed 0.85 (little effect on eleven_v4); 8.3 gets a 0.2 s pause before "to", 8.5 before each "and".
+- S3.3 keeps the speed 0.7 / stability 0.7 override with pauses before "all", "that", "Genesis" (word indices 3, 10, 17; confirmed against the alignment; 0.4 / 0.3 / 0.5 s).
+- Addendum: 9.4 reworded to "Then Noah knew that the water was going away." (controller ruling); regenerated with channel settings, no overrides; STT matches exactly. The 9.4 lineSettings / pauseBefore entries above were removed.

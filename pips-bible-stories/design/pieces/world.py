@@ -15,17 +15,18 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import worldkit as K  # noqa: E402
-from episodes import ep01, ep02, ep03, sp01  # noqa: E402
+from episodes import ep01, ep02, ep03, ep04, sp01  # noqa: E402
 
 MANIFEST = K.MANIFEST
 DOC = os.path.join(HERE, "WORLD.md")
 USE = K.USE   # piece name -> intended use (WORLD.md)
 
-EPISODES = (ep01, ep02, sp01, ep03)   # episode modules, in order; each has specs_ui() (and may add specs_<group>() for EP_GROUPS)
+EPISODES = (ep01, ep02, sp01, ep03, ep04)   # episode modules, in order; each has specs_ui() (and may add specs_<group>() for EP_GROUPS)
 # episode-owned world groups (new groups instead of growing the shared ones, so published episodes' PNGs are never
 # re-rendered): an episode module adds pieces to one of these by defining specs_<group>()
 EP_GROUPS = ("garden", "serpent", "bethlehem", "nativity", "shepherds", "angels", "cast",
-             "dryland", "ark", "measure", "food", "pairs", "family")
+             "dryland", "ark", "measure", "food", "pairs", "family",
+             "sea", "weather", "afloat", "interior", "ararat", "flight", "dryground")
 
 # shared groups come straight from the kit
 specs_sky, specs_light, specs_water, specs_land = K.specs_sky, K.specs_light, K.specs_water, K.specs_land
@@ -105,10 +106,39 @@ def specs_family():
     return _episode_group("family")
 
 
+# Ep04 "Safe in the Ark" (episodes/ep04.py)
+def specs_sea():
+    return _episode_group("sea")
+
+
+def specs_weather():
+    return _episode_group("weather")
+
+
+def specs_afloat():
+    return _episode_group("afloat")
+
+
+def specs_interior():
+    return _episode_group("interior")
+
+
+def specs_ararat():
+    return _episode_group("ararat")
+
+
+def specs_flight():
+    return _episode_group("flight")
+
+
+def specs_dryground():
+    return _episode_group("dryground")
+
+
 # ================================================================ WORLD.md
 GROUP_ORDER = ("sky", "light", "water", "land", "plants", "sun", "moon", "fish", "birds", "animals", "garden", "serpent",
                "bethlehem", "nativity", "shepherds", "angels", "cast", "dryland", "ark", "measure", "food", "pairs", "family",
-               "ui")
+               "sea", "weather", "afloat", "interior", "ararat", "flight", "dryground", "ui")
 
 
 def all_specs():

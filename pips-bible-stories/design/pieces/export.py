@@ -49,7 +49,7 @@ GROUPS = {"pip": "pip", "people": "people", "people-props": "people_props"}  # g
 # (worldkit.py) and the per-episode pieces (episodes/epNN.py) together
 WORLD_GROUPS = ("sky", "light", "water", "land", "plants", "sun", "moon", "fish", "birds", "animals", "garden", "serpent",
                 "bethlehem", "nativity", "shepherds", "angels", "cast", "dryland", "ark", "measure", "food", "pairs", "family",
-                "ui")
+                "sea", "weather", "afloat", "interior", "ararat", "flight", "dryground", "ui")
 GROUPS.update({g: f"world:{g}" for g in WORLD_GROUPS})
 
 

@@ -127,7 +127,9 @@ def dialog_short(ep, pc, ls, src, vo, verse):
         s['caption'] = l['caption']
         ws = load_words(ep, sid)
         s['words'] = word_frames(ws, s['voStartFrame'], fps)
-        if l.get('quote') == verse['text']:
+        # the memory verse's line (a verse that is the WEB's first clause keeps its ';' in the verbatim quote and
+        # closes with '.' on the card, as Ep04's Gen 8:1: compare without the closing mark)
+        if (l.get('quote') or '').rstrip('.;') == verse['text'].rstrip('.;'):
             s['verseWords'] = verse_words(ws, verse['text'])
             s['refFrame'] = next(w['startFrame'] for w in s['words'] if norm(w['word']).startswith(verse['refWord']))
     attach_mouths(segs, {s['id']: trimmed_alignment(ep, s['src']) for s in segs

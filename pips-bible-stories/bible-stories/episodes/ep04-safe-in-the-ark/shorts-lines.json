@@ -1,0 +1,108 @@
+{
+  "beats": {
+    "S2": "Short 2, Pip Asks: Was Noah scared in the big storm?",
+    "S3": "Short 3, Memory Verse: Genesis 8:1"
+  },
+  "lines": [
+    {
+      "id": "S2.1",
+      "beat": "S2",
+      "speaker": "pip",
+      "caption": "Hmm… was Noah scared in the big storm?",
+      "tts": "Hmm… was Noah scared in the big storm?",
+      "quote": null,
+      "ref": null,
+      "note": "Pip's question, thoughtful. Shown inside the cosy lamplit ark, rain on the roof."
+    },
+    {
+      "id": "S2.2",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "That’s a great question, Pip! The Bible doesn’t tell us how Noah felt.",
+      "tts": "That’s a great question, Pip! The Bible doesn’t tell us how Noah felt.",
+      "quote": null,
+      "ref": null,
+      "note": "Honest: the text is silent on Noah's feelings."
+    },
+    {
+      "id": "S2.3",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "But it tells us that when everyone was inside, Yahweh shut him in.",
+      "tts": "But it tells us that when everyone was inside, Yahweh shut him in.",
+      "quote": "Yahweh shut him in",
+      "ref": "Gen 7:16",
+      "note": "The door closes with warm light along its edges (God only as light)."
+    },
+    {
+      "id": "S2.4",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "Then the ship floated on the surface of the waters, and God remembered Noah and all the animals.",
+      "tts": "Then the ship floated on the surface of the waters, and God remembered Noah and all the animals.",
+      "quote": "the ship floated on the surface of the waters",
+      "ref": "Gen 7:18, 8:1",
+      "note": "Quote verbatim from 7:18. 'God remembered Noah' is part of the memory verse only, not the whole verse."
+    },
+    {
+      "id": "S2.5",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "God kept Noah’s family safe. And God takes care of you, too.",
+      "tts": "God kept Noah’s family safe. And God takes care of you, too.",
+      "quote": null,
+      "ref": null,
+      "note": "Application (TEXT-CHECK flag)."
+    },
+    {
+      "id": "S2.6",
+      "beat": "S2",
+      "speaker": "pip",
+      "caption": "God remembered Noah… and God remembers me!",
+      "tts": "God remembered Noah… and God remembers me!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip's happy realisation, then the channel card."
+    },
+    {
+      "id": "S3.1",
+      "beat": "S3",
+      "speaker": "narrator",
+      "caption": "Here is our memory verse. God remembered Noah, all the animals, and all the livestock that were with him in the ship. Genesis 8:1.",
+      "tts": "Here is our memory verse… God remembered Noah, all the animals, and all the livestock that were with him in the ship. Genesis, chapter eight, verse one.",
+      "quote": "God remembered Noah, all the animals, and all the livestock that were with him in the ship",
+      "ref": "Gen 8:1",
+      "note": "Identical to episode line 12.3: its VO is reused. Words light up on the card as they are spoken."
+    },
+    {
+      "id": "S3.2",
+      "beat": "S3",
+      "speaker": "pip",
+      "caption": "Now you try! Say it with me!",
+      "tts": "Now you try! Say it with me!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip invites the kids to say it together."
+    },
+    {
+      "id": "S3.3",
+      "beat": "S3",
+      "speaker": "narrator",
+      "caption": "God remembered Noah, all the animals, and all the livestock that were with him in the ship. Genesis 8:1.",
+      "tts": "God remembered Noah, all the animals, and all the livestock that were with him in the ship. Genesis, chapter eight, verse one.",
+      "quote": "God remembered Noah, all the animals, and all the livestock that were with him in the ship",
+      "ref": "Gen 8:1",
+      "note": "The verse again, slower (speed 0.7). Each word appears on the card as it is spoken."
+    },
+    {
+      "id": "S3.4",
+      "beat": "S3",
+      "speaker": "pip",
+      "caption": "You did it! Great job!",
+      "tts": "You did it! Great job!",
+      "quote": null,
+      "ref": null,
+      "note": null
+    }
+  ]
+}

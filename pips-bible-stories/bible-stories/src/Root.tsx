@@ -3,6 +3,7 @@ import { Composition, Still } from "remotion";
 import { Ep01Compositions } from "./Ep01Compositions";
 import { Ep02Compositions } from "./Ep02Compositions";
 import { Ep03Compositions } from "./Ep03Compositions";
+import { Ep04Compositions } from "./Ep04Compositions";
 import { Sp01Compositions } from "./Sp01Compositions";
 import { Placeholder } from "./Placeholder";
 import { AdamEveClipTest, AdamEveKeyShot, AdamEveSheet } from "./sheets/AdamEveSheet";
@@ -11,6 +12,7 @@ import { KIT_SHEET_H, KitRebuild, KitScenes, KitSheet } from "./sheets/WorldShee
 import { EP02_SHEET_H, Ep02KeyFigLeaves, Ep02KeyGarden, Ep02KeyHiding, Ep02KeyLeaving, Ep02KeySerpent, Ep02KeyDust, Ep02Pieces } from "./sheets/Ep02DesignSheet";
 import { SP01_SHEET_H, Sp01KeyAngel, Sp01KeyHillside, Sp01KeyHost, Sp01KeyManger, Sp01KeyTown, Sp01People, Sp01Pieces } from "./sheets/Sp01DesignSheet";
 import { EP03_SHEET_H, Ep03Family, Ep03KeyBuild, Ep03KeyCubit, Ep03KeyCutaway, Ep03KeyField, Ep03KeyLand, Ep03KeyLight, Ep03KeyReady, Ep03KeyStages, Ep03Pieces } from "./sheets/Ep03DesignSheet";
+import { EP04_SHEET_H, Ep04KeyArarat, Ep04KeyBirds, Ep04KeyCards, Ep04KeyDoor, Ep04KeyEvening, Ep04KeyInside, Ep04KeyNight, Ep04KeyOut, Ep04KeySea, Ep04KeyWind, Ep04KeyWindow, Ep04Pieces } from "./sheets/Ep04DesignSheet";
 
 // Each episode registers its own compositions in src/EpNNCompositions.tsx (see src/Ep01Compositions.tsx).
 // To add an episode: import { Ep02Compositions } from "./Ep02Compositions"; and render <Ep02Compositions /> below Ep01's.
@@ -19,6 +21,7 @@ export const RemotionRoot: React.FC = () => (
     <Ep01Compositions />
     <Ep02Compositions />
     <Ep03Compositions />
+    <Ep04Compositions />
     <Sp01Compositions />
     <Still id="Placeholder" component={Placeholder} width={1920} height={1080} />
     <Still id="PipSheet" component={PipSheet} width={1920} height={1080} />
@@ -53,5 +56,17 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Ep03KeyStages" component={Ep03KeyStages} width={1920} height={1080} />
     <Still id="Ep03KeyBuild" component={Ep03KeyBuild} width={1920} height={1080} />
     <Still id="Ep03KeyReady" component={Ep03KeyReady} width={1920} height={1080} />
+    <Still id="Ep04Pieces" component={Ep04Pieces} width={1920} height={EP04_SHEET_H} />
+    <Still id="Ep04KeySea" component={Ep04KeySea} width={1920} height={1080} />
+    <Still id="Ep04KeyDoor" component={Ep04KeyDoor} width={1920} height={1080} />
+    <Still id="Ep04KeyInside" component={Ep04KeyInside} width={1920} height={1080} />
+    <Still id="Ep04KeyNight" component={Ep04KeyNight} width={1920} height={1080} />
+    <Still id="Ep04KeyWind" component={Ep04KeyWind} width={1920} height={1080} />
+    <Still id="Ep04KeyArarat" component={Ep04KeyArarat} width={1920} height={1080} />
+    <Still id="Ep04KeyWindow" component={Ep04KeyWindow} width={1920} height={1080} />
+    <Still id="Ep04KeyBirds" component={Ep04KeyBirds} width={1920} height={1080} />
+    <Still id="Ep04KeyEvening" component={Ep04KeyEvening} width={1920} height={1080} />
+    <Still id="Ep04KeyOut" component={Ep04KeyOut} width={1920} height={1080} />
+    <Still id="Ep04KeyCards" component={Ep04KeyCards} width={1920} height={1080} />
   </>
 );

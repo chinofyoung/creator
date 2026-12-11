@@ -223,5 +223,44 @@ class FamilyPieces(unittest.TestCase):
             self.assertTrue(67 * 3 <= right <= 67 * 3 + 45, f"{n}: reaches {right} px right of the elbow")
 
 
+
+EP04_GROUPS = ("sea/", "weather/", "afloat/", "interior/", "ararat/", "flight/", "dryground/")
+EP04_FORBIDDEN = ("storm", "thunder", "lightning", "drown", "star", "stars", "halo", "god", "dark", "debris",
+                  "person", "people", "body", "bodies", "rainbow")
+SEA_FORBIDDEN = ("man", "woman", "child", "animal", "lamb", "lion", "bear", "zebra", "elephant", "giraffe", "rabbit",
+                 "bird", "dove", "raven", "float", "floating", "log", "plank")
+
+
+class Ep04Pieces(unittest.TestCase):
+    """Ep04 "Safe in the Ark": the flood is shown gently (spec / CONTENT-RULES)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.man = load()
+
+    def _words(self, k):
+        return set(k.split("/", 1)[1].lower().split("-"))
+
+    def test_ep04_groups_exported(self):
+        for g in EP04_GROUPS:
+            self.assertTrue(any(k.startswith(g) for k in self.man), g)
+
+    def test_ep04_names_have_no_scary_or_god_shapes(self):
+        for k in self.man:
+            if k.startswith(EP04_GROUPS):
+                for bad in EP04_FORBIDDEN:
+                    self.assertNotIn(bad, self._words(k), f"{k}: Ep04 pieces show no {bad}")
+
+    def test_nothing_in_the_sea_group_but_water(self):
+        for k in self.man:
+            if k.startswith("sea/"):
+                for bad in SEA_FORBIDDEN:
+                    self.assertNotIn(bad, self._words(k), f"{k}: nothing floats in the water")
+
+    def test_rainbow_only_on_the_end_tease_pop(self):
+        rainbows = sorted(k for k in self.man if "rainbow" in k.lower())
+        self.assertEqual(rainbows, ["ui/rainbow-pop"])
+
+
 if __name__ == "__main__":
     unittest.main()

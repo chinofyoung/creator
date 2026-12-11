@@ -186,7 +186,9 @@ WORLD_PIECES = {
              # sp01 (episodes/sp01.py)
              "title-sp01", "verse-card-sp01", "end-tease-sp01",
              # Ep03 (episodes/ep03.py)
-             "title-ep03", "verse-card-ep03", "end-tease-ep04"],
+             "title-ep03", "verse-card-ep03", "end-tease-ep04",
+             # Ep04 (episodes/ep04.py)
+             "title-ep04", "verse-card-ep04", "end-tease-ep05", "rainbow-pop"],
     # Ep02 "The Very First Garden" (episodes/ep02.py)
     "garden": [f"fruit-tree-{k}-{p}" for k in "abc" for p in ("trunk", "canopy")]
               + ["tree-life-trunk", "tree-life-canopy", "life-fruit",
@@ -212,6 +214,18 @@ WORLD_PIECES = {
     "measure": ["cubit-ruler", "cubit-bracket", "field", "ark-outline"],
     "food": ["basket-grain", "basket-fruit", "sack", "sacks-pair", "jar", "jar-tall", "hay"],
     "pairs": ["zebra-legs-far", "zebra-tail", "zebra-body", "zebra-legs", "zebra-head", "bear-body", "bear-head"],
+    # Ep04 "Safe in the Ark" (episodes/ep04.py)
+    "sea": ["horizon", "wave-back", "wave-mid", "wave-front", "ark-ripple"],
+    "weather": ["sky-overcast", "sky-rain", "cloud-a", "cloud-b", "cloud-c", "cloud-d", "clouds-left", "clouds-right",
+                "rain-far", "rain-near", "wind-a", "wind-b", "wind-c"],
+    "afloat": ["door-seam", "window-closed", "window-open", "roof-hatch", "roof-cover", "windows-lit",
+               "closeup-room", "closeup-wall"],
+    "interior": ["hold", "beam", "stall-a", "stall-b", "hay-bed", "lamp", "lamp-flame", "lamp-bloom",
+                 "sleep-lamb", "sleep-lion", "sleep-bear", "sleep-zebra", "sleep-elephant", "sleep-giraffe",
+                 "sleep-rabbit", "roost-pair"],
+    "ararat": ["peaks-far", "peak-a", "peak-b", "peak-c", "peak-ark"],
+    "flight": ["dove-a", "dove-b", "dove-perch", "dove-leaf", "olive-leaf", "raven-a", "raven-b"],
+    "dryground": ["ground", "sprouts", "olive-tree", "olive-hill"],
 }
 
 

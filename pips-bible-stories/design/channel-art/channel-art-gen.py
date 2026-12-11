@@ -15,6 +15,10 @@ Writes two pure inline-SVG pages next to this file:
       and the overlays for the Remotion Ep02Short / Ep02Short2 / Ep02Short3 (same scheme as Ep01's)
   shorts-cover-ep03.html, short1-{card-bg,hook}-ep03.html, short{2,3}-hook-ep03.html  1080x1920 Ep03 Short 1 cover
       and the overlays for the Remotion Ep03Short / Ep03Short2 / Ep03Short3 (same scheme as Ep02's)
+  thumbnail-ep04.html   1280x720  (Ep04 thumbnail, "SAFE IN THE ARK"; Ep04 sea / afloat / flight pieces. `channel-art-gen.py ep04`
+                                   writes only the Ep04 pages)
+  shorts-cover-ep04.html, short1-{card-bg,hook}-ep04.html, short{2,3}-hook-ep04.html  1080x1920 Ep04 Short 1 cover
+      and the overlays for the Remotion Ep04Short / Ep04Short2 / Ep04Short3 (same scheme as Ep03's)
   thumbnail-sp01.html, shorts-cover-sp01.html, short1-{card-bg,hook}-sp01.html, short{2,3}-hook-sp01.html  the
       Christmas special's thumbnail (1280x720), Short 1 cover and Shorts overlays (1080x1920, same scheme as Ep03's;
       `channel-art-gen.py sp01` writes only the sp01 pages)
@@ -1580,6 +1584,176 @@ def build_short3_hook_sp01():
                            "SAY IT", 132, BROWN_INK, "WITH ME!", 124, XMAS_INK, y1=470, y2=612)
 
 
+# =============================================================================
+# EP04 THUMBNAIL 1280x720 -- "SAFE IN THE ARK"
+# The finished ark riding gentle rounded paper waves (Ep04 sea strips, ArkAfloat from Ep04DesignSheet: Ep03 ark rig
+# minus blocks / shadow / ramp, door shut) under a bright sky with soft light grey-blue paper clouds; no rain, no dark
+# cloud, nothing else in the water. The white dove flies in with her green olive leaf (flight/dove-* + dove-leaf);
+# big curious Pip sits on the ark's roof looking up at her. No light source, lamp or glow anywhere near Pip
+# (never haloed; no star-like glows). Hook on the left (legible at 320x180). Exported Ep04 pieces in stage px.
+# =============================================================================
+SAFE_INK = ["#2E7F80", "#B9791C", "#4F8A3A", "#000", "#C8582E", "#B5413A", "#2E7F80"]
+
+
+def ark_afloat(x, y, scale, rock=0.0, window="closed"):
+    """Ep04DesignSheet ArkAfloat (door closed, no seam glow, no lit windows): one origin, rocked about it."""
+    n = ["ark/cabin", "afloat/window-open" if window == "open" else "afloat/window-closed", "ark/roof",
+         "afloat/roof-cover", "ark/ribs", "ark/planks-low", "ark/planks-high"]
+    s = "".join(world_piece(p, x, y, scale) for p in n)
+    s += world_piece("ark/pitch-coat", x, y, scale, opacity=0.85) + world_piece("ark/door-closed", x, y, scale)
+    return f'<g transform="rotate({rock} {x} {y})">{s}</g>'
+
+
+def dove(x, y, scale, pose="a", leaf=True, flip=False, rotate=0.0):
+    """Ep04DesignSheet Dove: flight/dove-{pose} (+ flight/dove-leaf), one origin."""
+    s = world_piece(f"flight/dove-{pose}", x, y, scale, flip=flip)
+    if leaf:
+        s += world_piece("flight/dove-leaf", x, y, scale, flip=flip)
+    return f'<g transform="rotate({rotate} {x} {y})">{s}</g>'
+
+
+def build_thumb_ep04(check=False):
+    TW, TH = 1280, 720
+    K = TW / 1920
+    o = []
+    a = o.append
+    a(f"""<defs>
+  <linearGradient id="shRibbon" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C24C42"/><stop offset="1" stop-color="#A83B34"/>
+  </linearGradient>
+  <radialGradient id="th4TextGlow" cx="330" cy="290" r="480" gradientUnits="userSpaceOnUse" gradientTransform="translate(330 290) scale(1 0.7) translate(-330 -290)">
+    <stop offset="0" stop-color="#FFF8E4" stop-opacity="0.5"/><stop offset="1" stop-color="#FFF3D6" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="th4Vignette" cx="640" cy="360" r="820" gradientUnits="userSpaceOnUse">
+    <stop offset="0.62" stop-color="#1A1430" stop-opacity="0"/><stop offset="1" stop-color="#1A1430" stop-opacity="0.28"/>
+  </radialGradient>
+  {FILTERS}
+{LETTER_FILTERS}
+</defs>""")
+    AX, AY, AS = TH4_ARK
+    w = [world_piece("sky/day"),
+         world_piece("weather/cloud-a", 1180, 250, 0.75), world_piece("weather/cloud-d", 1780, 200, 0.6),
+         world_piece("weather/cloud-c", 420, 560, 0.7),
+         world_piece("sea/horizon"), world_piece("sea/wave-back", -40), world_piece("sea/wave-mid", 50),
+         world_piece("sea/ark-ripple", AX, AY, AS), ark_afloat(AX, AY, AS, rock=-1.2),
+         world_piece("sea/wave-front", -30, -28)]
+    w.append(dove(*TH4_DOVE, pose="a", leaf=True, flip=True, rotate=-6))
+    a(f'<g transform="scale({K:.6f})">' + "".join(w) + '</g>')
+    a(f'<rect width="{TW}" height="{TH}" fill="url(#th4Vignette)"/>')
+    a(f'<rect x="0" y="0" width="700" height="560" fill="url(#th4TextGlow)"/>')
+
+    # Pip: big and curious on the deck at the bow, looking up at the dove (nothing glowing near him)
+    a(pip("pip-th4", *TH4_PIP, view="q34", expr="curious",
+          extra_expr=dict(blush=0.8, look=(3, -3)), wings={"L": 30, "R": 40}, feet_mode="tuck", scarf_flutter=0, body_rot=-4))
+
+    tag = "Pip’s Bible Stories"
+    a(f'<g id="th4-ribbon"><g filter="url(#paperBack)"><path d="M130,70 L540,70 L518,98 L540,126 L130,126 L152,98 Z" fill="url(#shRibbon)"/></g>'
+      f'<text x="335" y="110" font-family="{FONT}" font-size="36" font-weight="bold" fill="#FFF4E2" text-anchor="middle" letter-spacing="2" filter="url(#letter)">{tag}</text></g>')
+    r1, d1 = _wobble(7)
+    a(cut_text("th4-hook-1", 335, 262, "SAFE IN", 130, ["#7A4A2C", "#8A5636", "#6E4029", "#84502F", "#000", "#7A4A2C", "#8A5636"],
+               rot=r1, dy=d1, ls=3, border=0.2))
+    r2, d2 = _wobble(7)
+    a(cut_text("th4-hook-2", 335, 420, "THE ARK", 128, SAFE_INK, rot=r2, dy=d2, ls=2, border=0.18))
+    if check:   # the duration badge corner
+        a('<rect x="1100" y="640" width="180" height="80" fill="#E0177A" opacity="0.3"/>')
+    return page(TW, TH, "Pip's Bible Stories - Ep04 thumbnail: Safe in the ark", "\n".join(o))
+
+
+TH4_ARK = (1390, 962, 0.8)          # ark keel origin (stage px) and scale
+TH4_DOVE = (1720, 225, 1.45)          # dove origin (stage px) and scale
+TH4_PIP = (905, 352, 1.15)           # Pip (thumbnail px) and scale
+
+
+# =============================================================================
+# EP04 SHORTS -- Short 1 cover (+ the Remotion overlays) and the Shorts 2 / 3 hooks
+#   shorts-cover-ep04 : the Ep04 Short 1 world (the finished ark afloat on a calm sea under a clear day sky, soft paper
+#                       clouds, the dove flying in with her olive leaf) + Pip (beak shut) + "WHAT DID THE / DOVE /
+#                       BRING?" (the Short 1 title)
+#   short1-card-bg    : the same world without Pip or lettering (the Short's opening and end-card background)
+#   short1-hook       : the cover's ribbon + hook lettering (transparent overlay)
+# Pip hovers in the sky at (300, 1120), the same spot as Ep01-sp01's covers: no lamp, glow or light source anywhere in
+# the picture (never haloed, nothing star-like); nothing in the water but the ark; no rain, no dark cloud.
+# Shorts 2 and 3 hooks (ep04-short{2,3}-hook.png): same ribbon + cut-paper hook; their covers are frame 0 of
+# Ep04Short2 / Ep04Short3 with {"cover": true} (scripts/render_covers.sh ep04).
+# The end-card lettering ("Pip's / Bible Stories") is the channel's, shared: public/short/ep01-short1-brand.png.
+# =============================================================================
+EP04_LAND = EP02_LAND                     # same vertical re-framing as Ep02's / Ep03's cover worlds (stage x ~642-1277)
+DOVE_COLS = ["#2E7F80", "#B9791C", "#4F8A3A", "#C8582E", "#B5413A"]   # the Ep04 lettering colours, cycled
+SH4_ARK = (1035, 935, 0.27)                # ark keel origin (stage px) and scale: the right half, under Pip's level
+SH4_DOVE = (1110, 560, 0.95)               # dove origin (stage px) and scale: between the hook and the ark
+
+
+def ep04_short_world():
+    o = []
+    a = o.append
+    sk = EP02_SKY_K
+    a(f'<g transform="translate({540 - 960 * sk:.1f} 0) scale({sk})">' + world_piece("sky/day") + '</g>')
+    tx, ty, k = EP04_LAND
+    AX, AY, AS = SH4_ARK
+    w = [world_piece("weather/cloud-a", 760, 330, 0.5), world_piece("weather/cloud-c", 1230, 430, 0.42),
+         world_piece("sea/horizon"), world_piece("sea/wave-back", -40), world_piece("sea/wave-mid", 50),
+         world_piece("sea/ark-ripple", AX, AY, AS), ark_afloat(AX, AY, AS, rock=-1.0),
+         world_piece("sea/wave-front", -30, -20),
+         dove(*SH4_DOVE, pose="a", leaf=True, flip=True, rotate=-6)]
+    a(f'<g transform="translate({tx} {ty}) scale({k})">' + "".join(w) + '</g>')
+    a('<rect width="1080" height="1920" fill="url(#sh2Vignette)"/>')
+    a('<rect x="0" y="230" width="1080" height="640" fill="url(#sh2TitleGlow)"/>')
+    return o
+
+
+def short_hook_parts_ep04():
+    """The Ep04 Short 1 hook: ribbon + "WHAT DID THE / DOVE / BRING?" (the Short 1 title), shared by the cover and
+    the Short's overlay."""
+    return _hook_lines("sh4-hook", [("WHAT DID THE", 460, 106, BROWN_INK, 2), ("DOVE", 606, 146, DOVE_COLS, 4),
+                                    ("BRING?", 742, 126, BROWN_INK, 3)])
+
+
+def build_short_ep04(check=False, bare=False):
+    o = [SH2_DEFS] + ep04_short_world()
+    if bare:
+        return page(1080, 1920, "Pip's Bible Stories - Ep04 Short 1 card background", "\n".join(o))
+    # Pip: big, amazed, wings up, hovering at the left over the sea (same spot as Ep01-sp01's covers; nothing glowing
+    # behind him). Beak shut, as in Short 1's first frame (the VO starts at frame 9): PIP_HOME in
+    # bible-stories/src/ep04/Short.tsx.
+    o.append(pip("pip-sh4", 300, 1120, 2.2, view="front", expr="amazed",
+                 extra_expr=dict(blush=0.8, look=(0, -1), beak=0.0),
+                 wings={"L": 78, "R": 78}, wing_len=1.05, feet_mode="tuck", scarf_flutter=0))
+    o.extend(short_hook_parts_ep04())
+    if check:
+        x0, y0, x1, y1 = SHORT_SAFE
+        o.append(f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="none" stroke="#E0177A" stroke-width="6" stroke-dasharray="26 14"/>')
+        o.append(f'<text x="{x0+10}" y="{y0-14}" font-family="{FONT}" font-size="30" fill="#E0177A">SAFE ZONE x60-1020, y250-1500</text>')
+    return page(1080, 1920, "Pip's Bible Stories - Shorts cover: Ep04 Safe in the Ark", "\n".join(o))
+
+
+def build_short1_hook_ep04():
+    return page(1080, 1920, "Pip's Bible Stories - Ep04 Short 1 hook overlay",
+                "\n".join([SH2_DEFS] + short_hook_parts_ep04()), transparent=True)
+
+
+def build_short2_hook_ep04():
+    # "WAS NOAH / SCARED?" (Pip Asks; the Short 2 title). Brown first line, the Ep04 colours second line.
+    return short_hook_page("Pip's Bible Stories - Ep04 Short 2 hook overlay",
+                           "WAS NOAH", 124, BROWN_INK, "SCARED?", 132, DOVE_COLS, y1=470, y2=612)
+
+
+def build_short3_hook_ep04():
+    # "SAY IT / WITH ME!" (Memory Verse). Brown first line, the Ep04 colours second line.
+    return short_hook_page("Pip's Bible Stories - Ep04 Short 3 hook overlay",
+                           "SAY IT", 132, BROWN_INK, "WITH ME!", 124, DOVE_COLS, y1=470, y2=612)
+
+
+def write_ep04(tmp):
+    open(os.path.join(HERE, "thumbnail-ep04.html"), "w").write(build_thumb_ep04())
+    open(os.path.join(tmp, "thumbnail-ep04-check.html"), "w").write(build_thumb_ep04(check=True))
+    open(os.path.join(HERE, "shorts-cover-ep04.html"), "w").write(build_short_ep04())
+    open(os.path.join(HERE, "short1-card-bg-ep04.html"), "w").write(build_short_ep04(bare=True))
+    open(os.path.join(HERE, "short1-hook-ep04.html"), "w").write(build_short1_hook_ep04())
+    open(os.path.join(HERE, "short2-hook-ep04.html"), "w").write(build_short2_hook_ep04())
+    open(os.path.join(HERE, "short3-hook-ep04.html"), "w").write(build_short3_hook_ep04())
+    open(os.path.join(tmp, "shorts-cover-ep04-check.html"), "w").write(build_short_ep04(check=True))
+
+
 def write_sp01(tmp):
     open(os.path.join(HERE, "thumbnail-sp01.html"), "w").write(build_thumb_sp01())
     open(os.path.join(tmp, "thumbnail-sp01-check.html"), "w").write(build_thumb_sp01(check=True))
@@ -1626,6 +1800,10 @@ if __name__ == "__main__":
         write_ep03(tmp)
         print("wrote the Ep03 thumbnail, Short 1 cover and Short overlay pages (+ check pages in", tmp + ")")
         sys.exit(0)
+    if sys.argv[1:] == ["ep04"]:     # only the Ep04 pages (render.sh ep04)
+        write_ep04(tmp)
+        print("wrote the Ep04 thumbnail, Short 1 cover and Short overlay pages (+ check pages in", tmp + ")")
+        sys.exit(0)
     if sys.argv[1:] == ["sp01"]:     # only the Christmas special's pages (render.sh sp01)
         write_sp01(tmp)
         print("wrote the sp01 thumbnail, Short 1 cover and Short overlay pages (+ check pages in", tmp + ")")
@@ -1633,6 +1811,7 @@ if __name__ == "__main__":
     write_ep02(tmp)
     write_ep03(tmp)
     write_sp01(tmp)
+    write_ep04(tmp)
     open(os.path.join(HERE, "profile.html"), "w").write(build_profile())
     open(os.path.join(HERE, "banner.html"), "w").write(build_banner())
     open(os.path.join(HERE, "playlist-in-the-beginning.html"), "w").write(build_playlist_beginning())

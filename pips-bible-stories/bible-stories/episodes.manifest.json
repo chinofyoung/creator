@@ -352,6 +352,94 @@
           }
         }
       ]
+    },
+    {
+      "id": "bible-stories/s1/04",
+      "playlist": "in-the-beginning",
+      "niche": "bible-stories",
+      "season": 1,
+      "number": 4,
+      "title": "Safe in the Ark",
+      "composition": "Ep04",
+      "entry": "src/index.ts",
+      "rawOutput": "out/ep04-safe-in-the-ark.mp4",
+      "deliveredFolder": "output/Pip's Bible Stories/Bible Stories/Season 1/Ep04 - Safe in the Ark",
+      "deliveredFile": "Safe in the Ark.mp4",
+      "timeline": "episodes/ep04-safe-in-the-ark/timeline.json",
+      "previewOutput": "out/ep04-preview-small.mp4",
+      "ledger": "docs/superpowers/sdd-ep04/progress.md",
+      "mastering": {
+        "mode": "linear",
+        "targetI": -16,
+        "tp": -1.5,
+        "limiterStart": null,
+        "accept": [
+          -17,
+          -15
+        ],
+        "preview": "small720",
+        "faststart": true
+      },
+      "renderOptions": {
+        "concurrency": 4,
+        "timeoutMs": 120000
+      },
+      "shorts": [
+        {
+          "kind": "short1",
+          "composition": "Ep04Short",
+          "rawOutput": "out/ep04-short1.mp4",
+          "deliveredFile": "Short 1 - What Did the Dove Bring.mp4",
+          "mastering": {
+            "mode": "linear",
+            "targetI": -16,
+            "tp": -1.5,
+            "limiterStart": null,
+            "accept": [
+              -17,
+              -15
+            ],
+            "preview": "small720",
+            "faststart": true
+          }
+        },
+        {
+          "kind": "short2",
+          "composition": "Ep04Short2",
+          "rawOutput": "out/ep04-short2.mp4",
+          "deliveredFile": "Short 2 - Pip Asks.mp4",
+          "mastering": {
+            "mode": "linear",
+            "targetI": -16,
+            "tp": -1.5,
+            "limiterStart": null,
+            "accept": [
+              -17,
+              -15
+            ],
+            "preview": "small720",
+            "faststart": true
+          }
+        },
+        {
+          "kind": "short3",
+          "composition": "Ep04Short3",
+          "rawOutput": "out/ep04-short3.mp4",
+          "deliveredFile": "Short 3 - Memory Verse.mp4",
+          "mastering": {
+            "mode": "linear",
+            "targetI": -16,
+            "tp": -1.5,
+            "limiterStart": null,
+            "accept": [
+              -17,
+              -15
+            ],
+            "preview": "small720",
+            "faststart": true
+          }
+        }
+      ]
     }
   ]
 }

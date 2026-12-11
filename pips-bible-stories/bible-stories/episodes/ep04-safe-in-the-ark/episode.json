@@ -1,0 +1,107 @@
+{
+  "id": "ep04",
+  "public": "ep04",
+  "title": "Safe in the Ark",
+  "memoryVerse": {"text": "God remembered Noah, all the animals, and all the livestock that were with him in the ship.", "refWord": "genesis"},
+
+  "episode": {
+    "extraGaps": {"1.5": 0.8, "2.1": 1.2, "2.3": 0.4, "2.4": 1.0, "3.2": 0.6, "3.5": 1.0, "3.6": 1.0, "4.1": 0.4, "4.3": 0.4, "4.5": 1.4, "5.1": 0.6, "5.3": 0.6, "6.1": 1.2, "6.3": 0.6, "6.4": 0.6, "7.1": 1.0, "7.3": 0.8, "7.6": 0.8, "8.2": 0.4, "8.3": 0.8, "8.5": 0.8, "8.6": 1.2, "9.1": 0.8, "9.2": 1.0, "9.4": 0.4, "9.5": 0.8, "9.6": 1.2, "10.2": 0.6, "10.3": 1.0, "10.6": 1.0, "11.2": 0.6, "11.4": 1.2, "12.1": 3.0, "12.2": 0.6, "12.3": 0.8},
+    "sfx": [
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "T", "offset": 4}},
+      {"name": "paper-rustle", "volume": 0.25, "at": {"seg": "1.1", "offset": 2}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "1.4", "word": "Shem"}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "1.6", "word": "giraffes"}},
+      {"name": "door-close", "volume": 0.2, "at": {"seg": "2.1", "offset": 127}},
+      {"name": "rain-roof", "volume": 0.5, "at": {"seg": "3.2", "offset": 0}},
+      {"name": "rain-roof", "volume": 0.5, "at": {"seg": "4.5", "offset": 0}},
+      {"name": "wind-soft", "volume": 0.08, "at": {"seg": "7.1", "offset": 96}},
+      {"name": "wind-soft", "volume": 0.06, "at": {"seg": "7.3", "offset": 60}},
+      {"name": "wing-flutter", "volume": 0.4, "at": {"seg": "8.3", "offset": 136}},
+      {"name": "dove-coo", "volume": 0.04, "at": {"seg": "8.6", "offset": 82}},
+      {"name": "wing-flutter", "volume": 0.4, "at": {"seg": "9.1", "offset": 139}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "9.3", "word": "leaf"}},
+      {"name": "wing-flutter", "volume": 0.4, "at": {"seg": "9.5", "offset": 206}},
+      {"name": "dove-coo", "volume": 0.04, "at": {"seg": "9.6", "offset": 116}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "10.2", "word": "Hooray"}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "12.2", "word": "dove"}},
+      {"name": "page-settle", "volume": 0.3, "at": {"seg": "E", "offset": 20}}
+    ],
+    "music": [
+      {"file": "sting-title", "start": {"seg": "T"}, "end": {"seg": "T", "edge": "end"}, "capToFile": true,
+       "props": {"volume": 0.12, "duckUnderVo": true, "note": "title sting"}},
+      {"file": "bed", "start": {"seg": "T"}, "end": {"seg": "E"},
+       "props": {"volume": 0.1, "duckUnderVo": true, "loop": true, "fadeInFrames": 60, "fadeOutFrames": 45,
+                 "note": "warm music-box bed, title to end card"}},
+      {"file": "end-soft", "start": {"seg": "E"}, "end": {"seg": "E", "edge": "end"}, "capToFile": true,
+       "props": {"volume": 0.1, "duckUnderVo": true, "fadeOutFrames": 45, "note": "softer end variation"}}
+    ]
+  },
+
+  "shorts": {
+    "crossfadeFrames": 10,
+    "common": {
+      "sfx": [
+        {"name": "page-settle", "volume": 0.3, "at": {"seg": "CARD", "offset": 6}},
+        {"name": "paper-pop", "volume": 0.3, "at": {"seg": "CARD", "offset": 22}}
+      ],
+      "music": [
+        {"file": "bed", "start": 0, "end": {"seg": "CARD", "plus": 30},
+         "props": {"volume": 0.12, "duckUnderVo": true, "fadeInFrames": 20, "fadeOutFrames": 40}},
+        {"file": "end-soft", "start": {"seg": "CARD"}, "end": {"seg": "CARD", "edge": "end"},
+         "props": {"volume": 0.1, "duckUnderVo": false, "fadeInFrames": 12, "fadeOutFrames": 30}}
+      ]
+    },
+    "plans": {
+      "S1": {
+        "card": 135,
+        "open": ["0.1"],
+        "montage": {
+          "clipFrames": 140,
+          "clips": [
+            {"day": 1, "seg": "1.4", "offset": 40, "until": "1.5", "focus": [[0, 1080], [140, 1080]]},
+            {"day": 2, "seg": "3.6", "offset": 10, "focus": [[0, 910], [140, 910]]},
+            {"day": 3, "seg": "4.5", "offset": 40, "focus": [[0, 595], [140, 595]]},
+            {"day": 4, "seg": "9.2", "offset": 80, "until": "9.3", "focus": [[0, 1050], [140, 1050]]},
+            {"day": 5, "seg": "10.4", "offset": 30, "focus": [[0, 1000], [140, 860]]}
+          ]
+        },
+        "close": ["11.1", "11.2"],
+        "sfxFrames": {"paper-pop": 20, "page-settle": 40},
+        "sfx": [
+          {"name": "paper-pop", "volume": 0.3, "each": "montage", "offset": 20}
+        ]
+      },
+      "S2": {
+        "leadIn": 0.5, "lineGap": 0.4, "card": 135,
+        "extra": {"S2.1": 0.3, "S2.2": 0.3, "S2.3": 0.3, "S2.4": 0.3, "S2.5": 0.4, "S2.6": 0.3},
+        "sfx": []
+      },
+      "S3": {
+        "leadIn": 0.6, "lineGap": 0.4, "card": 105,
+        "extra": {"S3.1": 0.3, "S3.2": 0.2, "S3.3": 0.5, "S3.4": 0.3},
+        "sfx": [
+          {"name": "paper-rustle", "volume": 0.2, "at": {"seg": "S3.2"}}
+        ]
+      }
+    }
+  },
+
+  "audio": {
+    "lineSettings": {
+      "S3.3": {"speed": 0.7, "stability": 0.7},
+      "8.1": {"speed": 0.85},
+      "8.3": {"speed": 0.85},
+      "8.5": {"speed": 0.85}
+    },
+    "lineSeed": {},
+    "pauseBefore": {"8.3": {"6": 0.2}, "8.5": {"5": 0.2, "8": 0.2}, "S3.3": {"3": 0.4, "10": 0.3, "17": 0.5}},
+    "sfx": [
+      {"name": "rain-roof", "duration": 6.0, "prompt": "gentle steady light rain falling on a wooden roof, soft pitter patter of raindrops, cosy, calm, close, no thunder, no wind, no music", "note": "public/ep04/sfx/rain-roof.wav is hand-finished (Task 3 addendum): raw 0.3-5.1 s, 0.8 s fade-in, 0.9 s fade-out (4.8 s = 144 frames). If the wav is regenerated from raw, re-apply: ffmpeg -af atrim=0.3:5.1,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.8:curve=qsin,afade=t=out:st=3.9:d=0.9:curve=qsin"},
+      {"name": "wind-soft", "duration": 2.5, "prompt": "one soft gentle breeze whoosh passing by, airy, calm, quiet, smooth, no howling, no storm, no music"},
+      {"name": "door-close", "duration": 1.5, "prompt": "a big wooden door closing gently and softly, a soft warm low wooden thud, no creak, no slam, quiet, close"},
+      {"name": "wing-flutter", "duration": 1.0, "prompt": "a soft gentle flutter of a small bird's wings, quiet, close, delicate, no chirp, no music"},
+      {"name": "dove-coo", "duration": 1.5, "prompt": "one single soft gentle dove coo, warm, calm, quiet, natural, close, no other birds, no music"}
+    ],
+    "music": []
+  }
+}

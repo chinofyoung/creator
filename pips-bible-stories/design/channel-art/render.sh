@@ -51,6 +51,26 @@ render_ep03() {
     "$CHROME" --headless=new --disable-gpu --hide-scrollbars --default-background-color=00000000 --window-size=1080,1920 --screenshot="$PUB/ep03-$n.png" "file://$HERE/${n%%-hook}-hook-ep03.html" 2>/dev/null
   done
 }
+EP04="$REPO/output/Pip's Bible Stories/Bible Stories/Season 1/Ep04 - Safe in the Ark"
+render_ep04() {
+  mkdir -p "$EP04"
+  # the page links the piece PNGs relatively (../../bible-stories/public/pieces), so render it from this folder
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1280,720 --screenshot="$EP04/Thumbnail.png" "file://$HERE/thumbnail-ep04.html" 2>/dev/null
+  cp "$EP04/Thumbnail.png" "$SHOTS/ep04-thumb.png"
+  # Short 1 cover (+ safe-zone check) and the overlays for the Remotion Ep04Short / Ep04Short2 / Ep04Short3
+  # (Short 2 / 3 covers: bible-stories/scripts/render_covers.sh ep04). The cover pages link the piece PNGs too.
+  local PUB="$REPO/pips-bible-stories/bible-stories/public/short"
+  mkdir -p "$PUB"
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1080,1920 --screenshot="$EP04/Short 1 cover.png" "file://$HERE/shorts-cover-ep04.html" 2>/dev/null
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1080,1920 --screenshot="$PUB/ep04-short1-card-bg.png" "file://$HERE/short1-card-bg-ep04.html" 2>/dev/null
+  # the check page is written to $T10 and links the pieces relative to this folder: copy it here to render, then remove
+  cp "$T10/shorts-cover-ep04-check.html" "$HERE/.shorts-cover-ep04-check.html"
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1080,1920 --screenshot="$SHOTS/ep04-short-cover-check.png" "file://$HERE/.shorts-cover-ep04-check.html" 2>/dev/null
+  rm -f "$HERE/.shorts-cover-ep04-check.html"
+  for n in short1-hook short2-hook short3-hook; do
+    "$CHROME" --headless=new --disable-gpu --hide-scrollbars --default-background-color=00000000 --window-size=1080,1920 --screenshot="$PUB/ep04-$n.png" "file://$HERE/${n%%-hook}-hook-ep04.html" 2>/dev/null
+  done
+}
 SP01="$REPO/output/Pip's Bible Stories/Bible Stories/Specials/The Very First Christmas"
 render_sp01() {
   mkdir -p "$SP01"
@@ -77,6 +97,13 @@ if [ "$1" = "sp01" ]; then
   python3 "$HERE/channel-art-gen.py" sp01
   render_sp01
   echo rendered sp01
+  exit 0
+fi
+# `render.sh ep04` renders only Ep04's art (Ep01-Ep03, sp01 and channel art untouched)
+if [ "$1" = "ep04" ]; then
+  python3 "$HERE/channel-art-gen.py" ep04
+  render_ep04
+  echo rendered ep04
   exit 0
 fi
 # `render.sh ep03` renders only Ep03's art (Ep01, Ep02 and channel art untouched)
@@ -119,4 +146,5 @@ done
 render_ep02
 render_ep03
 render_sp01
+render_ep04
 echo rendered

@@ -31,3 +31,4 @@ This file is the short summary the manifest points at.
 - Short 1 is "What Was the Best Present Ever?" (file `Short 1 - What Was the Best Present Ever.mp4`); its cover hook should match.
 - E.1 teases Ep03: "Merry Christmas! Next time: a really big boat!".
 - Next step (user): render the special and the 3 Shorts from the Creator Dashboard, then run `check_mix.py` on each delivered file.
+EPISODE DELIVERED (dashboard) — -15.6 LUFS, -1.3 dBTP
