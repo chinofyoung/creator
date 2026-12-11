@@ -31,6 +31,61 @@ render_ep02() {
     "$CHROME" --headless=new --disable-gpu --hide-scrollbars --default-background-color=00000000 --window-size=1080,1920 --screenshot="$PUB/ep02-$n.png" "file://$HERE/${n%%-hook}-hook-ep02.html" 2>/dev/null
   done
 }
+EP03="$REPO/output/Pip's Bible Stories/Bible Stories/Season 1/Ep03 - Noah Builds a Boat"
+render_ep03() {
+  mkdir -p "$EP03"
+  # the page links the piece PNGs relatively (../../bible-stories/public/pieces), so render it from this folder
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1280,720 --screenshot="$EP03/Thumbnail.png" "file://$HERE/thumbnail-ep03.html" 2>/dev/null
+  cp "$EP03/Thumbnail.png" "$SHOTS/ep03-thumb.png"
+  # Short 1 cover (+ safe-zone check) and the overlays for the Remotion Ep03Short / Ep03Short2 / Ep03Short3
+  # (Short 2 / 3 covers: bible-stories/scripts/render_covers.sh ep03). The cover pages link the piece PNGs too.
+  local PUB="$REPO/pips-bible-stories/bible-stories/public/short"
+  mkdir -p "$PUB"
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1080,1920 --screenshot="$EP03/Short 1 cover.png" "file://$HERE/shorts-cover-ep03.html" 2>/dev/null
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1080,1920 --screenshot="$PUB/ep03-short1-card-bg.png" "file://$HERE/short1-card-bg-ep03.html" 2>/dev/null
+  # the check page is written to $T10 and links the pieces relative to this folder: copy it here to render, then remove
+  cp "$T10/shorts-cover-ep03-check.html" "$HERE/.shorts-cover-ep03-check.html"
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1080,1920 --screenshot="$SHOTS/ep03-short-cover-check.png" "file://$HERE/.shorts-cover-ep03-check.html" 2>/dev/null
+  rm -f "$HERE/.shorts-cover-ep03-check.html"
+  for n in short1-hook short2-hook short3-hook; do
+    "$CHROME" --headless=new --disable-gpu --hide-scrollbars --default-background-color=00000000 --window-size=1080,1920 --screenshot="$PUB/ep03-$n.png" "file://$HERE/${n%%-hook}-hook-ep03.html" 2>/dev/null
+  done
+}
+SP01="$REPO/output/Pip's Bible Stories/Bible Stories/Specials/The Very First Christmas"
+render_sp01() {
+  mkdir -p "$SP01"
+  # the page links the piece PNGs relatively (../../bible-stories/public/pieces), so render it from this folder
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1280,720 --screenshot="$SP01/Thumbnail.png" "file://$HERE/thumbnail-sp01.html" 2>/dev/null
+  cp "$SP01/Thumbnail.png" "$SHOTS/sp01-thumb.png"
+  # Short 1 cover (+ safe-zone check) and the overlays for the Remotion Sp01Short / Sp01Short2 / Sp01Short3
+  # (Short 2 / 3 covers: bible-stories/scripts/render_covers.sh sp01). The cover pages link the piece PNGs too.
+  local PUB="$REPO/pips-bible-stories/bible-stories/public/short"
+  mkdir -p "$PUB"
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1080,1920 --screenshot="$SP01/Short 1 cover.png" "file://$HERE/shorts-cover-sp01.html" 2>/dev/null
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1080,1920 --screenshot="$PUB/sp01-short1-card-bg.png" "file://$HERE/short1-card-bg-sp01.html" 2>/dev/null
+  # the check page is written to $T10 and links the pieces relative to this folder: copy it here to render, then remove
+  cp "$T10/shorts-cover-sp01-check.html" "$HERE/.shorts-cover-sp01-check.html"
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --window-size=1080,1920 --screenshot="$SHOTS/sp01-short-cover-check.png" "file://$HERE/.shorts-cover-sp01-check.html" 2>/dev/null
+  rm -f "$HERE/.shorts-cover-sp01-check.html"
+  for n in short1-hook short2-hook short3-hook; do
+    "$CHROME" --headless=new --disable-gpu --hide-scrollbars --default-background-color=00000000 --window-size=1080,1920 --screenshot="$PUB/sp01-$n.png" "file://$HERE/${n%%-hook}-hook-sp01.html" 2>/dev/null
+  done
+}
+# `render.sh sp01` renders only the Christmas special's art: thumbnail, Short 1 cover, Shorts overlays (Ep01-Ep03 and
+# channel art untouched)
+if [ "$1" = "sp01" ]; then
+  python3 "$HERE/channel-art-gen.py" sp01
+  render_sp01
+  echo rendered sp01
+  exit 0
+fi
+# `render.sh ep03` renders only Ep03's art (Ep01, Ep02 and channel art untouched)
+if [ "$1" = "ep03" ]; then
+  python3 "$HERE/channel-art-gen.py" ep03
+  render_ep03
+  echo rendered ep03
+  exit 0
+fi
 # `render.sh ep02` renders only Ep02's art (Ep01 and channel art untouched)
 if [ "$1" = "ep02" ]; then
   python3 "$HERE/channel-art-gen.py" ep02
@@ -62,4 +117,6 @@ for n in 2 3; do
 done
 "$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size=1080,1920 --screenshot="$PUB/ep01-short1-card-bg.png" "file://$HERE/short1-card-bg-ep01.html" 2>/dev/null
 render_ep02
+render_ep03
+render_sp01
 echo rendered

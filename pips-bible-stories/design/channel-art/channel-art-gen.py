@@ -9,8 +9,15 @@ Writes two pure inline-SVG pages next to this file:
   thumbnail-ep01.html   1280x720  (Ep01 thumbnail, "WHO MADE EVERYTHING?")
   thumbnail-ep02.html   1280x720  (Ep02 thumbnail, "THE FIRST GARDEN"; uses the exported piece PNGs.
                                    `channel-art-gen.py ep02` writes only the Ep02 pages)
+  thumbnail-ep03.html   1280x720  (Ep03 thumbnail, "NOAH'S BIG BOAT"; exported pieces + the Person kit and ark rig ported to
+                                   SVG. `channel-art-gen.py ep03` writes only the Ep03 pages)
   shorts-cover-ep02.html, short1-{card-bg,hook}-ep02.html, short{2,3}-hook-ep02.html  1080x1920 Ep02 Short 1 cover
       and the overlays for the Remotion Ep02Short / Ep02Short2 / Ep02Short3 (same scheme as Ep01's)
+  shorts-cover-ep03.html, short1-{card-bg,hook}-ep03.html, short{2,3}-hook-ep03.html  1080x1920 Ep03 Short 1 cover
+      and the overlays for the Remotion Ep03Short / Ep03Short2 / Ep03Short3 (same scheme as Ep02's)
+  thumbnail-sp01.html, shorts-cover-sp01.html, short1-{card-bg,hook}-sp01.html, short{2,3}-hook-sp01.html  the
+      Christmas special's thumbnail (1280x720), Short 1 cover and Shorts overlays (1080x1920, same scheme as Ep03's;
+      `channel-art-gen.py sp01` writes only the sp01 pages)
   short1-{hook,brand,card-bg}-ep01.html  1080x1920 overlays for the Remotion Ep01Short
   short2-hook-ep01.html, short3-hook-ep01.html  1080x1920 hook lettering for Ep01Short2 / Ep01Short3 (Task 11);
       their covers are frame 0 of those compositions, so cover and Short match exactly
@@ -1088,6 +1095,502 @@ def build_short3_hook_ep02():
                            "WITH ME!", 124, GARDEN_INK, y1=470, y2=612)
 
 
+# =============================================================================
+# KIT RIGS IN SVG (Ep03 on): exact ports of bible-stories/src/kit/{Piece,transform}.tsx, Person.tsx and the Ark rig in
+# src/sheets/Ep03DesignSheet.tsx, so a thumbnail can show the Person-kit figures and the ark build stages.
+# kit_piece = <Piece> (pivot at x, y; rotate/scale about it; baked shadow offset kept screen-fixed like screenFixedOffset).
+# =============================================================================
+_LIN_ID = (1.0, 0.0, 0.0, 1.0)
+
+
+def _lin_mul(m, n):
+    a, b, c, d = m
+    e, f, g, h = n
+    return (a * e + c * f, b * e + d * f, a * g + c * h, b * g + d * h)
+
+
+def _lin_rs(deg, sx, sy):
+    r = math.radians(deg)
+    cs, sn = math.cos(r), math.sin(r)
+    return _lin_mul((cs, sn, -sn, cs), (sx, 0.0, 0.0, sy))
+
+
+def _screen_fixed(m, v):
+    a, b, c, d = m
+    det = a * d - b * c
+    if abs(det) < 1e-9:
+        return 0.0, 0.0
+    k = math.sqrt(abs(det))
+    x, y = v[0] * k, v[1] * k
+    return (d * x - c * y) / det, (-b * x + a * y) / det
+
+
+def kit_piece(name, x, y, m=_LIN_ID, rotate=0.0, scale=1.0, flip=False, opacity=1.0):
+    """<Piece name x y rotate scale flipX opacity/> inside a parent whose linear transform is m."""
+    p = pieces_json()[name]
+    if p.get("hidden"):
+        return ""
+    k = p["scale"]
+    w, h, px, py = p["w"] / k, p["h"] / k, p["pivot"][0] / k, p["pivot"][1] / k
+    sx, sy = scale * (-1 if flip else 1), scale
+    mm = _lin_mul(m, _lin_rs(rotate, sx, sy))
+    op = f' opacity="{opacity:.3f}"' if opacity != 1 else ""
+    g = f'<g transform="translate({x:.2f} {y:.2f}) rotate({rotate:.3f}) scale({sx:.4f} {sy:.4f})"{op}>'
+    sh = p.get("shadow")
+    if sh:
+        ox, oy = _screen_fixed(mm, (sh["dx"] / k, sh["dy"] / k))
+        g += (f'<image href="{PUBLIC_REL}/{sh["file"]}" x="{ox - px:.2f}" y="{oy - py:.2f}" '
+              f'width="{w:.2f}" height="{h:.2f}"/>')
+    g += f'<image href="{PUBLIC_REL}/{p["file"]}" x="{-px:.2f}" y="{-py:.2f}" width="{w:.2f}" height="{h:.2f}"/>'
+    return g + '</g>'
+
+
+def _frame(x, y, m, rotate=0.0, scale=1.0, flip=False, opacity=None):
+    """<Frame>: returns (opening tag, child linear transform); close with </g>."""
+    sx = scale * (-1 if flip else 1)
+    op = f' opacity="{opacity}"' if opacity is not None else ""
+    return (f'<g transform="translate({x:.2f} {y:.2f}) rotate({rotate:.3f}) scale({sx:.4f} {scale:.4f})"{op}>',
+            _lin_mul(m, _lin_rs(rotate, sx, scale)))
+
+
+# Person.tsx constants (Noah-sheet rig)
+CAST_HEAD_PIVOT = (0, -186)
+CAST_LU, CAST_LF, CAST_GRIP_Y = 36, 36, 17.5
+CAST_SHOULDERS = {"front": {"L": (-38, -158), "R": (38, -158)}, "3q": {"L": (-31, -158), "R": (44, -160)}}
+CAST_EXPR = {
+    "calm": dict(eyes="bead", browDy=0, browIn=4, mouth="soft", blush=0.5, tilt=0),
+    "happy": dict(eyes="happy", browDy=-3, browIn=-2, mouth="smile", blush=0.7, tilt=-3),
+    "awe": dict(eyes="wide", browDy=-7, browIn=4, mouth="o", blush=0.6, tilt=0),
+    "talk": dict(eyes="bead", browDy=-2, browIn=2, mouth="talk", blush=0.55, tilt=0),
+    # sp01 (Person.tsx CAST_EXPR): Mary with the baby, the shepherds' first moment, sleepy / peaceful
+    "startled": dict(eyes="wide", browDy=-10, browIn=8, mouth="o", blush=0.4, tilt=-3),
+    "tender": dict(eyes="half", browDy=0, browIn=6, mouth="soft", blush=0.7, tilt=6),
+    "peaceful": dict(eyes="closed", browDy=1, browIn=2, mouth="smile", blush=0.6, tilt=4),
+    "sleepy": dict(eyes="closed", browDy=2, browIn=0, mouth="soft", blush=0.5, tilt=6),
+}
+CAST_REST_L = dict(shoulder=7, elbow=-9, hand="rest")
+CAST_REST_R = dict(shoulder=-7, elbow=9, hand="rest")
+# sp01 kneel pose (Person.tsx CAST_KNEEL_DY, LAP_L / LAP_R): body-kneel, no feet, everything above it 68 units lower
+CAST_KNEEL_DY = 68
+CAST_LAP_L = dict(shoulder=-12, elbow=-70, hand="rest")
+CAST_LAP_R = dict(shoulder=12, elbow=70, hand="rest")
+CAST_FAMILY = {"noah", "noah-wife", "shem", "ham", "japheth", "shem-wife", "ham-wife", "japheth-wife"}
+# 3q far arm: Person.tsx wraps it in CSS filter brightness(0.85)
+FAR_ARM_FILTER = ('<filter id="kitFarArm" color-interpolation-filters="sRGB"><feComponentTransfer>'
+                  '<feFuncR type="linear" slope="0.85"/><feFuncG type="linear" slope="0.85"/><feFuncB type="linear" slope="0.85"/>'
+                  '</feComponentTransfer></filter>')
+
+
+def person(who, x, y, scale, view, expr, armL=None, armR=None, headTilt=None, flip=False, held=None, pose="stand"):
+    """<Person> (pose "stand" or "kneel"), in the parent's px. held = (piece name, tilt deg) in the first grip hand."""
+    U = PIECE_UNIT
+    E = CAST_EXPR[expr]
+    tilt = E["tilt"] if headTilt is None else headTilt
+    grp = "family" if who in CAST_FAMILY else "cast"
+    pre = f"{grp}/{who}-{view}"
+    H = CAST_HEAD_PIVOT
+    kneel = pose == "kneel"
+    dy = CAST_KNEEL_DY if kneel else 0
+    aL, aR = armL or (CAST_LAP_L if kneel else CAST_REST_L), armR or (CAST_LAP_R if kneel else CAST_REST_R)
+    grip = ("L" if aL["hand"] == "grip" else "R" if aR["hand"] == "grip" else None) if held else None
+    pj = pieces_json()
+    o, m0 = _frame(x, y, _LIN_ID, scale=scale, flip=flip)
+
+    def head(part, mh, opacity=1.0, rotate=0.0, ddy=0.0):
+        n = f"{pre}-{part}"
+        if n not in pj:
+            return ""
+        ax, ay = (0.0, 0.0) if pj[n].get("hidden") else pj[n]["at"]
+        return kit_piece(n, (ax - H[0]) * U, (ay - H[1] + ddy) * U, mh, rotate=rotate, opacity=opacity)
+
+    def head_frame(parts):
+        t, mh = _frame(H[0] * U, (H[1] + dy) * U, m0, rotate=tilt)
+        return t + "".join(f(mh) for f in parts) + "</g>"
+
+    def arm(side, a):
+        sx, sy = CAST_SHOULDERS[view][side]
+        wrist = a.get("wrist", 0)
+        total = a["shoulder"] + a["elbow"] + wrist
+        back = f"{grp}/{who}-hand-{a['hand']}-back-{side}"
+        t1, m1 = _frame(sx * U, (sy + dy) * U, m0, rotate=a["shoulder"])
+        s = t1 + kit_piece(f"{grp}/{who}-upper", 0, 0, m1)
+        t2, m2 = _frame(0, CAST_LU * U, m1, rotate=a["elbow"])
+        t3, m3 = _frame(0, CAST_LF * U, m2, rotate=wrist)
+        s += t2 + t3 + (kit_piece(back, 0, 0, m3) if back in pj else "")
+        if held and grip == side:
+            t4, m4 = _frame(0, CAST_GRIP_Y * U, m3, rotate=held[1] - total)
+            s += t4 + kit_piece(held[0], 0, 0, m4) + "</g>"
+        s += kit_piece(f"{grp}/{who}-hand-{a['hand']}-{side}", 0, 0, m3) + "</g>"
+        s += kit_piece(f"{grp}/{who}-forearm", 0, 0, m2) + "</g></g>"
+        return s
+
+    o += head_frame([lambda mh: head("back", mh)])
+    if view == "3q":
+        o += f'<g filter="url(#kitFarArm)">{arm("R", aR)}</g>'
+    if not kneel:
+        o += kit_piece(f"{pre}-feet", 0, 0, m0)
+    o += kit_piece(f"{grp}/{who}-neck", 0, (-178 + dy) * U, m0)
+    o += kit_piece(f"{pre}-body" + ("-kneel" if kneel else ""), 0, 0, m0)
+    o += arm("L", aL)
+    if view == "front":
+        o += arm("R", aR)
+    o += head_frame([
+        lambda mh: head("head", mh),
+        lambda mh: head("blush", mh, opacity=E["blush"]),
+        lambda mh: head(f"eyes-{E['eyes']}", mh),
+        lambda mh: head("brow-L", mh, rotate=-E["browIn"], ddy=E["browDy"]),
+        lambda mh: head("brow-R", mh, rotate=E["browIn"], ddy=E["browDy"]),
+        lambda mh: head("beard", mh),
+        lambda mh: head("nose", mh),
+        lambda mh: head(f"mouth-{E['mouth']}", mh),
+        lambda mh: head("hair", mh),
+        lambda mh: head("covering", mh),
+    ])
+    return o + "</g>"
+
+
+def ark_rig(x, y, scale, stage, pitch=0.0, door_open=None):
+    """The Ep03 ark rig in build stages (Ep03DesignSheet Ark): 1 frame, 2 half hull, 3 full hull, 4 + cabin and roof,
+    5 finished (door open + ramp). Every part shares the origin = ground under the middle of the keel."""
+    op = (stage == 5) if door_open is None else door_open
+    n = ["ark/shadow", "ark/blocks"] + (["ark/cabin", "ark/roof"] if stage >= 4 else []) + ["ark/ribs"]
+    n += (["ark/planks-low"] if stage >= 2 else []) + (["ark/planks-high"] if stage >= 3 else [])
+    s = "".join(world_piece(p, x, y, scale) for p in n)
+    if stage >= 3 and pitch > 0:
+        s += world_piece("ark/pitch-coat", x, y, scale, opacity=pitch)
+    if stage >= 3:
+        s += world_piece("ark/door-open" if op else "ark/door-closed", x, y, scale)
+    if stage >= 5 or (op and stage >= 3):
+        s += world_piece("ark/ramp", x, y, scale)
+    return s
+
+
+# =============================================================================
+# EP03 THUMBNAIL 1280x720 -- "NOAH'S BIG BOAT"
+# Dry green hills under a clear sky (no clouds, rain or water): the big friendly ark under construction (ribs and the
+# lower planks up, a ladder, planks waiting), Noah hammering at it (Person kit, hammer pose from Ep03DesignSheet), and
+# big curious Pip beside it on the plank stack. No light source or glow anywhere (Pip never haloed); Noah fully clothed.
+# Hook on the left (legible at 320x180). Built from the exported Ep03 pieces in stage px (x 2/3 -> 1280x720).
+# =============================================================================
+ARK_INK = ["#B5413A", "#B9791C", "#2E7F80", "#000", "#4F8A3A", "#C8582E", "#2E7F80", "#B5413A"]
+
+
+def build_thumb_ep03(check=False):
+    TW, TH = 1280, 720
+    K = TW / 1920
+    o = []
+    a = o.append
+    a(f"""<defs>
+  <linearGradient id="shRibbon" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C24C42"/><stop offset="1" stop-color="#A83B34"/>
+  </linearGradient>
+  <radialGradient id="th3TextGlow" cx="330" cy="290" r="480" gradientUnits="userSpaceOnUse" gradientTransform="translate(330 290) scale(1 0.7) translate(-330 -290)">
+    <stop offset="0" stop-color="#FFF8E4" stop-opacity="0.45"/><stop offset="1" stop-color="#FFF3D6" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="th3Vignette" cx="640" cy="360" r="820" gradientUnits="userSpaceOnUse">
+    <stop offset="0.62" stop-color="#1A1430" stop-opacity="0"/><stop offset="1" stop-color="#1A1430" stop-opacity="0.3"/>
+  </radialGradient>
+  {FAR_ARM_FILTER}
+  {FILTERS}
+{LETTER_FILTERS}
+</defs>""")
+    AX, AY, AS = 1290, 900, 1.08       # the ark: keel origin (stage px) and scale
+    w = [world_piece("sky/day"), world_piece("dryland/hills-far"), world_piece("dryland/field"),
+         world_piece("dryland/cypress-a", 1890, 800, 0.85), world_piece("dryland/cypress-b", 1810, 812, 0.75),
+         ark_rig(AX, AY, AS, 3),
+         world_piece("ark/ladder", AX + 160, AY + 12, 0.95, rotate=10),
+         world_piece("dryland/stump", 120, 940, 0.9), world_piece("dryland/log-pile", 300, 1035, 1.05),
+         world_piece("ark/plank", 1260, 1040, 0.85, rotate=4),
+         world_piece("ark/plank-stack", 1680, 1030, 1.05),
+         world_piece("ark/saw", 760, 1045, 0.75, rotate=-6),
+         world_piece("ark/pitch-pot", 1440, 1050, 0.7)]
+    # Noah hammering (Ep03DesignSheet HAMMER_UP; 3q facing viewer-right, toward the ark)
+    w.append(person("noah", 1050, 1062, 1.18, "3q", "happy",
+                    armR=dict(shoulder=-125, elbow=-25, hand="grip"), held=("family/hammer", 20)))
+    Z, ZA = 1.0, (1100, 120)
+    a(f'<g transform="scale({K:.6f}) translate({ZA[0]} {ZA[1]}) scale({Z}) translate({-ZA[0]} {-ZA[1]})">' + "".join(w) + '</g>')
+    a(f'<rect width="{TW}" height="{TH}" fill="url(#th3Vignette)"/>')
+    a(f'<rect x="0" y="0" width="700" height="560" fill="url(#th3TextGlow)"/>')
+
+    # Pip: big and curious, on the plank stack, turned toward Noah and the ark (nothing glowing behind him)
+    a(pip("pip-th3", 1130, 582, 1.7, view="q34", expr="curious", flip=True,
+          extra_expr=dict(blush=0.8, look=(-3, 0)), wings={"L": 30, "R": 40}, feet_mode="tuck", scarf_flutter=0, body_rot=4))
+
+    tag = "Pip’s Bible Stories"
+    a(f'<g id="th3-ribbon"><g filter="url(#paperBack)"><path d="M130,70 L540,70 L518,98 L540,126 L130,126 L152,98 Z" fill="url(#shRibbon)"/></g>'
+      f'<text x="335" y="110" font-family="{FONT}" font-size="36" font-weight="bold" fill="#FFF4E2" text-anchor="middle" letter-spacing="2" filter="url(#letter)">{tag}</text></g>')
+    a(cut_text("th3-hook-1", 335, 262, "NOAH" + chr(39) + "S", 130, ["#7A4A2C", "#8A5636", "#6E4029", "#84502F", "#7A4A2C", "#8A5636"],
+               rot=[-4, 3, -3, 4, 0, -2], dy=[0, -4, 4, -3, 0, 3], ls=3, border=0.2))
+    a(cut_text("th3-hook-2", 335, 420, "BIG BOAT", 128, ARK_INK,
+               rot=[-4, 3, -3, 0, 4, -2, 3, -4], dy=[0, -4, 5, 0, -5, 4, -3, 5], ls=2, border=0.18))
+    if check:   # the duration badge corner
+        a('<rect x="1100" y="640" width="180" height="80" fill="#E0177A" opacity="0.3"/>')
+    return page(TW, TH, "Pip's Bible Stories - Ep03 thumbnail: Noah's big boat", "\n".join(o))
+
+
+# =============================================================================
+# EP03 SHORTS 1080x1920 -- "Why Build a Boat on Dry Land?"
+# Short 1 cover = Short 1's first frame: the cover world (bare=True -> public/short/ep03-short1-card-bg.png, drawn
+# by Remotion's Ep03Short under its own Pip) + Pip at (300, 1120) + the hook lettering (public/short/ep03-short1-hook.png).
+# The world is the dry field by day with the ark being built (hull, cabin and roof up, door shut, a ladder on its side,
+# planks waiting), from the exported Ep03 pieces re-framed for vertical like Ep02's (x 1.7 about stage x 960). Clear sky:
+# no clouds, no water, no light source anywhere near Pip (never haloed); no people. Safe zone x 60-1020, y 250-1500.
+# Shorts 2 and 3 hooks (ep03-short{2,3}-hook.png): same ribbon + cut-paper hook, new words; their covers are frame 0 of
+# Ep03Short2 / Ep03Short3 with {"cover": true} (scripts/render_covers.sh ep03).
+# The end-card lettering ("Pip's / Bible Stories") is the channel's, shared: public/short/ep01-short1-brand.png.
+# =============================================================================
+EP03_LAND = EP02_LAND                     # same vertical re-framing as Ep02's cover world
+ARK_COLS = ["#B5413A", "#B9791C", "#2E7F80", "#4F8A3A", "#C8582E"]   # the ark lettering colours, cycled (spaces included)
+
+
+def ep03_short_world():
+    o = []
+    a = o.append
+    sk = EP02_SKY_K
+    a(f'<g transform="translate({540 - 960 * sk:.1f} 0) scale({sk})">' + world_piece("sky/day") + '</g>')
+    tx, ty, k = EP03_LAND
+    AX, AY, AS = 1035, 880, 0.43          # the ark: keel origin (stage px) and scale
+    w = [world_piece("dryland/hills-far"), world_piece("dryland/field"),
+         world_piece("dryland/cypress-b", 690, 790, 0.62), world_piece("dryland/cypress-a", 1285, 800, 0.66),
+         ark_rig(AX, AY, AS, 4),
+         world_piece("ark/ladder", AX + 150, AY + 6, 0.48, rotate=10),
+         world_piece("ark/plank-stack", 1190, 1010, 0.55),
+         world_piece("ark/plank", 990, 1035, 0.55, rotate=-4),
+         world_piece("dryland/stump", 720, 985, 0.6),
+         world_piece("plants/flower-white", 840, 1040), world_piece("plants/flower-yellow", 905, 1055),
+         world_piece("plants/flower-white", 1110, 1062)]
+    a(f'<g transform="translate({tx} {ty}) scale({k})">' + "".join(w) + '</g>')
+    a('<rect width="1080" height="1920" fill="url(#sh2Vignette)"/>')
+    a('<rect x="0" y="230" width="1080" height="640" fill="url(#sh2TitleGlow)"/>')
+    return o
+
+
+def short_hook_parts_ep03():
+    """The Ep03 Short 1 hook: ribbon + "WHY BUILD A / BOAT ON / DRY LAND?" (the Short 1 title), shared by the cover
+    and the Short's overlay."""
+    tag = "Pip’s Bible Stories"
+    brown = ["#7A4A2C", "#8A5636", "#6E4029", "#84502F"]
+    lines = [("WHY BUILD A", 470, 112, brown, 2), ("BOAT ON", 616, 126, ARK_COLS, 2), ("DRY LAND?", 772, 132, brown, 2)]
+    o = [f'<g id="sh-ribbon"><g filter="url(#paperBack)"><path d="M300,286 L780,286 L756,316 L780,346 L300,346 L324,316 Z" fill="url(#shRibbon)"/></g>'
+         f'<text x="540" y="330" font-family="{FONT}" font-size="40" font-weight="bold" fill="#FFF4E2" text-anchor="middle" letter-spacing="2" filter="url(#letter)">{tag}</text></g>']
+    for i, (t, y, size, ink, ls) in enumerate(lines):
+        r, d = _wobble(len(t))
+        o.append(cut_text(f"sh3-hook-{i + 1}", 540, y, t, size, ink, rot=r, dy=d, ls=ls, border=0.19))
+    return o
+
+
+def build_short_ep03(check=False, bare=False):
+    o = [SH2_DEFS] + ep03_short_world()
+    if bare:
+        return page(1080, 1920, "Pip's Bible Stories - Ep03 Short 1 card background", "\n".join(o))
+    # Pip: big, amazed, wings up, at the left in front of the ark (same spot as Ep01's / Ep02's cover; nothing glowing
+    # behind him). Beak shut, as in Short 1's first frame (the VO starts at frame 9): PIP_HOME in
+    # bible-stories/src/ep03/Short.tsx.
+    o.append(pip("pip-sh3", 300, 1120, 2.2, view="front", expr="amazed",
+                 extra_expr=dict(blush=0.8, look=(0, -1), beak=0.0),
+                 wings={"L": 78, "R": 78}, wing_len=1.05, feet_mode="tuck", scarf_flutter=0))
+    o.extend(short_hook_parts_ep03())
+    if check:
+        x0, y0, x1, y1 = SHORT_SAFE
+        o.append(f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="none" stroke="#E0177A" stroke-width="6" stroke-dasharray="26 14"/>')
+        o.append(f'<text x="{x0+10}" y="{y0-14}" font-family="{FONT}" font-size="30" fill="#E0177A">SAFE ZONE x60-1020, y250-1500</text>')
+    return page(1080, 1920, "Pip's Bible Stories - Shorts cover: Ep03 Noah Builds a Boat", "\n".join(o))
+
+
+def build_short1_hook_ep03():
+    return page(1080, 1920, "Pip's Bible Stories - Ep03 Short 1 hook overlay",
+                "\n".join([SH2_DEFS] + short_hook_parts_ep03()), transparent=True)
+
+
+def build_short2_hook_ep03():
+    # "WHERE WAS / THE WATER?" (Pip Asks; the Short 2 title). Brown first line, the ark colours second line.
+    return short_hook_page("Pip's Bible Stories - Ep03 Short 2 hook overlay",
+                           "WHERE WAS", 124, ["#7A4A2C", "#8A5636", "#6E4029", "#84502F"],
+                           "THE WATER?", 116, ARK_COLS, y1=470, y2=612)
+
+
+def build_short3_hook_ep03():
+    # "SAY IT / WITH ME!" (Memory Verse). Brown first line, the ark colours second line.
+    return short_hook_page("Pip's Bible Stories - Ep03 Short 3 hook overlay",
+                           "SAY IT", 132, ["#7A4A2C", "#8A5636", "#6E4029", "#84502F"],
+                           "WITH ME!", 124, ARK_COLS, y1=470, y2=612)
+
+
+# =============================================================================
+# SP01 THUMBNAIL 1280x720 -- "THE VERY FIRST CHRISTMAS" (Christmas special)
+# Night, inside the stone shelter where the animals are fed, warm oil-lamp light: the manger with baby Jesus (bands of
+# cloth, sleeping, face visible: no halo, no glow of his own), Mary kneeling beside it (tender) and Joseph standing (happy),
+# both full clothed Person-kit figures, the cow resting. Big curious Pip on the right, turned toward the manger, well
+# away from the lamp glow (never haloed). The night doorway (with its stars) is outside the frame: no star anywhere.
+# Hook on the left (legible at 320x180). Built from the exported sp01 pieces in stage px (x 2/3 -> 1280x720).
+# =============================================================================
+XMAS_INK = ["#B5413A", "#3F7F3A", "#B9791C", "#B5413A", "#2E7F80", "#3F7F3A", "#C8582E", "#B9791C", "#B5413A"]
+
+
+def build_thumb_sp01(check=False):
+    TW, TH = 1280, 720
+    K = TW / 1920
+    o = []
+    a = o.append
+    a(f"""<defs>
+  <linearGradient id="shRibbon" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C24C42"/><stop offset="1" stop-color="#A83B34"/>
+  </linearGradient>
+  <radialGradient id="thS1TextGlow" cx="330" cy="270" r="480" gradientUnits="userSpaceOnUse" gradientTransform="translate(330 270) scale(1 0.7) translate(-330 -270)">
+    <stop offset="0" stop-color="#FFF8E4" stop-opacity="0.55"/><stop offset="1" stop-color="#FFF3D6" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="thS1Night" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#16204A"/><stop offset="1" stop-color="#2B3F7A"/>
+  </linearGradient>
+  <radialGradient id="thS1Warm" cx="1150" cy="200" r="900" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#FFB050" stop-opacity="0.22"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="thS1Vignette" cx="700" cy="420" r="860" gradientUnits="userSpaceOnUse">
+    <stop offset="0.5" stop-color="#1A1022" stop-opacity="0"/><stop offset="1" stop-color="#1A1022" stop-opacity="0.5"/>
+  </radialGradient>
+  {FAR_ARM_FILTER}
+  {FILTERS}
+{LETTER_FILTERS}
+</defs>""")
+    MX, MY = 900, 1028                    # the manger: ground origin (stage px), scale 1 (Sp01KeyManger staging)
+    w = [world_piece("nativity/shelter-back"),
+         world_piece("nativity/lamp-glow", 1260, 430, opacity=0.7),
+         world_piece("nativity/ledge", 1220, 511), world_piece("nativity/oil-lamp", 1220, 505),
+         world_piece("nativity/lamp-flame", 1266, 485),
+         world_piece("nativity/cow-body", 1330, 1000, 0.85), world_piece("nativity/cow-head", 1330, 1000, 0.85),
+         world_piece("nativity/straw-pile", 248, 1075, 1.3),
+         world_piece("nativity/manger-back", MX, MY),
+         world_piece("cast/baby-sleep", MX, MY - 150, 0.65),
+         world_piece("nativity/manger-front", MX, MY),
+         person("mary", 631, 1049, 0.85, "3q", "tender", pose="kneel", armL=dict(shoulder=-20, elbow=-60, hand="open")),
+         person("joseph", 1148, 1059, 0.85, "3q", "happy", flip=True)]
+    Z, ZA = 1.45, (0, 1080)
+    a(f'<g transform="scale({K:.6f}) translate({ZA[0]} {ZA[1]}) scale({Z}) translate({-ZA[0]} {-ZA[1]})">' + "".join(w) + '</g>')
+    # a small plain night window in the wall (deep blue, no stars: no star anywhere in this thumbnail)
+    a('<g filter="url(#paperBack)"><path d="M772,226 L772,108 Q772,52 832,52 Q892,52 892,108 L892,226 Z" fill="#7A5A44"/></g>'
+      '<path d="M784,218 L784,110 Q784,64 832,64 Q880,64 880,110 L880,218 Z" fill="url(#thS1Night)"/>'
+      '<rect x="764" y="218" width="136" height="16" rx="4" fill="#8E6A4E"/>')
+    a(f'<rect width="{TW}" height="{TH}" fill="url(#thS1Warm)"/>')       # warm lamplight wash on the room
+    a(f'<rect width="{TW}" height="{TH}" fill="url(#thS1Vignette)"/>')
+    a(f'<rect width="{TW}" height="{TH}" fill="url(#thS1TextGlow)"/>')
+
+    # Pip: big and curious, bottom left on the straw, turned toward the manger (the lamp glow is far right: none behind him)
+    a(pip("pip-thS1", 240, 612, 1.4, view="q34", expr="curious",
+          extra_expr=dict(blush=0.8, look=(3, 1)), wings={"L": 30, "R": 40}, feet_mode="tuck", scarf_flutter=0, body_rot=4))
+
+    tag = "Pip’s Bible Stories"
+    a(f'<g id="thS1-ribbon"><g filter="url(#paperBack)"><path d="M140,70 L550,70 L528,98 L550,126 L140,126 L162,98 Z" fill="url(#shRibbon)"/></g>'
+      f'<text x="345" y="110" font-family="{FONT}" font-size="36" font-weight="bold" fill="#FFF4E2" text-anchor="middle" letter-spacing="2" filter="url(#letter)">{tag}</text></g>')
+    r1, d1 = _wobble(14)
+    a(cut_text("thS1-hook-1", 345, 222, "THE VERY FIRST", 72, ["#7A4A2C", "#8A5636", "#6E4029", "#84502F"],
+               rot=r1, dy=d1, ls=2, border=0.2))
+    r2, d2 = _wobble(9)
+    a(cut_text("thS1-hook-2", 345, 350, "CHRISTMAS", 104, XMAS_INK, rot=r2, dy=d2, ls=2, border=0.18))
+    if check:   # the duration badge corner
+        a('<rect x="1100" y="640" width="180" height="80" fill="#E0177A" opacity="0.3"/>')
+    return page(TW, TH, "Pip's Bible Stories - Christmas special thumbnail: The very first Christmas", "\n".join(o))
+
+
+# =============================================================================
+# SP01 SHORTS 1080x1920 -- "What Was the Best Present Ever?"
+# Short 1 cover = Short 1's first frame: the cover world (bare=True -> public/short/sp01-short1-card-bg.png, drawn
+# by Remotion's Sp01Short under its own Pip) + Pip at (300, 1120) + the hook lettering (public/short/sp01-short1-hook.png).
+# The world is the shepherds' hillside at night from the exported sp01 pieces, re-framed for vertical (x 1.7) so that
+# little Bethlehem's lights on the far hill sit small at the right, well away from Pip. Ordinary stars only (no star of
+# Bethlehem), resting sheep, a lamb, the fold wall; no campfire, no glory light, no angel, no people: no light source
+# near Pip (never haloed). No title glow (a cream haze on the night sky would sit over Pip's head).
+# Shorts 2 and 3 hooks (sp01-short{2,3}-hook.png): same ribbon + cut-paper hook, new words; their covers are frame 0 of
+# Sp01Short2 / Sp01Short3 with {"cover": true} (scripts/render_covers.sh sp01).
+# The end-card lettering ("Pip's / Bible Stories") is the channel's, shared: public/short/ep01-short1-brand.png.
+# =============================================================================
+SP01_LAND = (230, 97, 1.7)                # stage px -> vertical px; stage x ~-135..500 visible, the town lights (x ~300) at ~740
+BROWN_INK = ["#7A4A2C", "#8A5636", "#6E4029", "#84502F"]
+
+
+def sp01_short_world():
+    o = []
+    a = o.append
+    sk = EP02_SKY_K
+    a(f'<g transform="translate({540 - 960 * sk:.1f} 0) scale({sk})">' + world_piece("bethlehem/night-sky")
+      + world_piece("bethlehem/stars", opacity=0.9) + '</g>')
+    tx, ty, k = SP01_LAND
+    w = [world_piece("shepherds/hills-far"), world_piece("shepherds/hills-mid"), world_piece("shepherds/hillside"),
+         world_piece("shepherds/fold-wall", 300, 900, 0.7),
+         world_piece("shepherds/sheep-resting", 230, 950, 0.62), world_piece("shepherds/sheep-resting", 380, 965, 0.58, flip=True),
+         world_piece("shepherds/rock-a", -40, 1000, 0.8), world_piece("shepherds/rock-b", 120, 1035, 0.8)]
+    a(f'<g transform="translate({tx} {ty}) scale({k})">' + "".join(w) + '</g>')
+    # a lamb in the grass (Ep01's animal rig; origin = ground point), in vertical px
+    a(f'<g transform="translate(640 1865) scale(0.9)">' + "".join(world_piece(n, flip=True) for n in
+      ("animals/lamb-legs", "animals/lamb-body", "animals/lamb-head")) + '</g>')
+    a('<rect width="1080" height="1920" fill="url(#sh2Vignette)"/>')
+    return o
+
+
+def _hook_lines(prefix, lines):
+    tag = "Pip’s Bible Stories"
+    o = [f'<g id="sh-ribbon"><g filter="url(#paperBack)"><path d="M300,286 L780,286 L756,316 L780,346 L300,346 L324,316 Z" fill="url(#shRibbon)"/></g>'
+         f'<text x="540" y="330" font-family="{FONT}" font-size="40" font-weight="bold" fill="#FFF4E2" text-anchor="middle" letter-spacing="2" filter="url(#letter)">{tag}</text></g>']
+    for i, (t, y, size, ink, ls) in enumerate(lines):
+        r, d = _wobble(len(t))
+        o.append(cut_text(f"{prefix}-{i + 1}", 540, y, t, size, ink, rot=r, dy=d, ls=ls, border=0.19))
+    return o
+
+
+def short_hook_parts_sp01():
+    """The sp01 Short 1 hook: ribbon + "WHAT WAS THE / BEST PRESENT / EVER?" (the Short 1 title), shared by the cover
+    and the Short's overlay."""
+    return _hook_lines("shS1-hook", [("WHAT WAS THE", 470, 106, BROWN_INK, 2), ("BEST PRESENT", 616, 112, XMAS_INK, 1),
+                                     ("EVER?", 776, 150, BROWN_INK, 3)])
+
+
+def build_short_sp01(check=False, bare=False):
+    o = [SH2_DEFS] + sp01_short_world()
+    if bare:
+        return page(1080, 1920, "Pip's Bible Stories - sp01 Short 1 card background", "\n".join(o))
+    # Pip: big, amazed, wings up, at the left over the night hillside (same spot as Ep01-Ep03's covers; nothing glowing
+    # behind him). Beak shut, as in Short 1's first frame (the VO starts at frame 9): PIP_HOME in
+    # bible-stories/src/sp01/Short.tsx.
+    o.append(pip("pip-shS1", 300, 1120, 2.2, view="front", expr="amazed",
+                 extra_expr=dict(blush=0.8, look=(0, -1), beak=0.0),
+                 wings={"L": 78, "R": 78}, wing_len=1.05, feet_mode="tuck", scarf_flutter=0))
+    o.extend(short_hook_parts_sp01())
+    if check:
+        x0, y0, x1, y1 = SHORT_SAFE
+        o.append(f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="none" stroke="#E0177A" stroke-width="6" stroke-dasharray="26 14"/>')
+        o.append(f'<text x="{x0+10}" y="{y0-14}" font-family="{FONT}" font-size="30" fill="#E0177A">SAFE ZONE x60-1020, y250-1500</text>')
+    return page(1080, 1920, "Pip's Bible Stories - Shorts cover: The Very First Christmas", "\n".join(o))
+
+
+def build_short1_hook_sp01():
+    return page(1080, 1920, "Pip's Bible Stories - sp01 Short 1 hook overlay",
+                "\n".join([SH2_DEFS] + short_hook_parts_sp01()), transparent=True)
+
+
+def build_short2_hook_sp01():
+    # "WHY WERE THE / SHEPHERDS / SO HAPPY?" (Pip Asks; the Short 2 title). Brown, the Christmas colours, brown.
+    return page(1080, 1920, "Pip's Bible Stories - sp01 Short 2 hook overlay",
+                "\n".join([SH2_DEFS] + _hook_lines("shS2-hook", [("WHY WERE THE", 470, 106, BROWN_INK, 2),
+                                                                  ("SHEPHERDS", 616, 124, XMAS_INK, 2),
+                                                                  ("SO HAPPY?", 772, 132, BROWN_INK, 2)])), transparent=True)
+
+
+def build_short3_hook_sp01():
+    # "SAY IT / WITH ME!" (Memory Verse). Brown first line, the Christmas colours second line.
+    return short_hook_page("Pip's Bible Stories - sp01 Short 3 hook overlay",
+                           "SAY IT", 132, BROWN_INK, "WITH ME!", 124, XMAS_INK, y1=470, y2=612)
+
+
+def write_sp01(tmp):
+    open(os.path.join(HERE, "thumbnail-sp01.html"), "w").write(build_thumb_sp01())
+    open(os.path.join(tmp, "thumbnail-sp01-check.html"), "w").write(build_thumb_sp01(check=True))
+    open(os.path.join(HERE, "shorts-cover-sp01.html"), "w").write(build_short_sp01())
+    open(os.path.join(HERE, "short1-card-bg-sp01.html"), "w").write(build_short_sp01(bare=True))
+    open(os.path.join(HERE, "short1-hook-sp01.html"), "w").write(build_short1_hook_sp01())
+    open(os.path.join(HERE, "short2-hook-sp01.html"), "w").write(build_short2_hook_sp01())
+    open(os.path.join(HERE, "short3-hook-sp01.html"), "w").write(build_short3_hook_sp01())
+    open(os.path.join(tmp, "shorts-cover-sp01-check.html"), "w").write(build_short_sp01(check=True))
+
+
 def write_ep02(tmp):
     open(os.path.join(HERE, "thumbnail-ep02.html"), "w").write(build_thumb_ep02())
     open(os.path.join(tmp, "thumbnail-ep02-check.html"), "w").write(build_thumb_ep02(check=True))
@@ -1099,6 +1602,17 @@ def write_ep02(tmp):
     open(os.path.join(tmp, "shorts-cover-ep02-check.html"), "w").write(build_short_ep02(check=True))
 
 
+def write_ep03(tmp):
+    open(os.path.join(HERE, "thumbnail-ep03.html"), "w").write(build_thumb_ep03())
+    open(os.path.join(tmp, "thumbnail-ep03-check.html"), "w").write(build_thumb_ep03(check=True))
+    open(os.path.join(HERE, "shorts-cover-ep03.html"), "w").write(build_short_ep03())
+    open(os.path.join(HERE, "short1-card-bg-ep03.html"), "w").write(build_short_ep03(bare=True))
+    open(os.path.join(HERE, "short1-hook-ep03.html"), "w").write(build_short1_hook_ep03())
+    open(os.path.join(HERE, "short2-hook-ep03.html"), "w").write(build_short2_hook_ep03())
+    open(os.path.join(HERE, "short3-hook-ep03.html"), "w").write(build_short3_hook_ep03())
+    open(os.path.join(tmp, "shorts-cover-ep03-check.html"), "w").write(build_short_ep03(check=True))
+
+
 if __name__ == "__main__":
     import sys
     # check pages (safe-zone overlays) go to $T10, else a scratch folder under the system temp dir
@@ -1108,7 +1622,17 @@ if __name__ == "__main__":
         write_ep02(tmp)
         print("wrote the Ep02 thumbnail, Short 1 cover and Short overlay pages (+ check pages in", tmp + ")")
         sys.exit(0)
+    if sys.argv[1:] == ["ep03"]:     # only the Ep03 pages (render.sh ep03)
+        write_ep03(tmp)
+        print("wrote the Ep03 thumbnail, Short 1 cover and Short overlay pages (+ check pages in", tmp + ")")
+        sys.exit(0)
+    if sys.argv[1:] == ["sp01"]:     # only the Christmas special's pages (render.sh sp01)
+        write_sp01(tmp)
+        print("wrote the sp01 thumbnail, Short 1 cover and Short overlay pages (+ check pages in", tmp + ")")
+        sys.exit(0)
     write_ep02(tmp)
+    write_ep03(tmp)
+    write_sp01(tmp)
     open(os.path.join(HERE, "profile.html"), "w").write(build_profile())
     open(os.path.join(HERE, "banner.html"), "w").write(build_banner())
     open(os.path.join(HERE, "playlist-in-the-beginning.html"), "w").write(build_playlist_beginning())

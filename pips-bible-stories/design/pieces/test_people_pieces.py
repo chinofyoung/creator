@@ -174,5 +174,54 @@ class CastPieces(unittest.TestCase):
                 self.assertNotIn(bad, part, f"{k}: angels must not have {bad} parts")
 
 
+
+# Ep03 Noah's family (episodes/ep03.py LOOKS, group "family"): the same Person-kit parts as sp01's cast.
+FAMILY_WHO = ("noah", "noah-wife", "shem", "ham", "japheth", "shem-wife", "ham-wife", "japheth-wife")
+# Ep03 content rulings: no water, rain, storm or cloud pieces in the episode's own groups; nothing here stands for God
+EP03_GROUPS = ("dryland/", "ark/", "measure/", "food/", "pairs/", "family/")
+EP03_FORBIDDEN = ("rain", "storm", "cloud", "water", "wave", "flood", "drown", "god", "halo", "glow")
+
+
+class FamilyPieces(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.man = load()
+        cls.family = {k: v for k, v in cls.man.items() if k.startswith("family/")}
+
+    def test_family_parts_complete(self):
+        for who in FAMILY_WHO:
+            for view in ("front", "3q"):
+                for part in CAST_HEAD + CAST_VIEW:
+                    self.assertIn(f"family/{who}-{view}-{part}", self.family)
+            for part in CAST_ARM:
+                self.assertIn(f"family/{who}-{part}", self.family)
+            self.assertIn(f"family/{who}-hand-grip-back-L", self.family)
+        self.assertIn("family/hammer", self.family)
+        self.assertIn("family/noah-front-beard", self.family, "Noah has his grey beard")
+
+    def test_family_stage_scale(self):
+        for k, v in self.family.items():
+            self.assertEqual(v.get("stageScale"), 1, k)
+
+    def test_ep03_pieces_have_no_water_storm_or_god_shapes(self):
+        for k in self.man:
+            if k.startswith(EP03_GROUPS):
+                # whole name words only ("basket-grain" is not rain); the Person-kit waving hand is not water
+                words = set(k.split("/", 1)[1].lower().replace("hand-wave", "hand").split("-"))
+                for bad in EP03_FORBIDDEN:
+                    self.assertNotIn(bad, words, f"{k}: Ep03 pieces show no {bad}")
+
+    def test_cubit_helpers_are_one_cubit_in_person_units(self):
+        """measure/cubit-ruler and cubit-bracket are drawn in person units (stageScale 1, pivot = elbow end), so they
+        match a <Person> forearm + open hand at the same scale: ~67 units (36 forearm + ~31 hand) = 201 PNG px."""
+        for n in ("measure/cubit-ruler", "measure/cubit-bracket"):
+            e = self.man[n]
+            self.assertEqual(e.get("stageScale"), 1, n)
+            self.assertEqual(e.get("at"), [0, 0], n)
+            right = e["w"] - e["pivot"][0]
+            # 201 px of cubit plus the export pad / paper-shadow bleed (the ruler's drop shadow pads it wider)
+            self.assertTrue(67 * 3 <= right <= 67 * 3 + 45, f"{n}: reaches {right} px right of the elbow")
+
+
 if __name__ == "__main__":
     unittest.main()

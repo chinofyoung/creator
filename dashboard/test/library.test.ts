@@ -242,6 +242,36 @@ describe('buildLibrary', () => {
     expect(ep(lib, 'still-unsolved/s1/03').files).toEqual(['Script.md']);
   });
 
+  test('a manifest entry delivered outside the Season/EpNN naming (a special) reads its deliveredFolder', async () => {
+    const manifest = path.join(tmp, 'got-everything-covered/still-unsolved/episodes.manifest.json');
+    const json = JSON.parse(await fs.readFile(manifest, 'utf8'));
+    const special = 'output/Got Everything Covered/Still Unsolved/Specials/The Christmas Case';
+    json.episodes.push(
+      { id: 'still-unsolved/s0/01', niche: 'still-unsolved', season: 0, number: 1, title: 'The Christmas Case', composition: 'Sp01', entry: 'src/index.ts', rawOutput: 'out/sp01.mp4', deliveredFolder: special },
+      // outside the niche's content folder: never read
+      { id: 'still-unsolved/s0/02', niche: 'still-unsolved', season: 0, number: 2, title: 'Elsewhere', composition: 'Sp02', entry: 'src/index.ts', rawOutput: 'out/sp02.mp4', deliveredFolder: 'output/Got Everything Covered/Fern/Season 1' },
+    );
+    await fs.writeFile(manifest, JSON.stringify(json));
+    const dir = path.join(tmp, special);
+    await fs.mkdir(dir, { recursive: true });
+    for (const f of ['Thumbnail.png', 'Script.md', 'YouTube copy.txt']) await fs.writeFile(path.join(dir, f), 'x');
+    await fs.writeFile(path.join(dir, 'The Christmas Case.mp4'), 'mp4');
+    const lib = await buildLibrary(ctx, { probe });
+    const e = ep(lib, 'still-unsolved/s0/01');
+    expect(e.folder).toBe(special);
+    expect(e.title).toBe('The Christmas Case');
+    expect(e.thumbnail).toBe('Thumbnail.png');
+    expect(e.scriptFile).toBe('Script.md');
+    expect(e.copyFile).toBe('YouTube copy.txt');
+    expect(e.video?.name).toBe('The Christmas Case.mp4');
+    expect(e.status).toBe('delivered');
+    const outside = ep(lib, 'still-unsolved/s0/02');
+    expect(outside.folder).toBeNull();
+    expect(outside.files).toEqual([]);
+    // the numbered seasons are unchanged
+    expect(ep(lib, 'still-unsolved/s1/01').folder).toBe(`${SU}/Ep01 - The Mary Celeste`);
+  });
+
   test('deriveStatus table', () => {
     expect(deriveStatus({ hasVideo: true, manifest: true, renderable: true })).toBe('delivered');
     expect(deriveStatus({ hasVideo: false, manifest: true, renderable: true })).toBe('ready');

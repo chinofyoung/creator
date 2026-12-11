@@ -1,0 +1,149 @@
+{
+ "id": "1.5",
+ "speaker": "pip",
+ "tts": "Oh… God was sad.",
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.75,
+  "style": 0.6,
+  "use_speaker_boost": true,
+  "speed": 1.05
+ },
+ "seed": null,
+ "note": "Times are seconds. raw* = in the untrimmed TTS mp3; words[] are shifted by trimOffsetSec to match public/<episode>/vo/<ID>.wav (leading silence trimmed).",
+ "trimOffsetSec": 0.0,
+ "words": [
+  {
+   "word": "Oh…",
+   "start": 0.0,
+   "end": 0.72
+  },
+  {
+   "word": "God",
+   "start": 1.2,
+   "end": 1.52
+  },
+  {
+   "word": "was",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "word": "sad.",
+   "start": 1.84,
+   "end": 2.64
+  }
+ ],
+ "rawAlignment": {
+  "characters": [
+   "O",
+   "h",
+   "…",
+   " ",
+   "G",
+   "o",
+   "d",
+   " ",
+   "w",
+   "a",
+   "s",
+   " ",
+   "s",
+   "a",
+   "d",
+   "."
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.36,
+   0.48,
+   0.72,
+   1.2,
+   1.307,
+   1.413,
+   1.52,
+   1.6,
+   1.653,
+   1.707,
+   1.76,
+   1.84,
+   2.0,
+   2.16,
+   2.32
+  ],
+  "character_end_times_seconds": [
+   0.36,
+   0.48,
+   0.72,
+   1.2,
+   1.307,
+   1.413,
+   1.52,
+   1.6,
+   1.653,
+   1.707,
+   1.76,
+   1.84,
+   2.0,
+   2.16,
+   2.32,
+   2.64
+  ]
+ },
+ "rawNormalizedAlignment": {
+  "characters": [
+   "O",
+   "h",
+   "…",
+   " ",
+   "G",
+   "o",
+   "d",
+   " ",
+   "w",
+   "a",
+   "s",
+   " ",
+   "s",
+   "a",
+   "d",
+   "."
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.36,
+   0.48,
+   0.72,
+   1.2,
+   1.307,
+   1.413,
+   1.52,
+   1.6,
+   1.653,
+   1.707,
+   1.76,
+   1.84,
+   2.0,
+   2.16,
+   2.32
+  ],
+  "character_end_times_seconds": [
+   0.36,
+   0.48,
+   0.72,
+   1.2,
+   1.307,
+   1.413,
+   1.52,
+   1.6,
+   1.653,
+   1.707,
+   1.76,
+   1.84,
+   2.0,
+   2.16,
+   2.32,
+   2.64
+  ]
+ }
+}

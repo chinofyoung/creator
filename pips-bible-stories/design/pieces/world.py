@@ -15,16 +15,17 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import worldkit as K  # noqa: E402
-from episodes import ep01, ep02, sp01  # noqa: E402
+from episodes import ep01, ep02, ep03, sp01  # noqa: E402
 
 MANIFEST = K.MANIFEST
 DOC = os.path.join(HERE, "WORLD.md")
 USE = K.USE   # piece name -> intended use (WORLD.md)
 
-EPISODES = (ep01, ep02, sp01)   # episode modules, in order; each has specs_ui() (and may add specs_<group>() for EP_GROUPS)
+EPISODES = (ep01, ep02, sp01, ep03)   # episode modules, in order; each has specs_ui() (and may add specs_<group>() for EP_GROUPS)
 # episode-owned world groups (new groups instead of growing the shared ones, so published episodes' PNGs are never
 # re-rendered): an episode module adds pieces to one of these by defining specs_<group>()
-EP_GROUPS = ("garden", "serpent", "bethlehem", "nativity", "shepherds", "angels", "cast")
+EP_GROUPS = ("garden", "serpent", "bethlehem", "nativity", "shepherds", "angels", "cast",
+             "dryland", "ark", "measure", "food", "pairs", "family")
 
 # shared groups come straight from the kit
 specs_sky, specs_light, specs_water, specs_land = K.specs_sky, K.specs_light, K.specs_water, K.specs_land
@@ -79,9 +80,35 @@ def specs_cast():
     return _episode_group("cast")
 
 
+# Ep03 "Noah Builds a Boat" (episodes/ep03.py; "family" = Noah's family, full clothed figures built with figures.py)
+def specs_dryland():
+    return _episode_group("dryland")
+
+
+def specs_ark():
+    return _episode_group("ark")
+
+
+def specs_measure():
+    return _episode_group("measure")
+
+
+def specs_food():
+    return _episode_group("food")
+
+
+def specs_pairs():
+    return _episode_group("pairs")
+
+
+def specs_family():
+    return _episode_group("family")
+
+
 # ================================================================ WORLD.md
 GROUP_ORDER = ("sky", "light", "water", "land", "plants", "sun", "moon", "fish", "birds", "animals", "garden", "serpent",
-               "bethlehem", "nativity", "shepherds", "angels", "cast", "ui")
+               "bethlehem", "nativity", "shepherds", "angels", "cast", "dryland", "ark", "measure", "food", "pairs", "family",
+               "ui")
 
 
 def all_specs():

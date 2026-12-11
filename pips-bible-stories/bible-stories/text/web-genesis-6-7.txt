@@ -1,0 +1,26 @@
+# World English Bible (WEB, "World English Bible Classic" edition on ebible.org, eng-web), public domain.
+# Source: https://ebible.org/eng-web/GEN06.htm and https://ebible.org/eng-web/GEN07.htm (fetched 2026-12-10)
+# Genesis 6:5-7:5, one verse per line. Footnote markers removed; text otherwise verbatim (curly quotes kept).
+6:5 Yahweh saw that the wickedness of man was great on the earth, and that every imagination of the thoughts of man’s heart was continually only evil.
+6:6 Yahweh was sorry that he had made man on the earth, and it grieved him in his heart.
+6:7 Yahweh said, “I will destroy man whom I have created from the surface of the ground—man, along with animals, creeping things, and birds of the sky—for I am sorry that I have made them.”
+6:8 But Noah found favor in Yahweh’s eyes.
+6:9 This is the history of the generations of Noah: Noah was a righteous man, blameless among the people of his time. Noah walked with God.
+6:10 Noah became the father of three sons: Shem, Ham, and Japheth.
+6:11 The earth was corrupt before God, and the earth was filled with violence.
+6:12 God saw the earth, and saw that it was corrupt, for all flesh had corrupted their way on the earth.
+6:13 God said to Noah, “I will bring an end to all flesh, for the earth is filled with violence through them. Behold, I will destroy them and the earth.
+6:14 Make a ship of gopher wood. You shall make rooms in the ship, and shall seal it inside and outside with pitch.
+6:15 This is how you shall make it. The length of the ship shall be three hundred cubits, its width fifty cubits, and its height thirty cubits.
+6:16 You shall make a roof in the ship, and you shall finish it to a cubit upward. You shall set the door of the ship in its side. You shall make it with lower, second, and third levels.
+6:17 I, even I, will bring the flood of waters on this earth, to destroy all flesh having the breath of life from under the sky. Everything that is on the earth will die.
+6:18 But I will establish my covenant with you. You shall come into the ship, you, your sons, your wife, and your sons’ wives with you.
+6:19 Of every living thing of all flesh, you shall bring two of every sort into the ship, to keep them alive with you. They shall be male and female.
+6:20 Of the birds after their kind, of the livestock after their kind, of every creeping thing of the ground after its kind, two of every sort will come to you, to keep them alive.
+6:21 Take with you some of all food that is eaten, and gather it to yourself; and it will be for food for you, and for them.”
+6:22 Thus Noah did. He did all that God commanded him.
+7:1 Yahweh said to Noah, “Come with all of your household into the ship, for I have seen your righteousness before me in this generation.
+7:2 You shall take seven pairs of every clean animal with you, the male and his female. Of the animals that are not clean, take two, the male and his female.
+7:3 Also of the birds of the sky, seven and seven, male and female, to keep seed alive on the surface of all the earth.
+7:4 In seven days, I will cause it to rain on the earth for forty days and forty nights. I will destroy every living thing that I have made from the surface of the ground.”
+7:5 Noah did everything that Yahweh commanded him.

@@ -184,7 +184,9 @@ WORLD_PIECES = {
              # Ep02 (episodes/ep02.py)
              "title-ep02", "verse-card-ep02", "end-tease-ep03",
              # sp01 (episodes/sp01.py)
-             "title-sp01", "verse-card-sp01", "end-tease-sp01"],
+             "title-sp01", "verse-card-sp01", "end-tease-sp01",
+             # Ep03 (episodes/ep03.py)
+             "title-ep03", "verse-card-ep03", "end-tease-ep04"],
     # Ep02 "The Very First Garden" (episodes/ep02.py)
     "garden": [f"fruit-tree-{k}-{p}" for k in "abc" for p in ("trunk", "canopy")]
               + ["tree-life-trunk", "tree-life-canopy", "life-fruit",
@@ -202,6 +204,14 @@ WORLD_PIECES = {
                   "fold-wall", "sheep-resting", "dawn-sky"],
     "angels": ["glory-wash", "glory-rays", "angel-glow", "angel-body", "angel-wing-L", "angel-wing-R",
                "host-a", "host-b", "host-c", "host-orb"],
+    # Ep03 "Noah Builds a Boat" (episodes/ep03.py)
+    "dryland": ["sky-golden", "hills-far", "houses-far", "field", "field-near", "house-noah", "tent",
+                "cypress-a", "cypress-b", "stump", "log-pile"],
+    "ark": ["shadow", "blocks", "ribs", "planks-low", "planks-high", "pitch-coat", "cabin", "roof", "door-closed", "door-open",
+            "ramp", "ladder", "plank", "plank-stack", "saw", "pitch-pot", "pitch-brush", "cutaway"],
+    "measure": ["cubit-ruler", "cubit-bracket", "field", "ark-outline"],
+    "food": ["basket-grain", "basket-fruit", "sack", "sacks-pair", "jar", "jar-tall", "hay"],
+    "pairs": ["zebra-legs-far", "zebra-tail", "zebra-body", "zebra-legs", "zebra-head", "bear-body", "bear-head"],
 }
 
 

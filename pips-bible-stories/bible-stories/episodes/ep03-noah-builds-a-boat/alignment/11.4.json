@@ -1,0 +1,138 @@
+{
+ "id": "11.4",
+ "speaker": "narrator",
+ "tts": "Even then, Pip.",
+ "settings": {
+  "stability": 0.55,
+  "similarity_boost": 0.8,
+  "style": 0.25,
+  "use_speaker_boost": true,
+  "speed": 0.92
+ },
+ "seed": null,
+ "note": "Times are seconds. raw* = in the untrimmed TTS mp3; words[] are shifted by trimOffsetSec to match public/<episode>/vo/<ID>.wav (leading silence trimmed).",
+ "trimOffsetSec": 0.0,
+ "words": [
+  {
+   "word": "Even",
+   "start": 0.0,
+   "end": 0.4
+  },
+  {
+   "word": "then,",
+   "start": 0.56,
+   "end": 1.12
+  },
+  {
+   "word": "Pip.",
+   "start": 1.16,
+   "end": 1.92
+  }
+ ],
+ "rawAlignment": {
+  "characters": [
+   "E",
+   "v",
+   "e",
+   "n",
+   " ",
+   "t",
+   "h",
+   "e",
+   "n",
+   ",",
+   " ",
+   "P",
+   "i",
+   "p",
+   "."
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.56,
+   0.66,
+   0.76,
+   0.86,
+   0.96,
+   1.12,
+   1.16,
+   1.2,
+   1.36,
+   1.52
+  ],
+  "character_end_times_seconds": [
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.56,
+   0.66,
+   0.76,
+   0.86,
+   0.96,
+   1.12,
+   1.16,
+   1.2,
+   1.36,
+   1.52,
+   1.92
+  ]
+ },
+ "rawNormalizedAlignment": {
+  "characters": [
+   "E",
+   "v",
+   "e",
+   "n",
+   " ",
+   "t",
+   "h",
+   "e",
+   "n",
+   ",",
+   " ",
+   "P",
+   "i",
+   "p",
+   "."
+  ],
+  "character_start_times_seconds": [
+   0.0,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.56,
+   0.66,
+   0.76,
+   0.86,
+   0.96,
+   1.12,
+   1.16,
+   1.2,
+   1.36,
+   1.52
+  ],
+  "character_end_times_seconds": [
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.56,
+   0.66,
+   0.76,
+   0.86,
+   0.96,
+   1.12,
+   1.16,
+   1.2,
+   1.36,
+   1.52,
+   1.92
+  ]
+ }
+}

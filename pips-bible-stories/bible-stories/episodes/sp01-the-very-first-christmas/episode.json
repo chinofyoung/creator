@@ -46,16 +46,15 @@
     },
     "plans": {
       "S1": {
-        "TODO": "PLACEHOLDER montage clips (Task 1). Every clip's seg/offset/until/focus must be set from the real timeline.json and the finished scenes before Short 1 ships; offsets 0 and centre focus are not reviewed shots. open/close ids are the proposed hook (0.1) and big-idea close (10.3-10.5). Clips: night hillside (4.1), heavenly host (6.1), shepherds hurrying (7.1), the manger (7.3). Delete this key when finalised.",
         "card": 135,
         "open": ["0.1"],
         "montage": {
           "clipFrames": 140,
           "clips": [
-            {"day": 1, "seg": "4.1", "offset": 0, "until": "4.3", "focus": [[0, 960], [140, 960]]},
-            {"day": 2, "seg": "6.1", "offset": 0, "until": "6.3", "focus": [[0, 960], [140, 960]]},
-            {"day": 3, "seg": "7.1", "offset": 0, "until": "7.3", "focus": [[0, 960], [140, 960]]},
-            {"day": 4, "seg": "7.3", "offset": 0, "until": "7.4", "focus": [[0, 960], [140, 960]]}
+            {"day": 1, "seg": "2.3", "offset": 10, "until": "2.5", "focus": [[0, 740], [140, 760]]},
+            {"day": 2, "seg": "3.2", "offset": 18, "until": "3.3", "focus": [[0, 840], [140, 860]]},
+            {"day": 3, "seg": "5.2", "offset": 0, "until": "5.4", "focus": [[0, 800], [60, 800], [110, 1520], [140, 1540]]},
+            {"day": 4, "seg": "7.3", "offset": 30, "until": "7.4", "focus": [[0, 1450], [70, 1450], [140, 1430]]}
           ]
         },
         "close": ["10.3", "10.4", "10.5"],

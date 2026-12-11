@@ -57,3 +57,9 @@ Channel voices and settings unchanged (narrator Maria Moody, Pip Teddy Twinkle; 
 - Lines 3.1, 3.3 (narrator) and 11.1 (Pip) came out fast (3.4-3.6 words/s, short words). Re-voiced three times in all (the third with seed 11, recorded in `episode.json` `lineSeed`); pace stayed about the same, so kept. Worth a listen.
 - S3.3 keeps the Ep01 override (speed 0.7, stability 0.7) with pauses before "in", "a", "who", "Luke" (word indices 7, 10, 12, 17; confirmed against the real alignment, resulting pauses about 0.48 / 0.48 / 0.48 / 0.82 s).
 - Alignment caveat: the alignment returns the input text's characters, so it cannot reveal a mispronounced word. A human listen is needed for "Caesar Augustus" (2.1), "Nazareth" (2.2), "Bethlehem" (1.3, 2.2, 2.4, 7.1) and "Christ" (5.4, 11.5/S3.1, S3.3).
+
+## Ep03 settings (Task 3, 2026-12-10)
+
+Channel voices and settings unchanged (narrator Maria Moody, Pip Teddy Twinkle; see channel.json). Nothing tuned by ear; no line needed a redo (no pace outlier: narrator 1.9-3.2 words/s, Pip 1.1-3.1).
+- New check: every Ep03 VO file was run through ElevenLabs speech-to-text (scribe_v1); all transcripts match the script (Yahweh, Shem, Ham, Japheth, gopher, cubit/cubits recognised as written). STT can't judge stress, so "Japheth" (2.5, 2.6; wanted JAY-feth) and "Yahweh" (1.2, 2.1, 9.1, 10.1) still deserve a listen: `out/listen-check-ep03.wav`.
+- S3.3 keeps the Ep01 override (speed 0.7, stability 0.7) with pauses before "He" and "Genesis" (word indices 3, 10; confirmed against the real alignment; 0.4 / 0.5 s).

@@ -177,6 +177,181 @@
           }
         }
       ]
+    },
+    {
+      "id": "bible-stories/s1/03",
+      "playlist": "in-the-beginning",
+      "niche": "bible-stories",
+      "season": 1,
+      "number": 3,
+      "title": "Noah Builds a Boat",
+      "composition": "Ep03",
+      "entry": "src/index.ts",
+      "rawOutput": "out/ep03-noah-builds-a-boat.mp4",
+      "deliveredFolder": "output/Pip's Bible Stories/Bible Stories/Season 1/Ep03 - Noah Builds a Boat",
+      "deliveredFile": "Noah Builds a Boat.mp4",
+      "timeline": "episodes/ep03-noah-builds-a-boat/timeline.json",
+      "previewOutput": "out/ep03-preview-small.mp4",
+      "ledger": "docs/superpowers/sdd-ep03/progress.md",
+      "mastering": {
+        "mode": "linear",
+        "targetI": -16,
+        "tp": -1.5,
+        "limiterStart": null,
+        "accept": [
+          -17,
+          -15
+        ],
+        "preview": "small720",
+        "faststart": true
+      },
+      "renderOptions": {
+        "concurrency": 4,
+        "timeoutMs": 120000
+      },
+      "shorts": [
+        {
+          "kind": "short1",
+          "composition": "Ep03Short",
+          "rawOutput": "out/ep03-short1.mp4",
+          "deliveredFile": "Short 1 - Why Build a Boat on Dry Land.mp4",
+          "mastering": {
+            "mode": "linear",
+            "targetI": -16,
+            "tp": -1.5,
+            "limiterStart": null,
+            "accept": [
+              -17,
+              -15
+            ],
+            "preview": "small720",
+            "faststart": true
+          }
+        },
+        {
+          "kind": "short2",
+          "composition": "Ep03Short2",
+          "rawOutput": "out/ep03-short2.mp4",
+          "deliveredFile": "Short 2 - Pip Asks.mp4",
+          "mastering": {
+            "mode": "linear",
+            "targetI": -16,
+            "tp": -1.5,
+            "limiterStart": null,
+            "accept": [
+              -17,
+              -15
+            ],
+            "preview": "small720",
+            "faststart": true
+          }
+        },
+        {
+          "kind": "short3",
+          "composition": "Ep03Short3",
+          "rawOutput": "out/ep03-short3.mp4",
+          "deliveredFile": "Short 3 - Memory Verse.mp4",
+          "mastering": {
+            "mode": "linear",
+            "targetI": -16,
+            "tp": -1.5,
+            "limiterStart": null,
+            "accept": [
+              -17,
+              -15
+            ],
+            "preview": "small720",
+            "faststart": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "bible-stories/s0/01",
+        "niche": "bible-stories",
+      "season": 0,
+      "number": 1,
+      "title": "The Very First Christmas",
+      "composition": "Sp01",
+      "entry": "src/index.ts",
+      "rawOutput": "out/sp01-the-very-first-christmas.mp4",
+      "deliveredFolder": "output/Pip's Bible Stories/Bible Stories/Specials/The Very First Christmas",
+      "deliveredFile": "The Very First Christmas.mp4",
+      "timeline": "episodes/sp01-the-very-first-christmas/timeline.json",
+      "previewOutput": "out/sp01-preview-small.mp4",
+      "ledger": "docs/superpowers/sdd-sp01/progress.md",
+      "mastering": {
+        "mode": "linear",
+        "targetI": -16,
+        "tp": -1.5,
+        "limiterStart": null,
+        "accept": [
+          -17,
+          -15
+        ],
+        "preview": "small720",
+        "faststart": true
+      },
+      "renderOptions": {
+        "concurrency": 4,
+        "timeoutMs": 120000
+      },
+      "shorts": [
+        {
+          "kind": "short1",
+          "composition": "Sp01Short",
+          "rawOutput": "out/sp01-short1.mp4",
+          "deliveredFile": "Short 1 - What Was the Best Present Ever.mp4",
+          "mastering": {
+            "mode": "linear",
+            "targetI": -16,
+            "tp": -1.5,
+            "limiterStart": null,
+            "accept": [
+              -17,
+              -15
+            ],
+            "preview": "small720",
+            "faststart": true
+          }
+        },
+        {
+          "kind": "short2",
+          "composition": "Sp01Short2",
+          "rawOutput": "out/sp01-short2.mp4",
+          "deliveredFile": "Short 2 - Pip Asks.mp4",
+          "mastering": {
+            "mode": "linear",
+            "targetI": -16,
+            "tp": -1.5,
+            "limiterStart": null,
+            "accept": [
+              -17,
+              -15
+            ],
+            "preview": "small720",
+            "faststart": true
+          }
+        },
+        {
+          "kind": "short3",
+          "composition": "Sp01Short3",
+          "rawOutput": "out/sp01-short3.mp4",
+          "deliveredFile": "Short 3 - Memory Verse.mp4",
+          "mastering": {
+            "mode": "linear",
+            "targetI": -16,
+            "tp": -1.5,
+            "limiterStart": null,
+            "accept": [
+              -17,
+              -15
+            ],
+            "preview": "small720",
+            "faststart": true
+          }
+        }
+      ]
     }
   ]
 }

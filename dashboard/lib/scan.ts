@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { toAbs, toRel } from './paths';
+import { isInside, toAbs, toRel } from './paths';
 import { parseEpisodeFolder, parseSeasonFolder } from './parse/names';
 import type { Ctx, NicheConfig } from './types';
 
@@ -123,4 +123,31 @@ export async function scanNiche(ctx: Ctx, niche: NicheConfig): Promise<ScannedNi
     }
   }
   return result;
+}
+
+/**
+ * A manifest entry's deliveredFolder, scanned like an episode folder. For delivered folders the
+ * `Season N/EpNN - Title` naming does not match (a special under `Specials/`). Null unless it is an
+ * existing directory inside the niche's content folder.
+ */
+export async function scanDeliveredFolder(
+  ctx: Ctx,
+  niche: NicheConfig,
+  e: { season: number | 'longform'; number: number; title: string; deliveredFolder: string },
+): Promise<ScannedEpisode | null> {
+  const folderAbs = toAbs(ctx, e.deliveredFolder);
+  try {
+    if (!(await fs.stat(folderAbs)).isDirectory()) return null;
+  } catch {
+    return null;
+  }
+  if (!isInside(toAbs(ctx, niche.contentFolder), folderAbs)) return null;
+  return {
+    season: e.season,
+    number: e.number,
+    title: e.title,
+    folderAbs,
+    folder: toRel(ctx, folderAbs),
+    ...(await scanEpisodeFolder(folderAbs)),
+  };
 }

@@ -15,6 +15,16 @@
     },
     "youtube": true
   },
+  "bible-stories/s1/02": {
+    "facebook": false,
+    "updatedAt": "2026-12-10T13:31:41.970Z",
+    "uploadedShorts": {
+      "short1": true,
+      "short2": true,
+      "short3": true
+    },
+    "youtube": true
+  },
   "fern/s1/01": {
     "facebook": true,
     "updatedAt": "2026-12-08T12:12:01.010Z",

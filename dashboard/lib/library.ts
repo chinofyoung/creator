@@ -7,7 +7,7 @@ import { parsePostCopy } from './parse/postCopy';
 import { toAbs } from './paths';
 import { probeDuration } from './probe';
 import { renderOverlay } from './render/queue';
-import { scanNiche, type ScannedEpisode } from './scan';
+import { scanDeliveredFolder, scanNiche, type ScannedEpisode } from './scan';
 import { isShortKind, isSlotKind, nichePlatforms, nicheSlotKinds, normalizeIso, planNiche, slotLabel } from './schedule';
 import { readStatus } from './statusStore';
 import type {
@@ -314,6 +314,14 @@ async function buildNiche(
   const folderById = new Map<string, ScannedEpisode>();
   for (const e of scan.episodes) folderById.set(episodeId(niche.slug, e.season, e.number), e);
   const entryById = new Map(man.entries.map((e) => [e.id, e]));
+  // A manifest entry whose deliveredFolder the season/episode naming does not match (a special under
+  // `Specials/`): read that folder directly, so its video, copy and thumbnail still show.
+  const scannedAbs = new Set(scan.episodes.map((e) => e.folderAbs));
+  for (const e of man.entries) {
+    if (folderById.has(e.id)) continue;
+    const s = await scanDeliveredFolder(ctx, niche, e);
+    if (s && !scannedAbs.has(s.folderAbs)) folderById.set(e.id, s);
+  }
 
   const seasons = new Set<number | 'longform'>(scan.seasons);
   for (const e of man.entries) seasons.add(e.season);

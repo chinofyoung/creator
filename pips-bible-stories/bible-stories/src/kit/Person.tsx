@@ -3,7 +3,8 @@ import { Piece } from "./Piece";
 import { hasPiece, pieceAt, UNIT } from "./pieces";
 import { Frame } from "./transform";
 
-// Full clothed figures for sp01 "The Very First Christmas" (Mary, Joseph, three shepherds), cut-paper puppets.
+// Full clothed figures for sp01 "The Very First Christmas" (Mary, Joseph, three shepherds) and Ep03 "Noah Builds a Boat"
+// (Noah's family of eight), cut-paper puppets.
 // Pieces are "cast/..." (D/pieces/figures.py + episodes/sp01.py LOOKS), Noah-sheet construction.
 // A NEW component: ShouldersUpPerson (Adam / Eve) is untouched.
 //
@@ -11,7 +12,30 @@ import { Frame } from "./transform";
 // An adult stands ~290 units (~435 px at scale 1); the boy uses the same rig at scale ~0.78.
 // Rig numbers mirror RIG in D/pieces/figures.py.
 
-export type CastWho = "mary" | "joseph" | "shepherd-elder" | "shepherd-young" | "shepherd-boy";
+export type CastWho =
+  | "mary"
+  | "joseph"
+  | "shepherd-elder"
+  | "shepherd-young"
+  | "shepherd-boy"
+  // Ep03 "Noah Builds a Boat": Noah's family, pieces "family/..." (D/pieces/episodes/ep03.py LOOKS)
+  | "noah"
+  | "noah-wife"
+  | "shem"
+  | "ham"
+  | "japheth"
+  | "shem-wife"
+  | "ham-wife"
+  | "japheth-wife";
+
+/** piece group per person: sp01's cast are "cast/...", Ep03's family are "family/..." (exported as their own group so
+ *  sp01's PNGs are never re-rendered). */
+const FAMILY: ReadonlySet<CastWho> = new Set<CastWho>(["noah", "noah-wife", "shem", "ham", "japheth", "shem-wife", "ham-wife", "japheth-wife"]);
+export const castGroup = (who: CastWho): string => (FAMILY.has(who) ? "family" : "cast");
+
+/** a prop held in the first "grip" hand, drawn between hand-grip-back and hand-grip (e.g. "family/hammer"; pivot = grip
+ *  point, drawn upright). tilt = its world angle in deg (0 = upright, + = clockwise), whatever the arm angles. */
+export type CastHeld = { name: string; tilt?: number };
 export type CastView = "front" | "3q";
 export type CastExpr = "calm" | "happy" | "awe" | "startled" | "tender" | "talk" | "peaceful" | "sleepy";
 export type CastHand = "open" | "rest" | "grip" | "point" | "wave";
@@ -38,6 +62,8 @@ export type PersonProps = {
   blink?: boolean;
   /** a crook held in a "grip" hand (the first arm with hand "grip"); it stays upright whatever the arm angles */
   crook?: "crook" | "crook-small";
+  /** Ep03: another held prop (a hammer) in the first "grip" hand; ignored when crook is given */
+  held?: CastHeld;
   opacity?: number;
 };
 
@@ -95,16 +121,19 @@ export const Person: React.FC<PersonProps> = ({
   flipX = false,
   blink = false,
   crook,
+  held,
   opacity,
 }) => {
   const E = CAST_EXPR[expr];
   const tilt = headTilt ?? E.tilt;
-  const pre = `cast/${who}-${view}`;
+  const grp = castGroup(who);
+  const pre = `${grp}/${who}-${view}`;
   const H = CAST_HEAD_PIVOT;
   const dy = pose === "kneel" ? CAST_KNEEL_DY : 0;
   const aL = armL ?? (pose === "kneel" ? LAP_L : REST_L);
   const aR = armR ?? (pose === "kneel" ? LAP_R : REST_R);
-  const gripSide: "L" | "R" | null = crook ? (aL.hand === "grip" ? "L" : aR.hand === "grip" ? "R" : null) : null;
+  const prop = crook ? null : held;
+  const gripSide: "L" | "R" | null = crook || prop ? (aL.hand === "grip" ? "L" : aR.hand === "grip" ? "R" : null) : null;
 
   const head = (part: string, extra: Partial<React.ComponentProps<typeof Piece>> = {}, ddy = 0) => {
     const n = `${pre}-${part}`;
@@ -117,10 +146,10 @@ export const Person: React.FC<PersonProps> = ({
     const [sx, sy] = CAST_SHOULDERS[view][side];
     const wrist = a.wrist ?? 0;
     const total = a.shoulder + a.elbow + wrist;
-    const back = `cast/${who}-hand-${a.hand}-back-${side}`;
+    const back = `${grp}/${who}-hand-${a.hand}-back-${side}`;
     return (
       <Frame key={`arm-${side}`} x={sx * UNIT} y={(sy + dy) * UNIT} rotate={a.shoulder}>
-        <Piece name={`cast/${who}-upper`} x={0} y={0} />
+        <Piece name={`${grp}/${who}-upper`} x={0} y={0} />
         <Frame x={0} y={CAST_LU * UNIT} rotate={a.elbow}>
           <Frame x={0} y={CAST_LF * UNIT} rotate={wrist}>
             {hasPiece(back) ? <Piece name={back} x={0} y={0} /> : null}
@@ -129,9 +158,14 @@ export const Person: React.FC<PersonProps> = ({
                 <Piece name={`cast/${crook}`} x={0} y={0} />
               </Frame>
             ) : null}
-            <Piece name={`cast/${who}-hand-${a.hand}-${side}`} x={0} y={0} />
+            {prop && gripSide === side ? (
+              <Frame x={0} y={CAST_GRIP_Y * UNIT} rotate={(prop.tilt ?? 0) - total}>
+                <Piece name={prop.name} x={0} y={0} />
+              </Frame>
+            ) : null}
+            <Piece name={`${grp}/${who}-hand-${a.hand}-${side}`} x={0} y={0} />
           </Frame>
-          <Piece name={`cast/${who}-forearm`} x={0} y={0} />
+          <Piece name={`${grp}/${who}-forearm`} x={0} y={0} />
         </Frame>
       </Frame>
     );
@@ -151,7 +185,7 @@ export const Person: React.FC<PersonProps> = ({
         <div style={{ position: "absolute", left: 0, top: 0, filter: "brightness(0.85)" }}>{arm("R", aR)}</div>
       ) : null}
       {pose === "stand" ? <Piece name={`${pre}-feet`} x={0} y={0} /> : null}
-      <Piece name={`cast/${who}-neck`} x={0} y={(-178 + dy) * UNIT} />
+      <Piece name={`${grp}/${who}-neck`} x={0} y={(-178 + dy) * UNIT} />
       <Piece name={`${pre}-body${pose === "kneel" ? "-kneel" : ""}`} x={0} y={0} />
       {arm("L", aL)}
       {view === "front" ? arm("R", aR) : null}

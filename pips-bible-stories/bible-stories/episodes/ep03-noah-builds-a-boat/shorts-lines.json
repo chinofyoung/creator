@@ -1,0 +1,98 @@
+{
+  "beats": {
+    "S2": "Short 2, Pip Asks: Why did Noah build a boat on dry land?",
+    "S3": "Short 3, Memory Verse: Genesis 6:22"
+  },
+  "lines": [
+    {
+      "id": "S2.1",
+      "beat": "S2",
+      "speaker": "pip",
+      "caption": "Hmm… why did Noah build a boat on dry land? There wasn’t any water!",
+      "tts": "Hmm… why did Noah build a boat on dry land? There wasn’t any water!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip's question, puzzled. Shown by the half-built ark on a dry field."
+    },
+    {
+      "id": "S2.2",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "That’s a great question, Pip! God told Noah that He would bring a flood of waters on the earth.",
+      "tts": "That’s a great question, Pip! God told Noah that He would bring a flood of waters on the earth.",
+      "quote": null,
+      "ref": "Gen 6:17",
+      "note": "Noah listening in warm light from above (God only as light). Stated simply."
+    },
+    {
+      "id": "S2.3",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "So God said, “Make a ship of gopher wood.” And God promised to keep Noah’s family safe inside.",
+      "tts": "So God said, “Make a ship of gopher wood.” And God promised to keep Noah’s family safe inside.",
+      "quote": "Make a ship of gopher wood.",
+      "ref": "Gen 6:14, 6:18",
+      "note": "'promised' = 6:18 'I will establish my covenant with you' (see TEXT-CHECK)."
+    },
+    {
+      "id": "S2.4",
+      "beat": "S2",
+      "speaker": "narrator",
+      "caption": "Noah could not see any water yet. But he trusted God, and he did all that God commanded him.",
+      "tts": "Noah could not see any water yet. But he trusted God, and he did all that God commanded him.",
+      "quote": "did all that God commanded him",
+      "ref": "Gen 6:22",
+      "note": "Part of the memory verse only (not the whole verse), so the planner does not treat it as the verse read."
+    },
+    {
+      "id": "S2.5",
+      "beat": "S2",
+      "speaker": "pip",
+      "caption": "Noah trusted God… even when it seemed strange!",
+      "tts": "Noah trusted God… even when it seemed strange!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip's happy realisation, then the channel card."
+    },
+    {
+      "id": "S3.1",
+      "beat": "S3",
+      "speaker": "narrator",
+      "caption": "Here is our memory verse. Thus Noah did. He did all that God commanded him. Genesis 6:22.",
+      "tts": "Here is our memory verse… Thus Noah did. He did all that God commanded him. Genesis, chapter six, verse twenty-two.",
+      "quote": "Thus Noah did. He did all that God commanded him.",
+      "ref": "Gen 6:22",
+      "note": "Identical to episode line 12.3: its VO is reused. Words light up on the card as they are spoken."
+    },
+    {
+      "id": "S3.2",
+      "beat": "S3",
+      "speaker": "pip",
+      "caption": "Now you try! Say it with me!",
+      "tts": "Now you try! Say it with me!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip invites the kids to say it together."
+    },
+    {
+      "id": "S3.3",
+      "beat": "S3",
+      "speaker": "narrator",
+      "caption": "Thus Noah did. He did all that God commanded him. Genesis 6:22.",
+      "tts": "Thus Noah did. He did all that God commanded him. Genesis, chapter six, verse twenty-two.",
+      "quote": "Thus Noah did. He did all that God commanded him.",
+      "ref": "Gen 6:22",
+      "note": "The verse again, slower (speed 0.7). Each word appears on the card as it is spoken."
+    },
+    {
+      "id": "S3.4",
+      "beat": "S3",
+      "speaker": "pip",
+      "caption": "You did it! Great job!",
+      "tts": "You did it! Great job!",
+      "quote": null,
+      "ref": null,
+      "note": null
+    }
+  ]
+}

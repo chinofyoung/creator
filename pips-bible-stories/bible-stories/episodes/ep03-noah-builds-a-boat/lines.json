@@ -1,0 +1,591 @@
+{
+  "beats": {
+    "0": "Cold open",
+    "T": "Title",
+    "1": "People chose wrong",
+    "2": "But Noah",
+    "3": "God speaks to Noah",
+    "4": "Make a ship",
+    "5": "How big?",
+    "6": "Two of every sort",
+    "7": "Thus Noah did",
+    "8": "A boat on dry land?",
+    "9": "Come into the ship",
+    "10": "Everyone is ready",
+    "11": "Big idea",
+    "12": "Recap",
+    "E": "End"
+  },
+  "lines": [
+    {
+      "id": "0.1",
+      "beat": "0",
+      "speaker": "pip",
+      "caption": "Psst! Hey! Have you ever seen a really, really big boat?",
+      "tts": "Psst! Hey! Have you ever seen a really, really big boat?",
+      "quote": null,
+      "ref": null,
+      "note": "Whispered to camera. Also the hook that opens Short 1."
+    },
+    {
+      "id": "0.2",
+      "beat": "0",
+      "speaker": "pip",
+      "caption": "Today, God asks a man named Noah to build one. A giant one!",
+      "tts": "Today, God asks a man named Noah to build one. A giant one!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip flutters in; a paper plank pops up beside him."
+    },
+    {
+      "id": "1.1",
+      "beat": "1",
+      "speaker": "narrator",
+      "caption": "After Adam and Eve left the garden, many years passed, and lots of families lived on the earth.",
+      "tts": "After Adam and Eve left the garden, many years passed, and lots of families lived on the earth.",
+      "quote": null,
+      "ref": "Gen 4-5",
+      "note": "Bridge line (arc plan: Cain and Abel skipped; Gen 5 at most one line). Little paper houses and fields appear across the land."
+    },
+    {
+      "id": "1.2",
+      "beat": "1",
+      "speaker": "narrator",
+      "caption": "Then Yahweh saw that the wickedness of man was great on the earth.",
+      "tts": "Then Yahweh saw that the wickedness of man was great on the earth.",
+      "quote": "Yahweh saw that the wickedness of man was great on the earth",
+      "ref": "Gen 6:5",
+      "note": "WEB verbatim. Said gently. The houses stay; no people doing wrong are shown."
+    },
+    {
+      "id": "1.3",
+      "beat": "1",
+      "speaker": "narrator",
+      "caption": "That means people kept choosing wrong ways, and they were hurting one another.",
+      "tts": "That means people kept choosing wrong ways, and they were hurting one another.",
+      "quote": null,
+      "ref": "Gen 6:5, 6:11-12",
+      "note": "Soft retelling of 'only evil' and 'filled with violence'. No depiction of anyone hurting anyone: the warm light over the land dims softly."
+    },
+    {
+      "id": "1.4",
+      "beat": "1",
+      "speaker": "narrator",
+      "caption": "God was sorry that He had made people. It made His heart sad.",
+      "tts": "God was sorry that He had made people. It made His heart sad.",
+      "quote": null,
+      "ref": "Gen 6:6",
+      "note": "Retelling of 'it grieved him in his heart'. The light from above dims a little more (God only as light). Quiet, not ominous."
+    },
+    {
+      "id": "1.5",
+      "beat": "1",
+      "speaker": "pip",
+      "caption": "Oh… God was sad.",
+      "tts": "Oh… God was sad.",
+      "quote": null,
+      "ref": null,
+      "note": "Softly. Pip looks up, beside (never inside) the dim light."
+    },
+    {
+      "id": "2.1",
+      "beat": "2",
+      "speaker": "narrator",
+      "caption": "But Noah found favor in Yahweh’s eyes.",
+      "tts": "But Noah found favor in Yahweh’s eyes.",
+      "quote": "But Noah found favor in Yahweh’s eyes.",
+      "ref": "Gen 6:8",
+      "note": "WEB verbatim. A small warm glow returns over one little house: Noah's."
+    },
+    {
+      "id": "2.2",
+      "beat": "2",
+      "speaker": "narrator",
+      "caption": "Noah did what was right. Noah walked with God.",
+      "tts": "Noah did what was right. Noah walked with God.",
+      "quote": "Noah walked with God.",
+      "ref": "Gen 6:9",
+      "note": "'a righteous man, blameless' retold as 'did what was right'. Noah (full figure) walks in warm light."
+    },
+    {
+      "id": "2.3",
+      "beat": "2",
+      "speaker": "pip",
+      "caption": "Walked with God? What does that mean?",
+      "tts": "Walked with God? What does that mean?",
+      "quote": null,
+      "ref": null,
+      "note": "Pip curious, head tilted."
+    },
+    {
+      "id": "2.4",
+      "beat": "2",
+      "speaker": "narrator",
+      "caption": "It means Noah stayed close to God, Pip, and listened to Him.",
+      "tts": "It means Noah stayed close to God, Pip, and listened to Him.",
+      "quote": null,
+      "ref": "Gen 6:9",
+      "note": "Interpretive gloss (see TEXT-CHECK)."
+    },
+    {
+      "id": "2.5",
+      "beat": "2",
+      "speaker": "narrator",
+      "caption": "Noah had a wife, and he became the father of three sons: Shem, Ham, and Japheth.",
+      "tts": "Noah had a wife, and he became the father of three sons: Shem, Ham, and Japheth.",
+      "quote": "the father of three sons: Shem, Ham, and Japheth.",
+      "ref": "Gen 6:10, 6:18",
+      "note": "Family line-up: Noah, his wife, Shem, Ham, Japheth (the sons' wives appear in beat 6/10). The wife is named in 6:18."
+    },
+    {
+      "id": "2.6",
+      "beat": "2",
+      "speaker": "pip",
+      "caption": "Shem, Ham, and Japheth! Hi, everybody!",
+      "tts": "Shem, Ham, and Japheth! Hi, everybody!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip waves at the family."
+    },
+    {
+      "id": "3.1",
+      "beat": "3",
+      "speaker": "narrator",
+      "caption": "One day, God spoke to Noah.",
+      "tts": "One day, God spoke to Noah.",
+      "quote": null,
+      "ref": "Gen 6:13",
+      "note": "God only as light: warm rays from above around Noah. No figure, no voice-source shape."
+    },
+    {
+      "id": "3.2",
+      "beat": "3",
+      "speaker": "narrator",
+      "caption": "God told Noah that He would bring a flood of waters on the earth.",
+      "tts": "God told Noah that He would bring a flood of waters on the earth.",
+      "quote": null,
+      "ref": "Gen 6:13, 6:17",
+      "note": "Stated simply, not dwelt on. Visual stays on Noah listening in the light; no water, no rain shown."
+    },
+    {
+      "id": "3.3",
+      "beat": "3",
+      "speaker": "narrator",
+      "caption": "But God had a plan to keep Noah and his family safe.",
+      "tts": "But God had a plan to keep Noah and his family safe.",
+      "quote": null,
+      "ref": "Gen 6:18",
+      "note": "Retelling of 'I will establish my covenant with you' (told fully in 6.1)."
+    },
+    {
+      "id": "4.1",
+      "beat": "4",
+      "speaker": "narrator",
+      "caption": "God said, “Make a ship of gopher wood.”",
+      "tts": "God said, “Make a ship of gopher wood.”",
+      "quote": "Make a ship of gopher wood.",
+      "ref": "Gen 6:14",
+      "note": "WEB verbatim. Paper planks and a little saw appear."
+    },
+    {
+      "id": "4.2",
+      "beat": "4",
+      "speaker": "pip",
+      "caption": "A ship? You mean a really big boat?",
+      "tts": "A ship? You mean a really big boat?",
+      "quote": null,
+      "ref": null,
+      "note": "Pip amazed."
+    },
+    {
+      "id": "4.3",
+      "beat": "4",
+      "speaker": "narrator",
+      "caption": "Yes, Pip! Today we call Noah’s big ship the ark.",
+      "tts": "Yes, Pip! Today we call Noah’s big ship the ark.",
+      "quote": null,
+      "ref": null,
+      "note": "Introduces the word 'ark' (the WEB says 'ship'; see TEXT-CHECK). Sets up the Ep04 tease."
+    },
+    {
+      "id": "4.4",
+      "beat": "4",
+      "speaker": "narrator",
+      "caption": "God also said, “You shall make rooms in the ship, and shall seal it inside and outside with pitch.”",
+      "tts": "God also said, “You shall make rooms in the ship, and shall seal it inside and outside with pitch.”",
+      "quote": "You shall make rooms in the ship, and shall seal it inside and outside with pitch.",
+      "ref": "Gen 6:14",
+      "note": "WEB verbatim, God's words continuing."
+    },
+    {
+      "id": "4.5",
+      "beat": "4",
+      "speaker": "narrator",
+      "caption": "Pitch is thick and sticky. It keeps the water out.",
+      "tts": "Pitch is thick and sticky. It keeps the water out.",
+      "quote": null,
+      "ref": null,
+      "note": "Narrator explains the word. A paper brush paints a dark glossy coat on a plank."
+    },
+    {
+      "id": "5.1",
+      "beat": "5",
+      "speaker": "narrator",
+      "caption": "God told Noah how big to make it. “The length of the ship shall be three hundred cubits.”",
+      "tts": "God told Noah how big to make it. “The length of the ship shall be three hundred cubits.”",
+      "quote": "The length of the ship shall be three hundred cubits",
+      "ref": "Gen 6:15",
+      "note": "WEB verbatim (caption closes the quote; the WEB sentence goes on)."
+    },
+    {
+      "id": "5.2",
+      "beat": "5",
+      "speaker": "pip",
+      "caption": "Cubits? What’s a cubit?",
+      "tts": "Cubits? What’s a cubit?",
+      "quote": null,
+      "ref": null,
+      "note": "Pip puzzled."
+    },
+    {
+      "id": "5.3",
+      "beat": "5",
+      "speaker": "narrator",
+      "caption": "A cubit is how long a grown-up’s arm is, from the elbow to the tip of the middle finger.",
+      "tts": "A cubit is how long a grown-up’s arm is, from the elbow to the tip of the middle finger.",
+      "quote": null,
+      "ref": "Gen 6:15 (WEB footnote)",
+      "note": "From the WEB footnote on 6:15. A paper forearm ruler appears (no on-screen numbers)."
+    },
+    {
+      "id": "5.4",
+      "beat": "5",
+      "speaker": "pip",
+      "caption": "My wing is only this long!",
+      "tts": "My wing is only this long!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip holds his wing against the paper ruler: tiny. Gentle humour about Pip, not about Scripture."
+    },
+    {
+      "id": "5.5",
+      "beat": "5",
+      "speaker": "narrator",
+      "caption": "Three hundred cubits is about as long as one and a half football fields!",
+      "tts": "Three hundred cubits is about as long as one and a half football fields!",
+      "quote": null,
+      "ref": "Gen 6:15",
+      "note": "300 cubits x 18 in = 450 ft = 1.5 x 100-yard fields. A paper field outline unrolls beside the ark's outline."
+    },
+    {
+      "id": "5.6",
+      "beat": "5",
+      "speaker": "pip",
+      "caption": "Whoa! That’s enormous!",
+      "tts": "Whoa! That’s enormous!",
+      "quote": null,
+      "ref": null,
+      "note": null
+    },
+    {
+      "id": "5.7",
+      "beat": "5",
+      "speaker": "narrator",
+      "caption": "It would have a roof, a door in its side, and lower, second, and third levels inside.",
+      "tts": "It would have a roof, a door in its side, and lower, second, and third levels inside.",
+      "quote": "lower, second, and third levels",
+      "ref": "Gen 6:16",
+      "note": "Ark plan as a paper cut-away: roof, side door, three decks."
+    },
+    {
+      "id": "6.1",
+      "beat": "6",
+      "speaker": "narrator",
+      "caption": "God said Noah would go into the ship: “you, your sons, your wife, and your sons’ wives with you.”",
+      "tts": "God said Noah would go into the ship: “you, your sons, your wife, and your sons’ wives with you.”",
+      "quote": "you, your sons, your wife, and your sons’ wives with you.",
+      "ref": "Gen 6:18",
+      "note": "WEB verbatim. All eight family members together for the first time."
+    },
+    {
+      "id": "6.2",
+      "beat": "6",
+      "speaker": "narrator",
+      "caption": "God told Noah to bring animals too: “two of every sort into the ship, to keep them alive with you.”",
+      "tts": "God told Noah to bring animals too: “two of every sort into the ship, to keep them alive with you.”",
+      "quote": "two of every sort into the ship, to keep them alive with you",
+      "ref": "Gen 6:19",
+      "note": "WEB verbatim from 'two'. Paper animal pairs (Ep01 animals) appear two by two."
+    },
+    {
+      "id": "6.3",
+      "beat": "6",
+      "speaker": "narrator",
+      "caption": "Birds, and livestock, and every creeping thing, two of every sort, male and female.",
+      "tts": "Birds, and livestock, and every creeping thing, two of every sort, male and female.",
+      "quote": null,
+      "ref": "Gen 6:19-20",
+      "note": "Retelling of 6:19-20 lists."
+    },
+    {
+      "id": "6.4",
+      "beat": "6",
+      "speaker": "pip",
+      "caption": "Birds too? Birds like me!",
+      "tts": "Birds too? Birds like me!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip delighted; a pair of little birds flutters by."
+    },
+    {
+      "id": "6.5",
+      "beat": "6",
+      "speaker": "narrator",
+      "caption": "Noah had to gather food, too, for his family and for all the animals.",
+      "tts": "Noah had to gather food, too, for his family and for all the animals.",
+      "quote": null,
+      "ref": "Gen 6:21",
+      "note": "Baskets of grain and fruit stacked by the ark."
+    },
+    {
+      "id": "7.1",
+      "beat": "7",
+      "speaker": "narrator",
+      "caption": "So what did Noah do?",
+      "tts": "So what did Noah do?",
+      "quote": null,
+      "ref": null,
+      "note": "Short pause after."
+    },
+    {
+      "id": "7.2",
+      "beat": "7",
+      "speaker": "narrator",
+      "caption": "Thus Noah did. He did all that God commanded him.",
+      "tts": "Thus Noah did. He did all that God commanded him.",
+      "quote": "Thus Noah did. He did all that God commanded him.",
+      "ref": "Gen 6:22",
+      "note": "The memory verse, in the story. Warm, steady."
+    },
+    {
+      "id": "7.3",
+      "beat": "7",
+      "speaker": "narrator",
+      "caption": "Noah worked, and worked, and the ship grew bigger, and bigger.",
+      "tts": "Noah worked, and worked, and the ship grew bigger, and bigger.",
+      "quote": null,
+      "ref": "Gen 6:22",
+      "note": "Building montage: planks stack, the hull rises, roof goes on. Noah hammering. Gentle paper-pop rhythm, not loud."
+    },
+    {
+      "id": "7.4",
+      "beat": "7",
+      "speaker": "pip",
+      "caption": "Tap, tap, tap! Go, Noah, go!",
+      "tts": "Tap, tap, tap! Go, Noah, go!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip cheers along with the hammering (bounces on a plank). No one else is shown reacting: the text says nothing about neighbours."
+    },
+    {
+      "id": "8.1",
+      "beat": "8",
+      "speaker": "pip",
+      "caption": "Wait… why did Noah build a boat on dry land? There’s no water here!",
+      "tts": "Wait… why did Noah build a boat on dry land? There’s no water here!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip looks around the dry field. Pip's question (Short 2)."
+    },
+    {
+      "id": "8.2",
+      "beat": "8",
+      "speaker": "narrator",
+      "caption": "Good question, Pip! There was no flood yet. But God had told Noah it was coming.",
+      "tts": "Good question, Pip! There was no flood yet. But God had told Noah it was coming.",
+      "quote": null,
+      "ref": "Gen 6:17",
+      "note": "Plain answer from the text."
+    },
+    {
+      "id": "8.3",
+      "beat": "8",
+      "speaker": "narrator",
+      "caption": "Noah could not see the water. But he trusted God, and he obeyed.",
+      "tts": "Noah could not see the water. But he trusted God, and he obeyed.",
+      "quote": null,
+      "ref": "Gen 6:22",
+      "note": "Application of 6:22 (see TEXT-CHECK)."
+    },
+    {
+      "id": "8.4",
+      "beat": "8",
+      "speaker": "pip",
+      "caption": "He trusted God before he could even see it!",
+      "tts": "He trusted God before he could even see it!",
+      "quote": null,
+      "ref": null,
+      "note": null
+    },
+    {
+      "id": "9.1",
+      "beat": "9",
+      "speaker": "narrator",
+      "caption": "Then Yahweh said to Noah, “Come with all of your household into the ship.”",
+      "tts": "Then Yahweh said to Noah, “Come with all of your household into the ship.”",
+      "quote": "Yahweh said to Noah, “Come with all of your household into the ship",
+      "ref": "Gen 7:1",
+      "note": "WEB verbatim (caption closes the quote; the WEB sentence goes on). Warm light from above over the finished ark."
+    },
+    {
+      "id": "9.2",
+      "beat": "9",
+      "speaker": "narrator",
+      "caption": "God told Noah to take seven pairs of some kinds of animals, and seven pairs of the birds.",
+      "tts": "God told Noah to take seven pairs of some kinds of animals, and seven pairs of the birds.",
+      "quote": null,
+      "ref": "Gen 7:2-3",
+      "note": "Retelling: 'seven pairs of every clean animal' and birds 'seven and seven, male and female'."
+    },
+    {
+      "id": "9.3",
+      "beat": "9",
+      "speaker": "narrator",
+      "caption": "Of the other animals, he would take one pair each: a male and a female.",
+      "tts": "Of the other animals, he would take one pair each: a male and a female.",
+      "quote": null,
+      "ref": "Gen 7:2",
+      "note": "Retelling: 'Of the animals that are not clean, take two, the male and his female.'"
+    },
+    {
+      "id": "9.4",
+      "beat": "9",
+      "speaker": "pip",
+      "caption": "Seven pairs of birds? That’s fourteen of each kind!",
+      "tts": "Seven pairs of birds? That’s fourteen of each kind!",
+      "quote": null,
+      "ref": null,
+      "note": "Pip counts on his wing feathers. 7 x 2 = 14."
+    },
+    {
+      "id": "9.5",
+      "beat": "9",
+      "speaker": "narrator",
+      "caption": "And God said that in seven days, the rain would begin.",
+      "tts": "And God said that in seven days, the rain would begin.",
+      "quote": null,
+      "ref": "Gen 7:4",
+      "note": "Stated simply. The sky stays clear (no rain until Ep04)."
+    },
+    {
+      "id": "10.1",
+      "beat": "10",
+      "speaker": "narrator",
+      "caption": "Noah did everything that Yahweh commanded him.",
+      "tts": "Noah did everything that Yahweh commanded him.",
+      "quote": "Noah did everything that Yahweh commanded him.",
+      "ref": "Gen 7:5",
+      "note": "WEB verbatim."
+    },
+    {
+      "id": "10.2",
+      "beat": "10",
+      "speaker": "narrator",
+      "caption": "The ark was ready, and Noah’s family was ready.",
+      "tts": "The ark was ready, and Noah’s family was ready.",
+      "quote": null,
+      "ref": "Gen 7:5",
+      "note": "All eight in front of the finished ark, animal pairs gathered nearby, clear sky. No boarding yet (that is Ep04)."
+    },
+    {
+      "id": "10.3",
+      "beat": "10",
+      "speaker": "pip",
+      "caption": "Everybody’s ready!",
+      "tts": "Everybody’s ready!",
+      "quote": null,
+      "ref": null,
+      "note": null
+    },
+    {
+      "id": "11.1",
+      "beat": "11",
+      "speaker": "narrator",
+      "caption": "Noah trusted God and obeyed, even when it seemed strange.",
+      "tts": "Noah trusted God and obeyed, even when it seemed strange.",
+      "quote": null,
+      "ref": "Gen 6:22, 7:5",
+      "note": "Big idea (arc plan)."
+    },
+    {
+      "id": "11.2",
+      "beat": "11",
+      "speaker": "narrator",
+      "caption": "You can trust God too, even when you don’t understand everything.",
+      "tts": "You can trust God too, even when you don’t understand everything.",
+      "quote": null,
+      "ref": null,
+      "note": "Application to the viewer."
+    },
+    {
+      "id": "11.3",
+      "beat": "11",
+      "speaker": "pip",
+      "caption": "…Even when it seems strange?",
+      "tts": "…Even when it seems strange?",
+      "quote": null,
+      "ref": null,
+      "note": "Softly. Pip close."
+    },
+    {
+      "id": "11.4",
+      "beat": "11",
+      "speaker": "narrator",
+      "caption": "Even then, Pip.",
+      "tts": "Even then, Pip.",
+      "quote": null,
+      "ref": null,
+      "note": "A little heart."
+    },
+    {
+      "id": "12.1",
+      "beat": "12",
+      "speaker": "pip",
+      "caption": "Can you remember what God asked Noah to build?",
+      "tts": "Can you remember what God asked Noah to build?… …",
+      "quote": null,
+      "ref": null,
+      "note": "Leave a pause for kids to answer."
+    },
+    {
+      "id": "12.2",
+      "beat": "12",
+      "speaker": "narrator",
+      "caption": "A really big boat, the ark! And Noah did everything God told him to do.",
+      "tts": "A really big boat, the ark! … And Noah did everything God told him to do.",
+      "quote": null,
+      "ref": "Gen 6:14, 6:22, 7:5",
+      "note": "Recap."
+    },
+    {
+      "id": "12.3",
+      "beat": "12",
+      "speaker": "narrator",
+      "caption": "Here is our memory verse. Thus Noah did. He did all that God commanded him. Genesis 6:22.",
+      "tts": "Here is our memory verse… Thus Noah did. He did all that God commanded him. Genesis, chapter six, verse twenty-two.",
+      "quote": "Thus Noah did. He did all that God commanded him.",
+      "ref": "Gen 6:22",
+      "note": "Memory-verse card 'Genesis 6:22'. No outer quote marks."
+    },
+    {
+      "id": "E.1",
+      "beat": "E",
+      "speaker": "pip",
+      "caption": "Next time: safe inside the ark!",
+      "tts": "Next time: safe inside the ark!",
+      "quote": null,
+      "ref": null,
+      "note": "End card; Pip waving. Ep04 tease (arc plan order)."
+    }
+  ]
+}

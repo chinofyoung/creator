@@ -594,6 +594,374 @@
    "dy": 8.0
   }
  },
+ "ark/blocks": {
+  "file": "pieces/ark/blocks.png",
+  "w": 1738,
+  "h": 165,
+  "scale": 2,
+  "pivot": [
+   869,
+   125
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/blocks.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/cabin": {
+  "file": "pieces/ark/cabin.png",
+  "w": 1682,
+  "h": 997,
+  "scale": 2,
+  "pivot": [
+   841,
+   957
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/cabin.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/cutaway": {
+  "file": "pieces/ark/cutaway.png",
+  "w": 2642,
+  "h": 1121,
+  "scale": 2,
+  "pivot": [
+   1321,
+   1081
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/cutaway.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/door-closed": {
+  "file": "pieces/ark/door-closed.png",
+  "w": 551,
+  "h": 528,
+  "scale": 2,
+  "pivot": [
+   515,
+   496
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/door-closed.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/door-open": {
+  "file": "pieces/ark/door-open.png",
+  "w": 555,
+  "h": 529,
+  "scale": 2,
+  "pivot": [
+   519,
+   497
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/door-open.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/ladder": {
+  "file": "pieces/ark/ladder.png",
+  "w": 226,
+  "h": 825,
+  "scale": 2,
+  "pivot": [
+   113,
+   793
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/ladder.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/pitch-brush": {
+  "file": "pieces/ark/pitch-brush.png",
+  "w": 138,
+  "h": 396,
+  "scale": 2,
+  "pivot": [
+   69,
+   153
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -40.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/pitch-brush.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/pitch-coat": {
+  "file": "pieces/ark/pitch-coat.png",
+  "w": 2414,
+  "h": 900,
+  "scale": 2,
+  "pivot": [
+   1207,
+   884
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0
+ },
+ "ark/pitch-pot": {
+  "file": "pieces/ark/pitch-pot.png",
+  "w": 346,
+  "h": 469,
+  "scale": 2,
+  "pivot": [
+   173,
+   433
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/pitch-pot.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/plank": {
+  "file": "pieces/ark/plank.png",
+  "w": 654,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   327,
+   87
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/plank.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/plank-stack": {
+  "file": "pieces/ark/plank-stack.png",
+  "w": 662,
+  "h": 433,
+  "scale": 2,
+  "pivot": [
+   333,
+   401
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/plank-stack.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/planks-high": {
+  "file": "pieces/ark/planks-high.png",
+  "w": 2658,
+  "h": 1067,
+  "scale": 2,
+  "pivot": [
+   1329,
+   1019
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/planks-high.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/planks-low": {
+  "file": "pieces/ark/planks-low.png",
+  "w": 2658,
+  "h": 593,
+  "scale": 2,
+  "pivot": [
+   1329,
+   545
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/planks-low.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/ramp": {
+  "file": "pieces/ark/ramp.png",
+  "w": 1086,
+  "h": 262,
+  "scale": 2,
+  "pivot": [
+   1041,
+   161
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/ramp.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/ribs": {
+  "file": "pieces/ark/ribs.png",
+  "w": 2622,
+  "h": 1051,
+  "scale": 2,
+  "pivot": [
+   1311,
+   1003
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/ribs.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/roof": {
+  "file": "pieces/ark/roof.png",
+  "w": 2162,
+  "h": 1177,
+  "scale": 2,
+  "pivot": [
+   1071,
+   1137
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/roof.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/saw": {
+  "file": "pieces/ark/saw.png",
+  "w": 666,
+  "h": 190,
+  "scale": 2,
+  "pivot": [
+   333,
+   101
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ark/saw.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ark/shadow": {
+  "file": "pieces/ark/shadow.png",
+  "w": 2762,
+  "h": 242,
+  "scale": 2,
+  "pivot": [
+   1381,
+   109
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0
+ },
  "bethlehem/crowd-a": {
   "file": "pieces/bethlehem/crowd-a.png",
   "w": 455,
@@ -6969,6 +7337,9515 @@
    "dy": 12.0
   }
  },
+ "dryland/cypress-a": {
+  "file": "pieces/dryland/cypress-a.png",
+  "w": 372,
+  "h": 937,
+  "scale": 2,
+  "pivot": [
+   186,
+   889
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/dryland/cypress-a.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "dryland/cypress-b": {
+  "file": "pieces/dryland/cypress-b.png",
+  "w": 336,
+  "h": 737,
+  "scale": 2,
+  "pivot": [
+   168,
+   689
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/dryland/cypress-b.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "dryland/field": {
+  "file": "pieces/dryland/field.png",
+  "w": 3480,
+  "h": 702,
+  "scale": 2,
+  "pivot": [
+   1740,
+   312
+  ],
+  "ppu": 3.0,
+  "at": [
+   480.0,
+   450.0
+  ],
+  "stageScale": 1.333333
+ },
+ "dryland/field-near": {
+  "file": "pieces/dryland/field-near.png",
+  "w": 3480,
+  "h": 427,
+  "scale": 2,
+  "pivot": [
+   1740,
+   217
+  ],
+  "ppu": 3.0,
+  "at": [
+   480.0,
+   510.0
+  ],
+  "stageScale": 1.333333
+ },
+ "dryland/hills-far": {
+  "file": "pieces/dryland/hills-far.png",
+  "w": 3480,
+  "h": 1022,
+  "scale": 2,
+  "pivot": [
+   1740,
+   332
+  ],
+  "ppu": 3.0,
+  "at": [
+   480.0,
+   350.0
+  ],
+  "stageScale": 1.333333
+ },
+ "dryland/house-noah": {
+  "file": "pieces/dryland/house-noah.png",
+  "w": 826,
+  "h": 557,
+  "scale": 2,
+  "pivot": [
+   413,
+   509
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/dryland/house-noah.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "dryland/houses-far": {
+  "file": "pieces/dryland/houses-far.png",
+  "w": 3420,
+  "h": 754,
+  "scale": 2,
+  "pivot": [
+   1710,
+   154
+  ],
+  "ppu": 3.0,
+  "at": [
+   480.0,
+   370.0
+  ],
+  "stageScale": 1.333333
+ },
+ "dryland/log-pile": {
+  "file": "pieces/dryland/log-pile.png",
+  "w": 790,
+  "h": 249,
+  "scale": 2,
+  "pivot": [
+   381,
+   209
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/dryland/log-pile.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "dryland/sky-golden": {
+  "file": "pieces/dryland/sky-golden.png",
+  "w": 2124,
+  "h": 1200,
+  "scale": 2,
+  "pivot": [
+   1062,
+   600
+  ],
+  "ppu": 3.0,
+  "at": [
+   320.0,
+   180.0
+  ],
+  "stageScale": 2.0
+ },
+ "dryland/stump": {
+  "file": "pieces/dryland/stump.png",
+  "w": 322,
+  "h": 256,
+  "scale": 2,
+  "pivot": [
+   161,
+   207
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/dryland/stump.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "dryland/tent": {
+  "file": "pieces/dryland/tent.png",
+  "w": 1098,
+  "h": 477,
+  "scale": 2,
+  "pivot": [
+   549,
+   429
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/dryland/tent.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "family/ham-3q-back": {
+  "file": "pieces/family/ham-3q-back.png",
+  "w": 444,
+  "h": 502,
+  "scale": 2,
+  "pivot": [
+   222,
+   251
+  ],
+  "ppu": 3.0,
+  "at": [
+   -7.1,
+   -220.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-beard": {
+  "file": "pieces/family/ham-3q-beard.png",
+  "w": 318,
+  "h": 242,
+  "scale": 2,
+  "pivot": [
+   159,
+   121
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.75,
+   -197.7
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-beard.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-blush": {
+  "file": "pieces/family/ham-3q-blush.png",
+  "w": 270,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   135,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   4.8,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-body": {
+  "file": "pieces/family/ham-3q-body.png",
+  "w": 438,
+  "h": 600,
+  "scale": 2,
+  "pivot": [
+   201,
+   558
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-body-kneel": {
+  "file": "pieces/family/ham-3q-body-kneel.png",
+  "w": 624,
+  "h": 540,
+  "scale": 2,
+  "pivot": [
+   252,
+   354
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-brow-L": {
+  "file": "pieces/family/ham-3q-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -6.6,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-brow-R": {
+  "file": "pieces/family/ham-3q-brow-R.png",
+  "w": 124,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   62,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   23.348,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-covering": {
+  "file": "pieces/family/ham-3q-covering.png",
+  "w": 370,
+  "h": 274,
+  "scale": 2,
+  "pivot": [
+   185,
+   137
+  ],
+  "ppu": 3.0,
+  "at": [
+   -3.212,
+   -254.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-eyes-bead": {
+  "file": "pieces/family/ham-3q-eyes-bead.png",
+  "w": 196,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   98,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.825,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-eyes-closed": {
+  "file": "pieces/family/ham-3q-eyes-closed.png",
+  "w": 202,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   101,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -221.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-eyes-half": {
+  "file": "pieces/family/ham-3q-eyes-half.png",
+  "w": 206,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   103,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.8,
+   -221.753
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-eyes-happy": {
+  "file": "pieces/family/ham-3q-eyes-happy.png",
+  "w": 202,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   101,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-eyes-wide": {
+  "file": "pieces/family/ham-3q-eyes-wide.png",
+  "w": 200,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   100,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.735,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-feet": {
+  "file": "pieces/family/ham-3q-feet.png",
+  "w": 288,
+  "h": 236,
+  "scale": 2,
+  "pivot": [
+   126,
+   192
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-head": {
+  "file": "pieces/family/ham-3q-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   1.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-mouth-o": {
+  "file": "pieces/family/ham-3q-mouth-o.png",
+  "w": 110,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   55,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -197.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-mouth-smile": {
+  "file": "pieces/family/ham-3q-mouth-smile.png",
+  "w": 132,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   66,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -195.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-mouth-soft": {
+  "file": "pieces/family/ham-3q-mouth-soft.png",
+  "w": 118,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   59,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -199.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-mouth-talk": {
+  "file": "pieces/family/ham-3q-mouth-talk.png",
+  "w": 124,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   62,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -197.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-3q-nose": {
+  "file": "pieces/family/ham-3q-nose.png",
+  "w": 116,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   58,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   16.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-3q-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-forearm": {
+  "file": "pieces/family/ham-forearm.png",
+  "w": 198,
+  "h": 241,
+  "scale": 2,
+  "pivot": [
+   99,
+   80
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-forearm.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-back": {
+  "file": "pieces/family/ham-front-back.png",
+  "w": 444,
+  "h": 502,
+  "scale": 2,
+  "pivot": [
+   222,
+   251
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -220.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-beard": {
+  "file": "pieces/family/ham-front-beard.png",
+  "w": 318,
+  "h": 242,
+  "scale": 2,
+  "pivot": [
+   159,
+   121
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.7
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-beard.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-blush": {
+  "file": "pieces/family/ham-front-blush.png",
+  "w": 280,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   140,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-body": {
+  "file": "pieces/family/ham-front-body.png",
+  "w": 486,
+  "h": 600,
+  "scale": 2,
+  "pivot": [
+   243,
+   558
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-body-kneel": {
+  "file": "pieces/family/ham-front-body-kneel.png",
+  "w": 564,
+  "h": 540,
+  "scale": 2,
+  "pivot": [
+   282,
+   354
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-brow-L": {
+  "file": "pieces/family/ham-front-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -14.8,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-brow-R": {
+  "file": "pieces/family/ham-front-brow-R.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.2,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-covering": {
+  "file": "pieces/family/ham-front-covering.png",
+  "w": 370,
+  "h": 274,
+  "scale": 2,
+  "pivot": [
+   185,
+   137
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -254.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-eyes-bead": {
+  "file": "pieces/family/ham-front-eyes-bead.png",
+  "w": 200,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   100,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-eyes-closed": {
+  "file": "pieces/family/ham-front-eyes-closed.png",
+  "w": 206,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   103,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-eyes-half": {
+  "file": "pieces/family/ham-front-eyes-half.png",
+  "w": 210,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   105,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.759
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-eyes-happy": {
+  "file": "pieces/family/ham-front-eyes-happy.png",
+  "w": 206,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   103,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-eyes-wide": {
+  "file": "pieces/family/ham-front-eyes-wide.png",
+  "w": 204,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   102,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-feet": {
+  "file": "pieces/family/ham-front-feet.png",
+  "w": 330,
+  "h": 240,
+  "scale": 2,
+  "pivot": [
+   165,
+   186
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-head": {
+  "file": "pieces/family/ham-front-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-mouth-o": {
+  "file": "pieces/family/ham-front-mouth-o.png",
+  "w": 114,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   57,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-mouth-smile": {
+  "file": "pieces/family/ham-front-mouth-smile.png",
+  "w": 140,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   70,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -195.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-mouth-soft": {
+  "file": "pieces/family/ham-front-mouth-soft.png",
+  "w": 124,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   62,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -199.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-mouth-talk": {
+  "file": "pieces/family/ham-front-mouth-talk.png",
+  "w": 130,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   65,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-front-nose": {
+  "file": "pieces/family/ham-front-nose.png",
+  "w": 112,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   56,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-front-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-hand-grip-L": {
+  "file": "pieces/family/ham-hand-grip-L.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   86,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-hand-grip-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-hand-grip-R": {
+  "file": "pieces/family/ham-hand-grip-R.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   74,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-hand-grip-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-hand-grip-back-L": {
+  "file": "pieces/family/ham-hand-grip-back-L.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-hand-grip-back-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-hand-grip-back-R": {
+  "file": "pieces/family/ham-hand-grip-back-R.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-hand-grip-back-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-hand-open-L": {
+  "file": "pieces/family/ham-hand-open-L.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   104,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-hand-open-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-hand-open-R": {
+  "file": "pieces/family/ham-hand-open-R.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-hand-open-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-hand-point-L": {
+  "file": "pieces/family/ham-hand-point-L.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-hand-point-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-hand-point-R": {
+  "file": "pieces/family/ham-hand-point-R.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   75,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-hand-point-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-hand-rest-L": {
+  "file": "pieces/family/ham-hand-rest-L.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   87,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-hand-rest-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-hand-rest-R": {
+  "file": "pieces/family/ham-hand-rest-R.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-hand-rest-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-hand-wave-L": {
+  "file": "pieces/family/ham-hand-wave-L.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   98,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-hand-wave-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-hand-wave-R": {
+  "file": "pieces/family/ham-hand-wave-R.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-hand-wave-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-neck": {
+  "file": "pieces/family/ham-neck.png",
+  "w": 156,
+  "h": 180,
+  "scale": 2,
+  "pivot": [
+   78,
+   90
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   -178
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-neck.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-upper": {
+  "file": "pieces/family/ham-upper.png",
+  "w": 166,
+  "h": 271,
+  "scale": 2,
+  "pivot": [
+   83,
+   83
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-upper.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-back": {
+  "file": "pieces/family/ham-wife-3q-back.png",
+  "w": 480,
+  "h": 614,
+  "scale": 2,
+  "pivot": [
+   240,
+   307
+  ],
+  "ppu": 3.0,
+  "at": [
+   -9.1,
+   -203.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-blush": {
+  "file": "pieces/family/ham-wife-3q-blush.png",
+  "w": 270,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   135,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   4.8,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-body": {
+  "file": "pieces/family/ham-wife-3q-body.png",
+  "w": 460,
+  "h": 600,
+  "scale": 2,
+  "pivot": [
+   212,
+   558
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-body-kneel": {
+  "file": "pieces/family/ham-wife-3q-body-kneel.png",
+  "w": 624,
+  "h": 582,
+  "scale": 2,
+  "pivot": [
+   252,
+   354
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-brow-L": {
+  "file": "pieces/family/ham-wife-3q-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -6.6,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-brow-R": {
+  "file": "pieces/family/ham-wife-3q-brow-R.png",
+  "w": 124,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   62,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   23.348,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-covering": {
+  "file": "pieces/family/ham-wife-3q-covering.png",
+  "w": 384,
+  "h": 468,
+  "scale": 2,
+  "pivot": [
+   192,
+   234
+  ],
+  "ppu": 3.0,
+  "at": [
+   -4.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-eyes-bead": {
+  "file": "pieces/family/ham-wife-3q-eyes-bead.png",
+  "w": 220,
+  "h": 126,
+  "scale": 2,
+  "pivot": [
+   110,
+   63
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.8,
+   -223.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-eyes-closed": {
+  "file": "pieces/family/ham-wife-3q-eyes-closed.png",
+  "w": 222,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   111,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -221.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-eyes-half": {
+  "file": "pieces/family/ham-wife-3q-eyes-half.png",
+  "w": 228,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   114,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.8,
+   -221.753
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-eyes-happy": {
+  "file": "pieces/family/ham-wife-3q-eyes-happy.png",
+  "w": 222,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   111,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-eyes-wide": {
+  "file": "pieces/family/ham-wife-3q-eyes-wide.png",
+  "w": 224,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   112,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.75,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-feet": {
+  "file": "pieces/family/ham-wife-3q-feet.png",
+  "w": 288,
+  "h": 236,
+  "scale": 2,
+  "pivot": [
+   126,
+   192
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-hair": {
+  "file": "pieces/family/ham-wife-3q-hair.png",
+  "w": 282,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   141,
+   72
+  ],
+  "ppu": 3.0,
+  "at": [
+   1.5,
+   -237.668
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-hair.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-head": {
+  "file": "pieces/family/ham-wife-3q-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   1.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-mouth-o": {
+  "file": "pieces/family/ham-wife-3q-mouth-o.png",
+  "w": 110,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   55,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -197.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-mouth-smile": {
+  "file": "pieces/family/ham-wife-3q-mouth-smile.png",
+  "w": 132,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   66,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -195.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-mouth-soft": {
+  "file": "pieces/family/ham-wife-3q-mouth-soft.png",
+  "w": 118,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   59,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -199.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-mouth-talk": {
+  "file": "pieces/family/ham-wife-3q-mouth-talk.png",
+  "w": 124,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   62,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -197.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-3q-nose": {
+  "file": "pieces/family/ham-wife-3q-nose.png",
+  "w": 116,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   58,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   16.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-3q-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-forearm": {
+  "file": "pieces/family/ham-wife-forearm.png",
+  "w": 198,
+  "h": 241,
+  "scale": 2,
+  "pivot": [
+   99,
+   80
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-forearm.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-back": {
+  "file": "pieces/family/ham-wife-front-back.png",
+  "w": 480,
+  "h": 614,
+  "scale": 2,
+  "pivot": [
+   240,
+   307
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -203.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-blush": {
+  "file": "pieces/family/ham-wife-front-blush.png",
+  "w": 280,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   140,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-body": {
+  "file": "pieces/family/ham-wife-front-body.png",
+  "w": 510,
+  "h": 600,
+  "scale": 2,
+  "pivot": [
+   255,
+   558
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-body-kneel": {
+  "file": "pieces/family/ham-wife-front-body-kneel.png",
+  "w": 564,
+  "h": 582,
+  "scale": 2,
+  "pivot": [
+   282,
+   354
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-brow-L": {
+  "file": "pieces/family/ham-wife-front-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -14.8,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-brow-R": {
+  "file": "pieces/family/ham-wife-front-brow-R.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.2,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-covering": {
+  "file": "pieces/family/ham-wife-front-covering.png",
+  "w": 384,
+  "h": 468,
+  "scale": 2,
+  "pivot": [
+   192,
+   234
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-eyes-bead": {
+  "file": "pieces/family/ham-wife-front-eyes-bead.png",
+  "w": 224,
+  "h": 126,
+  "scale": 2,
+  "pivot": [
+   112,
+   63
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-eyes-closed": {
+  "file": "pieces/family/ham-wife-front-eyes-closed.png",
+  "w": 228,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   114,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-eyes-half": {
+  "file": "pieces/family/ham-wife-front-eyes-half.png",
+  "w": 232,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   116,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.759
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-eyes-happy": {
+  "file": "pieces/family/ham-wife-front-eyes-happy.png",
+  "w": 228,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   114,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-eyes-wide": {
+  "file": "pieces/family/ham-wife-front-eyes-wide.png",
+  "w": 228,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   114,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-feet": {
+  "file": "pieces/family/ham-wife-front-feet.png",
+  "w": 330,
+  "h": 240,
+  "scale": 2,
+  "pivot": [
+   165,
+   186
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-hair": {
+  "file": "pieces/family/ham-wife-front-hair.png",
+  "w": 282,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   141,
+   72
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -237.668
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-hair.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-head": {
+  "file": "pieces/family/ham-wife-front-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-mouth-o": {
+  "file": "pieces/family/ham-wife-front-mouth-o.png",
+  "w": 114,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   57,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-mouth-smile": {
+  "file": "pieces/family/ham-wife-front-mouth-smile.png",
+  "w": 140,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   70,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -195.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-mouth-soft": {
+  "file": "pieces/family/ham-wife-front-mouth-soft.png",
+  "w": 124,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   62,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -199.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-mouth-talk": {
+  "file": "pieces/family/ham-wife-front-mouth-talk.png",
+  "w": 130,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   65,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-front-nose": {
+  "file": "pieces/family/ham-wife-front-nose.png",
+  "w": 112,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   56,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-front-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-hand-grip-L": {
+  "file": "pieces/family/ham-wife-hand-grip-L.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   86,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-hand-grip-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-hand-grip-R": {
+  "file": "pieces/family/ham-wife-hand-grip-R.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   74,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-hand-grip-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-hand-grip-back-L": {
+  "file": "pieces/family/ham-wife-hand-grip-back-L.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-hand-grip-back-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-hand-grip-back-R": {
+  "file": "pieces/family/ham-wife-hand-grip-back-R.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-hand-grip-back-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-hand-open-L": {
+  "file": "pieces/family/ham-wife-hand-open-L.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   104,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-hand-open-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-hand-open-R": {
+  "file": "pieces/family/ham-wife-hand-open-R.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-hand-open-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-hand-point-L": {
+  "file": "pieces/family/ham-wife-hand-point-L.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-hand-point-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-hand-point-R": {
+  "file": "pieces/family/ham-wife-hand-point-R.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   75,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-hand-point-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-hand-rest-L": {
+  "file": "pieces/family/ham-wife-hand-rest-L.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   87,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-hand-rest-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-hand-rest-R": {
+  "file": "pieces/family/ham-wife-hand-rest-R.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-hand-rest-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-hand-wave-L": {
+  "file": "pieces/family/ham-wife-hand-wave-L.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   98,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-hand-wave-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-hand-wave-R": {
+  "file": "pieces/family/ham-wife-hand-wave-R.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-hand-wave-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-neck": {
+  "file": "pieces/family/ham-wife-neck.png",
+  "w": 156,
+  "h": 180,
+  "scale": 2,
+  "pivot": [
+   78,
+   90
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   -178
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-neck.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/ham-wife-upper": {
+  "file": "pieces/family/ham-wife-upper.png",
+  "w": 166,
+  "h": 271,
+  "scale": 2,
+  "pivot": [
+   83,
+   83
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/ham-wife-upper.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/hammer": {
+  "file": "pieces/family/hammer.png",
+  "w": 201,
+  "h": 276,
+  "scale": 2,
+  "pivot": [
+   102,
+   192
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/hammer.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-back": {
+  "file": "pieces/family/japheth-3q-back.png",
+  "w": 378,
+  "h": 292,
+  "scale": 2,
+  "pivot": [
+   189,
+   146
+  ],
+  "ppu": 3.0,
+  "at": [
+   -1.9,
+   -242.2
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-beard": {
+  "file": "pieces/family/japheth-3q-beard.png",
+  "w": 318,
+  "h": 242,
+  "scale": 2,
+  "pivot": [
+   159,
+   121
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.75,
+   -197.7
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-beard.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-blush": {
+  "file": "pieces/family/japheth-3q-blush.png",
+  "w": 270,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   135,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   4.8,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-body": {
+  "file": "pieces/family/japheth-3q-body.png",
+  "w": 396,
+  "h": 600,
+  "scale": 2,
+  "pivot": [
+   180,
+   558
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-body-kneel": {
+  "file": "pieces/family/japheth-3q-body-kneel.png",
+  "w": 624,
+  "h": 405,
+  "scale": 2,
+  "pivot": [
+   252,
+   354
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-brow-L": {
+  "file": "pieces/family/japheth-3q-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -6.6,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-brow-R": {
+  "file": "pieces/family/japheth-3q-brow-R.png",
+  "w": 124,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   62,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   23.348,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-covering": {
+  "file": "pieces/family/japheth-3q-covering.png",
+  "w": 330,
+  "h": 150,
+  "scale": 2,
+  "pivot": [
+   165,
+   75
+  ],
+  "ppu": 3.0,
+  "at": [
+   -1.1,
+   -245.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-eyes-bead": {
+  "file": "pieces/family/japheth-3q-eyes-bead.png",
+  "w": 196,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   98,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.825,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-eyes-closed": {
+  "file": "pieces/family/japheth-3q-eyes-closed.png",
+  "w": 202,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   101,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -221.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-eyes-half": {
+  "file": "pieces/family/japheth-3q-eyes-half.png",
+  "w": 206,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   103,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.8,
+   -221.753
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-eyes-happy": {
+  "file": "pieces/family/japheth-3q-eyes-happy.png",
+  "w": 202,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   101,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-eyes-wide": {
+  "file": "pieces/family/japheth-3q-eyes-wide.png",
+  "w": 200,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   100,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.735,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-feet": {
+  "file": "pieces/family/japheth-3q-feet.png",
+  "w": 288,
+  "h": 344,
+  "scale": 2,
+  "pivot": [
+   126,
+   300
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-hair": {
+  "file": "pieces/family/japheth-3q-hair.png",
+  "w": 338,
+  "h": 222,
+  "scale": 2,
+  "pivot": [
+   169,
+   111
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.2,
+   -247.25
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-hair.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-head": {
+  "file": "pieces/family/japheth-3q-head.png",
+  "w": 324,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   162,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   -0.75,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-mouth-o": {
+  "file": "pieces/family/japheth-3q-mouth-o.png",
+  "w": 110,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   55,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -197.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-mouth-smile": {
+  "file": "pieces/family/japheth-3q-mouth-smile.png",
+  "w": 132,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   66,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -195.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-mouth-soft": {
+  "file": "pieces/family/japheth-3q-mouth-soft.png",
+  "w": 118,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   59,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -199.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-mouth-talk": {
+  "file": "pieces/family/japheth-3q-mouth-talk.png",
+  "w": 124,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   62,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -197.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-3q-nose": {
+  "file": "pieces/family/japheth-3q-nose.png",
+  "w": 116,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   58,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   16.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-3q-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-forearm": {
+  "file": "pieces/family/japheth-forearm.png",
+  "w": 138,
+  "h": 245,
+  "scale": 2,
+  "pivot": [
+   69,
+   74
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-forearm.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-back": {
+  "file": "pieces/family/japheth-front-back.png",
+  "w": 380,
+  "h": 292,
+  "scale": 2,
+  "pivot": [
+   190,
+   146
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -242.2
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-beard": {
+  "file": "pieces/family/japheth-front-beard.png",
+  "w": 318,
+  "h": 242,
+  "scale": 2,
+  "pivot": [
+   159,
+   121
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.7
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-beard.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-blush": {
+  "file": "pieces/family/japheth-front-blush.png",
+  "w": 280,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   140,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-body": {
+  "file": "pieces/family/japheth-front-body.png",
+  "w": 438,
+  "h": 600,
+  "scale": 2,
+  "pivot": [
+   219,
+   558
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-body-kneel": {
+  "file": "pieces/family/japheth-front-body-kneel.png",
+  "w": 564,
+  "h": 405,
+  "scale": 2,
+  "pivot": [
+   282,
+   354
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-brow-L": {
+  "file": "pieces/family/japheth-front-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -14.8,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-brow-R": {
+  "file": "pieces/family/japheth-front-brow-R.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.2,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-covering": {
+  "file": "pieces/family/japheth-front-covering.png",
+  "w": 330,
+  "h": 150,
+  "scale": 2,
+  "pivot": [
+   165,
+   75
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -245.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-eyes-bead": {
+  "file": "pieces/family/japheth-front-eyes-bead.png",
+  "w": 200,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   100,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-eyes-closed": {
+  "file": "pieces/family/japheth-front-eyes-closed.png",
+  "w": 206,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   103,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-eyes-half": {
+  "file": "pieces/family/japheth-front-eyes-half.png",
+  "w": 210,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   105,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.759
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-eyes-happy": {
+  "file": "pieces/family/japheth-front-eyes-happy.png",
+  "w": 206,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   103,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-eyes-wide": {
+  "file": "pieces/family/japheth-front-eyes-wide.png",
+  "w": 204,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   102,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-feet": {
+  "file": "pieces/family/japheth-front-feet.png",
+  "w": 330,
+  "h": 348,
+  "scale": 2,
+  "pivot": [
+   165,
+   294
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-hair": {
+  "file": "pieces/family/japheth-front-hair.png",
+  "w": 342,
+  "h": 224,
+  "scale": 2,
+  "pivot": [
+   171,
+   112
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.5,
+   -246.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-hair.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-head": {
+  "file": "pieces/family/japheth-front-head.png",
+  "w": 352,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   176,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-mouth-o": {
+  "file": "pieces/family/japheth-front-mouth-o.png",
+  "w": 114,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   57,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-mouth-smile": {
+  "file": "pieces/family/japheth-front-mouth-smile.png",
+  "w": 140,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   70,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -195.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-mouth-soft": {
+  "file": "pieces/family/japheth-front-mouth-soft.png",
+  "w": 124,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   62,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -199.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-mouth-talk": {
+  "file": "pieces/family/japheth-front-mouth-talk.png",
+  "w": 130,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   65,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-front-nose": {
+  "file": "pieces/family/japheth-front-nose.png",
+  "w": 112,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   56,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-front-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-hand-grip-L": {
+  "file": "pieces/family/japheth-hand-grip-L.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   86,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-hand-grip-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-hand-grip-R": {
+  "file": "pieces/family/japheth-hand-grip-R.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   74,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-hand-grip-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-hand-grip-back-L": {
+  "file": "pieces/family/japheth-hand-grip-back-L.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-hand-grip-back-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-hand-grip-back-R": {
+  "file": "pieces/family/japheth-hand-grip-back-R.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-hand-grip-back-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-hand-open-L": {
+  "file": "pieces/family/japheth-hand-open-L.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   104,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-hand-open-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-hand-open-R": {
+  "file": "pieces/family/japheth-hand-open-R.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-hand-open-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-hand-point-L": {
+  "file": "pieces/family/japheth-hand-point-L.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-hand-point-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-hand-point-R": {
+  "file": "pieces/family/japheth-hand-point-R.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   75,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-hand-point-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-hand-rest-L": {
+  "file": "pieces/family/japheth-hand-rest-L.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   87,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-hand-rest-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-hand-rest-R": {
+  "file": "pieces/family/japheth-hand-rest-R.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-hand-rest-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-hand-wave-L": {
+  "file": "pieces/family/japheth-hand-wave-L.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   98,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-hand-wave-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-hand-wave-R": {
+  "file": "pieces/family/japheth-hand-wave-R.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-hand-wave-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-neck": {
+  "file": "pieces/family/japheth-neck.png",
+  "w": 156,
+  "h": 180,
+  "scale": 2,
+  "pivot": [
+   78,
+   90
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   -178
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-neck.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-upper": {
+  "file": "pieces/family/japheth-upper.png",
+  "w": 172,
+  "h": 227,
+  "scale": 2,
+  "pivot": [
+   86,
+   83
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-upper.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-back": {
+  "file": "pieces/family/japheth-wife-3q-back.png",
+  "w": 480,
+  "h": 614,
+  "scale": 2,
+  "pivot": [
+   240,
+   307
+  ],
+  "ppu": 3.0,
+  "at": [
+   -9.1,
+   -203.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-blush": {
+  "file": "pieces/family/japheth-wife-3q-blush.png",
+  "w": 270,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   135,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   4.8,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-body": {
+  "file": "pieces/family/japheth-wife-3q-body.png",
+  "w": 460,
+  "h": 612,
+  "scale": 2,
+  "pivot": [
+   212,
+   570
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-body-kneel": {
+  "file": "pieces/family/japheth-wife-3q-body-kneel.png",
+  "w": 624,
+  "h": 594,
+  "scale": 2,
+  "pivot": [
+   252,
+   366
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-brow-L": {
+  "file": "pieces/family/japheth-wife-3q-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -6.6,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-brow-R": {
+  "file": "pieces/family/japheth-wife-3q-brow-R.png",
+  "w": 124,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   62,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   23.348,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-covering": {
+  "file": "pieces/family/japheth-wife-3q-covering.png",
+  "w": 384,
+  "h": 468,
+  "scale": 2,
+  "pivot": [
+   192,
+   234
+  ],
+  "ppu": 3.0,
+  "at": [
+   -4.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-eyes-bead": {
+  "file": "pieces/family/japheth-wife-3q-eyes-bead.png",
+  "w": 220,
+  "h": 126,
+  "scale": 2,
+  "pivot": [
+   110,
+   63
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.8,
+   -223.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-eyes-closed": {
+  "file": "pieces/family/japheth-wife-3q-eyes-closed.png",
+  "w": 222,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   111,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -221.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-eyes-half": {
+  "file": "pieces/family/japheth-wife-3q-eyes-half.png",
+  "w": 228,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   114,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.8,
+   -221.753
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-eyes-happy": {
+  "file": "pieces/family/japheth-wife-3q-eyes-happy.png",
+  "w": 222,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   111,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-eyes-wide": {
+  "file": "pieces/family/japheth-wife-3q-eyes-wide.png",
+  "w": 224,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   112,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.75,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-feet": {
+  "file": "pieces/family/japheth-wife-3q-feet.png",
+  "w": 288,
+  "h": 236,
+  "scale": 2,
+  "pivot": [
+   126,
+   192
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-hair": {
+  "file": "pieces/family/japheth-wife-3q-hair.png",
+  "w": 282,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   141,
+   72
+  ],
+  "ppu": 3.0,
+  "at": [
+   1.5,
+   -237.668
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-hair.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-head": {
+  "file": "pieces/family/japheth-wife-3q-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   1.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-mouth-o": {
+  "file": "pieces/family/japheth-wife-3q-mouth-o.png",
+  "w": 110,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   55,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -197.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-mouth-smile": {
+  "file": "pieces/family/japheth-wife-3q-mouth-smile.png",
+  "w": 132,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   66,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -195.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-mouth-soft": {
+  "file": "pieces/family/japheth-wife-3q-mouth-soft.png",
+  "w": 118,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   59,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -199.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-mouth-talk": {
+  "file": "pieces/family/japheth-wife-3q-mouth-talk.png",
+  "w": 124,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   62,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -197.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-3q-nose": {
+  "file": "pieces/family/japheth-wife-3q-nose.png",
+  "w": 116,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   58,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   16.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-3q-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-forearm": {
+  "file": "pieces/family/japheth-wife-forearm.png",
+  "w": 198,
+  "h": 241,
+  "scale": 2,
+  "pivot": [
+   99,
+   80
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-forearm.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-back": {
+  "file": "pieces/family/japheth-wife-front-back.png",
+  "w": 480,
+  "h": 614,
+  "scale": 2,
+  "pivot": [
+   240,
+   307
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -203.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-blush": {
+  "file": "pieces/family/japheth-wife-front-blush.png",
+  "w": 280,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   140,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-body": {
+  "file": "pieces/family/japheth-wife-front-body.png",
+  "w": 510,
+  "h": 612,
+  "scale": 2,
+  "pivot": [
+   255,
+   570
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-body-kneel": {
+  "file": "pieces/family/japheth-wife-front-body-kneel.png",
+  "w": 564,
+  "h": 594,
+  "scale": 2,
+  "pivot": [
+   282,
+   366
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-brow-L": {
+  "file": "pieces/family/japheth-wife-front-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -14.8,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-brow-R": {
+  "file": "pieces/family/japheth-wife-front-brow-R.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.2,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-covering": {
+  "file": "pieces/family/japheth-wife-front-covering.png",
+  "w": 384,
+  "h": 468,
+  "scale": 2,
+  "pivot": [
+   192,
+   234
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-eyes-bead": {
+  "file": "pieces/family/japheth-wife-front-eyes-bead.png",
+  "w": 224,
+  "h": 126,
+  "scale": 2,
+  "pivot": [
+   112,
+   63
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-eyes-closed": {
+  "file": "pieces/family/japheth-wife-front-eyes-closed.png",
+  "w": 228,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   114,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-eyes-half": {
+  "file": "pieces/family/japheth-wife-front-eyes-half.png",
+  "w": 232,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   116,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.759
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-eyes-happy": {
+  "file": "pieces/family/japheth-wife-front-eyes-happy.png",
+  "w": 228,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   114,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-eyes-wide": {
+  "file": "pieces/family/japheth-wife-front-eyes-wide.png",
+  "w": 228,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   114,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-feet": {
+  "file": "pieces/family/japheth-wife-front-feet.png",
+  "w": 330,
+  "h": 240,
+  "scale": 2,
+  "pivot": [
+   165,
+   186
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-hair": {
+  "file": "pieces/family/japheth-wife-front-hair.png",
+  "w": 282,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   141,
+   72
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -237.668
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-hair.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-head": {
+  "file": "pieces/family/japheth-wife-front-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-mouth-o": {
+  "file": "pieces/family/japheth-wife-front-mouth-o.png",
+  "w": 114,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   57,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-mouth-smile": {
+  "file": "pieces/family/japheth-wife-front-mouth-smile.png",
+  "w": 140,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   70,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -195.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-mouth-soft": {
+  "file": "pieces/family/japheth-wife-front-mouth-soft.png",
+  "w": 124,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   62,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -199.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-mouth-talk": {
+  "file": "pieces/family/japheth-wife-front-mouth-talk.png",
+  "w": 130,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   65,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-front-nose": {
+  "file": "pieces/family/japheth-wife-front-nose.png",
+  "w": 112,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   56,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-front-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-hand-grip-L": {
+  "file": "pieces/family/japheth-wife-hand-grip-L.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   86,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-hand-grip-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-hand-grip-R": {
+  "file": "pieces/family/japheth-wife-hand-grip-R.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   74,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-hand-grip-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-hand-grip-back-L": {
+  "file": "pieces/family/japheth-wife-hand-grip-back-L.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-hand-grip-back-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-hand-grip-back-R": {
+  "file": "pieces/family/japheth-wife-hand-grip-back-R.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-hand-grip-back-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-hand-open-L": {
+  "file": "pieces/family/japheth-wife-hand-open-L.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   104,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-hand-open-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-hand-open-R": {
+  "file": "pieces/family/japheth-wife-hand-open-R.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-hand-open-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-hand-point-L": {
+  "file": "pieces/family/japheth-wife-hand-point-L.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-hand-point-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-hand-point-R": {
+  "file": "pieces/family/japheth-wife-hand-point-R.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   75,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-hand-point-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-hand-rest-L": {
+  "file": "pieces/family/japheth-wife-hand-rest-L.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   87,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-hand-rest-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-hand-rest-R": {
+  "file": "pieces/family/japheth-wife-hand-rest-R.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-hand-rest-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-hand-wave-L": {
+  "file": "pieces/family/japheth-wife-hand-wave-L.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   98,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-hand-wave-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-hand-wave-R": {
+  "file": "pieces/family/japheth-wife-hand-wave-R.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-hand-wave-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-neck": {
+  "file": "pieces/family/japheth-wife-neck.png",
+  "w": 156,
+  "h": 180,
+  "scale": 2,
+  "pivot": [
+   78,
+   90
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   -178
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-neck.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/japheth-wife-upper": {
+  "file": "pieces/family/japheth-wife-upper.png",
+  "w": 166,
+  "h": 271,
+  "scale": 2,
+  "pivot": [
+   83,
+   83
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/japheth-wife-upper.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-back": {
+  "file": "pieces/family/noah-3q-back.png",
+  "w": 444,
+  "h": 502,
+  "scale": 2,
+  "pivot": [
+   222,
+   251
+  ],
+  "ppu": 3.0,
+  "at": [
+   -7.1,
+   -220.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-beard": {
+  "file": "pieces/family/noah-3q-beard.png",
+  "w": 358,
+  "h": 350,
+  "scale": 2,
+  "pivot": [
+   179,
+   175
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.4,
+   -186.35
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-beard.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-blush": {
+  "file": "pieces/family/noah-3q-blush.png",
+  "w": 270,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   135,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   4.8,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-body": {
+  "file": "pieces/family/noah-3q-body.png",
+  "w": 452,
+  "h": 608,
+  "scale": 2,
+  "pivot": [
+   215,
+   566
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-body-kneel": {
+  "file": "pieces/family/noah-3q-body-kneel.png",
+  "w": 624,
+  "h": 548,
+  "scale": 2,
+  "pivot": [
+   252,
+   362
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-brow-L": {
+  "file": "pieces/family/noah-3q-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -6.6,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-brow-R": {
+  "file": "pieces/family/noah-3q-brow-R.png",
+  "w": 124,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   62,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   23.348,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-covering": {
+  "file": "pieces/family/noah-3q-covering.png",
+  "w": 370,
+  "h": 274,
+  "scale": 2,
+  "pivot": [
+   185,
+   137
+  ],
+  "ppu": 3.0,
+  "at": [
+   -3.212,
+   -254.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-eyes-bead": {
+  "file": "pieces/family/noah-3q-eyes-bead.png",
+  "w": 196,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   98,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.825,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-eyes-closed": {
+  "file": "pieces/family/noah-3q-eyes-closed.png",
+  "w": 202,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   101,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -221.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-eyes-half": {
+  "file": "pieces/family/noah-3q-eyes-half.png",
+  "w": 206,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   103,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.8,
+   -221.753
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-eyes-happy": {
+  "file": "pieces/family/noah-3q-eyes-happy.png",
+  "w": 202,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   101,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-eyes-wide": {
+  "file": "pieces/family/noah-3q-eyes-wide.png",
+  "w": 200,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   100,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.735,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-feet": {
+  "file": "pieces/family/noah-3q-feet.png",
+  "w": 288,
+  "h": 236,
+  "scale": 2,
+  "pivot": [
+   126,
+   192
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-head": {
+  "file": "pieces/family/noah-3q-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   1.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-mouth-o": {
+  "file": "pieces/family/noah-3q-mouth-o.png",
+  "w": 110,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   55,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -189.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-mouth-smile": {
+  "file": "pieces/family/noah-3q-mouth-smile.png",
+  "w": 132,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   66,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -187.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-mouth-soft": {
+  "file": "pieces/family/noah-3q-mouth-soft.png",
+  "w": 118,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   59,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -191.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-mouth-talk": {
+  "file": "pieces/family/noah-3q-mouth-talk.png",
+  "w": 124,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   62,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -189.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-3q-nose": {
+  "file": "pieces/family/noah-3q-nose.png",
+  "w": 116,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   58,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   16.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-3q-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-forearm": {
+  "file": "pieces/family/noah-forearm.png",
+  "w": 198,
+  "h": 241,
+  "scale": 2,
+  "pivot": [
+   99,
+   80
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-forearm.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-back": {
+  "file": "pieces/family/noah-front-back.png",
+  "w": 444,
+  "h": 502,
+  "scale": 2,
+  "pivot": [
+   222,
+   251
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -220.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-beard": {
+  "file": "pieces/family/noah-front-beard.png",
+  "w": 364,
+  "h": 352,
+  "scale": 2,
+  "pivot": [
+   182,
+   176
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -185.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-beard.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-blush": {
+  "file": "pieces/family/noah-front-blush.png",
+  "w": 280,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   140,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-body": {
+  "file": "pieces/family/noah-front-body.png",
+  "w": 501,
+  "h": 608,
+  "scale": 2,
+  "pivot": [
+   258,
+   566
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-body-kneel": {
+  "file": "pieces/family/noah-front-body-kneel.png",
+  "w": 564,
+  "h": 548,
+  "scale": 2,
+  "pivot": [
+   282,
+   362
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-brow-L": {
+  "file": "pieces/family/noah-front-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -14.8,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-brow-R": {
+  "file": "pieces/family/noah-front-brow-R.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.2,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-covering": {
+  "file": "pieces/family/noah-front-covering.png",
+  "w": 370,
+  "h": 274,
+  "scale": 2,
+  "pivot": [
+   185,
+   137
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -254.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-eyes-bead": {
+  "file": "pieces/family/noah-front-eyes-bead.png",
+  "w": 200,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   100,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-eyes-closed": {
+  "file": "pieces/family/noah-front-eyes-closed.png",
+  "w": 206,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   103,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-eyes-half": {
+  "file": "pieces/family/noah-front-eyes-half.png",
+  "w": 210,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   105,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.759
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-eyes-happy": {
+  "file": "pieces/family/noah-front-eyes-happy.png",
+  "w": 206,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   103,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-eyes-wide": {
+  "file": "pieces/family/noah-front-eyes-wide.png",
+  "w": 204,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   102,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-feet": {
+  "file": "pieces/family/noah-front-feet.png",
+  "w": 330,
+  "h": 240,
+  "scale": 2,
+  "pivot": [
+   165,
+   186
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-head": {
+  "file": "pieces/family/noah-front-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-mouth-o": {
+  "file": "pieces/family/noah-front-mouth-o.png",
+  "w": 114,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   57,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -189.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-mouth-smile": {
+  "file": "pieces/family/noah-front-mouth-smile.png",
+  "w": 140,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   70,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -187.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-mouth-soft": {
+  "file": "pieces/family/noah-front-mouth-soft.png",
+  "w": 124,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   62,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -191.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-mouth-talk": {
+  "file": "pieces/family/noah-front-mouth-talk.png",
+  "w": 130,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   65,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -189.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-front-nose": {
+  "file": "pieces/family/noah-front-nose.png",
+  "w": 112,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   56,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-front-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-hand-grip-L": {
+  "file": "pieces/family/noah-hand-grip-L.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   86,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-hand-grip-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-hand-grip-R": {
+  "file": "pieces/family/noah-hand-grip-R.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   74,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-hand-grip-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-hand-grip-back-L": {
+  "file": "pieces/family/noah-hand-grip-back-L.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-hand-grip-back-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-hand-grip-back-R": {
+  "file": "pieces/family/noah-hand-grip-back-R.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-hand-grip-back-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-hand-open-L": {
+  "file": "pieces/family/noah-hand-open-L.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   104,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-hand-open-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-hand-open-R": {
+  "file": "pieces/family/noah-hand-open-R.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-hand-open-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-hand-point-L": {
+  "file": "pieces/family/noah-hand-point-L.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-hand-point-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-hand-point-R": {
+  "file": "pieces/family/noah-hand-point-R.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   75,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-hand-point-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-hand-rest-L": {
+  "file": "pieces/family/noah-hand-rest-L.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   87,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-hand-rest-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-hand-rest-R": {
+  "file": "pieces/family/noah-hand-rest-R.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-hand-rest-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-hand-wave-L": {
+  "file": "pieces/family/noah-hand-wave-L.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   98,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-hand-wave-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-hand-wave-R": {
+  "file": "pieces/family/noah-hand-wave-R.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-hand-wave-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-neck": {
+  "file": "pieces/family/noah-neck.png",
+  "w": 156,
+  "h": 180,
+  "scale": 2,
+  "pivot": [
+   78,
+   90
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   -178
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-neck.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-upper": {
+  "file": "pieces/family/noah-upper.png",
+  "w": 166,
+  "h": 271,
+  "scale": 2,
+  "pivot": [
+   83,
+   83
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-upper.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-back": {
+  "file": "pieces/family/noah-wife-3q-back.png",
+  "w": 480,
+  "h": 614,
+  "scale": 2,
+  "pivot": [
+   240,
+   307
+  ],
+  "ppu": 3.0,
+  "at": [
+   -9.1,
+   -203.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-blush": {
+  "file": "pieces/family/noah-wife-3q-blush.png",
+  "w": 270,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   135,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   4.8,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-body": {
+  "file": "pieces/family/noah-wife-3q-body.png",
+  "w": 460,
+  "h": 600,
+  "scale": 2,
+  "pivot": [
+   212,
+   558
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-body-kneel": {
+  "file": "pieces/family/noah-wife-3q-body-kneel.png",
+  "w": 624,
+  "h": 582,
+  "scale": 2,
+  "pivot": [
+   252,
+   354
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-brow-L": {
+  "file": "pieces/family/noah-wife-3q-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -6.6,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-brow-R": {
+  "file": "pieces/family/noah-wife-3q-brow-R.png",
+  "w": 124,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   62,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   23.348,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-covering": {
+  "file": "pieces/family/noah-wife-3q-covering.png",
+  "w": 384,
+  "h": 468,
+  "scale": 2,
+  "pivot": [
+   192,
+   234
+  ],
+  "ppu": 3.0,
+  "at": [
+   -4.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-eyes-bead": {
+  "file": "pieces/family/noah-wife-3q-eyes-bead.png",
+  "w": 220,
+  "h": 126,
+  "scale": 2,
+  "pivot": [
+   110,
+   63
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.8,
+   -223.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-eyes-closed": {
+  "file": "pieces/family/noah-wife-3q-eyes-closed.png",
+  "w": 222,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   111,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -221.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-eyes-half": {
+  "file": "pieces/family/noah-wife-3q-eyes-half.png",
+  "w": 228,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   114,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.8,
+   -221.753
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-eyes-happy": {
+  "file": "pieces/family/noah-wife-3q-eyes-happy.png",
+  "w": 222,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   111,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-eyes-wide": {
+  "file": "pieces/family/noah-wife-3q-eyes-wide.png",
+  "w": 224,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   112,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.75,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-feet": {
+  "file": "pieces/family/noah-wife-3q-feet.png",
+  "w": 288,
+  "h": 236,
+  "scale": 2,
+  "pivot": [
+   126,
+   192
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-hair": {
+  "file": "pieces/family/noah-wife-3q-hair.png",
+  "w": 282,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   141,
+   72
+  ],
+  "ppu": 3.0,
+  "at": [
+   1.5,
+   -237.668
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-hair.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-head": {
+  "file": "pieces/family/noah-wife-3q-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   1.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-mouth-o": {
+  "file": "pieces/family/noah-wife-3q-mouth-o.png",
+  "w": 110,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   55,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -197.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-mouth-smile": {
+  "file": "pieces/family/noah-wife-3q-mouth-smile.png",
+  "w": 132,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   66,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -195.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-mouth-soft": {
+  "file": "pieces/family/noah-wife-3q-mouth-soft.png",
+  "w": 118,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   59,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -199.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-mouth-talk": {
+  "file": "pieces/family/noah-wife-3q-mouth-talk.png",
+  "w": 124,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   62,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -197.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-3q-nose": {
+  "file": "pieces/family/noah-wife-3q-nose.png",
+  "w": 116,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   58,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   16.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-3q-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-forearm": {
+  "file": "pieces/family/noah-wife-forearm.png",
+  "w": 198,
+  "h": 241,
+  "scale": 2,
+  "pivot": [
+   99,
+   80
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-forearm.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-back": {
+  "file": "pieces/family/noah-wife-front-back.png",
+  "w": 480,
+  "h": 614,
+  "scale": 2,
+  "pivot": [
+   240,
+   307
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -203.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-blush": {
+  "file": "pieces/family/noah-wife-front-blush.png",
+  "w": 280,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   140,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-body": {
+  "file": "pieces/family/noah-wife-front-body.png",
+  "w": 510,
+  "h": 600,
+  "scale": 2,
+  "pivot": [
+   255,
+   558
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-body-kneel": {
+  "file": "pieces/family/noah-wife-front-body-kneel.png",
+  "w": 564,
+  "h": 582,
+  "scale": 2,
+  "pivot": [
+   282,
+   354
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-brow-L": {
+  "file": "pieces/family/noah-wife-front-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -14.8,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-brow-R": {
+  "file": "pieces/family/noah-wife-front-brow-R.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.2,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-covering": {
+  "file": "pieces/family/noah-wife-front-covering.png",
+  "w": 384,
+  "h": 468,
+  "scale": 2,
+  "pivot": [
+   192,
+   234
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-eyes-bead": {
+  "file": "pieces/family/noah-wife-front-eyes-bead.png",
+  "w": 224,
+  "h": 126,
+  "scale": 2,
+  "pivot": [
+   112,
+   63
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-eyes-closed": {
+  "file": "pieces/family/noah-wife-front-eyes-closed.png",
+  "w": 228,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   114,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-eyes-half": {
+  "file": "pieces/family/noah-wife-front-eyes-half.png",
+  "w": 232,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   116,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.759
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-eyes-happy": {
+  "file": "pieces/family/noah-wife-front-eyes-happy.png",
+  "w": 228,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   114,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-eyes-wide": {
+  "file": "pieces/family/noah-wife-front-eyes-wide.png",
+  "w": 228,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   114,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-feet": {
+  "file": "pieces/family/noah-wife-front-feet.png",
+  "w": 330,
+  "h": 240,
+  "scale": 2,
+  "pivot": [
+   165,
+   186
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-hair": {
+  "file": "pieces/family/noah-wife-front-hair.png",
+  "w": 282,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   141,
+   72
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -237.668
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-hair.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-head": {
+  "file": "pieces/family/noah-wife-front-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-mouth-o": {
+  "file": "pieces/family/noah-wife-front-mouth-o.png",
+  "w": 114,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   57,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-mouth-smile": {
+  "file": "pieces/family/noah-wife-front-mouth-smile.png",
+  "w": 140,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   70,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -195.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-mouth-soft": {
+  "file": "pieces/family/noah-wife-front-mouth-soft.png",
+  "w": 124,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   62,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -199.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-mouth-talk": {
+  "file": "pieces/family/noah-wife-front-mouth-talk.png",
+  "w": 130,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   65,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-front-nose": {
+  "file": "pieces/family/noah-wife-front-nose.png",
+  "w": 112,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   56,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-front-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-hand-grip-L": {
+  "file": "pieces/family/noah-wife-hand-grip-L.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   86,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-hand-grip-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-hand-grip-R": {
+  "file": "pieces/family/noah-wife-hand-grip-R.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   74,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-hand-grip-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-hand-grip-back-L": {
+  "file": "pieces/family/noah-wife-hand-grip-back-L.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-hand-grip-back-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-hand-grip-back-R": {
+  "file": "pieces/family/noah-wife-hand-grip-back-R.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-hand-grip-back-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-hand-open-L": {
+  "file": "pieces/family/noah-wife-hand-open-L.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   104,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-hand-open-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-hand-open-R": {
+  "file": "pieces/family/noah-wife-hand-open-R.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-hand-open-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-hand-point-L": {
+  "file": "pieces/family/noah-wife-hand-point-L.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-hand-point-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-hand-point-R": {
+  "file": "pieces/family/noah-wife-hand-point-R.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   75,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-hand-point-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-hand-rest-L": {
+  "file": "pieces/family/noah-wife-hand-rest-L.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   87,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-hand-rest-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-hand-rest-R": {
+  "file": "pieces/family/noah-wife-hand-rest-R.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-hand-rest-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-hand-wave-L": {
+  "file": "pieces/family/noah-wife-hand-wave-L.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   98,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-hand-wave-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-hand-wave-R": {
+  "file": "pieces/family/noah-wife-hand-wave-R.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-hand-wave-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-neck": {
+  "file": "pieces/family/noah-wife-neck.png",
+  "w": 156,
+  "h": 180,
+  "scale": 2,
+  "pivot": [
+   78,
+   90
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   -178
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-neck.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/noah-wife-upper": {
+  "file": "pieces/family/noah-wife-upper.png",
+  "w": 166,
+  "h": 271,
+  "scale": 2,
+  "pivot": [
+   83,
+   83
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/noah-wife-upper.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-back": {
+  "file": "pieces/family/shem-3q-back.png",
+  "w": 444,
+  "h": 502,
+  "scale": 2,
+  "pivot": [
+   222,
+   251
+  ],
+  "ppu": 3.0,
+  "at": [
+   -7.1,
+   -220.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-beard": {
+  "file": "pieces/family/shem-3q-beard.png",
+  "w": 332,
+  "h": 300,
+  "scale": 2,
+  "pivot": [
+   166,
+   150
+  ],
+  "ppu": 3.0,
+  "at": [
+   1.6,
+   -194.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-beard.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-blush": {
+  "file": "pieces/family/shem-3q-blush.png",
+  "w": 270,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   135,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   4.8,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-body": {
+  "file": "pieces/family/shem-3q-body.png",
+  "w": 452,
+  "h": 608,
+  "scale": 2,
+  "pivot": [
+   215,
+   566
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-body-kneel": {
+  "file": "pieces/family/shem-3q-body-kneel.png",
+  "w": 624,
+  "h": 548,
+  "scale": 2,
+  "pivot": [
+   252,
+   362
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-brow-L": {
+  "file": "pieces/family/shem-3q-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -6.6,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-brow-R": {
+  "file": "pieces/family/shem-3q-brow-R.png",
+  "w": 124,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   62,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   23.348,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-covering": {
+  "file": "pieces/family/shem-3q-covering.png",
+  "w": 370,
+  "h": 274,
+  "scale": 2,
+  "pivot": [
+   185,
+   137
+  ],
+  "ppu": 3.0,
+  "at": [
+   -3.212,
+   -254.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-eyes-bead": {
+  "file": "pieces/family/shem-3q-eyes-bead.png",
+  "w": 196,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   98,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.825,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-eyes-closed": {
+  "file": "pieces/family/shem-3q-eyes-closed.png",
+  "w": 202,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   101,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -221.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-eyes-half": {
+  "file": "pieces/family/shem-3q-eyes-half.png",
+  "w": 206,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   103,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.8,
+   -221.753
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-eyes-happy": {
+  "file": "pieces/family/shem-3q-eyes-happy.png",
+  "w": 202,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   101,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-eyes-wide": {
+  "file": "pieces/family/shem-3q-eyes-wide.png",
+  "w": 200,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   100,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.735,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-feet": {
+  "file": "pieces/family/shem-3q-feet.png",
+  "w": 288,
+  "h": 236,
+  "scale": 2,
+  "pivot": [
+   126,
+   192
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-head": {
+  "file": "pieces/family/shem-3q-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   1.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-mouth-o": {
+  "file": "pieces/family/shem-3q-mouth-o.png",
+  "w": 110,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   55,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -189.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-mouth-smile": {
+  "file": "pieces/family/shem-3q-mouth-smile.png",
+  "w": 132,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   66,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -187.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-mouth-soft": {
+  "file": "pieces/family/shem-3q-mouth-soft.png",
+  "w": 118,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   59,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -191.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-mouth-talk": {
+  "file": "pieces/family/shem-3q-mouth-talk.png",
+  "w": 124,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   62,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -189.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-3q-nose": {
+  "file": "pieces/family/shem-3q-nose.png",
+  "w": 116,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   58,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   16.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-3q-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-forearm": {
+  "file": "pieces/family/shem-forearm.png",
+  "w": 198,
+  "h": 241,
+  "scale": 2,
+  "pivot": [
+   99,
+   80
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-forearm.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-back": {
+  "file": "pieces/family/shem-front-back.png",
+  "w": 444,
+  "h": 502,
+  "scale": 2,
+  "pivot": [
+   222,
+   251
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -220.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-beard": {
+  "file": "pieces/family/shem-front-beard.png",
+  "w": 338,
+  "h": 300,
+  "scale": 2,
+  "pivot": [
+   169,
+   150
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -194.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-beard.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-blush": {
+  "file": "pieces/family/shem-front-blush.png",
+  "w": 280,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   140,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-body": {
+  "file": "pieces/family/shem-front-body.png",
+  "w": 501,
+  "h": 608,
+  "scale": 2,
+  "pivot": [
+   258,
+   566
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-body-kneel": {
+  "file": "pieces/family/shem-front-body-kneel.png",
+  "w": 564,
+  "h": 548,
+  "scale": 2,
+  "pivot": [
+   282,
+   362
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-brow-L": {
+  "file": "pieces/family/shem-front-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -14.8,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-brow-R": {
+  "file": "pieces/family/shem-front-brow-R.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.2,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-covering": {
+  "file": "pieces/family/shem-front-covering.png",
+  "w": 370,
+  "h": 274,
+  "scale": 2,
+  "pivot": [
+   185,
+   137
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -254.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-eyes-bead": {
+  "file": "pieces/family/shem-front-eyes-bead.png",
+  "w": 200,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   100,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-eyes-closed": {
+  "file": "pieces/family/shem-front-eyes-closed.png",
+  "w": 206,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   103,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-eyes-half": {
+  "file": "pieces/family/shem-front-eyes-half.png",
+  "w": 210,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   105,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.759
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-eyes-happy": {
+  "file": "pieces/family/shem-front-eyes-happy.png",
+  "w": 206,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   103,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-eyes-wide": {
+  "file": "pieces/family/shem-front-eyes-wide.png",
+  "w": 204,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   102,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-feet": {
+  "file": "pieces/family/shem-front-feet.png",
+  "w": 330,
+  "h": 240,
+  "scale": 2,
+  "pivot": [
+   165,
+   186
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-head": {
+  "file": "pieces/family/shem-front-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-mouth-o": {
+  "file": "pieces/family/shem-front-mouth-o.png",
+  "w": 114,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   57,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -189.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-mouth-smile": {
+  "file": "pieces/family/shem-front-mouth-smile.png",
+  "w": 140,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   70,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -187.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-mouth-soft": {
+  "file": "pieces/family/shem-front-mouth-soft.png",
+  "w": 124,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   62,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -191.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-mouth-talk": {
+  "file": "pieces/family/shem-front-mouth-talk.png",
+  "w": 130,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   65,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -189.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-front-nose": {
+  "file": "pieces/family/shem-front-nose.png",
+  "w": 112,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   56,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-front-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-hand-grip-L": {
+  "file": "pieces/family/shem-hand-grip-L.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   86,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-hand-grip-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-hand-grip-R": {
+  "file": "pieces/family/shem-hand-grip-R.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   74,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-hand-grip-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-hand-grip-back-L": {
+  "file": "pieces/family/shem-hand-grip-back-L.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-hand-grip-back-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-hand-grip-back-R": {
+  "file": "pieces/family/shem-hand-grip-back-R.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-hand-grip-back-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-hand-open-L": {
+  "file": "pieces/family/shem-hand-open-L.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   104,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-hand-open-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-hand-open-R": {
+  "file": "pieces/family/shem-hand-open-R.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-hand-open-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-hand-point-L": {
+  "file": "pieces/family/shem-hand-point-L.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-hand-point-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-hand-point-R": {
+  "file": "pieces/family/shem-hand-point-R.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   75,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-hand-point-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-hand-rest-L": {
+  "file": "pieces/family/shem-hand-rest-L.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   87,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-hand-rest-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-hand-rest-R": {
+  "file": "pieces/family/shem-hand-rest-R.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-hand-rest-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-hand-wave-L": {
+  "file": "pieces/family/shem-hand-wave-L.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   98,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-hand-wave-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-hand-wave-R": {
+  "file": "pieces/family/shem-hand-wave-R.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-hand-wave-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-neck": {
+  "file": "pieces/family/shem-neck.png",
+  "w": 156,
+  "h": 180,
+  "scale": 2,
+  "pivot": [
+   78,
+   90
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   -178
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-neck.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-upper": {
+  "file": "pieces/family/shem-upper.png",
+  "w": 166,
+  "h": 271,
+  "scale": 2,
+  "pivot": [
+   83,
+   83
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-upper.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-back": {
+  "file": "pieces/family/shem-wife-3q-back.png",
+  "w": 480,
+  "h": 614,
+  "scale": 2,
+  "pivot": [
+   240,
+   307
+  ],
+  "ppu": 3.0,
+  "at": [
+   -9.1,
+   -203.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-blush": {
+  "file": "pieces/family/shem-wife-3q-blush.png",
+  "w": 270,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   135,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   4.8,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-body": {
+  "file": "pieces/family/shem-wife-3q-body.png",
+  "w": 460,
+  "h": 612,
+  "scale": 2,
+  "pivot": [
+   212,
+   570
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-body-kneel": {
+  "file": "pieces/family/shem-wife-3q-body-kneel.png",
+  "w": 624,
+  "h": 594,
+  "scale": 2,
+  "pivot": [
+   252,
+   366
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-brow-L": {
+  "file": "pieces/family/shem-wife-3q-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -6.6,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-brow-R": {
+  "file": "pieces/family/shem-wife-3q-brow-R.png",
+  "w": 124,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   62,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   23.348,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-covering": {
+  "file": "pieces/family/shem-wife-3q-covering.png",
+  "w": 384,
+  "h": 468,
+  "scale": 2,
+  "pivot": [
+   192,
+   234
+  ],
+  "ppu": 3.0,
+  "at": [
+   -4.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-eyes-bead": {
+  "file": "pieces/family/shem-wife-3q-eyes-bead.png",
+  "w": 220,
+  "h": 126,
+  "scale": 2,
+  "pivot": [
+   110,
+   63
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.8,
+   -223.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-eyes-closed": {
+  "file": "pieces/family/shem-wife-3q-eyes-closed.png",
+  "w": 222,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   111,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -221.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-eyes-half": {
+  "file": "pieces/family/shem-wife-3q-eyes-half.png",
+  "w": 228,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   114,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.8,
+   -221.753
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-eyes-happy": {
+  "file": "pieces/family/shem-wife-3q-eyes-happy.png",
+  "w": 222,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   111,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.7,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-eyes-wide": {
+  "file": "pieces/family/shem-wife-3q-eyes-wide.png",
+  "w": 224,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   112,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   7.75,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-feet": {
+  "file": "pieces/family/shem-wife-3q-feet.png",
+  "w": 288,
+  "h": 236,
+  "scale": 2,
+  "pivot": [
+   126,
+   192
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-hair": {
+  "file": "pieces/family/shem-wife-3q-hair.png",
+  "w": 282,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   141,
+   72
+  ],
+  "ppu": 3.0,
+  "at": [
+   1.5,
+   -237.668
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-hair.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-head": {
+  "file": "pieces/family/shem-wife-3q-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   1.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-mouth-o": {
+  "file": "pieces/family/shem-wife-3q-mouth-o.png",
+  "w": 110,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   55,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -197.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-mouth-smile": {
+  "file": "pieces/family/shem-wife-3q-mouth-smile.png",
+  "w": 132,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   66,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -195.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-mouth-soft": {
+  "file": "pieces/family/shem-wife-3q-mouth-soft.png",
+  "w": 118,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   59,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -199.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-mouth-talk": {
+  "file": "pieces/family/shem-wife-3q-mouth-talk.png",
+  "w": 124,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   62,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.0,
+   -197.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-3q-nose": {
+  "file": "pieces/family/shem-wife-3q-nose.png",
+  "w": 116,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   58,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   16.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-3q-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-forearm": {
+  "file": "pieces/family/shem-wife-forearm.png",
+  "w": 198,
+  "h": 241,
+  "scale": 2,
+  "pivot": [
+   99,
+   80
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-forearm.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-back": {
+  "file": "pieces/family/shem-wife-front-back.png",
+  "w": 480,
+  "h": 614,
+  "scale": 2,
+  "pivot": [
+   240,
+   307
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -203.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-back.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-blush": {
+  "file": "pieces/family/shem-wife-front-blush.png",
+  "w": 280,
+  "h": 122,
+  "scale": 2,
+  "pivot": [
+   140,
+   61
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -210.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-blush.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-body": {
+  "file": "pieces/family/shem-wife-front-body.png",
+  "w": 510,
+  "h": 612,
+  "scale": 2,
+  "pivot": [
+   255,
+   570
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-body.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-body-kneel": {
+  "file": "pieces/family/shem-wife-front-body-kneel.png",
+  "w": 564,
+  "h": 594,
+  "scale": 2,
+  "pivot": [
+   282,
+   366
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-body-kneel.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-brow-L": {
+  "file": "pieces/family/shem-wife-front-brow-L.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   -14.8,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-brow-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-brow-R": {
+  "file": "pieces/family/shem-wife-front-brow-R.png",
+  "w": 138,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   69,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   15.2,
+   -236.301
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-brow-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-covering": {
+  "file": "pieces/family/shem-wife-front-covering.png",
+  "w": 384,
+  "h": 468,
+  "scale": 2,
+  "pivot": [
+   192,
+   234
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-covering.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-eyes-bead": {
+  "file": "pieces/family/shem-wife-front-eyes-bead.png",
+  "w": 224,
+  "h": 126,
+  "scale": 2,
+  "pivot": [
+   112,
+   63
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.1
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-eyes-bead.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-eyes-closed": {
+  "file": "pieces/family/shem-wife-front-eyes-closed.png",
+  "w": 228,
+  "h": 90,
+  "scale": 2,
+  "pivot": [
+   114,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-eyes-closed.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-eyes-half": {
+  "file": "pieces/family/shem-wife-front-eyes-half.png",
+  "w": 232,
+  "h": 118,
+  "scale": 2,
+  "pivot": [
+   116,
+   59
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -221.759
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-eyes-half.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-eyes-happy": {
+  "file": "pieces/family/shem-wife-front-eyes-happy.png",
+  "w": 228,
+  "h": 98,
+  "scale": 2,
+  "pivot": [
+   114,
+   49
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.75
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-eyes-happy.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-eyes-wide": {
+  "file": "pieces/family/shem-wife-front-eyes-wide.png",
+  "w": 228,
+  "h": 132,
+  "scale": 2,
+  "pivot": [
+   114,
+   66
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -223.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-eyes-wide.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-feet": {
+  "file": "pieces/family/shem-wife-front-feet.png",
+  "w": 330,
+  "h": 240,
+  "scale": 2,
+  "pivot": [
+   165,
+   186
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-feet.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-hair": {
+  "file": "pieces/family/shem-wife-front-hair.png",
+  "w": 282,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   141,
+   72
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -237.668
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-hair.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-head": {
+  "file": "pieces/family/shem-wife-front-head.png",
+  "w": 312,
+  "h": 324,
+  "scale": 2,
+  "pivot": [
+   156,
+   162
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -222.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-head.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-mouth-o": {
+  "file": "pieces/family/shem-wife-front-mouth-o.png",
+  "w": 114,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   57,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.66
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-mouth-o.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-mouth-smile": {
+  "file": "pieces/family/shem-wife-front-mouth-smile.png",
+  "w": 140,
+  "h": 124,
+  "scale": 2,
+  "pivot": [
+   70,
+   62
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -195.9
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-mouth-smile.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-mouth-soft": {
+  "file": "pieces/family/shem-wife-front-mouth-soft.png",
+  "w": 124,
+  "h": 94,
+  "scale": 2,
+  "pivot": [
+   62,
+   47
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -199.625
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-mouth-soft.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-mouth-talk": {
+  "file": "pieces/family/shem-wife-front-mouth-talk.png",
+  "w": 130,
+  "h": 112,
+  "scale": 2,
+  "pivot": [
+   65,
+   56
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -197.5
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-mouth-talk.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-front-nose": {
+  "file": "pieces/family/shem-wife-front-nose.png",
+  "w": 112,
+  "h": 108,
+  "scale": 2,
+  "pivot": [
+   56,
+   54
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -213.0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-front-nose.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-hand-grip-L": {
+  "file": "pieces/family/shem-wife-hand-grip-L.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   86,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-hand-grip-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-hand-grip-R": {
+  "file": "pieces/family/shem-wife-hand-grip-R.png",
+  "w": 160,
+  "h": 157,
+  "scale": 2,
+  "pivot": [
+   74,
+   37
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-hand-grip-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-hand-grip-back-L": {
+  "file": "pieces/family/shem-wife-hand-grip-back-L.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-hand-grip-back-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-hand-grip-back-R": {
+  "file": "pieces/family/shem-wife-hand-grip-back-R.png",
+  "w": 150,
+  "h": 144,
+  "scale": 2,
+  "pivot": [
+   75,
+   45
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-hand-grip-back-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-hand-open-L": {
+  "file": "pieces/family/shem-wife-hand-open-L.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   104,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-hand-open-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-hand-open-R": {
+  "file": "pieces/family/shem-wife-hand-open-R.png",
+  "w": 184,
+  "h": 178,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-hand-open-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-hand-point-L": {
+  "file": "pieces/family/shem-wife-hand-point-L.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   80,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-hand-point-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-hand-point-R": {
+  "file": "pieces/family/shem-wife-hand-point-R.png",
+  "w": 155,
+  "h": 185,
+  "scale": 2,
+  "pivot": [
+   75,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-hand-point-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-hand-rest-L": {
+  "file": "pieces/family/shem-wife-hand-rest-L.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   87,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-hand-rest-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-hand-rest-R": {
+  "file": "pieces/family/shem-wife-hand-rest-R.png",
+  "w": 163,
+  "h": 174,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-hand-rest-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-hand-wave-L": {
+  "file": "pieces/family/shem-wife-hand-wave-L.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   98,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-hand-wave-L.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-hand-wave-R": {
+  "file": "pieces/family/shem-wife-hand-wave-R.png",
+  "w": 174,
+  "h": 179,
+  "scale": 2,
+  "pivot": [
+   76,
+   41
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-hand-wave-R.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-neck": {
+  "file": "pieces/family/shem-wife-neck.png",
+  "w": 156,
+  "h": 180,
+  "scale": 2,
+  "pivot": [
+   78,
+   90
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   -178
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-neck.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "family/shem-wife-upper": {
+  "file": "pieces/family/shem-wife-upper.png",
+  "w": 166,
+  "h": 271,
+  "scale": 2,
+  "pivot": [
+   83,
+   83
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/family/shem-wife-upper.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
  "fish/fish-a-body": {
   "file": "pieces/fish/fish-a-body.png",
   "w": 270,
@@ -7259,6 +17136,153 @@
   "stageScale": 1.0,
   "shadow": {
    "file": "pieces/fish/whale-tail.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "food/basket-fruit": {
+  "file": "pieces/food/basket-fruit.png",
+  "w": 394,
+  "h": 321,
+  "scale": 2,
+  "pivot": [
+   197,
+   289
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/food/basket-fruit.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "food/basket-grain": {
+  "file": "pieces/food/basket-grain.png",
+  "w": 394,
+  "h": 278,
+  "scale": 2,
+  "pivot": [
+   197,
+   246
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/food/basket-grain.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "food/hay": {
+  "file": "pieces/food/hay.png",
+  "w": 442,
+  "h": 328,
+  "scale": 2,
+  "pivot": [
+   221,
+   285
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/food/hay.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "food/jar": {
+  "file": "pieces/food/jar.png",
+  "w": 298,
+  "h": 353,
+  "scale": 2,
+  "pivot": [
+   149,
+   321
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/food/jar.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "food/jar-tall": {
+  "file": "pieces/food/jar-tall.png",
+  "w": 266,
+  "h": 489,
+  "scale": 2,
+  "pivot": [
+   133,
+   457
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/food/jar-tall.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "food/sack": {
+  "file": "pieces/food/sack.png",
+  "w": 338,
+  "h": 440,
+  "scale": 2,
+  "pivot": [
+   169,
+   397
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/food/sack.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "food/sacks-pair": {
+  "file": "pieces/food/sacks-pair.png",
+  "w": 490,
+  "h": 413,
+  "scale": 2,
+  "pivot": [
+   256,
+   360
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/food/sacks-pair.shadow.png",
    "dx": -4.0,
    "dy": 8.0
   }
@@ -8056,6 +18080,85 @@
   ],
   "stageScale": 2.0
  },
+ "measure/ark-outline": {
+  "file": "pieces/measure/ark-outline.png",
+  "w": 1481,
+  "h": 702,
+  "scale": 2,
+  "pivot": [
+   32,
+   670
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/measure/ark-outline.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "measure/cubit-bracket": {
+  "file": "pieces/measure/cubit-bracket.png",
+  "w": 249,
+  "h": 72,
+  "scale": 2,
+  "pivot": [
+   24,
+   36
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1
+ },
+ "measure/cubit-ruler": {
+  "file": "pieces/measure/cubit-ruler.png",
+  "w": 285,
+  "h": 120,
+  "scale": 2,
+  "pivot": [
+   42,
+   60
+  ],
+  "ppu": 3.0,
+  "at": [
+   0,
+   0
+  ],
+  "stageScale": 1,
+  "shadow": {
+   "file": "pieces/measure/cubit-ruler.shadow.png",
+   "dx": -6.0,
+   "dy": 12.0
+  }
+ },
+ "measure/field": {
+  "file": "pieces/measure/field.png",
+  "w": 1025,
+  "h": 325,
+  "scale": 2,
+  "pivot": [
+   32,
+   293
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/measure/field.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
  "moon/crescent": {
   "file": "pieces/moon/crescent.png",
   "w": 366,
@@ -8389,6 +18492,153 @@
   "stageScale": 1.0,
   "shadow": {
    "file": "pieces/nativity/straw-pile.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "pairs/bear-body": {
+  "file": "pieces/pairs/bear-body.png",
+  "w": 394,
+  "h": 345,
+  "scale": 2,
+  "pivot": [
+   203,
+   147
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -52.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/pairs/bear-body.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "pairs/bear-head": {
+  "file": "pieces/pairs/bear-head.png",
+  "w": 261,
+  "h": 279,
+  "scale": 2,
+  "pivot": [
+   118,
+   177
+  ],
+  "ppu": 3.0,
+  "at": [
+   42.667,
+   -64.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/pairs/bear-head.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "pairs/zebra-body": {
+  "file": "pieces/pairs/zebra-body.png",
+  "w": 366,
+  "h": 237,
+  "scale": 2,
+  "pivot": [
+   183,
+   119
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   -78.667
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/pairs/zebra-body.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "pairs/zebra-head": {
+  "file": "pieces/pairs/zebra-head.png",
+  "w": 265,
+  "h": 275,
+  "scale": 2,
+  "pivot": [
+   58,
+   185
+  ],
+  "ppu": 3.0,
+  "at": [
+   26.667,
+   -90.667
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/pairs/zebra-head.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "pairs/zebra-legs": {
+  "file": "pieces/pairs/zebra-legs.png",
+  "w": 292,
+  "h": 277,
+  "scale": 2,
+  "pivot": [
+   145,
+   43
+  ],
+  "ppu": 3.0,
+  "at": [
+   -4.0,
+   -64.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/pairs/zebra-legs.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "pairs/zebra-legs-far": {
+  "file": "pieces/pairs/zebra-legs-far.png",
+  "w": 274,
+  "h": 253,
+  "scale": 2,
+  "pivot": [
+   137,
+   43
+  ],
+  "ppu": 3.0,
+  "at": [
+   2.0,
+   -57.333
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/pairs/zebra-legs-far.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "pairs/zebra-tail": {
+  "file": "pieces/pairs/zebra-tail.png",
+  "w": 125,
+  "h": 205,
+  "scale": 2,
+  "pivot": [
+   83,
+   43
+  ],
+  "ppu": 3.0,
+  "at": [
+   -42.667,
+   -78.667
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/pairs/zebra-tail.shadow.png",
    "dx": -4.0,
    "dy": 8.0
   }
@@ -13605,6 +23855,27 @@
    "dy": 8.0
   }
  },
+ "ui/end-tease-ep04": {
+  "file": "pieces/ui/end-tease-ep04.png",
+  "w": 1920,
+  "h": 503,
+  "scale": 2,
+  "pivot": [
+   960,
+   258
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ui/end-tease-ep04.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
  "ui/end-tease-sp01": {
   "file": "pieces/ui/end-tease-sp01.png",
   "w": 1830,
@@ -13689,6 +23960,27 @@
    "dy": 8.0
   }
  },
+ "ui/title-ep03": {
+  "file": "pieces/ui/title-ep03.png",
+  "w": 2003,
+  "h": 328,
+  "scale": 2,
+  "pivot": [
+   998,
+   160
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ui/title-ep03.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
  "ui/title-plate": {
   "file": "pieces/ui/title-plate.png",
   "w": 2566,
@@ -13769,6 +24061,27 @@
   "stageScale": 1.0,
   "shadow": {
    "file": "pieces/ui/verse-card-ep02.shadow.png",
+   "dx": -4.0,
+   "dy": 8.0
+  }
+ },
+ "ui/verse-card-ep03": {
+  "file": "pieces/ui/verse-card-ep03.png",
+  "w": 2806,
+  "h": 1286,
+  "scale": 2,
+  "pivot": [
+   1403,
+   643
+  ],
+  "ppu": 3.0,
+  "at": [
+   0.0,
+   0.0
+  ],
+  "stageScale": 1.0,
+  "shadow": {
+   "file": "pieces/ui/verse-card-ep03.shadow.png",
    "dx": -4.0,
    "dy": 8.0
   }

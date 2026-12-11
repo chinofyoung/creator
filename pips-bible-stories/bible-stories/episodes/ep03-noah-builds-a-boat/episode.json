@@ -1,0 +1,96 @@
+{
+  "id": "ep03",
+  "public": "ep03",
+  "title": "Noah Builds a Boat",
+  "memoryVerse": {"text": "Thus Noah did. He did all that God commanded him.", "refWord": "genesis"},
+
+  "episode": {
+    "extraGaps": {"1.4": 0.6, "1.5": 0.8, "2.2": 0.4, "2.4": 0.4, "2.5": 0.6, "2.6": 0.6, "3.2": 0.6, "3.3": 0.6, "4.3": 0.4, "4.4": 0.4, "4.5": 0.6, "5.1": 0.5, "5.3": 0.6, "5.4": 0.6, "5.5": 0.6, "5.6": 0.6, "5.7": 0.8, "6.2": 0.4, "6.3": 0.6, "6.4": 0.4, "6.5": 0.8, "7.2": 0.8, "7.3": 1.2, "7.4": 1.0, "8.1": 0.4, "8.3": 0.6, "8.4": 1.0, "9.3": 0.6, "9.4": 0.4, "9.5": 0.8, "10.1": 0.4, "10.2": 0.8, "10.3": 1.2, "11.1": 0.6, "11.2": 0.6, "11.4": 1.2, "12.1": 3.0, "12.2": 0.6, "12.3": 0.8},
+    "sfx": [
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "T", "offset": 4}},
+      {"name": "paper-rustle", "volume": 0.25, "at": {"seg": "1.1", "offset": 2}},
+      {"name": "paper-rustle", "volume": 0.25, "at": {"seg": "2.1", "offset": 2}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "2.5", "word": "Shem"}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "4.1", "word": "gopher"}},
+      {"name": "paper-rustle", "volume": 0.25, "at": {"seg": "4.4", "word": "seal"}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "5.3", "word": "elbow"}},
+      {"name": "paper-rustle", "volume": 0.25, "at": {"seg": "5.5", "word": "football"}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "6.3", "word": "Birds"}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "6.5", "word": "food"}},
+      {"name": "wood-taps", "volume": 0.2, "at": {"seg": "7.3", "offset": 165}},
+      {"name": "wood-taps", "volume": 0.2, "at": {"seg": "7.4", "offset": 93}},
+      {"name": "paper-rustle", "volume": 0.25, "at": {"seg": "9.1", "offset": 2}},
+      {"name": "paper-pop", "volume": 0.3, "at": {"seg": "10.2", "word": "ready"}},
+      {"name": "page-settle", "volume": 0.3, "at": {"seg": "E", "offset": 20}}
+    ],
+    "music": [
+      {"file": "sting-title", "start": {"seg": "T"}, "end": {"seg": "T", "edge": "end"}, "capToFile": true,
+       "props": {"volume": 0.12, "duckUnderVo": true, "note": "title sting"}},
+      {"file": "bed", "start": {"seg": "T"}, "end": {"seg": "E"},
+       "props": {"volume": 0.1, "duckUnderVo": true, "loop": true, "fadeInFrames": 60, "fadeOutFrames": 45,
+                 "note": "warm music-box bed, title to end card"}},
+      {"file": "end-soft", "start": {"seg": "E"}, "end": {"seg": "E", "edge": "end"}, "capToFile": true,
+       "props": {"volume": 0.1, "duckUnderVo": true, "fadeOutFrames": 45, "note": "softer end variation"}}
+    ]
+  },
+
+  "shorts": {
+    "crossfadeFrames": 10,
+    "common": {
+      "sfx": [
+        {"name": "page-settle", "volume": 0.3, "at": {"seg": "CARD", "offset": 6}},
+        {"name": "paper-pop", "volume": 0.3, "at": {"seg": "CARD", "offset": 22}}
+      ],
+      "music": [
+        {"file": "bed", "start": 0, "end": {"seg": "CARD", "plus": 30},
+         "props": {"volume": 0.12, "duckUnderVo": true, "fadeInFrames": 20, "fadeOutFrames": 40}},
+        {"file": "end-soft", "start": {"seg": "CARD"}, "end": {"seg": "CARD", "edge": "end"},
+         "props": {"volume": 0.1, "duckUnderVo": false, "fadeInFrames": 12, "fadeOutFrames": 30}}
+      ]
+    },
+    "plans": {
+      "S1": {
+        "card": 135,
+        "open": ["0.1"],
+        "montage": {
+          "clipFrames": 140,
+          "clips": [
+            {"day": 1, "seg": "2.5", "offset": 230, "until": "2.6", "focus": [[0, 760], [60, 760], [100, 1310], [140, 1310]]},
+            {"day": 2, "seg": "5.3", "offset": 172, "until": "5.4", "focus": [[0, 900], [24, 900], [52, 1060], [140, 1060]]},
+            {"day": 3, "seg": "7.3", "offset": 60, "focus": [[0, 700], [140, 720]]},
+            {"day": 4, "seg": "9.3", "offset": 40, "focus": [[0, 1000], [40, 1000], [110, 1480], [140, 1580]]}
+          ]
+        },
+        "close": ["11.2", "11.3", "11.4"],
+        "sfxFrames": {"paper-pop": 20, "page-settle": 40},
+        "sfx": [
+          {"name": "paper-pop", "volume": 0.3, "each": "montage", "offset": 20}
+        ]
+      },
+      "S2": {
+        "leadIn": 0.5, "lineGap": 0.4, "card": 135,
+        "extra": {"S2.1": 0.3, "S2.2": 0.3, "S2.3": 0.3, "S2.4": 0.4, "S2.5": 0.3},
+        "sfx": []
+      },
+      "S3": {
+        "leadIn": 0.6, "lineGap": 0.4, "card": 105,
+        "extra": {"S3.1": 0.3, "S3.2": 0.2, "S3.3": 0.5, "S3.4": 0.3},
+        "sfx": [
+          {"name": "paper-rustle", "volume": 0.2, "at": {"seg": "S3.2"}}
+        ]
+      }
+    }
+  },
+
+  "audio": {
+    "lineSettings": {
+      "S3.3": {"speed": 0.7, "stability": 0.7}
+    },
+    "lineSeed": {},
+    "pauseBefore": {"S3.3": {"3": 0.4, "10": 0.5}},
+    "sfx": [
+      {"name": "wood-taps", "duration": 1.2, "prompt": "three soft gentle taps of a small wooden mallet on a wooden plank, slow even rhythm, quiet, dry, close, warm, no echo, no metal"}
+    ],
+    "music": []
+  }
+}

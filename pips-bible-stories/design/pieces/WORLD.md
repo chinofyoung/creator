@@ -566,6 +566,526 @@ Columns: size = on-screen px at stageScale (w x h); pivot = PNG px; at = pivot i
 | `cast/baby-sleep` | 247 x 134 | 1 | 282, 137 | 0, 0 | yes | Baby Jesus in bands of cloth, asleep (2:7, 2:12). Lies in the manger between nativity/manger-back and manger-front. Real baby: no halo, no glow; lamplight on the scene is fine. |
 | `cast/baby-awake` | 247 x 134 | 1 | 282, 137 | 0, 0 | yes | Baby Jesus, awake and peaceful (same bundle). Swap with baby-sleep. |
 
+## dryland
+
+| piece | size | stageScale | pivot | at (stage px) | shadow | use |
+|---|---|---|---|---|---|---|
+| `dryland/sky-golden` | 2124 x 1200 | 2 | 1062, 600 | 960, 540 | baked | Ep03 dry land (no water anywhere; sky stays clear). Stage sky: clear, bright, gentle golden afternoon low on the right (beats 9-10). No clouds, no sun disc needed. Other beats: sky/day (no clouds). |
+| `dryland/hills-far` | 2320 x 681 | 1.33333 | 1740, 332 | 960, 700 | baked | Ep03 dry land (no water anywhere; sky stays clear). Stage layer: hazy lilac ridge + soft green far hills with tiny trees (top ~ y 540-650). |
+| `dryland/houses-far` | 2280 x 503 | 1.33333 | 1710, 154 | 960, 740 | baked | Ep03 dry land (no water anywhere; sky stays clear). Stage layer: lots of families on the earth (1.1): little flat-roofed paper houses and crop patches on a far meadow band (top ~ y 706). No people. Over dryland/hills-far, under dryland/field. |
+| `dryland/field` | 2320 x 468 | 1.33333 | 1740, 312 | 960, 900 | baked | Ep03 dry land (no water anywhere; sky stays clear). Stage layer: the main dry field (frame L6 line, top ~ y 752-790), sun-warmed green-gold grass, tufts, pebbles, a few daisies. NO stream. People, the ark and the animals stand on it (y 800-1000). |
+| `dryland/field-near` | 2320 x 285 | 1.33333 | 1740, 217 | 960, 1020 | baked | Ep03 dry land (no water anywhere; sky stays clear). Stage layer: near grassy humps, lower left and lower right corners. Nearest land layer (in front of people). |
+| `dryland/house-noah` | 413 x 278 | 1 | 413, 509 | 0, 0 | yes | Ep03 dry land (no water anywhere; sky stays clear). Noah's house (beats 1-2): warm mud-brick, flat roof with beam ends, a wooden door, a window, a striped awning and a potted plant. Origin = bottom centre (on the field ~ y 800-860). Beat 2: a small light/glow-disc above it (never on a person). |
+| `dryland/tent` | 549 x 238 | 1 | 549, 429 | 0, 0 | yes | Ep03 dry land (no water anywhere; sky stays clear). Striped goat-hair tent with a tied-back flap (the family's home area, next to dryland/house-noah). Origin = bottom centre. |
+| `dryland/cypress-a` | 186 x 468 | 1 | 186, 889 | 0, 0 | yes | Ep03 dry land (no water anywhere; sky stays clear). Tall cypress-like tree: 'gopher wood' (4.1; the wood the ark is made of). Origin = trunk base; sway +-1.5 deg. |
+| `dryland/cypress-b` | 168 x 368 | 1 | 168, 689 | 0, 0 | yes | Ep03 dry land (no water anywhere; sky stays clear). Shorter cypress (pair with cypress-a in clumps of 2-3). Origin = trunk base. |
+| `dryland/stump` | 161 x 128 | 1 | 161, 207 | 0, 0 | yes | Ep03 dry land (no water anywhere; sky stays clear). A cut stump with rings (Noah cut the gopher wood). Origin = base centre. No axe shown. |
+| `dryland/log-pile` | 395 x 124 | 1 | 381, 209 | 0, 0 | yes | Ep03 dry land (no water anywhere; sky stays clear). Three cut gopher-wood logs, stacked (beat 4 / 7). Origin = bottom centre. |
+
+## ark
+
+| piece | size | stageScale | pivot | at (stage px) | shadow | use |
+|---|---|---|---|---|---|---|
+| `ark/shadow` | 1381 x 121 | 1 | 1381, 109 | 0, 0 | baked | Ep03 ark RIG: every ark part shares one origin = the ground under the middle of the keel; give all parts the same x, y (and scale). Hull 1200 fpx long, rail at y -330, cabin roof top y -545. Draw order: shadow, blocks, cabin, roof, ribs, planks-low, planks-high, pitch-coat, door, ramp. Soft ground shadow under the ark (frame ark-ground-shadow). |
+| `ark/blocks` | 869 x 82 | 1 | 869, 125 | 0, 0 | yes | Ep03 ark RIG: every ark part shares one origin = the ground under the middle of the keel; give all parts the same x, y (and scale). Hull 1200 fpx long, rail at y -330, cabin roof top y -545. Draw order: shadow, blocks, cabin, roof, ribs, planks-low, planks-high, pitch-coat, door, ramp. Wooden support blocks under the keel: the boat is being built on dry land (8.1). |
+| `ark/ribs` | 1311 x 526 | 1 | 1311, 1003 | 0, 0 | yes | Ep03 ark RIG: every ark part shares one origin = the ground under the middle of the keel; give all parts the same x, y (and scale). Hull 1200 fpx long, rail at y -330, cabin roof top y -545. Draw order: shadow, blocks, cabin, roof, ribs, planks-low, planks-high, pitch-coat, door, ramp. Stage 1, the frame: keel, curved ribs, deck stringers, stem and stern posts. Alone = the skeleton Noah starts with (7.3); stays under the planks afterwards. |
+| `ark/planks-low` | 1329 x 296 | 1 | 1329, 545 | 0, 0 | yes | Ep03 ark RIG: every ark part shares one origin = the ground under the middle of the keel; give all parts the same x, y (and scale). Hull 1200 fpx long, rail at y -330, cabin roof top y -545. Draw order: shadow, blocks, cabin, roof, ribs, planks-low, planks-high, pitch-coat, door, ramp. Stage 2, half hull: gopher-wood planks from the keel up to y -185, the first-level wale at y -150. Ribs above stay visible. |
+| `ark/planks-high` | 1329 x 534 | 1 | 1329, 1019 | 0, 0 | yes | Ep03 ark RIG: every ark part shares one origin = the ground under the middle of the keel; give all parts the same x, y (and scale). Hull 1200 fpx long, rail at y -330, cabin roof top y -545. Draw order: shadow, blocks, cabin, roof, ribs, planks-low, planks-high, pitch-coat, door, ramp. Stage 3, full hull: planks from y -185 to the rail, the second-level wale at y -245, a row of small vents on the third level, the rail along the top with knobs on the posts. With planks-low = the hull. |
+| `ark/pitch-coat` | 1207 x 450 | 1 | 1207, 884 | 0, 0 | baked | Ep03 ark RIG: every ark part shares one origin = the ground under the middle of the keel; give all parts the same x, y (and scale). Hull 1200 fpx long, rail at y -330, cabin roof top y -545. Draw order: shadow, blocks, cabin, roof, ribs, planks-low, planks-high, pitch-coat, door, ramp. The pitch coat (6:14, 4.5 'thick and sticky'): a dark glossy overlay over the whole hull with soft shine streaks. Fade 0 -> 1 (or wipe with a clip) over planks-high; the planks still show through. |
+| `ark/cabin` | 841 x 498 | 1 | 841, 957 | 0, 0 | yes | Ep03 ark RIG: every ark part shares one origin = the ground under the middle of the keel; give all parts the same x, y (and scale). Hull 1200 fpx long, rail at y -330, cabin roof top y -545. Draw order: shadow, blocks, cabin, roof, ribs, planks-low, planks-high, pitch-coat, door, ramp. Stage 4a: the cabin on the deck with five windows (the top level). Draw BEFORE the planks so the rail covers its bottom edge. |
+| `ark/roof` | 1081 x 588 | 1 | 1071, 1137 | 0, 0 | yes | Ep03 ark RIG: every ark part shares one origin = the ground under the middle of the keel; give all parts the same x, y (and scale). Hull 1200 fpx long, rail at y -330, cabin roof top y -545. Draw order: shadow, blocks, cabin, roof, ribs, planks-low, planks-high, pitch-coat, door, ramp. Stage 4b: the roof (6:16) over the cabin, plank bands, eave and ridge strips. Pop on after the cabin. |
+| `ark/door-closed` | 276 x 264 | 1 | 515, 496 | 0, 0 | yes | Ep03 ark RIG: every ark part shares one origin = the ground under the middle of the keel; give all parts the same x, y (and scale). Hull 1200 fpx long, rail at y -330, cabin roof top y -545. Draw order: shadow, blocks, cabin, roof, ribs, planks-low, planks-high, pitch-coat, door, ramp. The door in the side (6:16), closed: a planked arched panel with a cross brace. Stages 3-4. |
+| `ark/door-open` | 278 x 264 | 1 | 519, 497 | 0, 0 | yes | Ep03 ark RIG: every ark part shares one origin = the ground under the middle of the keel; give all parts the same x, y (and scale). Hull 1200 fpx long, rail at y -330, cabin roof top y -545. Draw order: shadow, blocks, cabin, roof, ribs, planks-low, planks-high, pitch-coat, door, ramp. The finished ark's side door, open: a framed doorway with a softly lit wooden inside (ordinary inside light, not God's light). Beats 9-10. Nobody goes in (boarding is Ep04). |
+| `ark/ramp` | 543 x 131 | 1 | 1041, 161 | 0, 0 | yes | Ep03 ark RIG: every ark part shares one origin = the ground under the middle of the keel; give all parts the same x, y (and scale). Hull 1200 fpx long, rail at y -330, cabin roof top y -545. Draw order: shadow, blocks, cabin, roof, ribs, planks-low, planks-high, pitch-coat, door, ramp. The ramp from the open door's sill down to the ground on the left (frame L8). Top surface corners (rig fpx): ground (-500.0, 6.0), (-360.0, 14.0); sill (-233.0, -60.0), (-107.0, -60.0). Animals gather at its foot; nobody boards (Ep04). |
+| `ark/ladder` | 113 x 412 | 1 | 113, 793 | 0, 0 | yes | Ep03 prop: a wooden ladder, origin = foot centre, drawn upright; lean it against the hull with rotate 8-14 deg. |
+| `ark/plank` | 327 x 87 | 1 | 327, 87 | 0, 0 | yes | Ep03 prop: one gopher-wood plank (~300x55 fpx), origin = centre. Cold open: pops up beside Pip; beat 4. |
+| `ark/plank-stack` | 331 x 216 | 1 | 333, 401 | 0, 0 | yes | Ep03 prop: a stack of six planks with two binding cords, origin = bottom centre (beat 4, beside the build). |
+| `ark/saw` | 333 x 95 | 1 | 333, 101 | 0, 0 | yes | Ep03 prop: a hand saw (bronze-grey blade, wooden handle), origin = centre (beat 4). Rock it +-6 deg to saw. |
+| `ark/pitch-pot` | 173 x 234 | 1 | 173, 433 | 0, 0 | yes | Ep03 prop: a wooden pot of thick dark pitch (6:14), drips over the rim, a brush handle standing in it. Origin = bottom centre (beat 4). |
+| `ark/pitch-brush` | 69 x 198 | 1 | 69, 153 | 0, -60 | yes | Ep03 prop: a brush with pitch on its bristles, drawn handle-up; pivot = the middle of the handle (the grip). Sweep it +-20 deg over a plank while ark/pitch-coat fades in. |
+| `ark/cutaway` | 1321 x 560 | 1 | 1321, 1081 | 0, 0 | yes | Ep03 prop (not part of the rig): the ark cut open to show the lower, second and third levels (6:16) with rooms (6:14): hay on the lower level, sacks and jars in the middle, little nests on top, cabin and roof above, the side door dashed. No labels or numbers. Origin = bottom centre (~1220 x 560 fpx). Beat 5.7. |
+
+## measure
+
+| piece | size | stageScale | pivot | at (stage px) | shadow | use |
+|---|---|---|---|---|---|---|
+| `measure/cubit-ruler` | 142 x 60 | 1 | 42, 60 | 0, 0 | yes | Ep03 cubit (5.3): a cream paper ruler exactly ONE CUBIT long on a <Person> at the same scale (67 person units = elbow to middle fingertip), red ends, five small ticks, no numbers. Pivot = the elbow end; it runs along +x. Lay it along Noah's forearm (same x, y, scale and rotation as the forearm) or beside Pip's wing (5.4). |
+| `measure/cubit-bracket` | 124 x 36 | 1 | 24, 36 | 0, 0 | baked | Ep03 cubit (5.3): a dashed red measuring line with end ticks, one cubit long (same rig as cubit-ruler); draw it just above the forearm from elbow to fingertip, growing scaleX 0 -> 1. |
+| `measure/field` | 512 x 162 | 1 | 32, 293 | 0, 0 | yes | Ep03 cubit (5.3): one football field as a green paper strip (480 x 130 fpx) with white yard stripes and an outline, no numbers or words. Pivot = left end, bottom. 5.5: unroll it (scaleX 0 -> 1 from the left), then a second field strip half-covered, next to measure/ark-outline (1.5 fields long) on the same baseline. |
+| `measure/ark-outline` | 740 x 351 | 1 | 32, 670 | 0, 0 | yes | Ep03 cubit (5.3): the ark as a flat paper silhouette with a dashed cream outline, exactly 1.5x measure/field long (720 fpx, hull bottom at y -24). Pivot = left end (bow tip x), ground line y 0. Put it at the same y as the field strips, same scale. |
+
+## food
+
+| piece | size | stageScale | pivot | at (stage px) | shadow | use |
+|---|---|---|---|---|---|---|
+| `food/basket-grain` | 197 x 139 | 1 | 197, 246 | 0, 0 | yes | Ep03 food stores (6:21), origin = bottom centre. A woven basket heaped with golden grain. |
+| `food/basket-fruit` | 197 x 160 | 1 | 197, 289 | 0, 0 | yes | Ep03 food stores (6:21), origin = bottom centre. A woven basket of fruit (pomegranate, figs, a melon, grapes). |
+| `food/sack` | 169 x 220 | 1 | 169, 397 | 0, 0 | yes | Ep03 food stores (6:21), origin = bottom centre. A tied burlap sack of grain. |
+| `food/sacks-pair` | 245 x 206 | 1 | 256, 360 | 0, 0 | yes | Ep03 food stores (6:21), origin = bottom centre. Two sacks leaning together. |
+| `food/jar` | 149 x 176 | 1 | 149, 321 | 0, 0 | yes | Ep03 food stores (6:21), origin = bottom centre. A round clay storage jar with a lid band and a cream stripe. |
+| `food/jar-tall` | 133 x 244 | 1 | 133, 457 | 0, 0 | yes | Ep03 food stores (6:21), origin = bottom centre. A tall two-handled clay jar (oil or water for the trip), cream stripes. |
+| `food/hay` | 221 x 164 | 1 | 221, 285 | 0, 0 | yes | Ep03 food stores (6:21), origin = bottom centre. A tied bundle of hay for the animals. |
+
+## pairs
+
+| piece | size | stageScale | pivot | at (stage px) | shadow | use |
+|---|---|---|---|---|---|---|
+| `pairs/zebra-legs-far` | 137 x 126 | 1 | 137, 43 | 3, -86 | yes | Ep03 animal for the pairs (6:19-20), faces right, rig origin = ground between the feet; every part shares it. Make the pair with a second copy (flipX or offset, scale 0.9-1.05). Zebra: far legs. Order: legs-far, tail, body, legs, head. |
+| `pairs/zebra-tail` | 62 x 102 | 1 | 83, 43 | -64, -118 | yes | Ep03 animal for the pairs (6:19-20), faces right, rig origin = ground between the feet; every part shares it. Make the pair with a second copy (flipX or offset, scale 0.9-1.05). Zebra: tail; swish. |
+| `pairs/zebra-body` | 183 x 118 | 1 | 183, 119 | 0, -118 | yes | Ep03 animal for the pairs (6:19-20), faces right, rig origin = ground between the feet; every part shares it. Make the pair with a second copy (flipX or offset, scale 0.9-1.05). Zebra: round striped body. |
+| `pairs/zebra-legs` | 146 x 138 | 1 | 145, 43 | -6, -96 | yes | Ep03 animal for the pairs (6:19-20), faces right, rig origin = ground between the feet; every part shares it. Make the pair with a second copy (flipX or offset, scale 0.9-1.05). Zebra: near legs with little stripes and dark hooves. |
+| `pairs/zebra-head` | 132 x 138 | 1 | 58, 185 | 40, -136 | yes | Ep03 animal for the pairs (6:19-20), faces right, rig origin = ground between the feet; every part shares it. Make the pair with a second copy (flipX or offset, scale 0.9-1.05). Zebra: head on its neck with a striped mane; nod +-6 deg about the neck base. |
+| `pairs/bear-body` | 197 x 172 | 1 | 203, 147 | 0, -78 | yes | Ep03 animal for the pairs (6:19-20), faces right, rig origin = ground between the feet; every part shares it. Make the pair with a second copy (flipX or offset, scale 0.9-1.05). Bear cub: round body with four stubby legs. Order: body, head. |
+| `pairs/bear-head` | 130 x 140 | 1 | 118, 177 | 64, -96 | yes | Ep03 animal for the pairs (6:19-20), faces right, rig origin = ground between the feet; every part shares it. Make the pair with a second copy (flipX or offset, scale 0.9-1.05). Bear cub: round head, front-facing, soft smile; tilt +-6 deg. |
+
+## family
+
+| piece | size | stageScale | pivot | at (stage px) | shadow | use |
+|---|---|---|---|---|---|---|
+| `family/noah-front-feet` | 165 x 120 | 1 | 165, 186 | 0, 0 | yes | Noah: legs and sandals (front). Pivot = ground point. Stand pose only. |
+| `family/noah-front-body` | 250 x 304 | 1 | 258, 566 | 0, 0 | yes | Noah: clothed body (front): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/noah-front-body-kneel` | 282 x 274 | 1 | 282, 362 | 0, 0 | yes | Noah: kneeling body (front); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/noah-front-back` | 222 x 251 | 1 | 222, 251 | 0, -331 | yes | Head-cloth drape behind the shoulders. Draw first (behind the body). |
+| `family/noah-front-head` | 156 x 162 | 1 | 156, 162 | 0, -333 | yes |  |
+| `family/noah-front-nose` | 56 x 54 | 1 | 56, 54 | 0, -320 | yes |  |
+| `family/noah-front-blush` | 140 x 61 | 1 | 140, 61 | 0, -315 | yes |  |
+| `family/noah-front-eyes-bead` | 100 x 62 | 1 | 100, 62 | 0, -334 | yes |  |
+| `family/noah-front-eyes-wide` | 102 x 66 | 1 | 102, 66 | 0, -334 | yes |  |
+| `family/noah-front-eyes-happy` | 103 x 49 | 1 | 103, 49 | 0, -334 | yes |  |
+| `family/noah-front-eyes-closed` | 103 x 45 | 1 | 103, 45 | 0, -332 | yes |  |
+| `family/noah-front-eyes-half` | 105 x 59 | 1 | 105, 59 | 0, -333 | yes |  |
+| `family/noah-front-brow-L` | 69 x 54 | 1 | 69, 54 | -22, -354 | yes |  |
+| `family/noah-front-brow-R` | 69 x 54 | 1 | 69, 54 | 23, -354 | yes |  |
+| `family/noah-front-mouth-soft` | 62 x 47 | 1 | 62, 47 | 0, -287 | yes |  |
+| `family/noah-front-mouth-smile` | 70 x 62 | 1 | 70, 62 | 0, -282 | yes |  |
+| `family/noah-front-mouth-o` | 57 x 60 | 1 | 57, 60 | 0, -284 | yes |  |
+| `family/noah-front-mouth-talk` | 65 x 56 | 1 | 65, 56 | 0, -284 | yes |  |
+| `family/noah-front-beard` | 182 x 176 | 1 | 182, 176 | 0, -279 | yes |  |
+| `family/noah-front-covering` | 185 x 137 | 1 | 185, 137 | 0, -382 | yes | Head cloth with its band (glued to the head). Drawn last on the head. |
+| `family/noah-3q-feet` | 144 x 118 | 1 | 126, 192 | 0, 0 | yes | Noah: legs and sandals (3q). Pivot = ground point. Stand pose only. |
+| `family/noah-3q-body` | 226 x 304 | 1 | 215, 566 | 0, 0 | yes | Noah: clothed body (3q): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/noah-3q-body-kneel` | 312 x 274 | 1 | 252, 362 | 0, 0 | yes | Noah: kneeling body (3q); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/noah-3q-back` | 222 x 251 | 1 | 222, 251 | -11, -331 | yes | Head-cloth drape behind the shoulders. Draw first (behind the body). |
+| `family/noah-3q-head` | 156 x 162 | 1 | 156, 162 | 2, -333 | yes |  |
+| `family/noah-3q-nose` | 58 x 54 | 1 | 58, 54 | 24, -320 | yes |  |
+| `family/noah-3q-blush` | 135 x 61 | 1 | 135, 61 | 7, -315 | yes |  |
+| `family/noah-3q-eyes-bead` | 98 x 62 | 1 | 98, 62 | 12, -334 | yes |  |
+| `family/noah-3q-eyes-wide` | 100 x 66 | 1 | 100, 66 | 12, -334 | yes |  |
+| `family/noah-3q-eyes-happy` | 101 x 49 | 1 | 101, 49 | 12, -334 | yes |  |
+| `family/noah-3q-eyes-closed` | 101 x 45 | 1 | 101, 45 | 12, -332 | yes |  |
+| `family/noah-3q-eyes-half` | 103 x 59 | 1 | 103, 59 | 12, -333 | yes |  |
+| `family/noah-3q-brow-L` | 69 x 54 | 1 | 69, 54 | -10, -354 | yes |  |
+| `family/noah-3q-brow-R` | 62 x 54 | 1 | 62, 54 | 35, -354 | yes |  |
+| `family/noah-3q-mouth-soft` | 59 x 47 | 1 | 59, 47 | 22, -287 | yes |  |
+| `family/noah-3q-mouth-smile` | 66 x 62 | 1 | 66, 62 | 22, -282 | yes |  |
+| `family/noah-3q-mouth-o` | 55 x 60 | 1 | 55, 60 | 22, -284 | yes |  |
+| `family/noah-3q-mouth-talk` | 62 x 56 | 1 | 62, 56 | 22, -284 | yes |  |
+| `family/noah-3q-beard` | 179 x 175 | 1 | 179, 175 | 1, -280 | yes |  |
+| `family/noah-3q-covering` | 185 x 137 | 1 | 185, 137 | -5, -382 | yes | Head cloth with its band (glued to the head). Drawn last on the head. |
+| `family/noah-neck` | 78 x 90 | 1 | 78, 90 | 0, -267 | yes |  |
+| `family/noah-upper` | 83 x 136 | 1 | 83, 83 | 0, 0 | yes | Noah: upper arm, shoulder frame (pivot = shoulder, hangs down +y). |
+| `family/noah-forearm` | 99 x 120 | 1 | 99, 80 | 0, 0 | yes | Noah: forearm with cuff, elbow frame (pivot = elbow). |
+| `family/noah-hand-open-L` | 92 x 89 | 1 | 104, 41 | 0, 0 | yes | Noah: open hand, wrist frame (pivot = wrist). |
+| `family/noah-hand-rest-L` | 82 x 87 | 1 | 87, 41 | 0, 0 | yes | Noah: rest hand, wrist frame (pivot = wrist). |
+| `family/noah-hand-grip-L` | 80 x 78 | 1 | 86, 37 | 0, 0 | yes | Noah: grip hand, wrist frame (pivot = wrist). |
+| `family/noah-hand-grip-back-L` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Noah: back half of the grip hand (drawn before the held prop). |
+| `family/noah-hand-point-L` | 78 x 92 | 1 | 80, 41 | 0, 0 | yes | Noah: point hand, wrist frame (pivot = wrist). |
+| `family/noah-hand-wave-L` | 87 x 90 | 1 | 98, 41 | 0, 0 | yes | Noah: wave hand, wrist frame (pivot = wrist). |
+| `family/noah-hand-open-R` | 92 x 89 | 1 | 80, 41 | 0, 0 | yes | Noah: open hand, wrist frame (pivot = wrist). |
+| `family/noah-hand-rest-R` | 82 x 87 | 1 | 76, 41 | 0, 0 | yes | Noah: rest hand, wrist frame (pivot = wrist). |
+| `family/noah-hand-grip-R` | 80 x 78 | 1 | 74, 37 | 0, 0 | yes | Noah: grip hand, wrist frame (pivot = wrist). |
+| `family/noah-hand-grip-back-R` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Noah: back half of the grip hand (drawn before the held prop). |
+| `family/noah-hand-point-R` | 78 x 92 | 1 | 75, 41 | 0, 0 | yes | Noah: point hand, wrist frame (pivot = wrist). |
+| `family/noah-hand-wave-R` | 87 x 90 | 1 | 76, 41 | 0, 0 | yes | Noah: wave hand, wrist frame (pivot = wrist). |
+| `family/noah-wife-front-feet` | 165 x 120 | 1 | 165, 186 | 0, 0 | yes | Noah's wife: legs and sandals (front). Pivot = ground point. Stand pose only. |
+| `family/noah-wife-front-body` | 255 x 300 | 1 | 255, 558 | 0, 0 | yes | Noah's wife: clothed body (front): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/noah-wife-front-body-kneel` | 282 x 291 | 1 | 282, 354 | 0, 0 | yes | Noah's wife: kneeling body (front); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/noah-wife-front-back` | 240 x 307 | 1 | 240, 307 | 0, -306 | yes | Mary's veil falling behind her shoulders. Draw first (behind the body). |
+| `family/noah-wife-front-head` | 156 x 162 | 1 | 156, 162 | 0, -333 | yes |  |
+| `family/noah-wife-front-nose` | 56 x 54 | 1 | 56, 54 | 0, -320 | yes |  |
+| `family/noah-wife-front-blush` | 140 x 61 | 1 | 140, 61 | 0, -315 | yes |  |
+| `family/noah-wife-front-eyes-bead` | 112 x 63 | 1 | 112, 63 | 0, -335 | yes |  |
+| `family/noah-wife-front-eyes-wide` | 114 x 66 | 1 | 114, 66 | 0, -334 | yes |  |
+| `family/noah-wife-front-eyes-happy` | 114 x 49 | 1 | 114, 49 | 0, -334 | yes |  |
+| `family/noah-wife-front-eyes-closed` | 114 x 45 | 1 | 114, 45 | 0, -332 | yes |  |
+| `family/noah-wife-front-eyes-half` | 116 x 59 | 1 | 116, 59 | 0, -333 | yes |  |
+| `family/noah-wife-front-brow-L` | 69 x 54 | 1 | 69, 54 | -22, -354 | yes |  |
+| `family/noah-wife-front-brow-R` | 69 x 54 | 1 | 69, 54 | 23, -354 | yes |  |
+| `family/noah-wife-front-mouth-soft` | 62 x 47 | 1 | 62, 47 | 0, -299 | yes |  |
+| `family/noah-wife-front-mouth-smile` | 70 x 62 | 1 | 70, 62 | 0, -294 | yes |  |
+| `family/noah-wife-front-mouth-o` | 57 x 60 | 1 | 57, 60 | 0, -296 | yes |  |
+| `family/noah-wife-front-mouth-talk` | 65 x 56 | 1 | 65, 56 | 0, -296 | yes |  |
+| `family/noah-wife-front-hair` | 141 x 72 | 1 | 141, 72 | 0, -357 | yes |  |
+| `family/noah-wife-front-covering` | 192 x 234 | 1 | 192, 234 | 0, -333 | yes | Mary's veil (head covering), framing the face. Drawn last on the head. |
+| `family/noah-wife-3q-feet` | 144 x 118 | 1 | 126, 192 | 0, 0 | yes | Noah's wife: legs and sandals (3q). Pivot = ground point. Stand pose only. |
+| `family/noah-wife-3q-body` | 230 x 300 | 1 | 212, 558 | 0, 0 | yes | Noah's wife: clothed body (3q): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/noah-wife-3q-body-kneel` | 312 x 291 | 1 | 252, 354 | 0, 0 | yes | Noah's wife: kneeling body (3q); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/noah-wife-3q-back` | 240 x 307 | 1 | 240, 307 | -14, -306 | yes | Mary's veil falling behind her shoulders. Draw first (behind the body). |
+| `family/noah-wife-3q-head` | 156 x 162 | 1 | 156, 162 | 2, -333 | yes |  |
+| `family/noah-wife-3q-nose` | 58 x 54 | 1 | 58, 54 | 24, -320 | yes |  |
+| `family/noah-wife-3q-blush` | 135 x 61 | 1 | 135, 61 | 7, -315 | yes |  |
+| `family/noah-wife-3q-eyes-bead` | 110 x 63 | 1 | 110, 63 | 12, -335 | yes |  |
+| `family/noah-wife-3q-eyes-wide` | 112 x 66 | 1 | 112, 66 | 12, -334 | yes |  |
+| `family/noah-wife-3q-eyes-happy` | 111 x 49 | 1 | 111, 49 | 12, -334 | yes |  |
+| `family/noah-wife-3q-eyes-closed` | 111 x 45 | 1 | 111, 45 | 12, -332 | yes |  |
+| `family/noah-wife-3q-eyes-half` | 114 x 59 | 1 | 114, 59 | 12, -333 | yes |  |
+| `family/noah-wife-3q-brow-L` | 69 x 54 | 1 | 69, 54 | -10, -354 | yes |  |
+| `family/noah-wife-3q-brow-R` | 62 x 54 | 1 | 62, 54 | 35, -354 | yes |  |
+| `family/noah-wife-3q-mouth-soft` | 59 x 47 | 1 | 59, 47 | 22, -299 | yes |  |
+| `family/noah-wife-3q-mouth-smile` | 66 x 62 | 1 | 66, 62 | 22, -294 | yes |  |
+| `family/noah-wife-3q-mouth-o` | 55 x 60 | 1 | 55, 60 | 22, -296 | yes |  |
+| `family/noah-wife-3q-mouth-talk` | 62 x 56 | 1 | 62, 56 | 22, -296 | yes |  |
+| `family/noah-wife-3q-hair` | 141 x 72 | 1 | 141, 72 | 2, -357 | yes |  |
+| `family/noah-wife-3q-covering` | 192 x 234 | 1 | 192, 234 | -6, -333 | yes | Mary's veil (head covering), framing the face. Drawn last on the head. |
+| `family/noah-wife-neck` | 78 x 90 | 1 | 78, 90 | 0, -267 | yes |  |
+| `family/noah-wife-upper` | 83 x 136 | 1 | 83, 83 | 0, 0 | yes | Noah's wife: upper arm, shoulder frame (pivot = shoulder, hangs down +y). |
+| `family/noah-wife-forearm` | 99 x 120 | 1 | 99, 80 | 0, 0 | yes | Noah's wife: forearm with cuff, elbow frame (pivot = elbow). |
+| `family/noah-wife-hand-open-L` | 92 x 89 | 1 | 104, 41 | 0, 0 | yes | Noah's wife: open hand, wrist frame (pivot = wrist). |
+| `family/noah-wife-hand-rest-L` | 82 x 87 | 1 | 87, 41 | 0, 0 | yes | Noah's wife: rest hand, wrist frame (pivot = wrist). |
+| `family/noah-wife-hand-grip-L` | 80 x 78 | 1 | 86, 37 | 0, 0 | yes | Noah's wife: grip hand, wrist frame (pivot = wrist). |
+| `family/noah-wife-hand-grip-back-L` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Noah's wife: back half of the grip hand (drawn before the held prop). |
+| `family/noah-wife-hand-point-L` | 78 x 92 | 1 | 80, 41 | 0, 0 | yes | Noah's wife: point hand, wrist frame (pivot = wrist). |
+| `family/noah-wife-hand-wave-L` | 87 x 90 | 1 | 98, 41 | 0, 0 | yes | Noah's wife: wave hand, wrist frame (pivot = wrist). |
+| `family/noah-wife-hand-open-R` | 92 x 89 | 1 | 80, 41 | 0, 0 | yes | Noah's wife: open hand, wrist frame (pivot = wrist). |
+| `family/noah-wife-hand-rest-R` | 82 x 87 | 1 | 76, 41 | 0, 0 | yes | Noah's wife: rest hand, wrist frame (pivot = wrist). |
+| `family/noah-wife-hand-grip-R` | 80 x 78 | 1 | 74, 37 | 0, 0 | yes | Noah's wife: grip hand, wrist frame (pivot = wrist). |
+| `family/noah-wife-hand-grip-back-R` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Noah's wife: back half of the grip hand (drawn before the held prop). |
+| `family/noah-wife-hand-point-R` | 78 x 92 | 1 | 75, 41 | 0, 0 | yes | Noah's wife: point hand, wrist frame (pivot = wrist). |
+| `family/noah-wife-hand-wave-R` | 87 x 90 | 1 | 76, 41 | 0, 0 | yes | Noah's wife: wave hand, wrist frame (pivot = wrist). |
+| `family/shem-front-feet` | 165 x 120 | 1 | 165, 186 | 0, 0 | yes | Shem: legs and sandals (front). Pivot = ground point. Stand pose only. |
+| `family/shem-front-body` | 250 x 304 | 1 | 258, 566 | 0, 0 | yes | Shem: clothed body (front): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/shem-front-body-kneel` | 282 x 274 | 1 | 282, 362 | 0, 0 | yes | Shem: kneeling body (front); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/shem-front-back` | 222 x 251 | 1 | 222, 251 | 0, -331 | yes | Head-cloth drape behind the shoulders. Draw first (behind the body). |
+| `family/shem-front-head` | 156 x 162 | 1 | 156, 162 | 0, -333 | yes |  |
+| `family/shem-front-nose` | 56 x 54 | 1 | 56, 54 | 0, -320 | yes |  |
+| `family/shem-front-blush` | 140 x 61 | 1 | 140, 61 | 0, -315 | yes |  |
+| `family/shem-front-eyes-bead` | 100 x 62 | 1 | 100, 62 | 0, -334 | yes |  |
+| `family/shem-front-eyes-wide` | 102 x 66 | 1 | 102, 66 | 0, -334 | yes |  |
+| `family/shem-front-eyes-happy` | 103 x 49 | 1 | 103, 49 | 0, -334 | yes |  |
+| `family/shem-front-eyes-closed` | 103 x 45 | 1 | 103, 45 | 0, -332 | yes |  |
+| `family/shem-front-eyes-half` | 105 x 59 | 1 | 105, 59 | 0, -333 | yes |  |
+| `family/shem-front-brow-L` | 69 x 54 | 1 | 69, 54 | -22, -354 | yes |  |
+| `family/shem-front-brow-R` | 69 x 54 | 1 | 69, 54 | 23, -354 | yes |  |
+| `family/shem-front-mouth-soft` | 62 x 47 | 1 | 62, 47 | 0, -287 | yes |  |
+| `family/shem-front-mouth-smile` | 70 x 62 | 1 | 70, 62 | 0, -282 | yes |  |
+| `family/shem-front-mouth-o` | 57 x 60 | 1 | 57, 60 | 0, -284 | yes |  |
+| `family/shem-front-mouth-talk` | 65 x 56 | 1 | 65, 56 | 0, -284 | yes |  |
+| `family/shem-front-beard` | 169 x 150 | 1 | 169, 150 | 0, -291 | yes |  |
+| `family/shem-front-covering` | 185 x 137 | 1 | 185, 137 | 0, -382 | yes | Head cloth with its band (glued to the head). Drawn last on the head. |
+| `family/shem-3q-feet` | 144 x 118 | 1 | 126, 192 | 0, 0 | yes | Shem: legs and sandals (3q). Pivot = ground point. Stand pose only. |
+| `family/shem-3q-body` | 226 x 304 | 1 | 215, 566 | 0, 0 | yes | Shem: clothed body (3q): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/shem-3q-body-kneel` | 312 x 274 | 1 | 252, 362 | 0, 0 | yes | Shem: kneeling body (3q); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/shem-3q-back` | 222 x 251 | 1 | 222, 251 | -11, -331 | yes | Head-cloth drape behind the shoulders. Draw first (behind the body). |
+| `family/shem-3q-head` | 156 x 162 | 1 | 156, 162 | 2, -333 | yes |  |
+| `family/shem-3q-nose` | 58 x 54 | 1 | 58, 54 | 24, -320 | yes |  |
+| `family/shem-3q-blush` | 135 x 61 | 1 | 135, 61 | 7, -315 | yes |  |
+| `family/shem-3q-eyes-bead` | 98 x 62 | 1 | 98, 62 | 12, -334 | yes |  |
+| `family/shem-3q-eyes-wide` | 100 x 66 | 1 | 100, 66 | 12, -334 | yes |  |
+| `family/shem-3q-eyes-happy` | 101 x 49 | 1 | 101, 49 | 12, -334 | yes |  |
+| `family/shem-3q-eyes-closed` | 101 x 45 | 1 | 101, 45 | 12, -332 | yes |  |
+| `family/shem-3q-eyes-half` | 103 x 59 | 1 | 103, 59 | 12, -333 | yes |  |
+| `family/shem-3q-brow-L` | 69 x 54 | 1 | 69, 54 | -10, -354 | yes |  |
+| `family/shem-3q-brow-R` | 62 x 54 | 1 | 62, 54 | 35, -354 | yes |  |
+| `family/shem-3q-mouth-soft` | 59 x 47 | 1 | 59, 47 | 22, -287 | yes |  |
+| `family/shem-3q-mouth-smile` | 66 x 62 | 1 | 66, 62 | 22, -282 | yes |  |
+| `family/shem-3q-mouth-o` | 55 x 60 | 1 | 55, 60 | 22, -284 | yes |  |
+| `family/shem-3q-mouth-talk` | 62 x 56 | 1 | 62, 56 | 22, -284 | yes |  |
+| `family/shem-3q-beard` | 166 x 150 | 1 | 166, 150 | 2, -291 | yes |  |
+| `family/shem-3q-covering` | 185 x 137 | 1 | 185, 137 | -5, -382 | yes | Head cloth with its band (glued to the head). Drawn last on the head. |
+| `family/shem-neck` | 78 x 90 | 1 | 78, 90 | 0, -267 | yes |  |
+| `family/shem-upper` | 83 x 136 | 1 | 83, 83 | 0, 0 | yes | Shem: upper arm, shoulder frame (pivot = shoulder, hangs down +y). |
+| `family/shem-forearm` | 99 x 120 | 1 | 99, 80 | 0, 0 | yes | Shem: forearm with cuff, elbow frame (pivot = elbow). |
+| `family/shem-hand-open-L` | 92 x 89 | 1 | 104, 41 | 0, 0 | yes | Shem: open hand, wrist frame (pivot = wrist). |
+| `family/shem-hand-rest-L` | 82 x 87 | 1 | 87, 41 | 0, 0 | yes | Shem: rest hand, wrist frame (pivot = wrist). |
+| `family/shem-hand-grip-L` | 80 x 78 | 1 | 86, 37 | 0, 0 | yes | Shem: grip hand, wrist frame (pivot = wrist). |
+| `family/shem-hand-grip-back-L` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Shem: back half of the grip hand (drawn before the held prop). |
+| `family/shem-hand-point-L` | 78 x 92 | 1 | 80, 41 | 0, 0 | yes | Shem: point hand, wrist frame (pivot = wrist). |
+| `family/shem-hand-wave-L` | 87 x 90 | 1 | 98, 41 | 0, 0 | yes | Shem: wave hand, wrist frame (pivot = wrist). |
+| `family/shem-hand-open-R` | 92 x 89 | 1 | 80, 41 | 0, 0 | yes | Shem: open hand, wrist frame (pivot = wrist). |
+| `family/shem-hand-rest-R` | 82 x 87 | 1 | 76, 41 | 0, 0 | yes | Shem: rest hand, wrist frame (pivot = wrist). |
+| `family/shem-hand-grip-R` | 80 x 78 | 1 | 74, 37 | 0, 0 | yes | Shem: grip hand, wrist frame (pivot = wrist). |
+| `family/shem-hand-grip-back-R` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Shem: back half of the grip hand (drawn before the held prop). |
+| `family/shem-hand-point-R` | 78 x 92 | 1 | 75, 41 | 0, 0 | yes | Shem: point hand, wrist frame (pivot = wrist). |
+| `family/shem-hand-wave-R` | 87 x 90 | 1 | 76, 41 | 0, 0 | yes | Shem: wave hand, wrist frame (pivot = wrist). |
+| `family/ham-front-feet` | 165 x 120 | 1 | 165, 186 | 0, 0 | yes | Ham: legs and sandals (front). Pivot = ground point. Stand pose only. |
+| `family/ham-front-body` | 243 x 300 | 1 | 243, 558 | 0, 0 | yes | Ham: clothed body (front): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/ham-front-body-kneel` | 282 x 270 | 1 | 282, 354 | 0, 0 | yes | Ham: kneeling body (front); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/ham-front-back` | 222 x 251 | 1 | 222, 251 | 0, -331 | yes | Head-cloth drape behind the shoulders. Draw first (behind the body). |
+| `family/ham-front-head` | 156 x 162 | 1 | 156, 162 | 0, -333 | yes |  |
+| `family/ham-front-nose` | 56 x 54 | 1 | 56, 54 | 0, -320 | yes |  |
+| `family/ham-front-blush` | 140 x 61 | 1 | 140, 61 | 0, -315 | yes |  |
+| `family/ham-front-eyes-bead` | 100 x 62 | 1 | 100, 62 | 0, -334 | yes |  |
+| `family/ham-front-eyes-wide` | 102 x 66 | 1 | 102, 66 | 0, -334 | yes |  |
+| `family/ham-front-eyes-happy` | 103 x 49 | 1 | 103, 49 | 0, -334 | yes |  |
+| `family/ham-front-eyes-closed` | 103 x 45 | 1 | 103, 45 | 0, -332 | yes |  |
+| `family/ham-front-eyes-half` | 105 x 59 | 1 | 105, 59 | 0, -333 | yes |  |
+| `family/ham-front-brow-L` | 69 x 54 | 1 | 69, 54 | -22, -354 | yes |  |
+| `family/ham-front-brow-R` | 69 x 54 | 1 | 69, 54 | 23, -354 | yes |  |
+| `family/ham-front-mouth-soft` | 62 x 47 | 1 | 62, 47 | 0, -299 | yes |  |
+| `family/ham-front-mouth-smile` | 70 x 62 | 1 | 70, 62 | 0, -294 | yes |  |
+| `family/ham-front-mouth-o` | 57 x 60 | 1 | 57, 60 | 0, -296 | yes |  |
+| `family/ham-front-mouth-talk` | 65 x 56 | 1 | 65, 56 | 0, -296 | yes |  |
+| `family/ham-front-beard` | 159 x 121 | 1 | 159, 121 | 0, -297 | yes |  |
+| `family/ham-front-covering` | 185 x 137 | 1 | 185, 137 | 0, -382 | yes | Head cloth with its band (glued to the head). Drawn last on the head. |
+| `family/ham-3q-feet` | 144 x 118 | 1 | 126, 192 | 0, 0 | yes | Ham: legs and sandals (3q). Pivot = ground point. Stand pose only. |
+| `family/ham-3q-body` | 219 x 300 | 1 | 201, 558 | 0, 0 | yes | Ham: clothed body (3q): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/ham-3q-body-kneel` | 312 x 270 | 1 | 252, 354 | 0, 0 | yes | Ham: kneeling body (3q); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/ham-3q-back` | 222 x 251 | 1 | 222, 251 | -11, -331 | yes | Head-cloth drape behind the shoulders. Draw first (behind the body). |
+| `family/ham-3q-head` | 156 x 162 | 1 | 156, 162 | 2, -333 | yes |  |
+| `family/ham-3q-nose` | 58 x 54 | 1 | 58, 54 | 24, -320 | yes |  |
+| `family/ham-3q-blush` | 135 x 61 | 1 | 135, 61 | 7, -315 | yes |  |
+| `family/ham-3q-eyes-bead` | 98 x 62 | 1 | 98, 62 | 12, -334 | yes |  |
+| `family/ham-3q-eyes-wide` | 100 x 66 | 1 | 100, 66 | 12, -334 | yes |  |
+| `family/ham-3q-eyes-happy` | 101 x 49 | 1 | 101, 49 | 12, -334 | yes |  |
+| `family/ham-3q-eyes-closed` | 101 x 45 | 1 | 101, 45 | 12, -332 | yes |  |
+| `family/ham-3q-eyes-half` | 103 x 59 | 1 | 103, 59 | 12, -333 | yes |  |
+| `family/ham-3q-brow-L` | 69 x 54 | 1 | 69, 54 | -10, -354 | yes |  |
+| `family/ham-3q-brow-R` | 62 x 54 | 1 | 62, 54 | 35, -354 | yes |  |
+| `family/ham-3q-mouth-soft` | 59 x 47 | 1 | 59, 47 | 22, -299 | yes |  |
+| `family/ham-3q-mouth-smile` | 66 x 62 | 1 | 66, 62 | 22, -294 | yes |  |
+| `family/ham-3q-mouth-o` | 55 x 60 | 1 | 55, 60 | 22, -296 | yes |  |
+| `family/ham-3q-mouth-talk` | 62 x 56 | 1 | 62, 56 | 22, -296 | yes |  |
+| `family/ham-3q-beard` | 159 x 121 | 1 | 159, 121 | 1, -297 | yes |  |
+| `family/ham-3q-covering` | 185 x 137 | 1 | 185, 137 | -5, -382 | yes | Head cloth with its band (glued to the head). Drawn last on the head. |
+| `family/ham-neck` | 78 x 90 | 1 | 78, 90 | 0, -267 | yes |  |
+| `family/ham-upper` | 83 x 136 | 1 | 83, 83 | 0, 0 | yes | Ham: upper arm, shoulder frame (pivot = shoulder, hangs down +y). |
+| `family/ham-forearm` | 99 x 120 | 1 | 99, 80 | 0, 0 | yes | Ham: forearm with cuff, elbow frame (pivot = elbow). |
+| `family/ham-hand-open-L` | 92 x 89 | 1 | 104, 41 | 0, 0 | yes | Ham: open hand, wrist frame (pivot = wrist). |
+| `family/ham-hand-rest-L` | 82 x 87 | 1 | 87, 41 | 0, 0 | yes | Ham: rest hand, wrist frame (pivot = wrist). |
+| `family/ham-hand-grip-L` | 80 x 78 | 1 | 86, 37 | 0, 0 | yes | Ham: grip hand, wrist frame (pivot = wrist). |
+| `family/ham-hand-grip-back-L` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Ham: back half of the grip hand (drawn before the held prop). |
+| `family/ham-hand-point-L` | 78 x 92 | 1 | 80, 41 | 0, 0 | yes | Ham: point hand, wrist frame (pivot = wrist). |
+| `family/ham-hand-wave-L` | 87 x 90 | 1 | 98, 41 | 0, 0 | yes | Ham: wave hand, wrist frame (pivot = wrist). |
+| `family/ham-hand-open-R` | 92 x 89 | 1 | 80, 41 | 0, 0 | yes | Ham: open hand, wrist frame (pivot = wrist). |
+| `family/ham-hand-rest-R` | 82 x 87 | 1 | 76, 41 | 0, 0 | yes | Ham: rest hand, wrist frame (pivot = wrist). |
+| `family/ham-hand-grip-R` | 80 x 78 | 1 | 74, 37 | 0, 0 | yes | Ham: grip hand, wrist frame (pivot = wrist). |
+| `family/ham-hand-grip-back-R` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Ham: back half of the grip hand (drawn before the held prop). |
+| `family/ham-hand-point-R` | 78 x 92 | 1 | 75, 41 | 0, 0 | yes | Ham: point hand, wrist frame (pivot = wrist). |
+| `family/ham-hand-wave-R` | 87 x 90 | 1 | 76, 41 | 0, 0 | yes | Ham: wave hand, wrist frame (pivot = wrist). |
+| `family/japheth-front-feet` | 165 x 174 | 1 | 165, 294 | 0, 0 | yes | Japheth: legs and sandals (front). Pivot = ground point. Stand pose only. |
+| `family/japheth-front-body` | 219 x 300 | 1 | 219, 558 | 0, 0 | yes | Japheth: clothed body (front): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/japheth-front-body-kneel` | 282 x 202 | 1 | 282, 354 | 0, 0 | yes | Japheth: kneeling body (front); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/japheth-front-back` | 190 x 146 | 1 | 190, 146 | 0, -363 | yes | Curly hair behind the head. Draw first. |
+| `family/japheth-front-head` | 176 x 162 | 1 | 176, 162 | 0, -333 | yes |  |
+| `family/japheth-front-nose` | 56 x 54 | 1 | 56, 54 | 0, -320 | yes |  |
+| `family/japheth-front-blush` | 140 x 61 | 1 | 140, 61 | 0, -315 | yes |  |
+| `family/japheth-front-eyes-bead` | 100 x 62 | 1 | 100, 62 | 0, -334 | yes |  |
+| `family/japheth-front-eyes-wide` | 102 x 66 | 1 | 102, 66 | 0, -334 | yes |  |
+| `family/japheth-front-eyes-happy` | 103 x 49 | 1 | 103, 49 | 0, -334 | yes |  |
+| `family/japheth-front-eyes-closed` | 103 x 45 | 1 | 103, 45 | 0, -332 | yes |  |
+| `family/japheth-front-eyes-half` | 105 x 59 | 1 | 105, 59 | 0, -333 | yes |  |
+| `family/japheth-front-brow-L` | 69 x 54 | 1 | 69, 54 | -22, -354 | yes |  |
+| `family/japheth-front-brow-R` | 69 x 54 | 1 | 69, 54 | 23, -354 | yes |  |
+| `family/japheth-front-mouth-soft` | 62 x 47 | 1 | 62, 47 | 0, -299 | yes |  |
+| `family/japheth-front-mouth-smile` | 70 x 62 | 1 | 70, 62 | 0, -294 | yes |  |
+| `family/japheth-front-mouth-o` | 57 x 60 | 1 | 57, 60 | 0, -296 | yes |  |
+| `family/japheth-front-mouth-talk` | 65 x 56 | 1 | 65, 56 | 0, -296 | yes |  |
+| `family/japheth-front-beard` | 159 x 121 | 1 | 159, 121 | 0, -297 | yes |  |
+| `family/japheth-front-hair` | 171 x 112 | 1 | 171, 112 | 1, -370 | yes |  |
+| `family/japheth-front-covering` | 165 x 75 | 1 | 165, 75 | 0, -368 | yes | Headband over the curls. |
+| `family/japheth-3q-feet` | 144 x 172 | 1 | 126, 300 | 0, 0 | yes | Japheth: legs and sandals (3q). Pivot = ground point. Stand pose only. |
+| `family/japheth-3q-body` | 198 x 300 | 1 | 180, 558 | 0, 0 | yes | Japheth: clothed body (3q): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/japheth-3q-body-kneel` | 312 x 202 | 1 | 252, 354 | 0, 0 | yes | Japheth: kneeling body (3q); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/japheth-3q-back` | 189 x 146 | 1 | 189, 146 | -3, -363 | yes | Curly hair behind the head. Draw first. |
+| `family/japheth-3q-head` | 162 x 162 | 1 | 162, 162 | -1, -333 | yes |  |
+| `family/japheth-3q-nose` | 58 x 54 | 1 | 58, 54 | 24, -320 | yes |  |
+| `family/japheth-3q-blush` | 135 x 61 | 1 | 135, 61 | 7, -315 | yes |  |
+| `family/japheth-3q-eyes-bead` | 98 x 62 | 1 | 98, 62 | 12, -334 | yes |  |
+| `family/japheth-3q-eyes-wide` | 100 x 66 | 1 | 100, 66 | 12, -334 | yes |  |
+| `family/japheth-3q-eyes-happy` | 101 x 49 | 1 | 101, 49 | 12, -334 | yes |  |
+| `family/japheth-3q-eyes-closed` | 101 x 45 | 1 | 101, 45 | 12, -332 | yes |  |
+| `family/japheth-3q-eyes-half` | 103 x 59 | 1 | 103, 59 | 12, -333 | yes |  |
+| `family/japheth-3q-brow-L` | 69 x 54 | 1 | 69, 54 | -10, -354 | yes |  |
+| `family/japheth-3q-brow-R` | 62 x 54 | 1 | 62, 54 | 35, -354 | yes |  |
+| `family/japheth-3q-mouth-soft` | 59 x 47 | 1 | 59, 47 | 22, -299 | yes |  |
+| `family/japheth-3q-mouth-smile` | 66 x 62 | 1 | 66, 62 | 22, -294 | yes |  |
+| `family/japheth-3q-mouth-o` | 55 x 60 | 1 | 55, 60 | 22, -296 | yes |  |
+| `family/japheth-3q-mouth-talk` | 62 x 56 | 1 | 62, 56 | 22, -296 | yes |  |
+| `family/japheth-3q-beard` | 159 x 121 | 1 | 159, 121 | 1, -297 | yes |  |
+| `family/japheth-3q-hair` | 169 x 111 | 1 | 169, 111 | 0, -371 | yes |  |
+| `family/japheth-3q-covering` | 165 x 75 | 1 | 165, 75 | -2, -368 | yes | Headband over the curls. |
+| `family/japheth-neck` | 78 x 90 | 1 | 78, 90 | 0, -267 | yes |  |
+| `family/japheth-upper` | 86 x 114 | 1 | 86, 83 | 0, 0 | yes | Japheth: upper arm, shoulder frame (pivot = shoulder, hangs down +y). |
+| `family/japheth-forearm` | 69 x 122 | 1 | 69, 74 | 0, 0 | yes | Japheth: forearm with cuff, elbow frame (pivot = elbow). |
+| `family/japheth-hand-open-L` | 92 x 89 | 1 | 104, 41 | 0, 0 | yes | Japheth: open hand, wrist frame (pivot = wrist). |
+| `family/japheth-hand-rest-L` | 82 x 87 | 1 | 87, 41 | 0, 0 | yes | Japheth: rest hand, wrist frame (pivot = wrist). |
+| `family/japheth-hand-grip-L` | 80 x 78 | 1 | 86, 37 | 0, 0 | yes | Japheth: grip hand, wrist frame (pivot = wrist). |
+| `family/japheth-hand-grip-back-L` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Japheth: back half of the grip hand (drawn before the held prop). |
+| `family/japheth-hand-point-L` | 78 x 92 | 1 | 80, 41 | 0, 0 | yes | Japheth: point hand, wrist frame (pivot = wrist). |
+| `family/japheth-hand-wave-L` | 87 x 90 | 1 | 98, 41 | 0, 0 | yes | Japheth: wave hand, wrist frame (pivot = wrist). |
+| `family/japheth-hand-open-R` | 92 x 89 | 1 | 80, 41 | 0, 0 | yes | Japheth: open hand, wrist frame (pivot = wrist). |
+| `family/japheth-hand-rest-R` | 82 x 87 | 1 | 76, 41 | 0, 0 | yes | Japheth: rest hand, wrist frame (pivot = wrist). |
+| `family/japheth-hand-grip-R` | 80 x 78 | 1 | 74, 37 | 0, 0 | yes | Japheth: grip hand, wrist frame (pivot = wrist). |
+| `family/japheth-hand-grip-back-R` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Japheth: back half of the grip hand (drawn before the held prop). |
+| `family/japheth-hand-point-R` | 78 x 92 | 1 | 75, 41 | 0, 0 | yes | Japheth: point hand, wrist frame (pivot = wrist). |
+| `family/japheth-hand-wave-R` | 87 x 90 | 1 | 76, 41 | 0, 0 | yes | Japheth: wave hand, wrist frame (pivot = wrist). |
+| `family/shem-wife-front-feet` | 165 x 120 | 1 | 165, 186 | 0, 0 | yes | Shem's wife: legs and sandals (front). Pivot = ground point. Stand pose only. |
+| `family/shem-wife-front-body` | 255 x 306 | 1 | 255, 570 | 0, 0 | yes | Shem's wife: clothed body (front): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/shem-wife-front-body-kneel` | 282 x 297 | 1 | 282, 366 | 0, 0 | yes | Shem's wife: kneeling body (front); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/shem-wife-front-back` | 240 x 307 | 1 | 240, 307 | 0, -306 | yes | Mary's veil falling behind her shoulders. Draw first (behind the body). |
+| `family/shem-wife-front-head` | 156 x 162 | 1 | 156, 162 | 0, -333 | yes |  |
+| `family/shem-wife-front-nose` | 56 x 54 | 1 | 56, 54 | 0, -320 | yes |  |
+| `family/shem-wife-front-blush` | 140 x 61 | 1 | 140, 61 | 0, -315 | yes |  |
+| `family/shem-wife-front-eyes-bead` | 112 x 63 | 1 | 112, 63 | 0, -335 | yes |  |
+| `family/shem-wife-front-eyes-wide` | 114 x 66 | 1 | 114, 66 | 0, -334 | yes |  |
+| `family/shem-wife-front-eyes-happy` | 114 x 49 | 1 | 114, 49 | 0, -334 | yes |  |
+| `family/shem-wife-front-eyes-closed` | 114 x 45 | 1 | 114, 45 | 0, -332 | yes |  |
+| `family/shem-wife-front-eyes-half` | 116 x 59 | 1 | 116, 59 | 0, -333 | yes |  |
+| `family/shem-wife-front-brow-L` | 69 x 54 | 1 | 69, 54 | -22, -354 | yes |  |
+| `family/shem-wife-front-brow-R` | 69 x 54 | 1 | 69, 54 | 23, -354 | yes |  |
+| `family/shem-wife-front-mouth-soft` | 62 x 47 | 1 | 62, 47 | 0, -299 | yes |  |
+| `family/shem-wife-front-mouth-smile` | 70 x 62 | 1 | 70, 62 | 0, -294 | yes |  |
+| `family/shem-wife-front-mouth-o` | 57 x 60 | 1 | 57, 60 | 0, -296 | yes |  |
+| `family/shem-wife-front-mouth-talk` | 65 x 56 | 1 | 65, 56 | 0, -296 | yes |  |
+| `family/shem-wife-front-hair` | 141 x 72 | 1 | 141, 72 | 0, -357 | yes |  |
+| `family/shem-wife-front-covering` | 192 x 234 | 1 | 192, 234 | 0, -333 | yes | Mary's veil (head covering), framing the face. Drawn last on the head. |
+| `family/shem-wife-3q-feet` | 144 x 118 | 1 | 126, 192 | 0, 0 | yes | Shem's wife: legs and sandals (3q). Pivot = ground point. Stand pose only. |
+| `family/shem-wife-3q-body` | 230 x 306 | 1 | 212, 570 | 0, 0 | yes | Shem's wife: clothed body (3q): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/shem-wife-3q-body-kneel` | 312 x 297 | 1 | 252, 366 | 0, 0 | yes | Shem's wife: kneeling body (3q); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/shem-wife-3q-back` | 240 x 307 | 1 | 240, 307 | -14, -306 | yes | Mary's veil falling behind her shoulders. Draw first (behind the body). |
+| `family/shem-wife-3q-head` | 156 x 162 | 1 | 156, 162 | 2, -333 | yes |  |
+| `family/shem-wife-3q-nose` | 58 x 54 | 1 | 58, 54 | 24, -320 | yes |  |
+| `family/shem-wife-3q-blush` | 135 x 61 | 1 | 135, 61 | 7, -315 | yes |  |
+| `family/shem-wife-3q-eyes-bead` | 110 x 63 | 1 | 110, 63 | 12, -335 | yes |  |
+| `family/shem-wife-3q-eyes-wide` | 112 x 66 | 1 | 112, 66 | 12, -334 | yes |  |
+| `family/shem-wife-3q-eyes-happy` | 111 x 49 | 1 | 111, 49 | 12, -334 | yes |  |
+| `family/shem-wife-3q-eyes-closed` | 111 x 45 | 1 | 111, 45 | 12, -332 | yes |  |
+| `family/shem-wife-3q-eyes-half` | 114 x 59 | 1 | 114, 59 | 12, -333 | yes |  |
+| `family/shem-wife-3q-brow-L` | 69 x 54 | 1 | 69, 54 | -10, -354 | yes |  |
+| `family/shem-wife-3q-brow-R` | 62 x 54 | 1 | 62, 54 | 35, -354 | yes |  |
+| `family/shem-wife-3q-mouth-soft` | 59 x 47 | 1 | 59, 47 | 22, -299 | yes |  |
+| `family/shem-wife-3q-mouth-smile` | 66 x 62 | 1 | 66, 62 | 22, -294 | yes |  |
+| `family/shem-wife-3q-mouth-o` | 55 x 60 | 1 | 55, 60 | 22, -296 | yes |  |
+| `family/shem-wife-3q-mouth-talk` | 62 x 56 | 1 | 62, 56 | 22, -296 | yes |  |
+| `family/shem-wife-3q-hair` | 141 x 72 | 1 | 141, 72 | 2, -357 | yes |  |
+| `family/shem-wife-3q-covering` | 192 x 234 | 1 | 192, 234 | -6, -333 | yes | Mary's veil (head covering), framing the face. Drawn last on the head. |
+| `family/shem-wife-neck` | 78 x 90 | 1 | 78, 90 | 0, -267 | yes |  |
+| `family/shem-wife-upper` | 83 x 136 | 1 | 83, 83 | 0, 0 | yes | Shem's wife: upper arm, shoulder frame (pivot = shoulder, hangs down +y). |
+| `family/shem-wife-forearm` | 99 x 120 | 1 | 99, 80 | 0, 0 | yes | Shem's wife: forearm with cuff, elbow frame (pivot = elbow). |
+| `family/shem-wife-hand-open-L` | 92 x 89 | 1 | 104, 41 | 0, 0 | yes | Shem's wife: open hand, wrist frame (pivot = wrist). |
+| `family/shem-wife-hand-rest-L` | 82 x 87 | 1 | 87, 41 | 0, 0 | yes | Shem's wife: rest hand, wrist frame (pivot = wrist). |
+| `family/shem-wife-hand-grip-L` | 80 x 78 | 1 | 86, 37 | 0, 0 | yes | Shem's wife: grip hand, wrist frame (pivot = wrist). |
+| `family/shem-wife-hand-grip-back-L` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Shem's wife: back half of the grip hand (drawn before the held prop). |
+| `family/shem-wife-hand-point-L` | 78 x 92 | 1 | 80, 41 | 0, 0 | yes | Shem's wife: point hand, wrist frame (pivot = wrist). |
+| `family/shem-wife-hand-wave-L` | 87 x 90 | 1 | 98, 41 | 0, 0 | yes | Shem's wife: wave hand, wrist frame (pivot = wrist). |
+| `family/shem-wife-hand-open-R` | 92 x 89 | 1 | 80, 41 | 0, 0 | yes | Shem's wife: open hand, wrist frame (pivot = wrist). |
+| `family/shem-wife-hand-rest-R` | 82 x 87 | 1 | 76, 41 | 0, 0 | yes | Shem's wife: rest hand, wrist frame (pivot = wrist). |
+| `family/shem-wife-hand-grip-R` | 80 x 78 | 1 | 74, 37 | 0, 0 | yes | Shem's wife: grip hand, wrist frame (pivot = wrist). |
+| `family/shem-wife-hand-grip-back-R` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Shem's wife: back half of the grip hand (drawn before the held prop). |
+| `family/shem-wife-hand-point-R` | 78 x 92 | 1 | 75, 41 | 0, 0 | yes | Shem's wife: point hand, wrist frame (pivot = wrist). |
+| `family/shem-wife-hand-wave-R` | 87 x 90 | 1 | 76, 41 | 0, 0 | yes | Shem's wife: wave hand, wrist frame (pivot = wrist). |
+| `family/ham-wife-front-feet` | 165 x 120 | 1 | 165, 186 | 0, 0 | yes | Ham's wife: legs and sandals (front). Pivot = ground point. Stand pose only. |
+| `family/ham-wife-front-body` | 255 x 300 | 1 | 255, 558 | 0, 0 | yes | Ham's wife: clothed body (front): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/ham-wife-front-body-kneel` | 282 x 291 | 1 | 282, 354 | 0, 0 | yes | Ham's wife: kneeling body (front); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/ham-wife-front-back` | 240 x 307 | 1 | 240, 307 | 0, -306 | yes | Mary's veil falling behind her shoulders. Draw first (behind the body). |
+| `family/ham-wife-front-head` | 156 x 162 | 1 | 156, 162 | 0, -333 | yes |  |
+| `family/ham-wife-front-nose` | 56 x 54 | 1 | 56, 54 | 0, -320 | yes |  |
+| `family/ham-wife-front-blush` | 140 x 61 | 1 | 140, 61 | 0, -315 | yes |  |
+| `family/ham-wife-front-eyes-bead` | 112 x 63 | 1 | 112, 63 | 0, -335 | yes |  |
+| `family/ham-wife-front-eyes-wide` | 114 x 66 | 1 | 114, 66 | 0, -334 | yes |  |
+| `family/ham-wife-front-eyes-happy` | 114 x 49 | 1 | 114, 49 | 0, -334 | yes |  |
+| `family/ham-wife-front-eyes-closed` | 114 x 45 | 1 | 114, 45 | 0, -332 | yes |  |
+| `family/ham-wife-front-eyes-half` | 116 x 59 | 1 | 116, 59 | 0, -333 | yes |  |
+| `family/ham-wife-front-brow-L` | 69 x 54 | 1 | 69, 54 | -22, -354 | yes |  |
+| `family/ham-wife-front-brow-R` | 69 x 54 | 1 | 69, 54 | 23, -354 | yes |  |
+| `family/ham-wife-front-mouth-soft` | 62 x 47 | 1 | 62, 47 | 0, -299 | yes |  |
+| `family/ham-wife-front-mouth-smile` | 70 x 62 | 1 | 70, 62 | 0, -294 | yes |  |
+| `family/ham-wife-front-mouth-o` | 57 x 60 | 1 | 57, 60 | 0, -296 | yes |  |
+| `family/ham-wife-front-mouth-talk` | 65 x 56 | 1 | 65, 56 | 0, -296 | yes |  |
+| `family/ham-wife-front-hair` | 141 x 72 | 1 | 141, 72 | 0, -357 | yes |  |
+| `family/ham-wife-front-covering` | 192 x 234 | 1 | 192, 234 | 0, -333 | yes | Mary's veil (head covering), framing the face. Drawn last on the head. |
+| `family/ham-wife-3q-feet` | 144 x 118 | 1 | 126, 192 | 0, 0 | yes | Ham's wife: legs and sandals (3q). Pivot = ground point. Stand pose only. |
+| `family/ham-wife-3q-body` | 230 x 300 | 1 | 212, 558 | 0, 0 | yes | Ham's wife: clothed body (3q): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/ham-wife-3q-body-kneel` | 312 x 291 | 1 | 252, 354 | 0, 0 | yes | Ham's wife: kneeling body (3q); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/ham-wife-3q-back` | 240 x 307 | 1 | 240, 307 | -14, -306 | yes | Mary's veil falling behind her shoulders. Draw first (behind the body). |
+| `family/ham-wife-3q-head` | 156 x 162 | 1 | 156, 162 | 2, -333 | yes |  |
+| `family/ham-wife-3q-nose` | 58 x 54 | 1 | 58, 54 | 24, -320 | yes |  |
+| `family/ham-wife-3q-blush` | 135 x 61 | 1 | 135, 61 | 7, -315 | yes |  |
+| `family/ham-wife-3q-eyes-bead` | 110 x 63 | 1 | 110, 63 | 12, -335 | yes |  |
+| `family/ham-wife-3q-eyes-wide` | 112 x 66 | 1 | 112, 66 | 12, -334 | yes |  |
+| `family/ham-wife-3q-eyes-happy` | 111 x 49 | 1 | 111, 49 | 12, -334 | yes |  |
+| `family/ham-wife-3q-eyes-closed` | 111 x 45 | 1 | 111, 45 | 12, -332 | yes |  |
+| `family/ham-wife-3q-eyes-half` | 114 x 59 | 1 | 114, 59 | 12, -333 | yes |  |
+| `family/ham-wife-3q-brow-L` | 69 x 54 | 1 | 69, 54 | -10, -354 | yes |  |
+| `family/ham-wife-3q-brow-R` | 62 x 54 | 1 | 62, 54 | 35, -354 | yes |  |
+| `family/ham-wife-3q-mouth-soft` | 59 x 47 | 1 | 59, 47 | 22, -299 | yes |  |
+| `family/ham-wife-3q-mouth-smile` | 66 x 62 | 1 | 66, 62 | 22, -294 | yes |  |
+| `family/ham-wife-3q-mouth-o` | 55 x 60 | 1 | 55, 60 | 22, -296 | yes |  |
+| `family/ham-wife-3q-mouth-talk` | 62 x 56 | 1 | 62, 56 | 22, -296 | yes |  |
+| `family/ham-wife-3q-hair` | 141 x 72 | 1 | 141, 72 | 2, -357 | yes |  |
+| `family/ham-wife-3q-covering` | 192 x 234 | 1 | 192, 234 | -6, -333 | yes | Mary's veil (head covering), framing the face. Drawn last on the head. |
+| `family/ham-wife-neck` | 78 x 90 | 1 | 78, 90 | 0, -267 | yes |  |
+| `family/ham-wife-upper` | 83 x 136 | 1 | 83, 83 | 0, 0 | yes | Ham's wife: upper arm, shoulder frame (pivot = shoulder, hangs down +y). |
+| `family/ham-wife-forearm` | 99 x 120 | 1 | 99, 80 | 0, 0 | yes | Ham's wife: forearm with cuff, elbow frame (pivot = elbow). |
+| `family/ham-wife-hand-open-L` | 92 x 89 | 1 | 104, 41 | 0, 0 | yes | Ham's wife: open hand, wrist frame (pivot = wrist). |
+| `family/ham-wife-hand-rest-L` | 82 x 87 | 1 | 87, 41 | 0, 0 | yes | Ham's wife: rest hand, wrist frame (pivot = wrist). |
+| `family/ham-wife-hand-grip-L` | 80 x 78 | 1 | 86, 37 | 0, 0 | yes | Ham's wife: grip hand, wrist frame (pivot = wrist). |
+| `family/ham-wife-hand-grip-back-L` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Ham's wife: back half of the grip hand (drawn before the held prop). |
+| `family/ham-wife-hand-point-L` | 78 x 92 | 1 | 80, 41 | 0, 0 | yes | Ham's wife: point hand, wrist frame (pivot = wrist). |
+| `family/ham-wife-hand-wave-L` | 87 x 90 | 1 | 98, 41 | 0, 0 | yes | Ham's wife: wave hand, wrist frame (pivot = wrist). |
+| `family/ham-wife-hand-open-R` | 92 x 89 | 1 | 80, 41 | 0, 0 | yes | Ham's wife: open hand, wrist frame (pivot = wrist). |
+| `family/ham-wife-hand-rest-R` | 82 x 87 | 1 | 76, 41 | 0, 0 | yes | Ham's wife: rest hand, wrist frame (pivot = wrist). |
+| `family/ham-wife-hand-grip-R` | 80 x 78 | 1 | 74, 37 | 0, 0 | yes | Ham's wife: grip hand, wrist frame (pivot = wrist). |
+| `family/ham-wife-hand-grip-back-R` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Ham's wife: back half of the grip hand (drawn before the held prop). |
+| `family/ham-wife-hand-point-R` | 78 x 92 | 1 | 75, 41 | 0, 0 | yes | Ham's wife: point hand, wrist frame (pivot = wrist). |
+| `family/ham-wife-hand-wave-R` | 87 x 90 | 1 | 76, 41 | 0, 0 | yes | Ham's wife: wave hand, wrist frame (pivot = wrist). |
+| `family/japheth-wife-front-feet` | 165 x 120 | 1 | 165, 186 | 0, 0 | yes | Japheth's wife: legs and sandals (front). Pivot = ground point. Stand pose only. |
+| `family/japheth-wife-front-body` | 255 x 306 | 1 | 255, 570 | 0, 0 | yes | Japheth's wife: clothed body (front): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/japheth-wife-front-body-kneel` | 282 x 297 | 1 | 282, 366 | 0, 0 | yes | Japheth's wife: kneeling body (front); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/japheth-wife-front-back` | 240 x 307 | 1 | 240, 307 | 0, -306 | yes | Mary's veil falling behind her shoulders. Draw first (behind the body). |
+| `family/japheth-wife-front-head` | 156 x 162 | 1 | 156, 162 | 0, -333 | yes |  |
+| `family/japheth-wife-front-nose` | 56 x 54 | 1 | 56, 54 | 0, -320 | yes |  |
+| `family/japheth-wife-front-blush` | 140 x 61 | 1 | 140, 61 | 0, -315 | yes |  |
+| `family/japheth-wife-front-eyes-bead` | 112 x 63 | 1 | 112, 63 | 0, -335 | yes |  |
+| `family/japheth-wife-front-eyes-wide` | 114 x 66 | 1 | 114, 66 | 0, -334 | yes |  |
+| `family/japheth-wife-front-eyes-happy` | 114 x 49 | 1 | 114, 49 | 0, -334 | yes |  |
+| `family/japheth-wife-front-eyes-closed` | 114 x 45 | 1 | 114, 45 | 0, -332 | yes |  |
+| `family/japheth-wife-front-eyes-half` | 116 x 59 | 1 | 116, 59 | 0, -333 | yes |  |
+| `family/japheth-wife-front-brow-L` | 69 x 54 | 1 | 69, 54 | -22, -354 | yes |  |
+| `family/japheth-wife-front-brow-R` | 69 x 54 | 1 | 69, 54 | 23, -354 | yes |  |
+| `family/japheth-wife-front-mouth-soft` | 62 x 47 | 1 | 62, 47 | 0, -299 | yes |  |
+| `family/japheth-wife-front-mouth-smile` | 70 x 62 | 1 | 70, 62 | 0, -294 | yes |  |
+| `family/japheth-wife-front-mouth-o` | 57 x 60 | 1 | 57, 60 | 0, -296 | yes |  |
+| `family/japheth-wife-front-mouth-talk` | 65 x 56 | 1 | 65, 56 | 0, -296 | yes |  |
+| `family/japheth-wife-front-hair` | 141 x 72 | 1 | 141, 72 | 0, -357 | yes |  |
+| `family/japheth-wife-front-covering` | 192 x 234 | 1 | 192, 234 | 0, -333 | yes | Mary's veil (head covering), framing the face. Drawn last on the head. |
+| `family/japheth-wife-3q-feet` | 144 x 118 | 1 | 126, 192 | 0, 0 | yes | Japheth's wife: legs and sandals (3q). Pivot = ground point. Stand pose only. |
+| `family/japheth-wife-3q-body` | 230 x 306 | 1 | 212, 570 | 0, 0 | yes | Japheth's wife: clothed body (3q): robe, over-garment, sash, one glued piece. Pivot = ground point. |
+| `family/japheth-wife-3q-body-kneel` | 312 x 297 | 1 | 252, 366 | 0, 0 | yes | Japheth's wife: kneeling body (3q); torso lowered by 68 N, robe pooled over the legs. Pivot = ground point. |
+| `family/japheth-wife-3q-back` | 240 x 307 | 1 | 240, 307 | -14, -306 | yes | Mary's veil falling behind her shoulders. Draw first (behind the body). |
+| `family/japheth-wife-3q-head` | 156 x 162 | 1 | 156, 162 | 2, -333 | yes |  |
+| `family/japheth-wife-3q-nose` | 58 x 54 | 1 | 58, 54 | 24, -320 | yes |  |
+| `family/japheth-wife-3q-blush` | 135 x 61 | 1 | 135, 61 | 7, -315 | yes |  |
+| `family/japheth-wife-3q-eyes-bead` | 110 x 63 | 1 | 110, 63 | 12, -335 | yes |  |
+| `family/japheth-wife-3q-eyes-wide` | 112 x 66 | 1 | 112, 66 | 12, -334 | yes |  |
+| `family/japheth-wife-3q-eyes-happy` | 111 x 49 | 1 | 111, 49 | 12, -334 | yes |  |
+| `family/japheth-wife-3q-eyes-closed` | 111 x 45 | 1 | 111, 45 | 12, -332 | yes |  |
+| `family/japheth-wife-3q-eyes-half` | 114 x 59 | 1 | 114, 59 | 12, -333 | yes |  |
+| `family/japheth-wife-3q-brow-L` | 69 x 54 | 1 | 69, 54 | -10, -354 | yes |  |
+| `family/japheth-wife-3q-brow-R` | 62 x 54 | 1 | 62, 54 | 35, -354 | yes |  |
+| `family/japheth-wife-3q-mouth-soft` | 59 x 47 | 1 | 59, 47 | 22, -299 | yes |  |
+| `family/japheth-wife-3q-mouth-smile` | 66 x 62 | 1 | 66, 62 | 22, -294 | yes |  |
+| `family/japheth-wife-3q-mouth-o` | 55 x 60 | 1 | 55, 60 | 22, -296 | yes |  |
+| `family/japheth-wife-3q-mouth-talk` | 62 x 56 | 1 | 62, 56 | 22, -296 | yes |  |
+| `family/japheth-wife-3q-hair` | 141 x 72 | 1 | 141, 72 | 2, -357 | yes |  |
+| `family/japheth-wife-3q-covering` | 192 x 234 | 1 | 192, 234 | -6, -333 | yes | Mary's veil (head covering), framing the face. Drawn last on the head. |
+| `family/japheth-wife-neck` | 78 x 90 | 1 | 78, 90 | 0, -267 | yes |  |
+| `family/japheth-wife-upper` | 83 x 136 | 1 | 83, 83 | 0, 0 | yes | Japheth's wife: upper arm, shoulder frame (pivot = shoulder, hangs down +y). |
+| `family/japheth-wife-forearm` | 99 x 120 | 1 | 99, 80 | 0, 0 | yes | Japheth's wife: forearm with cuff, elbow frame (pivot = elbow). |
+| `family/japheth-wife-hand-open-L` | 92 x 89 | 1 | 104, 41 | 0, 0 | yes | Japheth's wife: open hand, wrist frame (pivot = wrist). |
+| `family/japheth-wife-hand-rest-L` | 82 x 87 | 1 | 87, 41 | 0, 0 | yes | Japheth's wife: rest hand, wrist frame (pivot = wrist). |
+| `family/japheth-wife-hand-grip-L` | 80 x 78 | 1 | 86, 37 | 0, 0 | yes | Japheth's wife: grip hand, wrist frame (pivot = wrist). |
+| `family/japheth-wife-hand-grip-back-L` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Japheth's wife: back half of the grip hand (drawn before the held prop). |
+| `family/japheth-wife-hand-point-L` | 78 x 92 | 1 | 80, 41 | 0, 0 | yes | Japheth's wife: point hand, wrist frame (pivot = wrist). |
+| `family/japheth-wife-hand-wave-L` | 87 x 90 | 1 | 98, 41 | 0, 0 | yes | Japheth's wife: wave hand, wrist frame (pivot = wrist). |
+| `family/japheth-wife-hand-open-R` | 92 x 89 | 1 | 80, 41 | 0, 0 | yes | Japheth's wife: open hand, wrist frame (pivot = wrist). |
+| `family/japheth-wife-hand-rest-R` | 82 x 87 | 1 | 76, 41 | 0, 0 | yes | Japheth's wife: rest hand, wrist frame (pivot = wrist). |
+| `family/japheth-wife-hand-grip-R` | 80 x 78 | 1 | 74, 37 | 0, 0 | yes | Japheth's wife: grip hand, wrist frame (pivot = wrist). |
+| `family/japheth-wife-hand-grip-back-R` | 75 x 72 | 1 | 75, 45 | 0, 0 | yes | Japheth's wife: back half of the grip hand (drawn before the held prop). |
+| `family/japheth-wife-hand-point-R` | 78 x 92 | 1 | 75, 41 | 0, 0 | yes | Japheth's wife: point hand, wrist frame (pivot = wrist). |
+| `family/japheth-wife-hand-wave-R` | 87 x 90 | 1 | 76, 41 | 0, 0 | yes | Japheth's wife: wave hand, wrist frame (pivot = wrist). |
+| `family/hammer` | 100 x 138 | 1 | 102, 192 | 0, 0 | yes | Noah's hammer (Gen 4:22: bronze and iron tools), drawn upright; pivot = the grip point. Use <Person held={{ name: 'family/hammer', tilt }}> with a 'grip' hand: it sits in the fist between hand-grip-back and hand-grip; tilt = its world angle (0 = upright, - = head toward viewer-left). Tap: swing the forearm and tilt together. |
+
 ## ui
 
 | piece | size | stageScale | pivot | at (stage px) | shadow | use |
@@ -596,6 +1116,9 @@ Columns: size = on-screen px at stageScale (w x h); pivot = PNG px; at = pivot i
 | `ui/title-sp01` | 1068 x 142 | 1 | 1068, 132 | 0, 0 | yes | sp01 title lettering (Ep01's title style, sized to fit the plate). On ui/title-plate at y +70. |
 | `ui/verse-card-sp01` | 1403 x 643 | 1 | 1403, 643 | 0, 0 | yes | Memory-verse card, Luke 2:11 (WEB, verbatim: For there is born to you today, in David’s city, a Savior, who is Christ the Lord.), over three lines. 1360x600 fpx, same layout as Ep01/Ep02. Recap (11.5), Short 3. |
 | `ui/end-tease-sp01` | 915 x 370 | 1 | 915, 449 | 0, 0 | yes | End-card lettering matching E.1 (Merry Christmas! Next time: a really big boat!), three lines. On ui/end-plate at plate y +20 (Ep01 put its two-line tease at +40). |
+| `ui/title-ep03` | 1002 x 164 | 1 | 998, 160 | 0, 0 | yes | Ep03 title lettering (Ep01's title style). On ui/title-plate at y +70. |
+| `ui/verse-card-ep03` | 1403 x 643 | 1 | 1403, 643 | 0, 0 | yes | Memory-verse card, Genesis 6:22 (WEB, verbatim: Thus Noah did. He did all that God commanded him.), over three lines. 1360x600 fpx, same layout as Ep01/Ep02. Wood-brown border, two little paper planks. Recap (12.3), Short 3. |
+| `ui/end-tease-ep04` | 960 x 252 | 1 | 960, 258 | 0, 0 | yes | End-card tease lettering for Ep04 (E.1: Next time: safe inside the ark!), same two-line layout as ui/end-tease-ep03. On ui/end-plate at plate y +40. |
 
 ## Overlap with `people-props` (Task 6, kept for AdamEveSheet)
 

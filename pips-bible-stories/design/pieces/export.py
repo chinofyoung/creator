@@ -48,7 +48,8 @@ GROUPS = {"pip": "pip", "people": "people", "people-props": "people_props"}  # g
 # world kit: world.py has one specs function per group ("module:function"); it puts the shared kit
 # (worldkit.py) and the per-episode pieces (episodes/epNN.py) together
 WORLD_GROUPS = ("sky", "light", "water", "land", "plants", "sun", "moon", "fish", "birds", "animals", "garden", "serpent",
-                "bethlehem", "nativity", "shepherds", "angels", "cast", "ui")
+                "bethlehem", "nativity", "shepherds", "angels", "cast", "dryland", "ark", "measure", "food", "pairs", "family",
+                "ui")
 GROUPS.update({g: f"world:{g}" for g in WORLD_GROUPS})
 
 
